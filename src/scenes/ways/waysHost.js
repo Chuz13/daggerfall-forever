@@ -326,6 +326,9 @@ export function createWaysHost(deps = {}) {
         recordWayDeed('druid', { bucket: 'field', amount: 6, day, entity: ent, foeLevel: foeLv });
       }
     }
+    if (isWayActive('druid') && (opts?.foe?.ai?._druidPacified || (opts?.foe?.ai && !opts.foe.ai.isHostile && opts.foe.entity?._druidPacified))) {
+      shiftWayHarmony('druid', -6, { entity: ent });
+    }
     // Ranger: kill with bow or marked quarry
     const q = getActiveQuarry();
     const isQuarryKill = Boolean(
@@ -341,6 +344,9 @@ export function createWaysHost(deps = {}) {
       if (isWayActive('ranger')) {
         recordWayDeed('ranger', { bucket: 'field', amount: isQuarryKill ? 10 : 6, day, entity: ent, foeLevel: foeLv });
         if (isQuarryKill) shiftWayHarmony('ranger', 3, { entity: ent });
+        if (usedBow && opts?.foe && (opts.foe.isCivilian || opts.foe.skirmishSide === 'guards' || opts.foe.allied)) {
+          shiftWayHarmony('ranger', -6, { entity: ent });
+        }
       }
     }
   });

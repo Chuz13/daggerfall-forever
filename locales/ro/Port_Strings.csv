@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Drumeț al Crângurilor
 ways.druid.rank.3,Îngrijitor al Wyrdului
 ways.druid.rank.4,Paznic al Miezului
 ways.druid.rank.5,Arhidruid
-ways.druid.tenet.1,Curăță crângurile corupte și răspunde chemării sălbăticiei.
-ways.druid.tenet.2,Vânează cu rost; nu ucide niciodată fiare din cruzime zadarnică.
-ways.druid.tenet.3,"Pășește ușor prin ploaie, ger și soare fără a rupe ciclul."
+ways.druid.tenet.1,"+ Armonie: purifică evenimente naturale, plantează Crânguri Sacre, culege ierburi și comunică cu altarele sau vremea."
+ways.druid.tenet.2,+ Armonie: îmblânzește și îngrijește fiare sălbatice. − Armonie: ucide fiare liniștite.
+ways.druid.tenet.3,"− Armonie: ține partea braconierilor sau a molimei, ori declanșează alarma în oraș în formă sălbatică."
 ways.druid.boon.r1a.name,Pasul haitei
 ways.druid.boon.r1a.desc,Vigoare mai ușoară și mers iute pe pământ sălbatic.
 ways.druid.boon.r1b.name,Cules blând
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Călăuză
 ways.ranger.rank.3,Urmăritor
 ways.ranger.rank.4,Străjer al Sălbăticiei
 ways.ranger.rank.5,Maestru Vânător
-ways.ranger.tenet.1,Citește pământul înainte să scoți oțelul; cunoaște-ți prada.
-ways.ranger.tenet.2,"Ține tolba, lațul și tabăra gata pentru orice provincie."
-ways.ranger.tenet.3,Ajută drumeții încolțiți pe drumurile Tamrielului.
+ways.ranger.tenet.1,+ Armonie: urmărește și doboară prada marcată; evită sau flanchează ambuscadele rutiere.
+ways.ranger.tenet.2,+ Armonie: prinde inamici în capcane de câmp și leagă o prietenie cu fiare sălbatice.
+ways.ranger.tenet.3,− Armonie: rănește orășeni cu capcane sau susține tâlharii împotriva apărătorilor și călătorilor.
 ways.ranger.boon.r1a.name,Vedere depărtată
 ways.ranger.boon.r1a.desc,Zărire mai largă pe harta lumii și ochire mai sigură.
 ways.ranger.boon.r1b.name,Talpă moale
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,"Blestemul se frânge în lumină de smarald. El
 ways.wildcraft.lureCalmed,Momeala Inimă-Sălbatică liniștește {count} fiară/fiare din apropiere; apropie-te pentru o Legătură Sălbatică.
 ways.wildbond.opt.rename,Redenumește
 ways.wildbond.opt.saveName,Salvează
+ways.ui.harmonyExplain,+30 Acordat: +10% fapte ale Căii · −30 Discordant: bonusurile pasive ale Căii înjumătățite.

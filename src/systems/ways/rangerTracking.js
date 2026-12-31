@@ -203,6 +203,7 @@ export function filterOverworldMarks(marks, ctx = {}) {
       // mode === 'tracks' and revealM < d <= spoorM -> replace with fresh spoor trail
       const bandId = key.startsWith('band:') ? key.slice(5) : key;
       const danger = d < OW_TRACK_CONST.DANGER_TIP_M;
+      const bandArcM = (rank >= 1 || danger) ? (ctx.night ? 190 : 320) : 0;
       const trail = typeof ctx.bandTrailPoints === 'function' ? ctx.bandTrailPoints(bandId) : null;
       if (Array.isArray(trail) && trail.length > 0) {
         for (let j = 0; j < trail.length; j++) {
@@ -220,6 +221,9 @@ export function filterOverworldMarks(marks, ctx = {}) {
             kind: isTip && danger ? 'track tip danger' : isTip ? 'track tip' : 'track',
             age01: Number.isFinite(pt.age01) ? pt.age01 : j / Math.max(1, trail.length - 1),
             heading: Number.isFinite(pt.heading) ? pt.heading : undefined,
+            trackGroup: bandId,
+            trackIdx: j,
+            ...(isTip && bandArcM > 0 ? { arcRadiusM: bandArcM } : {}),
             danger: isTip && danger,
             tipPoint: isTip,
             pick: false,
@@ -235,6 +239,9 @@ export function filterOverworldMarks(marks, ctx = {}) {
             : t('ways.overworld.trackLabel', 'Fresh Tracks'),
           kind: danger ? 'track tip danger' : 'track tip',
           age01: 1,
+          trackGroup: bandId,
+          trackIdx: 0,
+          ...(bandArcM > 0 ? { arcRadiusM: bandArcM } : {}),
           danger,
           tipPoint: true,
           pick: false,
@@ -261,6 +268,7 @@ export function filterOverworldMarks(marks, ctx = {}) {
         label: t('ways.overworld.smokeLabel', 'Campfire Smoke'),
         kind: d < OW_TRACK_CONST.DANGER_TIP_M ? 'track smoke danger' : 'track smoke',
         smoke: true,
+        ...((rank >= 1 || d < OW_TRACK_CONST.DANGER_TIP_M) ? { arcRadiusM: 140 } : {}),
         danger: d < OW_TRACK_CONST.DANGER_TIP_M,
         pick: false,
       });
@@ -279,6 +287,7 @@ export function filterOverworldMarks(marks, ctx = {}) {
           label: t('ways.overworld.dangerTrackLabel', 'Nearby Spoor'),
           kind: d < OW_TRACK_CONST.DANGER_TIP_M ? 'track tip danger' : 'track tip',
           age01: 1,
+          ...((rank >= 1 || d < OW_TRACK_CONST.DANGER_TIP_M) ? { arcRadiusM: 220 } : {}),
           danger: d < OW_TRACK_CONST.DANGER_TIP_M,
           tipPoint: true,
           pick: false,

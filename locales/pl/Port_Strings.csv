@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Wędrowiec Gajów
 ways.druid.rank.3,Opiekun Wyrdu
 ways.druid.rank.4,Strażnik Rdzenia
 ways.druid.rank.5,Arcydruid
-ways.druid.tenet.1,Oczyszczaj skażone gaje i odpowiadaj na zew dziczy.
-ways.druid.tenet.2,Poluj z umiarem; nigdy nie zabijaj zwierząt dla czczego okrucieństwa.
-ways.druid.tenet.3,"Stąpaj lekko przez deszcz, mróz i skwar, nie zakłócając cyklu natury."
+ways.druid.tenet.1,"+ Harmonia: oczyszczaj wydarzenia przyrody, sadź Święte Gaje, zbieraj zioła i obcuj ze świątyniami lub pogodą."
+ways.druid.tenet.2,+ Harmonia: oswajaj dzikie bestie i dbaj o nie. − Harmonia: zabijaj uspokojone bestie.
+ways.druid.tenet.3,"− Harmonia: stań po stronie kłusowników lub zarazy, albo wywołaj alarm w mieście w zwierzęcej postaci."
 ways.druid.boon.r1a.name,Krok watahy
 ways.druid.boon.r1a.desc,Lżejszy wydatek kondycji i zwinny bieg przez dzikie bezdroża.
 ways.druid.boon.r1b.name,Łagodny zbiór
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Tropiciel
 ways.ranger.rank.3,Łowczy
 ways.ranger.rank.4,Strażnik Ostępów
 ways.ranger.rank.5,Mistrz Łowów
-ways.ranger.tenet.1,"Czytaj ziemię, nim dobędziesz stali; poznaj swoją zwierzynę."
-ways.ranger.tenet.2,"Trzymaj kołczan, sidła i obóz w gotowości w każdej prowincji."
-ways.ranger.tenet.3,Pomagaj wędrowcom nękanym na traktach Tamriel.
+ways.ranger.tenet.1,+ Harmonia: trop i zabijaj oznaczoną zwierzynę; unikaj zasadzek na drogach lub oskrzydlaj je.
+ways.ranger.tenet.2,+ Harmonia: łap wrogów w pułapki polowe i buduj więź z dzikimi bestiami.
+ways.ranger.tenet.3,− Harmonia: rań mieszczan pułapkami albo stań po stronie najeźdźców przeciw obrońcom i wędrowcom.
 ways.ranger.boon.r1a.name,Dalekowzroczność
 ways.ranger.boon.r1a.desc,Dalsze wypatrywanie na mapie świata i pewniejsze celowanie z łuku.
 ways.ranger.boon.r1b.name,Cichy krok
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,"Klątwa pęka w szmaragdowym blasku. Wreszcie w
 ways.wildcraft.lureCalmed,"Przynęta Dzikiego Serca uspokaja dzikie bestie w pobliżu ({count}); podejdź, by zawiązać Dziką Więź."
 ways.wildbond.opt.rename,Zmień imię
 ways.wildbond.opt.saveName,Zapisz
+ways.ui.harmonyExplain,+30 W zgodzie: +10% czynów Drogi · −30 Rozdźwięk: pasywne premie Drogi o połowę niższe.

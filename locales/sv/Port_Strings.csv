@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Lundvandrare
 ways.druid.rank.3,Wyrdvårdare
 ways.druid.rank.4,Kärnvedsväktare
 ways.druid.rank.5,Ärkedruid
-ways.druid.tenet.1,Rena fördärvade lundar och besvara vildmarkens rop.
-ways.druid.tenet.2,Jaga med syfte; slakta aldrig djur i onödig grymhet.
-ways.druid.tenet.3,"Gå lätt genom regn, frost och sol utan att bryta kretsloppet."
+ways.druid.tenet.1,"+ Harmoni: rena naturhändelser, plantera Heliga Lundar, samla örter och kommunicera med helgedomar eller vädret."
+ways.druid.tenet.2,+ Harmoni: tämj och vårda vilda djur. − Harmoni: döda lugnade djur.
+ways.druid.tenet.3,"− Harmoni: ta tjuvjägares eller röta sida, eller utlös stadslarm i djurform."
 ways.druid.boon.r1a.name,Flockens steg
 ways.druid.boon.r1a.desc,Lättare uthållighet och raskt steg över vild mark.
 ways.druid.boon.r1b.name,Varsam skörd
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Stigfinnare
 ways.ranger.rank.3,Smygjägare
 ways.ranger.rank.4,Vildmarksväktare
 ways.ranger.rank.5,Mästerjägare
-ways.ranger.tenet.1,Läs landet innan du drar stål; känn ditt byte.
-ways.ranger.tenet.2,"Håll koger, snara och läger redo för varje provins."
-ways.ranger.tenet.3,Hjälp vägfarare i nöd längs Tamriels vägar.
+ways.ranger.tenet.1,+ Harmoni: spåra och fäll markerat byte; undvik eller flankera bakhåll längs vägarna.
+ways.ranger.tenet.2,+ Harmoni: fånga fiender i fältfällor och knyt band till vilda djur.
+ways.ranger.tenet.3,− Harmoni: skada stadsbor med fällor eller stöd plundrare mot försvarare och vägfarare.
 ways.ranger.boon.r1a.name,Fjärrsyn
 ways.ranger.boon.r1a.desc,Längre sikt på världskartan och stadigare bågsikte.
 ways.ranger.boon.r1b.name,Mjuk sula
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,Förbannelsen brister i smaragdgrönt ljus. Änt
 ways.wildcraft.lureCalmed,Vildhjärta-lockbete lugnar {count} vilda djur i närheten; närma dig för att knyta ett Vildband.
 ways.wildbond.opt.rename,Byt namn
 ways.wildbond.opt.saveName,Spara
+ways.ui.harmonyExplain,+30 I samklang: +10 % Väggärningar · −30 Disharmoni: passiva Vägbonusar halveras.

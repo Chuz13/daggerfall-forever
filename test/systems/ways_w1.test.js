@@ -56,6 +56,10 @@ import {
 import {
   WAY_DEFS,
   RANK_THRESHOLDS,
+  CLASSIC_RANK_THRESHOLDS,
+  effectiveWaysLevelCap,
+  rankThresholdsFor,
+  rankGatesFor,
   NAMED_SYNERGIES,
   discoverWay,
   noteDiscoverySignal,
@@ -188,34 +192,37 @@ test('WAYS-W1 3-Bucket Deeds & Soft Lv/Skill Gates (classic 0..34 + CSF dff:*)',
   discoverWay('ranger', { silent: true });
   swearWay('ranger', { entity: me });
 
-  // Craft bucket: daily cap 30/day & <= 50% of Rank I->II span (50)
+  // Under default 45-cap: Rank I->II span = 120 (50% craft = 60, 60% field = 72)
+  // Craft bucket: daily cap 30/day & <= 50% of Rank I->II span (60)
   const c1 = recordWayDeed('ranger', { bucket: 'craft', amount: 40, day: 1, entity: me });
   assert.equal(c1.awarded, 30, 'daily craft cap enforces max 30/day');
   const c2 = recordWayDeed('ranger', { bucket: 'craft', amount: 20, day: 1, entity: me });
   assert.equal(c2.awarded, 0, 'no further craft deeds on same day');
   const c3 = recordWayDeed('ranger', { bucket: 'craft', amount: 30, day: 2, entity: me });
-  assert.equal(c3.awarded, 20, 'craft bucket caps at 50% of rank span (50 total for I->II)');
+  assert.equal(c3.awarded, 30, 'craft bucket caps at 50% of rank span (60 total for I->II under 45-cap)');
+  const c4 = recordWayDeed('ranger', { bucket: 'craft', amount: 15, day: 3, entity: me });
+  assert.equal(c4.awarded, 0, 'craft bucket stops at 60');
 
   // Field bucket: threat gate rejects low-level foes when player is high level
   const highMe = makePlayer({ level: 15, skills: new Array(35).fill(10) });
   const lowFoe = recordWayDeed('ranger', { bucket: 'field', amount: 25, foeLevel: 3, entity: highMe });
   assert.equal(lowFoe.awarded, 0, 'field deed rejected below player.level - 5');
 
-  // Field bucket caps at 60% of rank span (60 for I->II)
-  const f1 = recordWayDeed('ranger', { bucket: 'field', amount: 80, foeLevel: 15, entity: me });
-  assert.equal(f1.awarded, 60, 'field bucket caps at 60% of rank span');
-  // Total deeds = 110 >= 100, BUT soft gate for Rank II requires Lv.4 OR primary skill >= 30!
-  assert.equal(wayRank('ranger'), 1, 'soft gate holds rank at I when Lv.1 and primary skills < 30');
+  // Field bucket caps at 60% of rank span (72 for I->II under 45-cap)
+  const f1 = recordWayDeed('ranger', { bucket: 'field', amount: 90, foeLevel: 15, entity: me });
+  assert.equal(f1.awarded, 72, 'field bucket caps at 60% of rank span');
+  // Total deeds = 132 >= 120, BUT soft gate for Rank II requires Lv.10 OR primary skill >= 35!
+  assert.equal(wayRank('ranger'), 1, 'soft gate holds rank at I when Lv.1 and primary skills < 35');
 
-  // Raising a CSF primary skill ('dff:light_armor') to 30 satisfies the soft gate!
-  me.customSkills['dff:light_armor'] = 30;
+  // Raising a CSF primary skill ('dff:light_armor') to 35 satisfies the soft gate!
+  me.customSkills['dff:light_armor'] = 35;
   const m1 = recordWayDeed('ranger', { bucket: 'milestone', amount: 10, entity: me });
-  assert.equal(m1.rankedUp, true, 'CSF dff:light_armor >= 30 unlocks soft gate for Rank II');
+  assert.equal(m1.rankedUp, true, 'CSF dff:light_armor >= 35 unlocks soft gate for Rank II');
   assert.equal(m1.newRank, 2);
 
-  // Milestone bucket is uncapped and climbs through 250 / 500 / 900 with Lv.20
-  me.level = 20;
-  const mBig = recordWayDeed('ranger', { bucket: 'milestone', amount: 900, entity: me });
+  // Milestone bucket is uncapped and climbs through 300 / 600 / 1000 with Lv.45 (or Skill 100)
+  me.level = 45;
+  const mBig = recordWayDeed('ranger', { bucket: 'milestone', amount: 1000, entity: me });
   assert.equal(mBig.newRank, 5);
   assert.ok(mBig.totalDeeds >= RANK_THRESHOLDS[4]);
 });
@@ -651,4 +658,70 @@ test('WAYS-POLISH #3b: Reflect on Your Ways allowed in active rented inn rooms a
     true,
     'Sacred Grove shelter offers Reflect on Your Ways',
   );
+});
+
+test('WAYS-W1 Adaptive Level Cap (45 default vs 30 Classic + Master Skills OFF)', () => {
+  assert.equal(effectiveWaysLevelCap(null), 45);
+  assert.deepEqual(rankThresholdsFor(null), [0, 120, 300, 600, 1000]);
+  assert.equal(rankGatesFor(null)[4].level, 45);
+  assert.equal(rankGatesFor(null)[4].skill, 100);
+
+  const virtueChar = makePlayer({ level: 12, levelingSystem: 'virtue', masterSkills: false });
+  assert.equal(effectiveWaysLevelCap(virtueChar), 45, 'Virtue leveling stays on 45-cap curve');
+
+  const masterChar = makePlayer({ level: 12, levelingSystem: 'classic', masterSkills: true });
+  assert.equal(effectiveWaysLevelCap(masterChar), 45, 'Classic with Master Skills ON stays on 45-cap curve');
+
+  const classicNoMaster = makePlayer({ level: 12, levelingSystem: 'classic', masterSkills: false });
+  assert.equal(effectiveWaysLevelCap(classicNoMaster), 30, 'Classic with Master Skills OFF adapts to 30-cap curve');
+  assert.deepEqual(rankThresholdsFor(classicNoMaster), CLASSIC_RANK_THRESHOLDS);
+  assert.equal(rankGatesFor(classicNoMaster)[4].level, 28);
+  assert.equal(rankGatesFor(classicNoMaster)[4].skill, 95);
+});
+
+test('WAYS-W1 Bidirectional Harmony (+ and -) and Overworld Track Enrichment', async () => {
+  const me = makePlayer({ level: 20 });
+  discoverWay('druid', { silent: true });
+  discoverWay('ranger', { silent: true });
+  swearWay('druid', { entity: me });
+  swearWay('ranger', { entity: me });
+
+  assert.equal(shiftWayHarmony('druid', 35, { entity: me }).tier, 'attuned');
+  assert.equal(shiftWayHarmony('druid', -70, { entity: me }).tier, 'discordant');
+  assert.equal(shiftWayHarmony('ranger', 30, { entity: me }).tier, 'attuned');
+  assert.equal(shiftWayHarmony('ranger', -65, { entity: me }).tier, 'discordant');
+
+  // Verify Overworld track enrichment (trackGroup, trackIdx, arcRadiusM, smoke, tipPoint, danger)
+  const marks = [
+    { key: 'band:b1', kind: 'band', at: [300, 0, 0], label: 'Orcs' },
+    { key: 'camp:c1', kind: 'camp', at: [320, 0, 0], label: 'Bandit Camp' },
+  ];
+  const out = filterOverworldMarks(marks, {
+    playerPos: [0, 0, 0],
+    mode: 'tracks',
+    rangerRank: 1,
+    bandTrailPoints: () => [
+      { at: [250, 0, 0], age01: 0.2, heading: 0.5 },
+      { at: [300, 0, 0], age01: 1.0, heading: 0.5 },
+    ],
+  });
+  const tip = out.find((m) => m.key === 'track:b1:1');
+  assert.ok(tip, 'band tip mark emitted');
+  assert.equal(tip.trackGroup, 'b1');
+  assert.equal(tip.trackIdx, 1);
+  assert.equal(tip.tipPoint, true);
+  assert.equal(tip.danger, true);
+  assert.ok(tip.arcRadiusM > 0, 'detection envelope arc radius attached');
+
+  const smoke = out.find((m) => m.key === 'track:smoke:c1');
+  assert.ok(smoke, 'camp smoke mark emitted');
+  assert.equal(smoke.smoke, true);
+  assert.ok(smoke.arcRadiusM > 0, 'camp smoke arc radius attached');
+
+  // Verify travelView.js preserves track fields when building projected HUD marks
+  const fs = await import('node:fs');
+  const tvSrc = fs.readFileSync(new URL('../../src/scenes/travelView.js', import.meta.url), 'utf8');
+  for (const field of ['smoke:', 'tipPoint:', 'danger:', 'age01:', 'heading:', 'trackGroup:', 'trackIdx:', 'arcPx']) {
+    assert.ok(tvSrc.includes(field), `travelView.js must forward ${field}`);
+  }
 });

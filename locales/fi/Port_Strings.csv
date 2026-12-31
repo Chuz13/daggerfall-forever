@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Lehtokulkija
 ways.druid.rank.3,Wyrdin Hoitaja
 ways.druid.rank.4,Sydänpuun Vartija
 ways.druid.rank.5,Arkkidruidi
-ways.druid.tenet.1,Puhdista turmeltuneet lehdot ja vastaa erämaan kutsuun.
-ways.druid.tenet.2,Metsästä tarkoituksella; älä koskaan teurasta eläimiä turhasta julmuudesta.
-ways.druid.tenet.3,"Kulje kevyesti sateen, pakkasen ja auringon halki kiertoa rikkomatta."
+ways.druid.tenet.1,"+ Harmonia: puhdista luontotapahtumia, istuta Pyhiä lehtoja, kerää yrttejä ja keskustele pyhäkköjen tai sään kanssa."
+ways.druid.tenet.2,+ Harmonia: kesytä ja hoida villieläimiä. − Harmonia: tapa rauhoitettuja eläimiä.
+ways.druid.tenet.3,− Harmonia: asetu salametsästäjien tai ruton puolelle tai laukaise kaupungin hälytys eläinmuodossa.
 ways.druid.boon.r1a.name,Lauman askel
 ways.druid.boon.r1a.desc,Kevyempi kestävyyden kulutus ja ripeä kulku villissä maastossa.
 ways.druid.boon.r1b.name,Hellä sadonkorjuu
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Tiennäyttäjä
 ways.ranger.rank.3,Vaanija
 ways.ranger.rank.4,Erämaan Vartija
 ways.ranger.rank.5,Mestarimetsästäjä
-ways.ranger.tenet.1,Lue maastoa ennen teräksen vetämistä; tunne saaliisi.
-ways.ranger.tenet.2,"Pidä viini, paula ja leiri valmiina jokaiseen maakuntaan."
-ways.ranger.tenet.3,Auta hädässä olevia matkalaisia Tamrielin teillä.
+ways.ranger.tenet.1,+ Harmonia: jäljitä ja kaada merkitty saalis; vältä tai kierrä tienvarsiväijytykset.
+ways.ranger.tenet.2,+ Harmonia: vangitse vihollisia kenttäansoihin ja solmi side villieläimiin.
+ways.ranger.tenet.3,− Harmonia: vahingoita kaupunkilaisia ansoilla tai asetu ryöstäjien puolelle puolustajia ja kulkijoita vastaan.
 ways.ranger.boon.r1a.name,Kaukonäkö
 ways.ranger.boon.r1a.desc,Pidempi havaintoetäisyys kartalla ja vakaampi jousitähtäys.
 ways.ranger.boon.r1b.name,Pehmeä pohja
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,Kirous murtuu smaragdinvihreässä valossa. Viim
 ways.wildcraft.lureCalmed,Villisydämen Houkutin rauhoittaa {count} villipetoa lähellä; lähesty solmiaksesi Villisiteen.
 ways.wildbond.opt.rename,Nimeä uudelleen
 ways.wildbond.opt.saveName,Tallenna
+ways.ui.harmonyExplain,+30 Sopusoinnussa: +10 % Polun tekoja · −30 Epäsoinnussa: passiiviset Polku-bonukset puolitettu.

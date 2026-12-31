@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Hainwandler
 ways.druid.rank.3,Wyrdhüter
 ways.druid.rank.4,Kernholzwächter
 ways.druid.rank.5,Erzdruide
-ways.druid.tenet.1,Reinige verderbte Haine und antworte dem Ruf der Wildnis.
-ways.druid.tenet.2,Jage mit Sinn; töte niemals Tiere aus unnötiger Grausamkeit.
-ways.druid.tenet.3,"Wandle leicht durch Regen, Frost und Sonne, ohne den Kreislauf zu stören."
+ways.druid.tenet.1,"+ Harmonie: Reinige Naturereignisse, pflanze Heilige Haine, sammle Kräuter und sprich mit Schreinen oder dem Wetter."
+ways.druid.tenet.2,+ Harmonie: Zähme und pflege wilde Tiere. − Harmonie: Töte besänftigte Tiere.
+ways.druid.tenet.3,− Harmonie: Schließe dich Wilderern oder Fäulnis an oder löse in Tiergestalt Stadtalarm aus.
 ways.druid.boon.r1a.name,Rudelschritt
 ways.druid.boon.r1a.desc,Geringerer Ausdauerverbrauch und flinker Schritt in der Wildnis.
 ways.druid.boon.r1b.name,Sanfte Ernte
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Pfadfinder
 ways.ranger.rank.3,Pirschjäger
 ways.ranger.rank.4,Wächter der Wildnis
 ways.ranger.rank.5,Meisterjäger
-ways.ranger.tenet.1,"Lies das Land, bevor du Stahl ziehst; kenne deine Beute."
-ways.ranger.tenet.2,"Halte Köcher, Schlinge und Lager für jede Provinz bereit."
-ways.ranger.tenet.3,Hilf Reisenden in Not auf den Straßen Tamriels.
+ways.ranger.tenet.1,+ Harmonie: Verfolge und erlege markierte Beute; weiche Wegelagerer-Hinterhalten aus oder flankiere sie.
+ways.ranger.tenet.2,+ Harmonie: Fange Feinde in Feldfallen und knüpfe Bande mit wilden Tieren.
+ways.ranger.tenet.3,− Harmonie: Verletzt Bürger mit Fallen oder schließe dich Plünderern gegen Verteidiger und Reisende an.
 ways.ranger.boon.r1a.name,Weitsicht
 ways.ranger.boon.r1a.desc,Größere Sichtweite auf der Weltkarte und ruhigeres Zielen.
 ways.ranger.boon.r1b.name,Leise Sohle
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,"Der Fluch bricht in smaragdenem Licht. Endlich 
 ways.wildcraft.lureCalmed,"Der Wildherz-Köder beruhigt {count} wilde Bestie(n) in der Nähe; tretet heran, um ein Wildband zu knüpfen."
 ways.wildbond.opt.rename,Umbenennen
 ways.wildbond.opt.saveName,Speichern
+ways.ui.harmonyExplain,+30 Im Einklang: +10 % Wegtaten · −30 Zwietracht: passive Wegboni halbiert.

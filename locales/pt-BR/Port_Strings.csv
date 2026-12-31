@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Andarilho dos Bosques
 ways.druid.rank.3,Guardião do Wyrd
 ways.druid.rank.4,Protetor do Cerne
 ways.druid.rank.5,Arquidruida
-ways.druid.tenet.1,Purifique bosques corrompidos e responda ao clamor da natureza.
-ways.druid.tenet.2,Cace com propósito; nunca abata feras por crueldade vã.
-ways.druid.tenet.3,"Caminhe leve sob chuva, geada e sol sem quebrar o ciclo."
+ways.druid.tenet.1,"+ Harmonia: purifique eventos naturais, plante Bosques Sagrados, colha ervas e comungue com santuários ou o clima."
+ways.druid.tenet.2,+ Harmonia: dome e cuide de feras selvagens. − Harmonia: mate feras apaziguadas.
+ways.druid.tenet.3,"− Harmonia: fique ao lado de caçadores ilegais ou praga, ou acione alarme urbano em forma selvagem."
 ways.druid.boon.r1a.name,Passo da alcateia
 ways.druid.boon.r1a.desc,Menor gasto de vigor e passo ágil em terreno selvagem.
 ways.druid.boon.r1b.name,Colheita gentil
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Rastreador
 ways.ranger.rank.3,Espreitador
 ways.ranger.rank.4,Guardião das Selvas
 ways.ranger.rank.5,Mestre Caçador
-ways.ranger.tenet.1,Leia a terra antes de sacar aço; conheça sua presa.
-ways.ranger.tenet.2,"Mantenha aljava, laço e acampamento prontos para qualquer província."
-ways.ranger.tenet.3,Socorra viajantes ameaçados nas estradas de Tamriel.
+ways.ranger.tenet.1,+ Harmonia: rastreie e abata presas marcadas; evite ou flanqueie emboscadas nas estradas.
+ways.ranger.tenet.2,+ Harmonia: prenda inimigos em armadilhas de campo e crie laços com feras selvagens.
+ways.ranger.tenet.3,− Harmonia: fira cidadãos com armadilhas ou fique ao lado de invasores contra defensores e viajantes.
 ways.ranger.boon.r1a.name,Visão distante
 ways.ranger.boon.r1a.desc,Avistamento mais amplo no mapa-múndi e mira mais firme.
 ways.ranger.boon.r1b.name,Sola macia
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,"A maldição se rompe em luz esmeralda. Livre e
 ways.wildcraft.lureCalmed,A Isca Coração Selvagem acalma {count} fera(s) próxima(s); aproxime-se para firmar um Laço Selvagem.
 ways.wildbond.opt.rename,Renomear
 ways.wildbond.opt.saveName,Salvar
+ways.ui.harmonyExplain,+30 Em sintonia: +10% feitos do Caminho · −30 Discordante: bônus passivos do Caminho pela metade.

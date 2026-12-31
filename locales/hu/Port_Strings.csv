@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Ligetjáró
 ways.druid.rank.3,Wyrd-Őrző
 ways.druid.rank.4,Szívfa-Vigyázó
 ways.druid.rank.5,Fődruida
-ways.druid.tenet.1,Tisztítsd meg a romlott ligeteket és felelj a vadon szavára.
-ways.druid.tenet.2,Céllal vadássz; soha ne ölj állatot puszta kegyetlenségből.
-ways.druid.tenet.3,"Járj könnyedén esőben, fagyban és napsütésben a körforgást tisztelve."
+ways.druid.tenet.1,"+ Harmónia: tisztíts meg természeti eseményeket, ültess Szent ligeteket, gyűjts gyógynövényt és kapcsolódj szentélyekhez vagy az időjáráshoz."
+ways.druid.tenet.2,+ Harmónia: szelídíts és gondozz vadállatokat. − Harmónia: ölj meg megnyugtatott állatokat.
+ways.druid.tenet.3,"− Harmónia: állj orvvadászok vagy a rontás mellé, vagy válts ki városi riadót vad alakban."
 ways.druid.boon.r1a.name,Falka lépte
 ways.druid.boon.r1a.desc,Könnyebb állóképesség és fürge futás vad terepen.
 ways.druid.boon.r1b.name,Kíméletes szüret
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Nyomkereső
 ways.ranger.rank.3,Cserkész
 ways.ranger.rank.4,Vadon Őre
 ways.ranger.rank.5,Mestervadász
-ways.ranger.tenet.1,"Olvasd a földet, mielőtt acélt rántasz; ismerd a prédádat."
-ways.ranger.tenet.2,"Tartsd készen a tegezt, hurkot és tábort minden tartományra."
-ways.ranger.tenet.3,Segítsd a bajba jutott utazókat Tamriel útjain.
+ways.ranger.tenet.1,+ Harmónia: kövesd és ejtsd el a megjelölt zsákmányt; kerüld ki vagy támadd oldalba az úti lesállásokat.
+ways.ranger.tenet.2,+ Harmónia: kapd el az ellenséget csapdákkal és köss köteléket vadállatokkal.
+ways.ranger.tenet.3,"− Harmónia: sebesíts meg városlakókat csapdával, vagy állj fosztogatók mellé a védők és utazók ellen."
 ways.ranger.boon.r1a.name,Messzelátás
 ways.ranger.boon.r1a.desc,Nagyobb észlelési táv a világtérképen és biztosabb íjcélzás.
 ways.ranger.boon.r1b.name,Puha talp
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,"Az átok smaragdfényben megtörik. Végre szab
 ways.wildcraft.lureCalmed,A Vadszív csali megnyugtat {count} közeli vadat; lépj közelebb a Vadkötelék megkötéséhez.
 ways.wildbond.opt.rename,Átnevezés
 ways.wildbond.opt.saveName,Mentés
+ways.ui.harmonyExplain,+30 Összhangban: +10% Út-tett · −30 Széthúzó: passzív Út-bónuszok felezve.

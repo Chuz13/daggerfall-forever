@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Pejalan Rimba
 ways.druid.rank.3,Perawat Wyrd
 ways.druid.rank.4,Penjaga Kayu Hati
 ways.druid.rank.5,Archdruid
-ways.druid.tenet.1,Sucikan rimba yang tercemar dan jawab seruan alam liar.
-ways.druid.tenet.2,Berburulah dengan tujuan; jangan membantai satwa karena kekejaman sia-sia.
-ways.druid.tenet.3,"Melangkahlah ringan menembus hujan, embun beku, dan terik tanpa merusak siklus."
+ways.druid.tenet.1,"+ Harmoni: bersihkan peristiwa alam, tanam Belukar Suci, cari herbal, dan berkomunikasi dengan kuil atau cuaca."
+ways.druid.tenet.2,+ Harmoni: jinakkan dan rawat binatang liar. − Harmoni: bunuh binatang yang telah ditenangkan.
+ways.druid.tenet.3,"− Harmoni: berpihak pada pemburu liar atau wabah, atau picu alarm kota dalam wujud liar."
 ways.druid.boon.r1a.name,Langkah Kawanan
 ways.druid.boon.r1a.desc,Stamina lebih hemat dan langkah tangkas di medan liar.
 ways.druid.boon.r1b.name,Panen Lembut
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Pencari Jejak
 ways.ranger.rank.3,Pengintai
 ways.ranger.rank.4,Penjaga Alam Liar
 ways.ranger.rank.5,Pemburu Utama
-ways.ranger.tenet.1,Baca tanah sebelum menghunus baja; kenali buruanmu.
-ways.ranger.tenet.2,"Siapkan tabung panah, jerat, dan kemah untuk setiap provinsi."
-ways.ranger.tenet.3,Bantu musafir yang terjebak bahaya di jalanan Tamriel.
+ways.ranger.tenet.1,+ Harmoni: lacak dan kalahkan buruan bertanda; hindari atau serang sisi penyergapan di jalan.
+ways.ranger.tenet.2,+ Harmoni: tangkap musuh dengan jebakan lapangan dan jalin ikatan dengan binatang liar.
+ways.ranger.tenet.3,"− Harmoni: lukai warga dengan jebakan, atau berpihak pada perampok melawan pembela dan musafir."
 ways.ranger.boon.r1a.name,Pandangan Jauh
 ways.ranger.boon.r1a.desc,Jarak pandang peta dunia lebih jauh dan bidikan panah lebih mantap.
 ways.ranger.boon.r1b.name,Telapak Lembut
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,"Kutukan pecah dalam cahaya zamrud. Akhirnya beb
 ways.wildcraft.lureCalmed,Umpan Jantung Liar menenangkan {count} satwa liar di dekatmu; mendekatlah untuk menjalin Ikatan Liar.
 ways.wildbond.opt.rename,Ganti Nama
 ways.wildbond.opt.saveName,Simpan
+ways.ui.harmonyExplain,+30 Selaras: +10% pencapaian Jalan · −30 Sumbang: bonus pasif Jalan berkurang setengah.

@@ -1447,10 +1447,10 @@ function drawMarks(marks, vw, vh, dpr, feet = null) {
   setHover(hover);
   showMarkTip(hover ? placed.find((q) => q.m.key === hover)?.m.tip ?? null : null, pointer, vw, vh);   // SEAT-TIP: a seat's card while its plate is under the pointer
   // the picture this frame would draw: unchanged (a camera at rest), the canvas already shows it
-  const hasDangerTrack = placed.some((q) => q.look === 'track' && q.m.danger);
+  const hasDangerTrack = placed.some((q) => q.look === 'track' && (q.m.danger || /\bdanger\b/.test(q.m.kind ?? '')));
   const pulseTick = hasDangerTrack ? Math.floor(Date.now() / 160) : 0;
   const sig = [bw, bh, hover ?? '', pulseTick];
-  for (const q of placed) sig.push(q.m.key, q.x, q.y, q.held ? Math.round(q.held.angle) : 999, q.m.label ?? '', q.m.sub ?? '', q.m.kind ?? '', q.bk, q.fade ? 1 : 0, q.m.kin ?? '', q.m.hub ? 1 : 0, q.m.color ?? '', q.m.skull ?? '');   // OW-KIN, OW-HUBS; WAYPOINTS: a flag's colour; PVP-SKULL
+  for (const q of placed) sig.push(q.m.key, q.x, q.y, q.held ? Math.round(q.held.angle) : 999, q.m.label ?? '', q.m.sub ?? '', q.m.kind ?? '', q.bk, q.fade ? 1 : 0, q.m.kin ?? '', q.m.hub ? 1 : 0, q.m.color ?? '', q.m.skull ?? '', Math.round(q.m.arcPx ?? 0));   // OW-KIN, OW-HUBS; WAYPOINTS: a flag's colour; PVP-SKULL; WAYS: arc radius
   for (const q of placed) if (q.m.pick) nextHits.push({ key: q.m.key, ...pickBox(q, vw) });   // BOUNTY-SNAP: a bounty's on its ring alone
   hits = nextHits;
   sayPlaces(placed);
@@ -1460,13 +1460,53 @@ function drawMarks(marks, vw, vh, dpr, feet = null) {
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, vw, vh);
   canvasDrew = false;
+  // WAYS-W1: Pre-pass — draw connected dashed spoor trail paths under individual track marks
+  const trackGroups = new Map();
+  const trackScreenHeading = new Map();
+  for (const q of placed) {
+    if (q.look !== 'track' || q.held || !q.m.trackGroup) continue;
+    let list = trackGroups.get(q.m.trackGroup);
+    if (!list) { list = []; trackGroups.set(q.m.trackGroup, list); }
+    list.push(q);
+  }
+  if (trackGroups.size > 0) {
+    g.save();
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    for (const [grpId, list] of trackGroups) {
+      if (list.length < 2) continue;
+      list.sort((a, b) => (a.m.trackIdx ?? 0) - (b.m.trackIdx ?? 0));
+      const tip = list[list.length - 1];
+      const prev = list[list.length - 2];
+      const dx = tip.x - prev.x, dy = tip.y - prev.y;
+      if (Math.hypot(dx, dy) > 1) {
+        trackScreenHeading.set(grpId, Math.atan2(dx, -dy));
+      }
+      const isDanger = list.some((p) => p.m.danger || /\bdanger\b/.test(p.m.kind ?? ''));
+      const baseAlpha = tip.fade ? TV_UNDER_HUD_ALPHA : 0.88;
+      g.beginPath();
+      g.moveTo(list[0].x, list[0].y);
+      for (let i = 1; i < list.length; i++) g.lineTo(list[i].x, list[i].y);
+      g.setLineDash([6, 5]);
+      g.globalAlpha = baseAlpha * 0.78;
+      g.strokeStyle = 'rgba(10, 12, 16, 0.78)';
+      g.lineWidth = 3.6;
+      g.stroke();
+      g.globalAlpha = baseAlpha;
+      g.strokeStyle = isDanger ? '#ee6c4a' : '#e8b258';
+      g.lineWidth = 1.9;
+      g.stroke();
+    }
+    g.setLineDash([]);
+    g.restore();
+  }
   const C = TRAVEL_VIEW_MARK_COLORS;
   const names = [];   // AUDIT NAMES N2-4: the players' names drawn in the picture so far this frame (px boxes)
   let unmade = false;   // N1-1: a badge not made this frame - its name alone, and the picture drawn again next frame
   for (const q of placed) {
     const { m, held, x, y, look } = q;
     g.globalAlpha = q.fade ? TV_UNDER_HUD_ALPHA : 1;   // OW-EDGES: faint where it would lie over the compass or the hotbar
-    const color = look === 'gather' ? (m.color ?? C.brass) : look === 'party' ? C.party : look === 'traveller' ? C.traveller : look === 'lair' ? C.lair : look === 'band' ? C.band : look === 'raider' ? C.raider : look === 'stranger' ? C.stranger : look === 'camp' ? C.camp : look === 'bounty' ? C.bounty : look === 'quest' ? QUEST_MARK_CSS : look === 'waypoint' ? waypointCss(m.color) : look === 'track' ? (m.smoke ? '#cfc8ba' : m.danger ? '#e25c3e' : '#c89b52') : look === 'wayfarer' ? (/\b(fight|hideout)\b/.test(m.kind ?? '') ? C.band : C.wayfarer) : C.brass;   // OWS3: a raider in the cinnabar; OW6: a camp in the ember; LW3: a party on the road in its dust (LW4: beset, in the bands' red)
+    const color = look === 'gather' ? (m.color ?? C.brass) : look === 'party' ? C.party : look === 'traveller' ? C.traveller : look === 'lair' ? C.lair : look === 'band' ? C.band : look === 'raider' ? C.raider : look === 'stranger' ? C.stranger : look === 'camp' ? C.camp : look === 'bounty' ? C.bounty : look === 'quest' ? QUEST_MARK_CSS : look === 'waypoint' ? waypointCss(m.color) : look === 'track' ? ((m.smoke || /\bsmoke\b/.test(m.kind ?? '')) ? '#ebe4d6' : (m.danger || /\bdanger\b/.test(m.kind ?? '')) ? '#ee6c4a' : '#e8b258') : look === 'wayfarer' ? (/\b(fight|hideout)\b/.test(m.kind ?? '') ? C.band : C.wayfarer) : C.brass;   // OWS3: a raider in the cinnabar; OW6: a camp in the ember; LW3: a party on the road in its dust (LW4: beset, in the bands' red)
     g.fillStyle = color; g.strokeStyle = '#000'; g.lineWidth = 1;
     if (held) {   // the arrow, turned the way it lies (0 up, clockwise)
       g.save(); g.translate(x, y); g.rotate((held.angle * Math.PI) / 180);
@@ -1513,65 +1553,144 @@ function drawMarks(marks, vw, vh, dpr, feet = null) {
         g.beginPath(); g.rect(x - r - 1, y - r + 1, r * 2 + 2, r * 1.4); g.fill(); g.stroke();
         for (const wx of [x - r * 0.55, x + r * 0.55]) { g.beginPath(); g.arc(wx, y + r * 0.6, r * 0.42, 0, Math.PI * 2); g.fill(); g.stroke(); }
       } else packGlyph(g, x, y);   // OW-GLYPHS: pilgrims, a pedlar - their pack (LW3's square)
-    } else if (look === 'track') {   // WAYS-W1: Overworld Tracks & Fog — spoor dots, directional chevron, danger-tip pulse, or camp smoke curl
+    } else if (look === 'track') {   // WAYS-W1: Overworld Tracks & Fog — spoor dots, directional chevron, danger-tip pulse, camp smoke curl, and cartographic detection-envelope arcs
       const baseAlpha = q.fade ? TV_UNDER_HUD_ALPHA : 1;
-      if (m.smoke) {
-        // Rising campfire smoke curl (unaware wilderness camp)
+      const isSmoke = Boolean(m.smoke || /\bsmoke\b/.test(m.kind ?? ''));
+      const isTip = Boolean(m.tipPoint || /\btip\b/.test(m.kind ?? ''));
+      const isDanger = Boolean(m.danger || /\bdanger\b/.test(m.kind ?? ''));
+      // Cartographic detection-envelope arc facing the player
+      if ((isTip || isSmoke) && Number.isFinite(m.arcPx) && m.arcPx >= 10) {
+        const arcR = Math.max(18, Math.min(170, m.arcPx));
+        const faceAng = (feet && Number.isFinite(feet.x) && Number.isFinite(feet.y))
+          ? Math.atan2(feet.y - y, feet.x - x)
+          : Math.PI / 2;
+        const arcHalf = 1.35;
+        const a0 = faceAng - arcHalf;
+        const a1 = faceAng + arcHalf;
+        const arcCol = isDanger ? '#ee6c4a' : '#e8b258';
         g.save();
-        g.globalAlpha = baseAlpha * 0.85;
-        g.strokeStyle = '#000';
+        g.lineCap = 'round';
+        // Faint full perimeter
+        g.globalAlpha = baseAlpha * 0.22;
+        g.setLineDash([4, 6]);
+        g.strokeStyle = arcCol;
+        g.lineWidth = 1.2;
+        g.beginPath();
+        g.arc(x, y, arcR, 0, Math.PI * 2);
+        g.stroke();
+        // Swept cartographic arc facing the player (dark casing + dashed ink)
+        g.setLineDash([8, 5]);
+        g.globalAlpha = baseAlpha * 0.55;
+        g.strokeStyle = 'rgba(10, 12, 16, 0.8)';
         g.lineWidth = 3.2;
         g.beginPath();
-        g.moveTo(x, y + 4);
-        g.bezierCurveTo(x - 5, y - 1, x + 5, y - 7, x - 2, y - 13);
+        g.arc(x, y, arcR, a0, a1);
         g.stroke();
-        g.strokeStyle = color;
+        g.globalAlpha = baseAlpha * 0.72;
+        g.strokeStyle = arcCol;
         g.lineWidth = 1.8;
-        g.stroke();
         g.beginPath();
-        g.arc(x - 2, y - 14, 2.2, 0, Math.PI * 2);
-        g.fillStyle = color;
-        g.fill();
-        if (m.danger) {
-          const pulse = 0.5 + 0.5 * Math.sin(Date.now() * 0.008);
+        g.arc(x, y, arcR, a0, a1);
+        g.stroke();
+        // Subtle end ticks
+        g.setLineDash([]);
+        for (const ang of [a0, a1]) {
+          const rIn = arcR - 4, rOut = arcR + 4;
           g.beginPath();
-          g.arc(x, y, 7 + pulse * 4, 0, Math.PI * 2);
-          g.strokeStyle = 'rgba(226, 92, 62, 0.75)';
-          g.lineWidth = 1.5;
+          g.moveTo(x + Math.cos(ang) * rIn, y + Math.sin(ang) * rIn);
+          g.lineTo(x + Math.cos(ang) * rOut, y + Math.sin(ang) * rOut);
           g.stroke();
         }
         g.restore();
-      } else if (m.tipPoint) {
-        // Leading spoor chevron + optional <340m danger-tip pulse
-        const ang = Number.isFinite(m.heading) ? m.heading : 0;
+      }
+      if (isSmoke) {
+        // Double rising campfire smoke curl with warm ember base (readable on snow & dark woods)
+        g.save();
+        g.lineCap = 'round';
+        g.globalAlpha = baseAlpha * 0.9;
+        // Ember glow at base
+        g.beginPath();
+        g.arc(x, y + 3.5, 3.2, 0, Math.PI * 2);
+        g.fillStyle = '#e88c38';
+        g.fill();
+        g.strokeStyle = '#000';
+        g.lineWidth = 1;
+        g.stroke();
+        // Primary curl
+        g.strokeStyle = 'rgba(10, 12, 16, 0.85)';
+        g.lineWidth = 3.8;
+        g.beginPath();
+        g.moveTo(x, y + 2);
+        g.bezierCurveTo(x - 6, y - 3, x + 6, y - 9, x - 2, y - 16);
+        g.stroke();
+        g.strokeStyle = '#ebe4d6';
+        g.lineWidth = 2.0;
+        g.stroke();
+        // Secondary lighter curl
+        g.strokeStyle = 'rgba(10, 12, 16, 0.65)';
+        g.lineWidth = 3.0;
+        g.beginPath();
+        g.moveTo(x + 2, y + 1);
+        g.bezierCurveTo(x + 8, y - 4, x + 1, y - 10, x + 6, y - 15);
+        g.stroke();
+        g.strokeStyle = '#ebe4d6';
+        g.lineWidth = 1.4;
+        g.stroke();
+        g.beginPath();
+        g.arc(x - 2, y - 17, 2.6, 0, Math.PI * 2);
+        g.fillStyle = '#ebe4d6';
+        g.fill();
+        g.strokeStyle = 'rgba(10, 12, 16, 0.75)';
+        g.lineWidth = 1;
+        g.stroke();
+        if (isDanger) {
+          const pulse = 0.5 + 0.5 * Math.sin(Date.now() * 0.008);
+          g.beginPath();
+          g.arc(x, y, 8 + pulse * 4, 0, Math.PI * 2);
+          g.strokeStyle = 'rgba(238, 108, 74, 0.8)';
+          g.lineWidth = 1.6;
+          g.stroke();
+        }
+        g.restore();
+      } else if (isTip) {
+        // Leading spoor chevron (screen-space trail heading when available) + optional <340m danger-tip pulse
+        const ang = (m.trackGroup && trackScreenHeading.has(m.trackGroup))
+          ? trackScreenHeading.get(m.trackGroup)
+          : (Number.isFinite(m.heading) ? m.heading : 0);
         g.save();
         g.globalAlpha = baseAlpha;
-        if (m.danger) {
+        if (isDanger) {
           const pulse = 0.5 + 0.5 * Math.sin(Date.now() * 0.009);
           g.beginPath();
-          g.arc(x, y, 6 + pulse * 5, 0, Math.PI * 2);
-          g.strokeStyle = 'rgba(226, 92, 62, 0.85)';
-          g.lineWidth = 1.8;
+          g.arc(x, y, 7 + pulse * 5, 0, Math.PI * 2);
+          g.strokeStyle = 'rgba(238, 108, 74, 0.88)';
+          g.lineWidth = 1.9;
           g.stroke();
         }
         g.translate(x, y);
         g.rotate(ang);
+        g.fillStyle = color;
+        g.strokeStyle = '#000';
+        g.lineWidth = 1.3;
         g.beginPath();
-        g.moveTo(0, -6);
-        g.lineTo(5, 4);
-        g.lineTo(0, 1);
-        g.lineTo(-5, 4);
+        g.moveTo(0, -7);
+        g.lineTo(5.5, 4.5);
+        g.lineTo(0, 1.2);
+        g.lineTo(-5.5, 4.5);
         g.closePath();
         g.fill();
         g.stroke();
         g.restore();
       } else {
-        // Trailing spoor dot faded by age01 (0 oldest -> 1 newest)
-        const age = Number.isFinite(m.age01) ? Math.max(0.25, Math.min(1, m.age01)) : 0.6;
+        // Trailing spoor dot faded by age01 (0 oldest -> 1 newest), high contrast against snow & forest
+        const age = Number.isFinite(m.age01) ? Math.max(0.3, Math.min(1, m.age01)) : 0.65;
         g.save();
-        g.globalAlpha = baseAlpha * age * 0.85;
+        g.globalAlpha = baseAlpha * (0.45 + age * 0.5);
+        g.fillStyle = color;
+        g.strokeStyle = '#000';
+        g.lineWidth = 1.3;
         g.beginPath();
-        g.arc(x, y, 2.3 + age * 1.2, 0, Math.PI * 2);
+        g.arc(x, y, 2.8 + age * 1.4, 0, Math.PI * 2);
         g.fill();
         g.stroke();
         g.restore();

@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Grove-Walker
 ways.druid.rank.3,Wyrd-Tender
 ways.druid.rank.4,Heartwood Keeper
 ways.druid.rank.5,Archdruid
-ways.druid.tenet.1,Cleanse blighted groves and answer the cry of the wilds.
-ways.druid.tenet.2,Hunt with purpose; never slaughter beasts in needless cruelty.
-ways.druid.tenet.3,"Walk lightly through rain, frost, and sun without breaking the cycle."
+ways.druid.tenet.1,"+ Harmony: Cleanse nature events, plant Sacred Groves, forage herbs, and commune with shrines or weather."
+ways.druid.tenet.2,+ Harmony: Tame and care for wild beasts. − Harmony: Kill pacified beasts.
+ways.druid.tenet.3,"− Harmony: Side with poachers or blight, or trigger a town alarm in wild form."
 ways.druid.boon.r1a.name,Pack Stride
 ways.druid.boon.r1a.desc,Greater stamina ease and swift footing across wild ground.
 ways.druid.boon.r1b.name,Gentle Harvest
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Pathfinder
 ways.ranger.rank.3,Stalker
 ways.ranger.rank.4,Warden of the Wilds
 ways.ranger.rank.5,Master Huntsman
-ways.ranger.tenet.1,Read the land before drawing steel; know your quarry.
-ways.ranger.tenet.2,"Keep quiver, snare, and camp ready for any province."
-ways.ranger.tenet.3,Aid wayfarers beset along the roads of Tamriel.
+ways.ranger.tenet.1,+ Harmony: Track and slay marked quarry; evade or flank roadside ambushes.
+ways.ranger.tenet.2,+ Harmony: Catch foes in field traps and bond with wild beasts.
+ways.ranger.tenet.3,"− Harmony: Injure townsfolk with traps, or side with raiders against defenders and wayfarers."
 ways.ranger.boon.r1a.name,Far-Sight
 ways.ranger.boon.r1a.desc,Longer overworld spotting and steadier arrow aim.
 ways.ranger.boon.r1b.name,Soft-Sole
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,"The curse breaks in emerald light. Freed at las
 ways.wildcraft.lureCalmed,The Wildheart Lure calms {count} wild beast(s) nearby; approach to extend a Wild-Bond.
 ways.wildbond.opt.rename,Rename
 ways.wildbond.opt.saveName,Save
+ways.ui.harmonyExplain,+30 Attuned: +10% Way deeds · −30 Discordant: passive Way bonuses halved.

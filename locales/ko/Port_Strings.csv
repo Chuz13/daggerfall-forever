@@ -13553,9 +13553,9 @@ ways.druid.rank.2,숲길 방랑자
 ways.druid.rank.3,위르드 지킴이
 ways.druid.rank.4,심재 수호자
 ways.druid.rank.5,대드루이드
-ways.druid.tenet.1,오염된 숲을 정화하고 야생의 부름에 응답하라.
-ways.druid.tenet.2,"목적을 두고 사냥하되, 부질없는 잔혹함으로 짐승을 도살하지 마라."
-ways.druid.tenet.3,비와 서리와 태양 속을 순환을 깨지 않고 가볍게 걸어라.
+ways.druid.tenet.1,+ 조화: 자연 사건을 정화하고 신성한 숲을 심으며 약초를 채집하고 성소나 날씨와 교감합니다.
+ways.druid.tenet.2,+ 조화: 야생 짐승을 길들이고 돌봅니다. − 조화: 진정된 짐승을 죽입니다.
+ways.druid.tenet.3,− 조화: 밀렵꾼이나 역병 편에 서거나 야수 형상으로 도시 경보를 울립니다.
 ways.druid.boon.r1a.name,무리의 발걸음
 ways.druid.boon.r1a.desc,거친 지형에서 기력 부담이 줄고 발걸음이 빨라집니다.
 ways.druid.boon.r1b.name,조심스러운 채집
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,길잡이
 ways.ranger.rank.3,추적자
 ways.ranger.rank.4,황야의 감시자
 ways.ranger.rank.5,사냥 명인
-ways.ranger.tenet.1,강철을 뽑기 전에 대지를 읽어라. 사냥감을 파악하라.
-ways.ranger.tenet.2,어느 지방에서든 화살통과 올무와 야영 장비를 준비하라.
-ways.ranger.tenet.3,탐리엘의 길목에서 위협받는 여행자를 도우라.
+ways.ranger.tenet.1,+ 조화: 표시한 사냥감을 추적해 처치하고 도로 매복을 피하거나 측면을 기습합니다.
+ways.ranger.tenet.2,+ 조화: 야전 덫으로 적을 잡고 야생 짐승과 유대를 맺습니다.
+ways.ranger.tenet.3,− 조화: 덫으로 시민을 다치게 하거나 수비자와 여행자에 맞서 약탈자 편에 섭니다.
 ways.ranger.boon.r1a.name,천리안
 ways.ranger.boon.r1a.desc,오버월드 시야가 넓어지고 활 조준이 안정됩니다.
 ways.ranger.boon.r1b.name,부드러운 발바닥
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,에메랄드빛 속에서 저주가 깨어졌습
 ways.wildcraft.lureCalmed,야생심장 미끼가 주변 야수 {count}마리를 진정시켰습니다. 다가가 야생의 유대를 맺으십시오.
 ways.wildbond.opt.rename,이름 변경
 ways.wildbond.opt.saveName,저장
+ways.ui.harmonyExplain,+30 조화: 길 업적 +10% · −30 불화: 길 지속 보너스 절반 감소.

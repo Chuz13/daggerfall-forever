@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Viandante dei Boschetti
 ways.druid.rank.3,Custode del Wyrd
 ways.druid.rank.4,Guardiano del Cuore-Legno
 ways.druid.rank.5,Arcidruido
-ways.druid.tenet.1,Purifica i boschetti corrotti e rispondi al richiamo delle terre selvagge.
-ways.druid.tenet.2,Caccia con scopo; non massacrare mai bestie per inutile crudeltà.
-ways.druid.tenet.3,"Cammina leggero fra pioggia, gelo e sole senza spezzare il ciclo."
+ways.druid.tenet.1,"+ Armonia: purifica gli eventi naturali, pianta Boschi Sacri, raccogli erbe e comunica con i santuari o il meteo."
+ways.druid.tenet.2,+ Armonia: addomestica e cura le bestie selvatiche. − Armonia: uccidi bestie pacificate.
+ways.druid.tenet.3,"− Armonia: schierati con bracconieri o piaga, o fai scattare l’allarme in città in forma selvatica."
 ways.druid.boon.r1a.name,Passo del branco
 ways.druid.boon.r1a.desc,Minor consumo di vigore e passo lesto su terreno selvaggio.
 ways.druid.boon.r1b.name,Raccolto gentile
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Battitore
 ways.ranger.rank.3,Inseguitore
 ways.ranger.rank.4,Guardiano delle Selve
 ways.ranger.rank.5,Maestro Cacciatore
-ways.ranger.tenet.1,Leggi la terra prima di sguainare l’acciaio; conosci la tua preda.
-ways.ranger.tenet.2,"Tieni faretra, laccio e campo pronti per ogni provincia."
-ways.ranger.tenet.3,Soccorri i viandanti assaliti lungo le strade di Tamriel.
+ways.ranger.tenet.1,+ Armonia: segui e abbatti prede marchiate; evita o aggira gli agguati stradali.
+ways.ranger.tenet.2,+ Armonia: cattura nemici con trappole da campo e stringi legami con bestie selvatiche.
+ways.ranger.tenet.3,− Armonia: ferisci cittadini con le trappole o schierati con i predoni contro difensori e viandanti.
 ways.ranger.boon.r1a.name,Vista acuta
 ways.ranger.boon.r1a.desc,Avvistamento più ampio sulla mappa e mira più salda.
 ways.ranger.boon.r1b.name,Suola soffice
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,"La maledizione si spezza in luce smeraldo. Fina
 ways.wildcraft.lureCalmed,L'Esca Cuor-Selvaggio placa {count} bestia/e vicina/e; avvicinati per stringere un Legame selvatico.
 ways.wildbond.opt.rename,Rinomina
 ways.wildbond.opt.saveName,Salva
+ways.ui.harmonyExplain,+30 In sintonia: +10% gesta della Via · −30 Discordante: bonus passivi della Via dimezzati.

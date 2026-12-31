@@ -747,6 +747,7 @@ export class EnemyAI {
       ORDINARY_WILD_BEAST_IDS.has(this.mobileId) &&
       _beastPeaceCheck?.(senses?.playerEntity ?? null)
     ) {
+      this._druidPacified = true;
       this.inSight = false;
       this.detected = false;
       return;

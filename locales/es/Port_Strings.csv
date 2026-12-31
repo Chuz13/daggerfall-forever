@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Caminante de Arboledas
 ways.druid.rank.3,Cuidador del Wyrd
 ways.druid.rank.4,Guardián del Duramen
 ways.druid.rank.5,Archidruida
-ways.druid.tenet.1,Purifica arboledas corrompidas y responde al clamor de lo salvaje.
-ways.druid.tenet.2,Caza con propósito; nunca sacrifiques bestias por crueldad inútil.
-ways.druid.tenet.3,"Camina con ligereza bajo lluvia, escarcha y sol sin romper el ciclo."
+ways.druid.tenet.1,"+ Armonía: purifica eventos naturales, planta Arboledas Sagradas, recolecta hierbas y comulga con santuarios o el clima."
+ways.druid.tenet.2,+ Armonía: doma y cuida bestias salvajes. − Armonía: mata bestias apaciguadas.
+ways.druid.tenet.3,"− Armonía: apoya a furtivos o la plaga, o provoca una alarma en la ciudad en forma salvaje."
 ways.druid.boon.r1a.name,Paso de la manada
 ways.druid.boon.r1a.desc,Mayor soltura de aguante y paso ágil en terreno salvaje.
 ways.druid.boon.r1b.name,Cosecha gentil
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Rastreador
 ways.ranger.rank.3,Acechador
 ways.ranger.rank.4,Guardián de lo Salvaje
 ways.ranger.rank.5,Maestro Cazador
-ways.ranger.tenet.1,Lee la tierra antes de desenfundar acero; conoce a tu presa.
-ways.ranger.tenet.2,"Mantén carcaj, lazo y campamento listos para cualquier provincia."
-ways.ranger.tenet.3,Auxilia a los viajeros acosados en los caminos de Tamriel.
+ways.ranger.tenet.1,+ Armonía: rastrea y abate presas marcadas; evade o flanquea emboscadas en los caminos.
+ways.ranger.tenet.2,+ Armonía: atrapa enemigos con trampas de campo y crea vínculos con bestias salvajes.
+ways.ranger.tenet.3,− Armonía: hiere a ciudadanos con trampas o apoya a asaltantes contra defensores y viajeros.
 ways.ranger.boon.r1a.name,Vista lejana
 ways.ranger.boon.r1a.desc,Mayor alcance de avistamiento en mapa y puntería más firme.
 ways.ranger.boon.r1b.name,Suela blanda
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,"La maldición se quiebra en luz esmeralda. Libr
 ways.wildcraft.lureCalmed,El Cebo Corazón Salvaje calma a {count} bestia(s) cercana(s); acércate para forjar un Vínculo salvaje.
 ways.wildbond.opt.rename,Renombrar
 ways.wildbond.opt.saveName,Guardar
+ways.ui.harmonyExplain,+30 En sintonía: +10 % hazañas de Senda · −30 Discordante: bonificaciones pasivas a la mitad.

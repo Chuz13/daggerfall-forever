@@ -13553,9 +13553,9 @@ ways.druid.rank.2,聖林を歩む者
 ways.druid.rank.3,ウィルドの守り手
 ways.druid.rank.4,心材の番人
 ways.druid.rank.5,大ドルイド
-ways.druid.tenet.1,穢れた聖林を浄化し、荒野の叫びに応えよ。
-ways.druid.tenet.2,目的をもって狩れ。無意味な残虐さで獣を屠るな。
-ways.druid.tenet.3,雨も霜も陽光も、巡りを壊さず軽やかに歩め。
+ways.druid.tenet.1,+ 調和：自然の異変を浄化し、聖なる林を植え、薬草を採取し、祠や天候と交感する。
+ways.druid.tenet.2,+ 調和：野生の獣を手なずけて世話をする。− 調和：鎮めた獣を殺す。
+ways.druid.tenet.3,− 調和：密猟者や穢れに加担する、または獣の姿で街の警報を鳴らす。
 ways.druid.boon.r1a.name,群れの歩み
 ways.druid.boon.r1a.desc,荒野でのスタミナ消費を抑え、軽快な足取りを得る。
 ways.druid.boon.r1b.name,優しき採取
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,道標
 ways.ranger.rank.3,忍び寄る者
 ways.ranger.rank.4,荒野の番人
 ways.ranger.rank.5,狩りの達人
-ways.ranger.tenet.1,刃を抜く前に大地を読め。獲物を知れ。
-ways.ranger.tenet.2,どの地方でも矢筒・罠・野営の備えを怠るな。
-ways.ranger.tenet.3,タムリエルの街道で襲われる旅人を助けよ。
+ways.ranger.tenet.1,+ 調和：標記した獲物を追跡して倒す。街道の待ち伏せを回避または側面から突く。
+ways.ranger.tenet.2,+ 調和：野外の罠で敵を捕らえ、野生の獣と絆を結ぶ。
+ways.ranger.tenet.3,− 調和：罠で市民を傷つける、または守り手や旅人に対して襲撃側につく。
 ways.ranger.boon.r1a.name,遠見の目
 ways.ranger.boon.r1a.desc,広域マップの視認距離を広げ、弓の照準を安定させる。
 ways.ranger.boon.r1b.name,柔らかな足裏
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,翠の光の中で呪いが砕け散った。つ
 ways.wildcraft.lureCalmed,野心の誘いが周囲の野生獣{count}体を鎮めた。近づいて野生の絆を結ぼう。
 ways.wildbond.opt.rename,名前を変更
 ways.wildbond.opt.saveName,保存
+ways.ui.harmonyExplain,+30 調和：道の偉業+10% · −30 不調和：道の常時ボーナス半減。

@@ -42,6 +42,8 @@ import {
   wayStatus,
   activeWayIds,
   wayProgressInfo,
+  rankThresholdsFor,
+  rankGatesFor,
   harmonyTier,
   availableSynergies,
   activeSynergyDef,
@@ -461,11 +463,16 @@ function waysPage(detail, ctx) {
     if (acts.children.length) panel.append(acts);
   }
 
-  // Rank I-V Ladder
+  // Rank I-V Ladder (adaptive to effective level cap: 45/100/1000 vs classic 30/95/900)
   panel.append(el('div', 'way-section-head', t('ways.ui.rankLadder', 'Ranks I – V')));
   const ladder = el('div', 'way-rank-ladder');
   const curRank = entry?.rank ?? 0;
+  const thresholds = rankThresholdsFor(entity);
+  const gates = rankGatesFor(entity);
   for (const r of def.ranks ?? []) {
+    const idx = Math.max(0, Math.min(4, (r.rank | 0) - 1));
+    const thr = thresholds[idx] ?? r.threshold;
+    const gate = gates[idx] ?? { level: r.minLevel, skill: r.minSkill };
     const reached = curRank >= r.rank;
     const isCur = curRank === r.rank;
     const step = el('div', `way-rank-step${reached ? ' reached' : ''}${isCur ? ' cur' : ''}`);
@@ -473,8 +480,8 @@ function waysPage(detail, ctx) {
       el('span', 'way-rank-num', ROMAN_RANK[r.rank] || String(r.rank)),
       el('span', 'way-rank-title', t(r.titleKey, r.titleFallback)),
       el('span', 'way-rank-req', r.rank === 1
-        ? t('ways.ui.rankGateInit', 'Lv.{lv}', { lv: r.minLevel })
-        : t('ways.ui.rankGate', '{deeds} deeds · Lv.{lv} / Skill {sk}', { deeds: r.threshold, lv: r.minLevel, sk: r.minSkill })),
+        ? t('ways.ui.rankGateInit', 'Lv.{lv}', { lv: gate.level })
+        : t('ways.ui.rankGate', '{deeds} deeds · Lv.{lv} / Skill {sk}', { deeds: thr, lv: gate.level, sk: gate.skill })),
     );
     ladder.append(step);
   }
@@ -533,11 +540,23 @@ function waysPage(detail, ctx) {
       el('span', `way-badge ${hTier}`, `${harmonyLabel(hTier)} (${hVal > 0 ? `+${hVal}` : hVal})`),
     );
     const hTrack = el('div', 'way-meter-track way-harmony-track');
+    const hZero = el('div', 'way-harmony-zero');
     const hFill = el('div', `way-meter-fill way-harmony-fill ${hTier}`);
-    hFill.style.width = `${Math.max(0, Math.min(100, Math.round((hVal + 100) / 2)))}%`;
-    hTrack.append(hFill);
+    if (hVal > 0) {
+      hFill.style.left = '50%';
+      hFill.style.width = `${Math.min(50, hVal / 2)}%`;
+    } else if (hVal < 0) {
+      const w = Math.min(50, -hVal / 2);
+      hFill.style.left = `${50 - w}%`;
+      hFill.style.width = `${w}%`;
+    } else {
+      hFill.style.left = 'calc(50% - 2px)';
+      hFill.style.width = '4px';
+    }
+    hTrack.append(hZero, hFill);
     harmRow.append(hTrack);
     panel.append(harmRow);
+    panel.append(el('p', 'way-muted way-harmony-note', t('ways.ui.harmonyExplain', '+30 Attuned: +10% Way deeds · −30 Discordant: passive Way bonuses halved.')));
     if (Array.isArray(def.tenets) && def.tenets.length) {
       const tList = el('ul', 'way-tenets');
       for (const ten of def.tenets) {
@@ -765,9 +784,12 @@ ${STAGE_CSS}
 .way-meter-track { height: 8px; background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(212, 180, 106, 0.3); overflow: hidden; }
 .way-meter-fill { height: 100%; background: linear-gradient(90deg, #b88a32, #ebd07a); }
 .way-harmony-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.way-harmony-track { flex: 1 1 160px; }
+.way-harmony-track { flex: 1 1 160px; position: relative; }
+.way-harmony-zero { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: rgba(232, 223, 198, 0.55); pointer-events: none; z-index: 2; }
+.way-harmony-fill { position: absolute; top: 0; bottom: 0; }
 .way-harmony-fill.attuned { background: linear-gradient(90deg, #3a8c58, #7ae09c); }
 .way-harmony-fill.discordant { background: linear-gradient(90deg, #8c2a24, #e06858); }
+.way-harmony-note { margin: 2px 0 4px; font-size: 11px; }
 .way-buckets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 640px) { .way-buckets { grid-template-columns: 1fr; } }
 .way-bucket-card { padding: 7px 9px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(212, 180, 106, 0.2); }

@@ -12,6 +12,9 @@
 
 import { SKILLS, displaySkillValue } from '../skills.js';
 import { computeEntityMods } from '../entityMods.js';
+import { LEVEL_CAP } from '../levelCap.js';
+import { usesVirtueLeveling } from '../oblivionLeveling.js';
+import { masterSkillsActive } from '../masterSkills.js';
 import { t } from '../textManager.js';
 import {
   WAY_IDS,
@@ -30,17 +33,57 @@ import {
 
 export { WAY_IDS };
 
-/** Cumulative deeds required to reach ranks I..V (I=0, II=100, III=250, IV=500, V=900). */
-export const RANK_THRESHOLDS = Object.freeze([0, 100, 250, 500, 900]);
+/** Cumulative deeds required to reach ranks I..V under default 45-cap (I=0, II=120, III=300, IV=600, V=1000). */
+export const RANK_THRESHOLDS = Object.freeze([0, 120, 300, 600, 1000]);
 
-/** Soft Level OR primary-skill gates for ranks I..V. */
+/** Soft Level OR primary-skill gates for ranks I..V under default 45-cap. */
 export const RANK_GATES = Object.freeze([
   Object.freeze({ rank: 1, level: 1, skill: 0 }),
-  Object.freeze({ rank: 2, level: 4, skill: 30 }),
-  Object.freeze({ rank: 3, level: 8, skill: 50 }),
-  Object.freeze({ rank: 4, level: 14, skill: 70 }),
-  Object.freeze({ rank: 5, level: 20, skill: 90 }),
+  Object.freeze({ rank: 2, level: 10, skill: 35 }),
+  Object.freeze({ rank: 3, level: 20, skill: 55 }),
+  Object.freeze({ rank: 4, level: 32, skill: 78 }),
+  Object.freeze({ rank: 5, level: 45, skill: 100 }),
 ]);
+
+/** Compact classic fallback thresholds when Master Skills & Virtue Leveling are both off (cap ~30). */
+export const CLASSIC_RANK_THRESHOLDS = Object.freeze([0, 100, 250, 500, 900]);
+
+/** Compact classic fallback gates when Master Skills & Virtue Leveling are both off (cap ~30). */
+export const CLASSIC_RANK_GATES = Object.freeze([
+  Object.freeze({ rank: 1, level: 1, skill: 0 }),
+  Object.freeze({ rank: 2, level: 6, skill: 30 }),
+  Object.freeze({ rank: 3, level: 12, skill: 50 }),
+  Object.freeze({ rank: 4, level: 20, skill: 72 }),
+  Object.freeze({ rank: 5, level: 28, skill: 95 }),
+]);
+
+/**
+ * Effective level cap governing Ways rank scaling for `entity`.
+ * Returns `30` only for offline classic characters who explicitly disabled Master Skills (at Lv. <= 32);
+ * otherwise returns `LEVEL_CAP` (45).
+ */
+export function effectiveWaysLevelCap(entity = null) {
+  if (
+    entity &&
+    !usesVirtueLeveling(entity) &&
+    !masterSkillsActive(entity) &&
+    entity.masterSkills === false &&
+    (Number(entity.level) || 1) <= 32
+  ) {
+    return 30;
+  }
+  return LEVEL_CAP;
+}
+
+/** Adaptive cumulative deed thresholds for `entity`'s effective level cap. */
+export function rankThresholdsFor(entity = null) {
+  return effectiveWaysLevelCap(entity) > 40 ? RANK_THRESHOLDS : CLASSIC_RANK_THRESHOLDS;
+}
+
+/** Adaptive soft Level / Skill gates for `entity`'s effective level cap. */
+export function rankGatesFor(entity = null) {
+  return effectiveWaysLevelCap(entity) > 40 ? RANK_GATES : CLASSIC_RANK_GATES;
+}
 
 /** 3-Bucket caps per rank step & daily craft cap. */
 export const DEED_BUCKET_CAPS = Object.freeze({
@@ -135,9 +178,9 @@ export const WAY_DEFS = Object.freeze({
        ['elder_wyrd', 'Elder of the Wyrd', 'Broad harmony with nature, resisting frost, heat, and venom.']],
     ]),
     tenets: Object.freeze([
-      Object.freeze({ id: 'tend', key: 'ways.druid.tenet.1', fallback: 'Cleanse blighted groves and answer the cry of the wilds.' }),
-      Object.freeze({ id: 'respect', key: 'ways.druid.tenet.2', fallback: 'Hunt with purpose; never slaughter beasts in needless cruelty.' }),
-      Object.freeze({ id: 'balance', key: 'ways.druid.tenet.3', fallback: 'Walk lightly through rain, frost, and sun without breaking the cycle.' }),
+      Object.freeze({ id: 'tend', key: 'ways.druid.tenet.1', fallback: '+ Harmony: Cleanse nature events, plant Sacred Groves, forage herbs, and commune with shrines or weather.' }),
+      Object.freeze({ id: 'respect', key: 'ways.druid.tenet.2', fallback: '+ Harmony: Tame and care for wild beasts. − Harmony: Kill pacified beasts.' }),
+      Object.freeze({ id: 'balance', key: 'ways.druid.tenet.3', fallback: '− Harmony: Side with poachers or blight, or trigger a town alarm in wild form.' }),
     ]),
   }),
 
@@ -168,9 +211,9 @@ export const WAY_DEFS = Object.freeze({
        ['wild_lord', 'Lord of the Trail', 'Unrivaled endurance, awareness, and command of the wild trail.']],
     ]),
     tenets: Object.freeze([
-      Object.freeze({ id: 'track', key: 'ways.ranger.tenet.1', fallback: 'Read the land before drawing steel; know your quarry.' }),
-      Object.freeze({ id: 'prepare', key: 'ways.ranger.tenet.2', fallback: 'Keep quiver, snare, and camp ready for any province.' }),
-      Object.freeze({ id: 'shelter', key: 'ways.ranger.tenet.3', fallback: 'Aid wayfarers beset along the roads of Tamriel.' }),
+      Object.freeze({ id: 'track', key: 'ways.ranger.tenet.1', fallback: '+ Harmony: Track and slay marked quarry; evade or flank roadside ambushes.' }),
+      Object.freeze({ id: 'prepare', key: 'ways.ranger.tenet.2', fallback: '+ Harmony: Catch foes in field traps and bond with wild beasts.' }),
+      Object.freeze({ id: 'shelter', key: 'ways.ranger.tenet.3', fallback: '− Harmony: Injure townsfolk with traps, or side with raiders against defenders and wayfarers.' }),
     ]),
   }),
 
@@ -677,14 +720,17 @@ export function wayProgressInfo(wayId, entity = null) {
   const rank = entry?.rank ?? 0;
   const maxRank = 5;
   const deeds = entry?.deeds ?? 0;
-  const prevThreshold = rank >= 1 ? RANK_THRESHOLDS[rank - 1] : 0;
-  const nextThreshold = rank >= 1 && rank < maxRank ? RANK_THRESHOLDS[rank] : RANK_THRESHOLDS[maxRank - 1];
+  const thresholds = rankThresholdsFor(entity);
+  const gates = rankGatesFor(entity);
+  const levelCap = effectiveWaysLevelCap(entity);
+  const prevThreshold = rank >= 1 ? thresholds[rank - 1] : 0;
+  const nextThreshold = rank >= 1 && rank < maxRank ? thresholds[rank] : thresholds[maxRank - 1];
   const span = Math.max(1, nextThreshold - prevThreshold);
   const stepDeeds = Math.max(0, deeds - prevThreshold);
   const needed = rank >= maxRank ? 0 : Math.max(0, nextThreshold - deeds);
   const progressPct = rank >= maxRank ? 100 : Math.max(0, Math.min(100, Math.round((stepDeeds / span) * 100)));
 
-  const nextGate = rank >= 1 && rank < maxRank ? RANK_GATES[rank] : null;
+  const nextGate = rank >= 1 && rank < maxRank ? gates[rank] : null;
   let gateMet = true;
   let gateReason = null;
   if (nextGate && entity) {
@@ -700,6 +746,7 @@ export function wayProgressInfo(wayId, entity = null) {
     rank,
     maxRank,
     deeds,
+    levelCap,
     prevThreshold,
     nextThreshold,
     needed,
@@ -991,9 +1038,11 @@ export function recordWayDeed(wayId, opts) {
   let grant = Math.max(1, Math.round(rawAmt * mult));
 
   // Enforce per-rank bucket caps while below Rank V
+  const thresholds = rankThresholdsFor(opts?.entity ?? null);
+  const gates = rankGatesFor(opts?.entity ?? null);
   if (entry.rank < 5) {
-    const prevT = RANK_THRESHOLDS[entry.rank - 1];
-    const nextT = RANK_THRESHOLDS[entry.rank];
+    const prevT = thresholds[entry.rank - 1];
+    const nextT = thresholds[entry.rank];
     const span = Math.max(1, nextT - prevT);
 
     if (bucketName === 'craft') {
@@ -1019,8 +1068,8 @@ export function recordWayDeed(wayId, opts) {
 
   // Auto-advance rank whenever cumulative threshold + soft gate (Lv OR primary skill) are met
   let rankedUp = false;
-  while (entry.rank < 5 && entry.deeds >= RANK_THRESHOLDS[entry.rank]) {
-    const gate = RANK_GATES[entry.rank];
+  while (entry.rank < 5 && entry.deeds >= thresholds[entry.rank]) {
+    const gate = gates[entry.rank];
     const entity = opts?.entity ?? null;
     const gateOk =
       opts?.skipGate ||
@@ -1142,7 +1191,7 @@ export function setWayRankDirect(wayId, rank, opts = {}) {
   const entry = getWayEntry(wayId);
   if (!entry) return { ok: false, reason: 'not_sworn' };
   entry.rank = r;
-  entry.deeds = Math.max(entry.deeds, RANK_THRESHOLDS[r - 1]);
+  entry.deeds = Math.max(entry.deeds, rankThresholdsFor(opts.entity ?? null)[r - 1]);
   entry.buckets = [0, 0, 0];
   syncEarnedSynergies();
   if (opts.entity) computeEntityMods(opts.entity);

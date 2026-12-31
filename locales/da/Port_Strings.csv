@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Lundvandrer
 ways.druid.rank.3,Wyrdvogter
 ways.druid.rank.4,Kerneveds-Vogter
 ways.druid.rank.5,Ærkedruide
-ways.druid.tenet.1,Rens fordærvede lunde og svar vildmarkens råb.
-ways.druid.tenet.2,Jagt med formål; dræb aldrig dyr i unødig grusomhed.
-ways.druid.tenet.3,"Træd let gennem regn, frost og sol uden at bryde kredsløbet."
+ways.druid.tenet.1,"+ Harmoni: rens naturbegivenheder, plant Hellige Lunde, sank urter og søg kontakt med helligdomme eller vejret."
+ways.druid.tenet.2,+ Harmoni: tæm og pas vilde dyr. − Harmoni: dræb beroligede dyr.
+ways.druid.tenet.3,"− Harmoni: støt krybskytter eller fordærv, eller udløs byalarm i dyreform."
 ways.druid.boon.r1a.name,Flokkens skridt
 ways.druid.boon.r1a.desc,Lettere udholdenhed og hurtigere fodfæste i vildmarken.
 ways.druid.boon.r1b.name,Skånsom høst
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Stifinder
 ways.ranger.rank.3,Snigjæger
 ways.ranger.rank.4,Vildmarksvogter
 ways.ranger.rank.5,Mesterjæger
-ways.ranger.tenet.1,Læs landet før du drager stål; kend dit bytte.
-ways.ranger.tenet.2,"Hold kogger, snare og lejr klar til enhver provins."
-ways.ranger.tenet.3,Hjælp vejfarende i nød langs Tamriels veje.
+ways.ranger.tenet.1,+ Harmoni: spor og fæld markeret bytte; undgå eller flanker baghold langs vejene.
+ways.ranger.tenet.2,+ Harmoni: fang fjender i feltfælder og knyt bånd til vilde dyr.
+ways.ranger.tenet.3,"− Harmoni: skad byfolk med fælder, eller støt røvere mod forsvarere og vejfarende."
 ways.ranger.boon.r1a.name,Fjernsyn
 ways.ranger.boon.r1a.desc,Længere udsyn på kortet og roligere buesigte.
 ways.ranger.boon.r1b.name,Blød sål
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,Forbandelsen brydes i smaragdgrønt lys. Endelig
 ways.wildcraft.lureCalmed,Vildhjerte-lokkemad beroliger {count} vildt dyr i nærheden; nærm dig for at knytte et Vildbånd.
 ways.wildbond.opt.rename,Omdøb
 ways.wildbond.opt.saveName,Gem
+ways.ui.harmonyExplain,+30 Samklang: +10 % Vejsgerninger · −30 Mislyd: passive Vejbonusser halveres.

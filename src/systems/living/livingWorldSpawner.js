@@ -4896,6 +4896,16 @@ export function createLivingSceneHost(deps) {
                 if (!isDefenders && evt?.id && DRUID_NATURE_EVENT_IDS.includes(evt.id)) {
                   shiftWayHarmony('druid', -10, { entity: player });
                 }
+                if (
+                  !isDefenders &&
+                  (evt?.id === 'EVT_CRIME_DAYLIGHT_HEIST' ||
+                    evt?.id === 'EVT_WAR_DESERTERS_SHAKEDOWN' ||
+                    evt?.id === 'EVT_FAMINE_BARN_RAID' ||
+                    evt?.category === 'CRIME') &&
+                  isWayActive('ranger')
+                ) {
+                  shiftWayHarmony('ranger', -8, { entity: player });
+                }
                 retargetSkirmishFoes(s);
                 if (checkRes.goldCost > 0) deps.say(LIVING_WORDS.notifyGoldSpent(checkRes.goldCost), 4);
                 if (rollMsg) deps.say(rollMsg, 5);

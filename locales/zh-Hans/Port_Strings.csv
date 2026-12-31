@@ -13553,9 +13553,9 @@ ways.druid.rank.2,林地行者
 ways.druid.rank.3,维尔德护林人
 ways.druid.rank.4,心木守望者
 ways.druid.rank.5,大德鲁伊
-ways.druid.tenet.1,净化腐化林地，回应荒野的呼唤。
-ways.druid.tenet.2,狩猎当有节度，切勿出于无谓残忍屠戮野兽。
-ways.druid.tenet.3,轻步穿行雨雪烈日，不破自然轮回。
+ways.druid.tenet.1,+ 和谐：净化自然事件、栽种圣林、采集草药并与神龛或天气共鸣。
+ways.druid.tenet.2,+ 和谐：驯服并照料野兽。− 和谐：杀死已被安抚的野兽。
+ways.druid.tenet.3,− 和谐：站队盗猎者或枯萎，或在兽形下触发城镇警报。
 ways.druid.boon.r1a.name,兽群疾步
 ways.druid.boon.r1a.desc,荒野奔行更省耐力，步履更为矫健。
 ways.druid.boon.r1b.name,轻柔采摘
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,寻路者
 ways.ranger.rank.3,潜行猎手
 ways.ranger.rank.4,荒野巡守
 ways.ranger.rank.5,狩猎宗师
-ways.ranger.tenet.1,拔刃之前先读大地，洞悉你的猎物。
-ways.ranger.tenet.2,无论身赴哪省，常备箭袋、套索与营具。
-ways.ranger.tenet.3,扶助泰姆瑞尔大路上遭逢危难的旅人。
+ways.ranger.tenet.1,+ 和谐：追踪并击杀标记猎物；规避或侧翼包抄道路伏击。
+ways.ranger.tenet.2,+ 和谐：用野外陷阱捕获敌人并与野兽结契。
+ways.ranger.tenet.3,− 和谐：用陷阱伤及市民，或站在劫匪一边对抗守卫与旅人。
 ways.ranger.boon.r1a.name,远望之眼
 ways.ranger.boon.r1a.desc,大地图侦察距离更远，拉弓瞄准更稳。
 ways.ranger.boon.r1b.name,轻步无声
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,诅咒在翡翠微光中破碎。重获自由的
 ways.wildcraft.lureCalmed,野心诱饵安抚了附近 {count} 头野兽；走近即可缔结荒野之绊。
 ways.wildbond.opt.rename,重命名
 ways.wildbond.opt.saveName,保存
+ways.ui.harmonyExplain,+30 契合：道途功绩 +10% · −30 失衡：道途被动加成减半。

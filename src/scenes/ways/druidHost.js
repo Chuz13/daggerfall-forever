@@ -964,6 +964,7 @@ export function createDruidHost(deps = {}) {
           5,
         );
         const p = deps.playerPos?.();
+        shiftWayHarmony('druid', -6, { entity: deps.playerEntity?.() ?? null });
         deps.onTownAlarm?.({ formId, pos: isFiniteVec3(p) ? [p[0], p[1], p[2]] : null });
       }
     } else {

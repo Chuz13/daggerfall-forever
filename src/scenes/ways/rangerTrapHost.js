@@ -22,7 +22,7 @@ import { hasCrimeWitness } from '../../systems/witnesses.js';
 import { isTargetImmuneToAlchemyPoison } from '../../systems/alchemy/weaponPoison.js';
 import { t } from '../../systems/textManager.js';
 import { registerWaysCleanupHandler, getWayEntry } from '../../systems/ways/waysStore.js';
-import { isWayActive, wayRank, registerWayHudChipProvider } from '../../systems/ways/waysCore.js';
+import { isWayActive, wayRank, registerWayHudChipProvider, shiftWayHarmony } from '../../systems/ways/waysCore.js';
 import { quarryCombatMods } from '../../systems/ways/rangerTracking.js';
 import { WAYS_ITEM_ARCHIVE, ensureWaysItemArchiveTextures } from '../../systems/ways/rangerArrows.js';
 import { drainFoeFatigueWithClassicFallback } from '../../systems/ways/rangerBow.js';
@@ -225,6 +225,9 @@ export function createRangerTrapHost(deps = {}) {
       pool: [...wit],
     }).witnessed;
     if (witnessed) {
+      if (isWayActive('ranger')) {
+        shiftWayHarmony('ranger', -8, { entity: deps.playerEntity?.() ?? null });
+      }
       deps.onTrapCrime?.(victim, tr);
     }
   }

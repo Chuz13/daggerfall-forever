@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Poutník hájů
 ways.druid.rank.3,Strážce Wyrd
 ways.druid.rank.4,Ochránce jádrového dřeva
 ways.druid.rank.5,Arcidruid
-ways.druid.tenet.1,Očišťuj zkažené háje a naslouchej volání divočiny.
-ways.druid.tenet.2,Lov s účelem; nikdy nebij šelmy ze zbytečné krutosti.
-ways.druid.tenet.3,"Kráčej lehce deštěm, mrazem i žárem, aniž bys narušil koloběh."
+ways.druid.tenet.1,"+ Harmonie: očišťuj přírodní události, saď Posvátné háje, sbírej byliny a rozmlouvej se svatyněmi či počasím."
+ways.druid.tenet.2,+ Harmonie: ochočuj divoká zvířata a pečuj o ně. − Harmonie: zabíjej uklidněná zvířata.
+ways.druid.tenet.3,"− Harmonie: postav se na stranu pytláků či nákazy, nebo vyvolej poplach ve městě ve zvířecí podobě."
 ways.druid.boon.r1a.name,Krok smečky
 ways.druid.boon.r1a.desc,Menší výdej výdrže a svižný pohyb v divočině.
 ways.druid.boon.r1b.name,Šetrná sklizeň
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Stopař
 ways.ranger.rank.3,Slídič
 ways.ranger.rank.4,Strážce divočiny
 ways.ranger.rank.5,Mistr lovu
-ways.ranger.tenet.1,"Čti krajinu dřív, než tasíš ocel; poznej svou kořist."
-ways.ranger.tenet.2,"Udržuj toulec, oko i tábor připravené pro každou provincii."
-ways.ranger.tenet.3,Pomáhej pocestným v nouzi na cestách Tamrielu.
+ways.ranger.tenet.1,+ Harmonie: stopuj a zabíjej označenou kořist; vyhýbej se přepadům na cestách nebo je obcházej z boku.
+ways.ranger.tenet.2,+ Harmonie: lap nepřátele do polních pastí a navazuj pouto s divokými zvířaty.
+ways.ranger.tenet.3,− Harmonie: zraň měšťany pastmi nebo se přidej k nájezdníkům proti obráncům a pocestným.
 ways.ranger.boon.r1a.name,Dalekozrakost
 ways.ranger.boon.r1a.desc,Delší dohled na mapě světa a pevnější míření lukem.
 ways.ranger.boon.r1b.name,Měkký došlap
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,Kletba puká ve smaragdovém světle. Konečně 
 ways.wildcraft.lureCalmed,Vnadidlo divokého srdce zklidní {count} divoké zvěře poblíž; přistup a navaž Divoké pouto.
 ways.wildbond.opt.rename,Přejmenovat
 ways.wildbond.opt.saveName,Uložit
+ways.ui.harmonyExplain,+30 Soulad: +10 % skutků Cesty · −30 Nesoulad: pasivní bonusy Cesty poloviční.

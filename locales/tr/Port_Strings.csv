@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Koru Gezgini
 ways.druid.rank.3,Wyrd Bakıcısı
 ways.druid.rank.4,Öz Odun Koruyucusu
 ways.druid.rank.5,Başdruid
-ways.druid.tenet.1,Bozulmuş koruları arındır ve yabanın çağrısına yanıt ver.
-ways.druid.tenet.2,Amaçla avlan; asla gereksiz zulümle hayvan katletme.
-ways.druid.tenet.3,"Döngüyü bozmadan yağmur, ayaz ve güneşin içinden hafifçe yürü."
+ways.druid.tenet.1,"+ Uyum: doğa olaylarını arındır, Kutsal Korular dik, ot topla ve tapınaklarla ya da havayla uyumlan."
+ways.druid.tenet.2,+ Uyum: vahşi hayvanları evcilleştir ve onlara bak. − Uyum: sakinleştirilmiş hayvanları öldür.
+ways.druid.tenet.3,− Uyum: kaçak avcıların veya çürümenin yanında yer al ya da vahşi biçimde şehir alarmı tetikle.
 ways.druid.boon.r1a.name,Sürü Adımı
 ways.druid.boon.r1a.desc,Vahşi arazide daha rahat dayanıklılık ve çevik adımlar.
 ways.druid.boon.r1b.name,Nazik Hasat
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,İz Sürücü
 ways.ranger.rank.3,Pusu Avcısı
 ways.ranger.rank.4,Yaban Muhafızı
 ways.ranger.rank.5,Usta Avcı
-ways.ranger.tenet.1,Çelik çekmeden toprağı oku; avını tanı.
-ways.ranger.tenet.2,"Her eyalet için sadak, kapan ve kampı hazır tut."
-ways.ranger.tenet.3,Tamriel yollarında darda kalan yolculara yardım et.
+ways.ranger.tenet.1,+ Uyum: işaretli avı takip edip alt et; yol pusularından kaçın veya yandan çevir.
+ways.ranger.tenet.2,+ Uyum: düşmanları saha tuzaklarına yakala ve vahşi hayvanlarla bağ kur.
+ways.ranger.tenet.3,− Uyum: tuzaklarla halkı yarala veya savunuculara ve yolculara karşı yağmacıları destekle.
 ways.ranger.boon.r1a.name,Uzak Görüş
 ways.ranger.boon.r1a.desc,Dünya haritasında daha geniş görüş ve daha sağlam ok nişanı.
 ways.ranger.boon.r1b.name,Yumuşak Taban
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,"Lanet zümrüt ışıkla kırılıyor. Sonunda 
 ways.wildcraft.lureCalmed,Vahşi Yürek Yemi yakındaki {count} yaban hayvanını yatıştırıyor; Vahşi Bağ kurmak için yaklaş.
 ways.wildbond.opt.rename,Yeniden Adlandır
 ways.wildbond.opt.saveName,Kaydet
+ways.ui.harmonyExplain,+30 Uyumlu: +%10 Yol eylemi · −30 Uyumsuz: pasif Yol bonusları yarıya iner.

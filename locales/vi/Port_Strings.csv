@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Người Dạo Rừng
 ways.druid.rank.3,Người Chăm Wyrd
 ways.druid.rank.4,Thủ Hộ Lõi Gỗ
 ways.druid.rank.5,Đại Druid
-ways.druid.tenet.1,Thanh tẩy rừng thiêng ô uế và đáp lại tiếng gọi hoang dã.
-ways.druid.tenet.2,Săn bắn có mục đích; không bao giờ tàn sát thú vật vô cớ.
-ways.druid.tenet.3,"Bước nhẹ qua mưa, băng giá và nắng gắt mà không phá vỡ vòng tuần hoàn."
+ways.druid.tenet.1,"+ Hài hòa: thanh tẩy sự kiện thiên nhiên, trồng Rừng Thiêng, hái thảo mộc và giao cảm với đền thờ hoặc thời tiết."
+ways.druid.tenet.2,+ Hài hòa: thuần hóa và chăm sóc dã thú. − Hài hòa: giết dã thú đã được xoa dịu.
+ways.druid.tenet.3,"− Hài hòa: đứng về phía kẻ săn trộm hoặc dịch bệnh, hoặc gây báo động thành phố khi ở dạng thú."
 ways.druid.boon.r1a.name,Bước Chân Bầy Đàn
 ways.druid.boon.r1a.desc,Tiết kiệm thể lực hơn và sải bước nhanh nhẹn nơi đất hoang.
 ways.druid.boon.r1b.name,Thu Hái Nhẹ Nhàng
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Người Mở Lối
 ways.ranger.rank.3,Thợ Lần Dấu
 ways.ranger.rank.4,Thủ Hộ Hoang Dã
 ways.ranger.rank.5,Bậc Thầy Săn Bắn
-ways.ranger.tenet.1,Đọc mặt đất trước khi rút thép; hiểu rõ con mồi của mình.
-ways.ranger.tenet.2,"Giữ ống tên, bẫy và lều trại luôn sẵn sàng cho mọi tỉnh thành."
-ways.ranger.tenet.3,Giúp đỡ lữ khách gặp nạn dọc những con đường Tamriel.
+ways.ranger.tenet.1,+ Hài hòa: lần dấu và hạ con mồi đã đánh dấu; né tránh hoặc đánh úp bên sườn các cuộc phục kích.
+ways.ranger.tenet.2,+ Hài hòa: bắt kẻ địch bằng bẫy dã chiến và gắn kết với dã thú.
+ways.ranger.tenet.3,− Hài hòa: làm bị thương dân thường bằng bẫy hoặc theo phe cướp chống lại người bảo vệ và lữ khách.
 ways.ranger.boon.r1a.name,Viễn Nhãn
 ways.ranger.boon.r1a.desc,Tầm phát hiện xa hơn trên bản đồ và ngắm cung vững vàng hơn.
 ways.ranger.boon.r1b.name,Bước Chân Êm
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,"Lời nguyền tan vỡ trong ánh sáng ngọc
 ways.wildcraft.lureCalmed,Mồi Hoang Tâm làm dịu {count} dã thú gần đó; lại gần để kết lập Hoang Liên.
 ways.wildbond.opt.rename,Đổi tên
 ways.wildbond.opt.saveName,Lưu
+ways.ui.harmonyExplain,+30 Đồng điệu: +10% chiến tích Đạo · −30 Bất hòa: giảm một nửa thưởng bị động của Đạo.

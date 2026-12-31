@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Marcheur des Bosquets
 ways.druid.rank.3,Gardien du Wyrd
 ways.druid.rank.4,Veilleur du Cœur-Bois
 ways.druid.rank.5,Archidruide
-ways.druid.tenet.1,Purifiez les bosquets corrompus et répondez à l’appel des terres sauvages.
-ways.druid.tenet.2,Chassez avec mesure ; ne tuez jamais de bêtes par cruauté gratuite.
-ways.druid.tenet.3,"Marchez d’un pas léger sous la pluie, le gel et le soleil sans briser le cycle."
+ways.druid.tenet.1,"+ Harmonie : purifiez les événements naturels, plantez des Bosquets sacrés, cueillez des herbes et communiez avec les sanctuaires ou la météo."
+ways.druid.tenet.2,+ Harmonie : apprivoisez et soignez les bêtes sauvages. − Harmonie : tuez des bêtes apaisées.
+ways.druid.tenet.3,"− Harmonie : soutenez les braconniers ou la flétrissure, ou déclenchez une alarme en ville sous forme animale."
 ways.druid.boon.r1a.name,Foulée de la meute
 ways.druid.boon.r1a.desc,Endurance ménagée et foulée vive en terrain sauvage.
 ways.druid.boon.r1b.name,Cueillette douce
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Pisteur
 ways.ranger.rank.3,Traqueur
 ways.ranger.rank.4,Gardien des Terres Sauvages
 ways.ranger.rank.5,Maître Veneur
-ways.ranger.tenet.1,Lisez la terre avant de tirer l’acier ; connaissez votre proie.
-ways.ranger.tenet.2,"Gardez carquois, collet et bivouac prêts pour toute province."
-ways.ranger.tenet.3,Secourez les voyageurs assaillis sur les routes de Tamriel.
+ways.ranger.tenet.1,+ Harmonie : traquez et abattez une proie marquée ; esquivez ou contournez les embuscades sur les routes.
+ways.ranger.tenet.2,+ Harmonie : piégez des ennemis sur le terrain et liez-vous à des bêtes sauvages.
+ways.ranger.tenet.3,− Harmonie : blessez des citadins avec des pièges ou soutenez les pillards contre les défenseurs et voyageurs.
 ways.ranger.boon.r1a.name,Vue perçante
 ways.ranger.boon.r1a.desc,Repérage plus lointain sur la carte et visée plus stable à l’arc.
 ways.ranger.boon.r1b.name,Pas feutré
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,"La malédiction se brise dans une lueur émerau
 ways.wildcraft.lureCalmed,L'Appât Cœur-Sauvage apaise {count} bête(s) sauvage(s) proche(s) ; approchez pour tisser un Lien sauvage.
 ways.wildbond.opt.rename,Renommer
 ways.wildbond.opt.saveName,Enregistrer
+ways.ui.harmonyExplain,+30 En accord : +10 % hauts faits de Voie · −30 Discordant : bonus passifs de Voie réduits de moitié.

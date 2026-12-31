@@ -13553,9 +13553,9 @@ ways.druid.rank.2,Boswandelaar
 ways.druid.rank.3,Wyrdhoeder
 ways.druid.rank.4,Kernhoutwachter
 ways.druid.rank.5,Aartsdruïde
-ways.druid.tenet.1,Zuiver aangetaste bossen en beantwoord de roep van de wildernis.
-ways.druid.tenet.2,Jaag met doel; slacht nooit dieren uit nodeloze wreedheid.
-ways.druid.tenet.3,"Loop licht door regen, vorst en zon zonder de kringloop te breken."
+ways.druid.tenet.1,"+ Harmonie: zuiver natuurgebeurtenissen, plant Heilige Bossen, verzamel kruiden en stem af met heiligdommen of het weer."
+ways.druid.tenet.2,+ Harmonie: tem en verzorg wilde dieren. − Harmonie: dood gekalmeerde dieren.
+ways.druid.tenet.3,"− Harmonie: kies de kant van stropers of verderf, of sla stadalarm in diervorm."
 ways.druid.boon.r1a.name,Roedeltred
 ways.druid.boon.r1a.desc,Minder uithoudingsverlies en vlotte pas op wild terrein.
 ways.druid.boon.r1b.name,Zachte oogst
@@ -13584,9 +13584,9 @@ ways.ranger.rank.2,Padvinder
 ways.ranger.rank.3,Bespieder
 ways.ranger.rank.4,Wachter van de Wildernis
 ways.ranger.rank.5,Meesterjager
-ways.ranger.tenet.1,Lees het land voor je staal trekt; ken je prooi.
-ways.ranger.tenet.2,"Houd pijlkoker, strik en kamp gereed voor elke provincie."
-ways.ranger.tenet.3,Help reizigers in nood langs de wegen van Tamriel.
+ways.ranger.tenet.1,+ Harmonie: spoor en vel gemarkeerde prooi; ontwijk of flankeer hinderlagen op de weg.
+ways.ranger.tenet.2,+ Harmonie: vang vijanden in veldvalstrikken en smeed een band met wilde dieren.
+ways.ranger.tenet.3,− Harmonie: verwond stedelingen met vallen of kies de kant van plunderaars tegen verdedigers en reizigers.
 ways.ranger.boon.r1a.name,Vergezicht
 ways.ranger.boon.r1a.desc,Verder spotten op de wereldkaart en vaster boogrichten.
 ways.ranger.boon.r1b.name,Zachte zool
@@ -13930,3 +13930,4 @@ ways.druid.cursedBeast.cleansed,De vloek breekt in smaragdgroen licht. Eindelijk
 ways.wildcraft.lureCalmed,Het Wildhart-lokaas kalmeert {count} wild(e) dier(en) in de buurt; nader om een Wilde Band te smeden.
 ways.wildbond.opt.rename,Hernoemen
 ways.wildbond.opt.saveName,Opslaan
+ways.ui.harmonyExplain,+30 In harmonie: +10% Wegdaden · −30 Disharmonie: passieve Wegbonussen gehalveerd.
