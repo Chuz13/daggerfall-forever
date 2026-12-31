@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Wyrdhoeder
 ways.druid.rank.4,Kernhoutwachter
 ways.druid.rank.5,Aartsdruïde
 ways.druid.tenet.1,"+ Harmonie: zuiver natuurgebeurtenissen, plant Heilige Bossen, verzamel kruiden en stem af met heiligdommen of het weer."
-ways.druid.tenet.2,+ Harmonie: tem en verzorg wilde dieren. − Harmonie: dood gekalmeerde dieren.
-ways.druid.tenet.3,"− Harmonie: kies de kant van stropers of verderf, of sla stadalarm in diervorm."
+ways.druid.tenet.2,+ Harmonie: tem en verzorg wilde dieren.
+ways.druid.tenet.3,− Harmonie: dood gekalmeerde dieren.
 ways.druid.boon.r1a.name,Roedeltred
-ways.druid.boon.r1a.desc,Minder uithoudingsverlies en vlotte pas op wild terrein.
+ways.druid.boon.r1a.desc,"−6% vermoeidheid, +5 Rennen."
 ways.druid.boon.r1b.name,Zachte oogst
-ways.druid.boon.r1b.desc,Sterkere veldkruidkunde en weerstand tegen ruw weer.
+ways.druid.boon.r1b.desc,"+15% droge bescherming, +1 kruid."
 ways.druid.boon.r2a.name,IJzerschorshuid
-ways.druid.boon.r2a.desc,Taaiere natuurlijke weerbaarheid tegen fysieke klappen.
+ways.druid.boon.r2a.desc,−4% ontvangen schade (limiet 20%).
 ways.druid.boon.r2b.name,Stem van het hol
-ways.druid.boon.r2b.desc,Diepere band met getemde beesten en meer rust in de wildernis.
+ways.druid.boon.r2b.desc,"+15 diervertrouwen, +10% Gehuil-genezing."
 ways.druid.boon.r3a.name,Maanlichttand
-ways.druid.boon.r3a.desc,Scherpere roofdieraanvallen onder de nachtelijke hemel.
+ways.druid.boon.r3a.desc,+5% klauw-/ongewapende schade (limiet 45%).
 ways.druid.boon.r3b.name,Sap van vernieuwing
-ways.druid.boon.r3b.desc,Sterkere herstelkruiden en zachter herstel van vermoeidheid.
+ways.druid.boon.r3b.desc,"+20% Kompres-genezing, −4% vermoeidheid."
 ways.druid.boon.r4a.name,Doornwachter
-ways.druid.boon.r4a.desc,Verhoogde magische weerbaarheid en natuurlijke bescherming.
+ways.druid.boon.r4a.desc,"−3% schade, +10% magieweerstand."
 ways.druid.boon.r4b.name,Nachtvleugelzicht
-ways.druid.boon.r4b.desc,Scherpere zintuigen in het donker en zachtere vallen van hoogte.
+ways.druid.boon.r4b.desc,"−15% valschade, +0.06 nachtzicht."
 ways.druid.boon.r5a.name,Oerkrachttop
-ways.druid.boon.r5a.desc,Hoogste felheid in wilde gedaante binnen de sterfelijke grens.
+ways.druid.boon.r5a.desc,+6% wapen-/klauwschade (limiet 45%).
 ways.druid.boon.r5b.name,Oudste van de Wyrd
-ways.druid.boon.r5b.desc,"Brede harmonie met de natuur, bestand tegen vorst, hitte en gif."
+ways.druid.boon.r5b.desc,"+8° kou/hitte, +15% gifweerstand."
 ways.ranger.name,Pad van de Woudloper
 ways.ranger.short,Woudloper
 ways.ranger.desc,"Beheersing van speciale pijlen, boogcadans, veldvallen, spoorzoeken en wildernisvaardigheden."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Wachter van de Wildernis
 ways.ranger.rank.5,Meesterjager
 ways.ranger.tenet.1,+ Harmonie: spoor en vel gemarkeerde prooi; ontwijk of flankeer hinderlagen op de weg.
 ways.ranger.tenet.2,+ Harmonie: vang vijanden in veldvalstrikken en smeed een band met wilde dieren.
-ways.ranger.tenet.3,− Harmonie: verwond stedelingen met vallen of kies de kant van plunderaars tegen verdedigers en reizigers.
+ways.ranger.tenet.3,− Harmonie: dood gekalmeerde dieren.
 ways.ranger.boon.r1a.name,Vergezicht
-ways.ranger.boon.r1a.desc,Verder spotten op de wereldkaart en vaster boogrichten.
+ways.ranger.boon.r1a.desc,"+120 m sporen, +40 m onthulling, +5 Boogschieten."
 ways.ranger.boon.r1b.name,Zachte zool
-ways.ranger.boon.r1b.desc,Stillere voetstappen en minder vermoeidheid op lange tochten.
+ways.ranger.boon.r1b.desc,"−6% vermoeidheid, +5 Sluipen."
 ways.ranger.boon.r2a.name,Pijlmakerskunst
-ways.ranger.boon.r2a.desc,Dodelijkere boogcadans en strakkere afwerking.
+ways.ranger.boon.r2a.desc,+4% boogschade (limiet 45%).
 ways.ranger.boon.r2b.name,Handen van de vallensteller
-ways.ranger.boon.r2b.desc,Snellere valvoorbereiding en sterkere veldstrikken.
+ways.ranger.boon.r2b.desc,"−25% valzettijd, +15% valkracht."
 ways.ranger.boon.r3a.name,Jagersfocus
-ways.ranger.boon.r3a.desc,Verhoogde precisie tegen gemarkeerde prooi.
+ways.ranger.boon.r3a.desc,"+10 raken, +10% hinderlaag op prooi (2.25×)."
 ways.ranger.boon.r3b.name,Kampkunst
-ways.ranger.boon.r3b.desc,Betere koude- en vochtbestendigheid bij buitenkamperen.
+ways.ranger.boon.r3b.desc,"+8° kou, +15% droge bescherming."
 ways.ranger.boon.r4a.name,Schermutselaarspas
-ways.ranger.boon.r4a.desc,Beter ontwijken en minder schade door schampslagen.
+ways.ranger.boon.r4a.desc,−4% ontvangen schade (limiet 20%).
 ways.ranger.boon.r4b.name,Windlezer
-ways.ranger.boon.r4b.desc,Vastere tred tegen weer en hinderlagen.
+ways.ranger.boon.r4b.desc,"+4° kou, +8% ontmoeting vermijden."
 ways.ranger.boon.r5a.name,Hartzoeker
-ways.ranger.boon.r5a.desc,Topbeheersing van boog en precisie uit hinderlaag.
+ways.ranger.boon.r5a.desc,+6% boogschade (limiet 45%).
 ways.ranger.boon.r5b.name,Heer van het Spoor
-ways.ranger.boon.r5b.desc,"Ongeëvenaard uithoudingsvermogen, alertheid en gezag op wilde paden."
+ways.ranger.boon.r5b.desc,"−6% vermoeidheid, +5 Sluipen, +80 m sporen."
 ways.corsair.name,Pad van de Kaper
 ways.corsair.short,Kaper
 ways.corsair.desc,"Sabel- en pistooltempo, zeebenen, kustkaarten en stoute kaperbrieven langs elke kust."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Hernoemen
 ways.wildbond.opt.saveName,Opslaan
 ways.ui.harmonyExplain,+30 In harmonie: +10% Wegdaden · −30 Disharmonie: passieve Wegbonussen gehalveerd.
 ways.dialogue.epithetGreet,"Goed u te treffen, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Gevarenzone
+ways.overworld.windLabel,Wind: {dir}
+ways.overworld.windCalm,Wind: stil
+ways.ui.unlocksTitle,Vrijgespeeld per rang
+ways.ui.howToUseTitle,Vaardigheden gebruiken
+ways.druid.tenet.4,"− Harmonie: kies de kant van stropers of verderf, of sla stadalarm in diervorm."
+ways.ranger.tenet.4,− Harmonie: verwond stedelingen met vallen of kies de kant van plunderaars tegen verdedigers en reizigers.
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

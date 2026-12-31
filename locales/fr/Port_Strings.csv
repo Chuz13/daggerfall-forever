@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Gardien du Wyrd
 ways.druid.rank.4,Veilleur du Cœur-Bois
 ways.druid.rank.5,Archidruide
 ways.druid.tenet.1,"+ Harmonie : purifiez les événements naturels, plantez des Bosquets sacrés, cueillez des herbes et communiez avec les sanctuaires ou la météo."
-ways.druid.tenet.2,+ Harmonie : apprivoisez et soignez les bêtes sauvages. − Harmonie : tuez des bêtes apaisées.
-ways.druid.tenet.3,"− Harmonie : soutenez les braconniers ou la flétrissure, ou déclenchez une alarme en ville sous forme animale."
+ways.druid.tenet.2,+ Harmonie : apprivoisez et soignez les bêtes sauvages.
+ways.druid.tenet.3,− Harmonie : tuez des bêtes apaisées.
 ways.druid.boon.r1a.name,Foulée de la meute
-ways.druid.boon.r1a.desc,Endurance ménagée et foulée vive en terrain sauvage.
+ways.druid.boon.r1a.desc,"−6 % fatigue, +5 Course."
 ways.druid.boon.r1b.name,Cueillette douce
-ways.druid.boon.r1b.desc,Herboristerie de terrain plus efficace et résistance aux intempéries.
+ways.druid.boon.r1b.desc,"+15 % protection sec, +1 herbe bonus."
 ways.druid.boon.r2a.name,Peau d’écorce-fer
-ways.druid.boon.r2a.desc,Résistance naturelle accrue face aux coups physiques.
+ways.druid.boon.r2a.desc,−4 % dégâts subis (plafond 20 %).
 ways.druid.boon.r2b.name,Voix de la tanière
-ways.druid.boon.r2b.desc,Lien approfondi avec les bêtes apprivoisées et calme en nature.
+ways.druid.boon.r2b.desc,"+15 confiance bête, +10 % soin Hurlement."
 ways.druid.boon.r3a.name,Croc lunaire
-ways.druid.boon.r3a.desc,Frappes prédatrices plus incisives sous le ciel nocturne.
+ways.druid.boon.r3a.desc,+5 % dégâts griffes/mains nues (plafond 45 %).
 ways.druid.boon.r3b.name,Sève de renouveau
-ways.druid.boon.r3b.desc,Herbes curatives plus puissantes et récupération douce de fatigue.
+ways.druid.boon.r3b.desc,"+20 % soin Cataplasme, −4 % fatigue."
 ways.druid.boon.r4a.name,Gardien des ronces
-ways.druid.boon.r4a.desc,Résistance magique accrue et protection naturelle.
+ways.druid.boon.r4a.desc,"−3 % dégâts, +10 % résistance magie."
 ways.druid.boon.r4b.name,Vue d’aile nocturne
-ways.druid.boon.r4b.desc,Sens plus vifs dans l’obscurité et chutes adoucies depuis les hauteurs.
+ways.druid.boon.r4b.desc,"−15 % dégâts chute, +0.06 vision nocturne."
 ways.druid.boon.r5a.name,Sommet primal
-ways.druid.boon.r5a.desc,Férocité maximale sous forme sauvage dans le plafond mortel.
+ways.druid.boon.r5a.desc,+6 % dégâts arme/griffes (plafond 45 %).
 ways.druid.boon.r5b.name,Ancien du Wyrd
-ways.druid.boon.r5b.desc,"Vaste harmonie avec la nature, résistant au gel, à la chaleur et au venin."
+ways.druid.boon.r5b.desc,"+8° froid/chaleur, +15 % résistance poison."
 ways.ranger.name,Voie du Rôdeur
 ways.ranger.short,Rôdeur
 ways.ranger.desc,"Maîtrise des flèches spéciales, cadence d’arc, pièges de terrain, pistage de proie et survie sauvage."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Gardien des Terres Sauvages
 ways.ranger.rank.5,Maître Veneur
 ways.ranger.tenet.1,+ Harmonie : traquez et abattez une proie marquée ; esquivez ou contournez les embuscades sur les routes.
 ways.ranger.tenet.2,+ Harmonie : piégez des ennemis sur le terrain et liez-vous à des bêtes sauvages.
-ways.ranger.tenet.3,− Harmonie : blessez des citadins avec des pièges ou soutenez les pillards contre les défenseurs et voyageurs.
+ways.ranger.tenet.3,− Harmonie : tuez des bêtes apaisées.
 ways.ranger.boon.r1a.name,Vue perçante
-ways.ranger.boon.r1a.desc,Repérage plus lointain sur la carte et visée plus stable à l’arc.
+ways.ranger.boon.r1a.desc,"+120 m pistes, +40 m détection, +5 Archerie."
 ways.ranger.boon.r1b.name,Pas feutré
-ways.ranger.boon.r1b.desc,Foulée silencieuse et fatigue réduite sur les longues marches.
+ways.ranger.boon.r1b.desc,"−6 % fatigue, +5 Discrétion."
 ways.ranger.boon.r2a.name,Art du fléchier
-ways.ranger.boon.r2a.desc,Cadence d’arc plus meurtrière et lâcher plus net.
+ways.ranger.boon.r2a.desc,+4 % dégâts d’arc (plafond 45 %).
 ways.ranger.boon.r2b.name,Mains du trappeur
-ways.ranger.boon.r2b.desc,Pose plus rapide des pièges et collets plus robustes.
+ways.ranger.boon.r2b.desc,"−25 % pose piège, +15 % puissance."
 ways.ranger.boon.r3a.name,Concentration du chasseur
-ways.ranger.boon.r3a.desc,Précision accrue contre la proie marquée.
+ways.ranger.boon.r3a.desc,"+10 toucher, +10 % embuscade proie (2.25×)."
 ways.ranger.boon.r3b.name,Art du bivouac
-ways.ranger.boon.r3b.desc,Meilleure résistance au froid et à la pluie lors des haltes en plein air.
+ways.ranger.boon.r3b.desc,"+8° froid, +15 % protection sec."
 ways.ranger.boon.r4a.name,Pas du tirailleur
-ways.ranger.boon.r4a.desc,Esquive améliorée et dégâts réduits sur les coups rasants.
+ways.ranger.boon.r4a.desc,−4 % dégâts subis (plafond 20 %).
 ways.ranger.boon.r4b.name,Liseur de vents
-ways.ranger.boon.r4b.desc,Assise plus ferme face aux intempéries et aux embuscades.
+ways.ranger.boon.r4b.desc,"+4° froid, +8 % évitement rencontres."
 ways.ranger.boon.r5a.name,Cherche-Cœur
-ways.ranger.boon.r5a.desc,Maîtrise suprême de l’arc et précision d’embuscade.
+ways.ranger.boon.r5a.desc,+6 % dégâts d’arc (plafond 45 %).
 ways.ranger.boon.r5b.name,Seigneur de la Piste
-ways.ranger.boon.r5b.desc,"Endurance, vigilance et maîtrise inégalées sur la piste sauvage."
+ways.ranger.boon.r5b.desc,"−6 % fatigue, +5 Discrétion, +80 m pistes."
 ways.corsair.name,Voie du Corsaire
 ways.corsair.short,Corsaire
 ways.corsair.desc,"Tempo de sabre et pistolet, pied marin, cartes côtières et lettres de marque audacieuses sur chaque rivage."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Renommer
 ways.wildbond.opt.saveName,Enregistrer
 ways.ui.harmonyExplain,+30 En accord : +10 % hauts faits de Voie · −30 Discordant : bonus passifs de Voie réduits de moitié.
 ways.dialogue.epithetGreet,"Bien le bonjour, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Zone dangereuse
+ways.overworld.windLabel,Vent : {dir}
+ways.overworld.windCalm,Vent : calme
+ways.ui.unlocksTitle,Débloqué par rang
+ways.ui.howToUseTitle,Utiliser les capacités
+ways.druid.tenet.4,"− Harmonie : soutenez les braconniers ou la flétrissure, ou déclenchez une alarme en ville sous forme animale."
+ways.ranger.tenet.4,− Harmonie : blessez des citadins avec des pièges ou soutenez les pillards contre les défenseurs et voyageurs.
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

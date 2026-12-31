@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Îngrijitor al Wyrdului
 ways.druid.rank.4,Paznic al Miezului
 ways.druid.rank.5,Arhidruid
 ways.druid.tenet.1,"+ Armonie: purifică evenimente naturale, plantează Crânguri Sacre, culege ierburi și comunică cu altarele sau vremea."
-ways.druid.tenet.2,+ Armonie: îmblânzește și îngrijește fiare sălbatice. − Armonie: ucide fiare liniștite.
-ways.druid.tenet.3,"− Armonie: ține partea braconierilor sau a molimei, ori declanșează alarma în oraș în formă sălbatică."
+ways.druid.tenet.2,+ Armonie: îmblânzește și îngrijește fiare sălbatice.
+ways.druid.tenet.3,− Armonie: ucide fiare liniștite.
 ways.druid.boon.r1a.name,Pasul haitei
-ways.druid.boon.r1a.desc,Vigoare mai ușoară și mers iute pe pământ sălbatic.
+ways.druid.boon.r1a.desc,"−6% oboseală, +5 Alergare."
 ways.druid.boon.r1b.name,Cules blând
-ways.druid.boon.r1b.desc,Ierborism de teren mai puternic și rezistență la vreme rea.
+ways.druid.boon.r1b.desc,"+15% protecție umezeală, +1 plantă."
 ways.druid.boon.r2a.name,Piele de scoarță-fier
-ways.druid.boon.r2a.desc,Rezistență naturală sporită la lovituri fizice.
+ways.druid.boon.r2a.desc,−4% daune primite (limită 20%).
 ways.druid.boon.r2b.name,Glasul vizuinii
-ways.druid.boon.r2b.desc,Legătură mai profundă cu fiarele îmblânzite și liniște în codru.
+ways.druid.boon.r2b.desc,"+15 încredere fiară, +10% vindecare Urlet."
 ways.druid.boon.r3a.name,Colț de lună
-ways.druid.boon.r3a.desc,Lovituri prădătoare mai ascuțite sub cerul nopții.
+ways.druid.boon.r3a.desc,+5% daune gheare/neînarmat (limită 45%).
 ways.druid.boon.r3b.name,Sevă reînnoitoare
-ways.druid.boon.r3b.desc,Ierburi tămăduitoare mai tari și refacere lină a puterilor.
+ways.druid.boon.r3b.desc,"+20% vindecare Cataplasmă, −4% oboseală."
 ways.druid.boon.r4a.name,Străjerul spinilor
-ways.druid.boon.r4a.desc,Rezistență magică sporită și ocrotire naturală.
+ways.druid.boon.r4a.desc,"−3% daune, +10% rezistență magică."
 ways.druid.boon.r4b.name,Vedere de aripă-noapte
-ways.druid.boon.r4b.desc,Simțuri mai agere în beznă și căderi mai line de la înălțime.
+ways.druid.boon.r4b.desc,"−15% daune cădere, +0.06 vedere nocturnă."
 ways.druid.boon.r5a.name,Culme primordială
-ways.druid.boon.r5a.desc,Ferocitate maximă în formă sălbatică în limita muritoare.
+ways.druid.boon.r5a.desc,+6% daune armă/gheare (limită 45%).
 ways.druid.boon.r5b.name,Bătrânul Wyrdului
-ways.druid.boon.r5b.desc,"Armonie deplină cu natura, rezistând la ger, arșiță și venin."
+ways.druid.boon.r5b.desc,"+8° frig/căldură, +15% rezistență otravă."
 ways.ranger.name,Calea Pădurarului
 ways.ranger.short,Pădurar
 ways.ranger.desc,"Măiestria săgeților speciale, cadenței arcului, capcanelor de teren, urmăririi și sălbăticiei."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Străjer al Sălbăticiei
 ways.ranger.rank.5,Maestru Vânător
 ways.ranger.tenet.1,+ Armonie: urmărește și doboară prada marcată; evită sau flanchează ambuscadele rutiere.
 ways.ranger.tenet.2,+ Armonie: prinde inamici în capcane de câmp și leagă o prietenie cu fiare sălbatice.
-ways.ranger.tenet.3,− Armonie: rănește orășeni cu capcane sau susține tâlharii împotriva apărătorilor și călătorilor.
+ways.ranger.tenet.3,− Armonie: ucide fiare liniștite.
 ways.ranger.boon.r1a.name,Vedere depărtată
-ways.ranger.boon.r1a.desc,Zărire mai largă pe harta lumii și ochire mai sigură.
+ways.ranger.boon.r1a.desc,"+120 m urme, +40 m descoperire, +5 Tir cu arcul."
 ways.ranger.boon.r1b.name,Talpă moale
-ways.ranger.boon.r1b.desc,Pași mai tăcuți și oboseală mai mică în marșuri lungi.
+ways.ranger.boon.r1b.desc,"−6% oboseală, +5 Furișare."
 ways.ranger.boon.r2a.name,Meșteșugul săgetarului
-ways.ranger.boon.r2a.desc,Cadență de arc mai letală și eliberare mai curată.
+ways.ranger.boon.r2a.desc,+4% daune arc (limită 45%).
 ways.ranger.boon.r2b.name,Mâini de vânător
-ways.ranger.boon.r2b.desc,Pregătire mai rapidă a capcanelor și lațuri mai trainice.
+ways.ranger.boon.r2b.desc,"−25% timp capcană, +15% putere."
 ways.ranger.boon.r3a.name,Concentrarea vânătorului
-ways.ranger.boon.r3a.desc,Precizie sporită împotriva prăzii marcate.
+ways.ranger.boon.r3a.desc,"+10 lovire, +10% ambuscadă pradă (2.25×)."
 ways.ranger.boon.r3b.name,Arta taberei
-ways.ranger.boon.r3b.desc,Rezistență mai bună la frig și umezeală în tabere sub cer liber.
+ways.ranger.boon.r3b.desc,"+8° frig, +15% protecție umezeală."
 ways.ranger.boon.r4a.name,Pas de hărțuitor
-ways.ranger.boon.r4a.desc,Eschivă mai bună și daune reduse din lovituri piezișe.
+ways.ranger.boon.r4a.desc,−4% daune primite (limită 20%).
 ways.ranger.boon.r4b.name,Cititor de vânturi
-ways.ranger.boon.r4b.desc,Pas mai sigur în fața vremii rele și a ambuscadelor.
+ways.ranger.boon.r4b.desc,"+4° frig, +8% evitare întâlniri."
 ways.ranger.boon.r5a.name,Căutător de inimi
-ways.ranger.boon.r5a.desc,Măiestrie supremă a arcului și precizie din ambuscadă.
+ways.ranger.boon.r5a.desc,+6% daune arc (limit 45%).
 ways.ranger.boon.r5b.name,Stăpân al Cărării
-ways.ranger.boon.r5b.desc,"Rezistență, vigilență și stăpânire fără seamăn a cărării sălbatice."
+ways.ranger.boon.r5b.desc,"−6% oboseală, +5 Furișare, +80 m urme."
 ways.corsair.name,Calea Corsarului
 ways.corsair.short,Corsar
 ways.corsair.desc,"Ritmul sabiei și pistolului, pas marinăresc, hărți de coastă și îndrăznețe scrisori de cursă."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Redenumește
 ways.wildbond.opt.saveName,Salvează
 ways.ui.harmonyExplain,+30 Acordat: +10% fapte ale Căii · −30 Discordant: bonusurile pasive ale Căii înjumătățite.
 ways.dialogue.epithetGreet,"Bine te-am găsit, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Zonă periculoasă
+ways.overworld.windLabel,Vânt: {dir}
+ways.overworld.windCalm,Vânt: calm
+ways.ui.unlocksTitle,Deblocări pe rang
+ways.ui.howToUseTitle,Cum folosești abilitățile
+ways.druid.tenet.4,"− Armonie: ține partea braconierilor sau a molimei, ori declanșează alarma în oraș în formă sălbatică."
+ways.ranger.tenet.4,− Armonie: rănește orășeni cu capcane sau susține tâlharii împotriva apărătorilor și călătorilor.
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

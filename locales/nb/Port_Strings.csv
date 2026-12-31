@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Wyrdvokter
 ways.druid.rank.4,Kjerneveds-Vokter
 ways.druid.rank.5,Erkedruide
 ways.druid.tenet.1,"+ Harmoni: rens naturhendelser, plant Hellige Lunder, sank urter og søk kontakt med helligdommer eller været."
-ways.druid.tenet.2,+ Harmoni: tem og ta vare på ville dyr. − Harmoni: drep beroligede dyr.
-ways.druid.tenet.3,"− Harmoni: støtt krypskyttere eller råte, eller utløs byalarm i dyreform."
+ways.druid.tenet.2,+ Harmoni: tem og ta vare på ville dyr.
+ways.druid.tenet.3,− Harmoni: drep beroligede dyr.
 ways.druid.boon.r1a.name,Flokkens steg
-ways.druid.boon.r1a.desc,Lettere utholdenhet og raskere fotfeste i villmarken.
+ways.druid.boon.r1a.desc,"−6 % tretthet, +5 Løping."
 ways.druid.boon.r1b.name,Skånsom høst
-ways.druid.boon.r1b.desc,Sterkere felturtekunst og motstand mot uvær.
+ways.druid.boon.r1b.desc,"+15 % tørr beskyttelse, +1 urt."
 ways.druid.boon.r2a.name,Jernbarkhud
-ways.druid.boon.r2a.desc,Hardere naturlig motstand mot fysiske slag.
+ways.druid.boon.r2a.desc,−4 % innkommende skade (grense 20 %).
 ways.druid.boon.r2b.name,Hiets stemme
-ways.druid.boon.r2b.desc,Dypere bånd til temmede dyr og ro i villmarken.
+ways.druid.boon.r2b.desc,"+15 dyretillit, +10 % Ul-heling."
 ways.druid.boon.r3a.name,Måneskinnstann
-ways.druid.boon.r3a.desc,Skarpere rovdyrhogg under nattehimmelen.
+ways.druid.boon.r3a.desc,+5 % klo-/ubævæpnet skade (grense 45 %).
 ways.druid.boon.r3b.name,Fornyelsens sevje
-ways.druid.boon.r3b.desc,Sterkere legeurter og mykere gjenvinning av krefter.
+ways.druid.boon.r3b.desc,"+20 % Grøtomslag-heling, −4 % tretthet."
 ways.druid.boon.r4a.name,Tornevokter
-ways.druid.boon.r4a.desc,Økt magisk motstandskraft og naturlig vern.
+ways.druid.boon.r4a.desc,"−3 % skade, +10 % magiresistens."
 ways.druid.boon.r4b.name,Nattvingesyn
-ways.druid.boon.r4b.desc,Skarpere sanser i mørke og mykere fall fra høyder.
+ways.druid.boon.r4b.desc,"−15 % fallskade, +0.06 nattsyn."
 ways.druid.boon.r5a.name,Urvill topp
-ways.druid.boon.r5a.desc,Høyeste villskap i dyreskikkelse innenfor den dødelige grensen.
+ways.druid.boon.r5a.desc,+6 % våpen-/kloskade (grense 45 %).
 ways.druid.boon.r5b.name,Wyrdens Eldste
-ways.druid.boon.r5b.desc,"Bred harmoni med naturen, motstand mot frost, varme og gift."
+ways.druid.boon.r5b.desc,"+8° kulde/varme, +15 % giftresistens."
 ways.ranger.name,Skogvokterens Vei
 ways.ranger.short,Skogvokter
 ways.ranger.desc,"Mesterskap i spesialpiler, buekadens, feltfeller, byttesporing og villmarkskunst."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Villmarksvokter
 ways.ranger.rank.5,Mesterjeger
 ways.ranger.tenet.1,+ Harmoni: spor og fell merket bytte; unngå eller flanker bakhold langs veiene.
 ways.ranger.tenet.2,+ Harmoni: fang fiender i feltfeller og knyt bånd til ville dyr.
-ways.ranger.tenet.3,"− Harmoni: skad byfolk med feller, eller støtt røvere mot forsvarere og reisende."
+ways.ranger.tenet.3,− Harmoni: drep beroligede dyr.
 ways.ranger.boon.r1a.name,Fjernsyn
-ways.ranger.boon.r1a.desc,Lengre utsyn på verdenskartet og stødigere buesikte.
+ways.ranger.boon.r1a.desc,"+120 m spor, +40 m avsløring, +5 Bueskyting."
 ways.ranger.boon.r1b.name,Myk såle
-ways.ranger.boon.r1b.desc,Stillere fottrinn og mindre tretthet på lange marsjer.
+ways.ranger.boon.r1b.desc,"−6 % tretthet, +5 Sniking."
 ways.ranger.boon.r2a.name,Pilmakerens kunst
-ways.ranger.boon.r2a.desc,Mer dødelig buekadens og renere slipp.
+ways.ranger.boon.r2a.desc,+4 % bueskade (grense 45 %).
 ways.ranger.boon.r2b.name,Felleleggerens hender
-ways.ranger.boon.r2b.desc,Raskere utlegging og sterkere feltfeller.
+ways.ranger.boon.r2b.desc,"−25 % felletid, +15 % fellestyrke."
 ways.ranger.boon.r3a.name,Jegerfokus
-ways.ranger.boon.r3a.desc,Økt presisjon mot merket bytte.
+ways.ranger.boon.r3a.desc,"+10 treff, +10 % bakhold på bytte (2.25×)."
 ways.ranger.boon.r3b.name,Leirkunst
-ways.ranger.boon.r3b.desc,Bedre kulde- og fuktmotstand ved leir ute.
+ways.ranger.boon.r3b.desc,"+8° kulde, +15 % tørr beskyttelse."
 ways.ranger.boon.r4a.name,Trefningssteg
-ways.ranger.boon.r4a.desc,Bedre unnvikelse og lavere skade fra streifslag.
+ways.ranger.boon.r4a.desc,−4 % innkommende skade (grense 20 %).
 ways.ranger.boon.r4b.name,Vindleser
-ways.ranger.boon.r4b.desc,Stødigere fotfeste mot uvær og bakhold.
+ways.ranger.boon.r4b.desc,"+4° kulde, +8 % unngå møter."
 ways.ranger.boon.r5a.name,Hjertesøker
-ways.ranger.boon.r5a.desc,Høyeste buemesterskap og presisjon fra bakhold.
+ways.ranger.boon.r5a.desc,+6 % bueskade (grense 45 %).
 ways.ranger.boon.r5b.name,Stiens Herre
-ways.ranger.boon.r5b.desc,"Uovertruffen utholdenhet, årvåkenhet og kontroll på villstien."
+ways.ranger.boon.r5b.desc,"−6 % tretthet, +5 Sniking, +80 m spor."
 ways.corsair.name,Korsarens Vei
 ways.corsair.short,Korsar
 ways.corsair.desc,"Sabel- og pistoltempo, sjøbein, kystkart og dristige kaperbrev langs hver kyst."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Gi nytt navn
 ways.wildbond.opt.saveName,Lagre
 ways.ui.harmonyExplain,+30 Samstemt: +10 % Veigjerninger · −30 Ubalanse: passive Veibonuser halvert.
 ways.dialogue.epithetGreet,"Vel møtt, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Faresone
+ways.overworld.windLabel,Vind: {dir}
+ways.overworld.windCalm,Vind: stille
+ways.ui.unlocksTitle,Låst opp etter rang
+ways.ui.howToUseTitle,Slik bruker du evner
+ways.druid.tenet.4,"− Harmoni: støtt krypskyttere eller råte, eller utløs byalarm i dyreform."
+ways.ranger.tenet.4,"− Harmoni: skad byfolk med feller, eller støtt røvere mot forsvarere og reisende."
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

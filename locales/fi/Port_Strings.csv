@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Wyrdin Hoitaja
 ways.druid.rank.4,Sydänpuun Vartija
 ways.druid.rank.5,Arkkidruidi
 ways.druid.tenet.1,"+ Harmonia: puhdista luontotapahtumia, istuta Pyhiä lehtoja, kerää yrttejä ja keskustele pyhäkköjen tai sään kanssa."
-ways.druid.tenet.2,+ Harmonia: kesytä ja hoida villieläimiä. − Harmonia: tapa rauhoitettuja eläimiä.
-ways.druid.tenet.3,− Harmonia: asetu salametsästäjien tai ruton puolelle tai laukaise kaupungin hälytys eläinmuodossa.
+ways.druid.tenet.2,+ Harmonia: kesytä ja hoida villieläimiä.
+ways.druid.tenet.3,− Harmonia: tapa rauhoitettuja eläimiä.
 ways.druid.boon.r1a.name,Lauman askel
-ways.druid.boon.r1a.desc,Kevyempi kestävyyden kulutus ja ripeä kulku villissä maastossa.
+ways.druid.boon.r1a.desc,"−6 % väsymys, +5 Juoksu."
 ways.druid.boon.r1b.name,Hellä sadonkorjuu
-ways.druid.boon.r1b.desc,Vahvempi kenttäyrttioppi ja kestävyys huonoa säätä vastaan.
+ways.druid.boon.r1b.desc,"+15 % kosteussuoja, +1 yrtti kerätessä."
 ways.druid.boon.r2a.name,Rautakaarnanahka
-ways.druid.boon.r2a.desc,Sitkeämpi luonnollinen kestävyys fyysisiä iskuja vastaan.
+ways.druid.boon.r2a.desc,−4 % saatu vahinko (raja 20 %).
 ways.druid.boon.r2b.name,Pesän ääni
-ways.druid.boon.r2b.desc,Syvempi side kesytettyihin petoihin ja tyyneys erämaassa.
+ways.druid.boon.r2b.desc,"+15 eläinluottamus, +10 % Ulvonnan parannus."
 ways.druid.boon.r3a.name,Kuutamohammas
-ways.druid.boon.r3a.desc,Terävämmät petoiskut yötaivaan alla.
+ways.druid.boon.r3a.desc,+5 % kynsi-/aseeton vahinko (raja 45 %).
 ways.druid.boon.r3b.name,Uudistuksen mahla
-ways.druid.boon.r3b.desc,Voimakkaammat parantavat yrtit ja lempeämpi uupumuksen palautuminen.
+ways.druid.boon.r3b.desc,"+20 % Hauteiden parannus, −4 % väsymys."
 ways.druid.boon.r4a.name,Orjantappuravartija
-ways.druid.boon.r4a.desc,Kohonnut magiankestävyys ja luonnollinen suoja.
+ways.druid.boon.r4a.desc,"−3 % vahinko, +10 % taiankestävyys."
 ways.druid.boon.r4b.name,Yösiiven katse
-ways.druid.boon.r4b.desc,Tarkemmat aistit pimeässä ja pehmeämmät alastulot korkealta.
+ways.druid.boon.r4b.desc,"−15 % putoamisvahinko, +0.06 pimeänäkö."
 ways.druid.boon.r5a.name,Alkukantainen huippu
-ways.druid.boon.r5a.desc,Villihahmon huippurajuus kuolevaisten rajan sisällä.
+ways.druid.boon.r5a.desc,+6 % ase-/kynsivahinko (raja 45 %).
 ways.druid.boon.r5b.name,Wyrdin Vanhin
-ways.druid.boon.r5b.desc,"Laaja sopusointu luonnon kanssa, pakkasen, helteen ja myrkyn kestävyys."
+ways.druid.boon.r5b.desc,"+8° kylmä/kuuma, +15 % myrkynkestävyys."
 ways.ranger.name,Samoojan Tie
 ways.ranger.short,Samooja
 ways.ranger.desc,"Erikoisnuolten, jousirytmin, kenttäansojen, jäljityksen ja erätaitojen hallinta."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Erämaan Vartija
 ways.ranger.rank.5,Mestarimetsästäjä
 ways.ranger.tenet.1,+ Harmonia: jäljitä ja kaada merkitty saalis; vältä tai kierrä tienvarsiväijytykset.
 ways.ranger.tenet.2,+ Harmonia: vangitse vihollisia kenttäansoihin ja solmi side villieläimiin.
-ways.ranger.tenet.3,− Harmonia: vahingoita kaupunkilaisia ansoilla tai asetu ryöstäjien puolelle puolustajia ja kulkijoita vastaan.
+ways.ranger.tenet.3,− Harmonia: tapa rauhoitettuja eläimiä.
 ways.ranger.boon.r1a.name,Kaukonäkö
-ways.ranger.boon.r1a.desc,Pidempi havaintoetäisyys kartalla ja vakaampi jousitähtäys.
+ways.ranger.boon.r1a.desc,"+120 m jäljet, +40 m paljastus, +5 Jousiammunta."
 ways.ranger.boon.r1b.name,Pehmeä pohja
-ways.ranger.boon.r1b.desc,Hiljaisemmat askeleet ja pienempi väsymys pitkillä marsseilla.
+ways.ranger.boon.r1b.desc,"−6 % väsymys, +5 Hiivintä."
 ways.ranger.boon.r2a.name,Nuolentekijän taito
-ways.ranger.boon.r2a.desc,Tappavampi jousirytmi ja puhtaampi laukaisu.
+ways.ranger.boon.r2a.desc,+4 % jousivahinko (raja 45 %).
 ways.ranger.boon.r2b.name,Ansanvirittäjän kädet
-ways.ranger.boon.r2b.desc,Nopeampi ansojen viritys ja kestävämmät kenttäpaulat.
+ways.ranger.boon.r2b.desc,"−25 % ansa-aika, +15 % ansateho."
 ways.ranger.boon.r3a.name,Metsästäjän keskittyminen
-ways.ranger.boon.r3a.desc,Kohonnut osumatarkkuus merkittyä saalista vastaan.
+ways.ranger.boon.r3a.desc,"+10 osuma, +10 % väijytys saaliiseen (2.25×)."
 ways.ranger.boon.r3b.name,Leiritaito
-ways.ranger.boon.r3b.desc,Vahvempi kylmän- ja kosteudensieto ulkoleirissä.
+ways.ranger.boon.r3b.desc,"+8° kylmä, +15 % kosteussuoja."
 ways.ranger.boon.r4a.name,Kahakoijan askel
-ways.ranger.boon.r4a.desc,Parempi väistö ja pienempi hipaisuosumien vahinko.
+ways.ranger.boon.r4a.desc,−4 % saatu vahinko (raja 20 %).
 ways.ranger.boon.r4b.name,Tuulenlukija
-ways.ranger.boon.r4b.desc,Vakaampi ote säätä ja väijytyksiä vastaan.
+ways.ranger.boon.r4b.desc,"+4° kylmä, +8 % kohtaamisen väistö."
 ways.ranger.boon.r5a.name,Sydämenetsijä
-ways.ranger.boon.r5a.desc,Jousen huippuhallinta ja väijytystarkkuus.
+ways.ranger.boon.r5a.desc,+6 % jousivahinko (raja 45 %).
 ways.ranger.boon.r5b.name,Polun Herra
-ways.ranger.boon.r5b.desc,"Vertaansa vailla oleva kestävyys, valppaus ja villipolun hallinta."
+ways.ranger.boon.r5b.desc,"−6 % väsymys, +5 Hiivintä, +80 m jäljet."
 ways.corsair.name,Korsaaritien Tie
 ways.corsair.short,Korsaari
 ways.corsair.desc,"Sapelin ja pistoolin tahti, merijalat, rannikkokartat ja rohkeat kaapparikirjat joka rannikolla."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Nimeä uudelleen
 ways.wildbond.opt.saveName,Tallenna
 ways.ui.harmonyExplain,+30 Sopusoinnussa: +10 % Polun tekoja · −30 Epäsoinnussa: passiiviset Polku-bonukset puolitettu.
 ways.dialogue.epithetGreet,"Hyvää päivää, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Vaaravyöhyke
+ways.overworld.windLabel,Tuuli: {dir}
+ways.overworld.windCalm,Tuuli: tyyni
+ways.ui.unlocksTitle,Avautuu arvon mukaan
+ways.ui.howToUseTitle,Kykyjen käyttö
+ways.druid.tenet.4,− Harmonia: asetu salametsästäjien tai ruton puolelle tai laukaise kaupungin hälytys eläinmuodossa.
+ways.ranger.tenet.4,− Harmonia: vahingoita kaupunkilaisia ansoilla tai asetu ryöstäjien puolelle puolustajia ja kulkijoita vastaan.
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

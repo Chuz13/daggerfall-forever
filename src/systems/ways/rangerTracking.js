@@ -25,7 +25,7 @@ import { NOTE_MAX_CHARACTERS } from '../automap/automap.js';
 import { grantRoadIntelBuff } from '../living/travelDirector.js';
 import { discoverHotspot } from '../riskHotspots.js';
 import { waysMasterOn, waysOverworldTrackingMode, registerWaysCleanupHandler, getWayData } from './waysStore.js';
-import { isWayActive, wayRank, recordWayDeed } from './waysCore.js';
+import { isWayActive, wayRank, recordWayDeed, hasWayBoon } from './waysCore.js';
 
 export const OW_HINT_STORAGE_KEY = 'dff.ways.owTrackingHintDismissed';
 
@@ -91,16 +91,18 @@ function activeRangerRank(ctx = null) {
 /** Distance (m) at which enemy bands & camps are directly revealed as icons/sprites. */
 export function overworldRevealRadiusM(ctx = {}) {
   const rank = activeRangerRank(ctx);
+  const boonBonus = hasWayBoon('ranger', 'keen_eye') ? 40 : 0;
   if (ctx.night) {
-    return OW_TRACK_CONST.BASE_REVEAL_NIGHT_M + rank * OW_TRACK_CONST.RANK_REVEAL_NIGHT_M;
+    return OW_TRACK_CONST.BASE_REVEAL_NIGHT_M + rank * OW_TRACK_CONST.RANK_REVEAL_NIGHT_M + boonBonus;
   }
-  return OW_TRACK_CONST.BASE_REVEAL_DAY_M + rank * OW_TRACK_CONST.RANK_REVEAL_DAY_M;
+  return OW_TRACK_CONST.BASE_REVEAL_DAY_M + rank * OW_TRACK_CONST.RANK_REVEAL_DAY_M + boonBonus;
 }
 
 /** Distance (m) at which fresh band spoor & camp smoke are visible in 'tracks' mode. */
 export function overworldSpoorRadiusM(ctx = {}) {
   const rank = activeRangerRank(ctx);
-  return OW_TRACK_CONST.BASE_SPOOR_M + rank * OW_TRACK_CONST.RANK_SPOOR_M;
+  const boonBonus = (hasWayBoon('ranger', 'keen_eye') ? 120 : 0) + (hasWayBoon('ranger', 'wild_lord') ? 80 : 0);
+  return OW_TRACK_CONST.BASE_SPOOR_M + rank * OW_TRACK_CONST.RANK_SPOOR_M + boonBonus;
 }
 
 /**
@@ -411,11 +413,12 @@ export function quarryCombatMods(attacker, target, ctx = {}) {
   if (!info.marked) return NEUTRAL_QUARRY_MODS;
 
   const rank = wayRank('ranger');
+  const qBoon = hasWayBoon('ranger', 'quarry_mark');
   const sweetSpotWindowMult = rank >= 3 ? 1.25 : 1.15;
   const staminaMode = ctx.staminaMode ?? 'combat';
   const overHoldDrainMult = staminaMode === 'combat' || staminaMode === 'light' ? 0.80 : 1.0;
-  const toHitBonus = rank >= 5 ? 20 : rank >= 3 ? 15 : 10;
-  const rawAmbush = rank >= 5 ? 1.35 : rank >= 3 ? 1.25 : 1.15;
+  const toHitBonus = (rank >= 5 ? 20 : rank >= 3 ? 15 : 10) + (qBoon ? 10 : 0);
+  const rawAmbush = (rank >= 5 ? 1.35 : rank >= 3 ? 1.25 : 1.15) + (qBoon ? 0.10 : 0);
   const ambushDmgMult = ctx.unaware ? Math.min(QUARRY_AMBUSH_MAX_MULT, rawAmbush) : 1.0;
   const basePierce = Number.isFinite(ctx.basePiercePct) ? Math.max(0, /** @type {number} */ (ctx.basePiercePct)) : 0;
   const bonusPierce = rank >= 3 ? 0.10 : 0;
@@ -471,10 +474,10 @@ export const RANGER_TRACK_W2_CONST = Object.freeze({
 export function rangerAvoidEncounterBonus(ctx = null) {
   if (ctx && Number.isFinite(ctx.rangerRank)) {
     const r = Math.max(0, Math.min(5, ctx.rangerRank | 0));
-    return r * RANGER_TRACK_W2_CONST.AVOID_PER_RANK;
+    return r * RANGER_TRACK_W2_CONST.AVOID_PER_RANK + (hasWayBoon('ranger', 'wind_reader') ? 8 : 0);
   }
   if (!waysMasterOn() || !isWayActive('ranger')) return 0;
-  return wayRank('ranger') * RANGER_TRACK_W2_CONST.AVOID_PER_RANK;
+  return wayRank('ranger') * RANGER_TRACK_W2_CONST.AVOID_PER_RANK + (hasWayBoon('ranger', 'wind_reader') ? 8 : 0);
 }
 
 /**

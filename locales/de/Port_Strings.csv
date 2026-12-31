@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Wyrdhüter
 ways.druid.rank.4,Kernholzwächter
 ways.druid.rank.5,Erzdruide
 ways.druid.tenet.1,"+ Harmonie: Reinige Naturereignisse, pflanze Heilige Haine, sammle Kräuter und sprich mit Schreinen oder dem Wetter."
-ways.druid.tenet.2,+ Harmonie: Zähme und pflege wilde Tiere. − Harmonie: Töte besänftigte Tiere.
-ways.druid.tenet.3,− Harmonie: Schließe dich Wilderern oder Fäulnis an oder löse in Tiergestalt Stadtalarm aus.
+ways.druid.tenet.2,+ Harmonie: Zähme und pflege wilde Tiere.
+ways.druid.tenet.3,− Harmonie: Töte besänftigte Tiere.
 ways.druid.boon.r1a.name,Rudelschritt
-ways.druid.boon.r1a.desc,Geringerer Ausdauerverbrauch und flinker Schritt in der Wildnis.
+ways.druid.boon.r1a.desc,"−6 % Ausdauerverbrauch, +5 Laufen."
 ways.druid.boon.r1b.name,Sanfte Ernte
-ways.druid.boon.r1b.desc,Stärkere Feldkräuterkunde und Widerstand gegen raues Wetter.
+ways.druid.boon.r1b.desc,"+15 % Nässeschutz, +1 Bonus-Kraut."
 ways.druid.boon.r2a.name,Eisenrindenhaut
-ways.druid.boon.r2a.desc,Höhere natürliche Widerstandskraft gegen physische Schläge.
+ways.druid.boon.r2a.desc,−4 % erlittener Schaden (Limit 20 %).
 ways.druid.boon.r2b.name,Stimme des Baus
-ways.druid.boon.r2b.desc,Tieferes Band zu gezähmten Tieren und ruhigere Präsenz in der Wildnis.
+ways.druid.boon.r2b.desc,"+15 Tiervertrauen, +10 % Rudelgeheul-Heilung."
 ways.druid.boon.r3a.name,Mondlichtfang
-ways.druid.boon.r3a.desc,Schärfere Raubtierhiebe unter dem Nachthimmel.
+ways.druid.boon.r3a.desc,+5 % Klauen-/Waffenlos-Schaden (Limit 45 %).
 ways.druid.boon.r3b.name,Saft der Erneuerung
-ways.druid.boon.r3b.desc,Stärkere Heilkräuter und sanftere Erholung der Ausdauer.
+ways.druid.boon.r3b.desc,"+20 % Umschlag-Heilung, −4 % Ausdauerverbrauch."
 ways.druid.boon.r4a.name,Dornenwächter
-ways.druid.boon.r4a.desc,Erhöhte magische Widerstandskraft und natürlicher Schutz.
+ways.druid.boon.r4a.desc,"−3 % Schaden, +10 % Magieresistenz."
 ways.druid.boon.r4b.name,Nachtschwingenblick
-ways.druid.boon.r4b.desc,Schärfere Sinne im Dunkeln und sanftere Landungen aus der Höhe.
+ways.druid.boon.r4b.desc,"−15 % Fallschaden, +0.06 Nachtsicht."
 ways.druid.boon.r5a.name,Urgewalt-Gipfel
-ways.druid.boon.r5a.desc,Höchste Wildheit in Tiergestalt innerhalb der sterblichen Grenze.
+ways.druid.boon.r5a.desc,+6 % Waffen-/Klauenschaden (Limit 45 %).
 ways.druid.boon.r5b.name,Ältester des Wyrd
-ways.druid.boon.r5b.desc,"Tiefer Einklang mit der Natur, widerstandsfähig gegen Frost, Hitze und Gift."
+ways.druid.boon.r5b.desc,"+8° Kälte/Hitze, +15 % Giftresistenz."
 ways.ranger.name,Pfad des Waldläufers
 ways.ranger.short,Waldläufer
 ways.ranger.desc,"Meisterschaft über Spezialpfeile, Bogenkadenz, Feldfallen, Fährtenlesen und Wildniskunde."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Wächter der Wildnis
 ways.ranger.rank.5,Meisterjäger
 ways.ranger.tenet.1,+ Harmonie: Verfolge und erlege markierte Beute; weiche Wegelagerer-Hinterhalten aus oder flankiere sie.
 ways.ranger.tenet.2,+ Harmonie: Fange Feinde in Feldfallen und knüpfe Bande mit wilden Tieren.
-ways.ranger.tenet.3,− Harmonie: Verletzt Bürger mit Fallen oder schließe dich Plünderern gegen Verteidiger und Reisende an.
+ways.ranger.tenet.3,− Harmonie: Töte besänftigte Tiere.
 ways.ranger.boon.r1a.name,Weitsicht
-ways.ranger.boon.r1a.desc,Größere Sichtweite auf der Weltkarte und ruhigeres Zielen.
+ways.ranger.boon.r1a.desc,"+120 m Spuren, +40 m Aufdeckung, +5 Bogenschießen."
 ways.ranger.boon.r1b.name,Leise Sohle
-ways.ranger.boon.r1b.desc,Leisere Schritte und geringere Ermüdung auf langen Märschen.
+ways.ranger.boon.r1b.desc,"−6 % Ausdauerverbrauch, +5 Schleichen."
 ways.ranger.boon.r2a.name,Pfeilmacher-Kunst
-ways.ranger.boon.r2a.desc,Tödlichere Bogenkadenz und saubereres Nachhalten.
+ways.ranger.boon.r2a.desc,+4 % Bogenschaden (Limit 45 %).
 ways.ranger.boon.r2b.name,Fallensteller-Hände
-ways.ranger.boon.r2b.desc,Schnelleres Auslegen und robustere Feldfallen.
+ways.ranger.boon.r2b.desc,"−25 % Fallenzeit, +15 % Fallenstärke."
 ways.ranger.boon.r3a.name,Jägerfokus
-ways.ranger.boon.r3a.desc,Erhöhte Treffsicherheit gegen markierte Beute.
+ways.ranger.boon.r3a.desc,"+10 Treffer, +10 % Hinterhalt auf Beute (2.25×)."
 ways.ranger.boon.r3b.name,Lagerkunst
-ways.ranger.boon.r3b.desc,Stärkere Kälte- und Nässeresistenz im Freilager.
+ways.ranger.boon.r3b.desc,"+8° Kälte, +15 % Nässeschutz."
 ways.ranger.boon.r4a.name,Plänklerschritt
-ways.ranger.boon.r4a.desc,Besseres Ausweichen und geringerer Schaden durch Streifschläge.
+ways.ranger.boon.r4a.desc,−4 % erlittener Schaden (Limit 20 %).
 ways.ranger.boon.r4b.name,Windleser
-ways.ranger.boon.r4b.desc,Sicherer Stand gegen Unwetter und Hinterhalte.
+ways.ranger.boon.r4b.desc,"+4° Kälte, +8 % Begegnung ausweichen."
 ways.ranger.boon.r5a.name,Herzsucher
-ways.ranger.boon.r5a.desc,Höchste Meisterschaft des Bogens und präziser Hinterhaltsschüsse.
+ways.ranger.boon.r5a.desc,+6 % Bogenschaden (Limit 45 %).
 ways.ranger.boon.r5b.name,Herr der Fährte
-ways.ranger.boon.r5b.desc,"Unübertroffene Ausdauer, Wachsamkeit und Führung auf wilden Pfaden."
+ways.ranger.boon.r5b.desc,"−6 % Ausdauerverbrauch, +5 Schleichen, +80 m Spuren."
 ways.corsair.name,Pfad des Korsaren
 ways.corsair.short,Korsar
 ways.corsair.desc,"Entermesser- und Pistolentempo, Seebeine, Küstenkarten und kühne Kaperbriefe an jeder Küste."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Umbenennen
 ways.wildbond.opt.saveName,Speichern
 ways.ui.harmonyExplain,+30 Im Einklang: +10 % Wegtaten · −30 Zwietracht: passive Wegboni halbiert.
 ways.dialogue.epithetGreet,"Seid gegrüßt, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Gefahrenzone
+ways.overworld.windLabel,Wind: {dir}
+ways.overworld.windCalm,Wind: still
+ways.ui.unlocksTitle,Nach Rang freigeschaltet
+ways.ui.howToUseTitle,Fähigkeiten nutzen
+ways.druid.tenet.4,− Harmonie: Schließe dich Wilderern oder Fäulnis an oder löse in Tiergestalt Stadtalarm aus.
+ways.ranger.tenet.4,− Harmonie: Verletzt Bürger mit Fallen oder schließe dich Plünderern gegen Verteidiger und Reisende an.
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

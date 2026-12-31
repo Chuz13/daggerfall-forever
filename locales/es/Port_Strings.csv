@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Cuidador del Wyrd
 ways.druid.rank.4,Guardián del Duramen
 ways.druid.rank.5,Archidruida
 ways.druid.tenet.1,"+ Armonía: purifica eventos naturales, planta Arboledas Sagradas, recolecta hierbas y comulga con santuarios o el clima."
-ways.druid.tenet.2,+ Armonía: doma y cuida bestias salvajes. − Armonía: mata bestias apaciguadas.
-ways.druid.tenet.3,"− Armonía: apoya a furtivos o la plaga, o provoca una alarma en la ciudad en forma salvaje."
+ways.druid.tenet.2,+ Armonía: doma y cuida bestias salvajes.
+ways.druid.tenet.3,− Armonía: mata bestias apaciguadas.
 ways.druid.boon.r1a.name,Paso de la manada
-ways.druid.boon.r1a.desc,Mayor soltura de aguante y paso ágil en terreno salvaje.
+ways.druid.boon.r1a.desc,"−6 % fatiga, +5 Correr."
 ways.druid.boon.r1b.name,Cosecha gentil
-ways.druid.boon.r1b.desc,Herboristería de campo más fuerte y resistencia al mal tiempo.
+ways.druid.boon.r1b.desc,"+15 % protección humedad, +1 hierba extra."
 ways.druid.boon.r2a.name,Piel de corteza férrea
-ways.druid.boon.r2a.desc,Mayor resistencia natural contra golpes físicos.
+ways.druid.boon.r2a.desc,−4 % daño recibido (límite 20 %).
 ways.druid.boon.r2b.name,Voz de la guarida
-ways.druid.boon.r2b.desc,Vínculo más profundo con bestias domadas y serenidad en lo salvaje.
+ways.druid.boon.r2b.desc,"+15 confianza animal, +10 % curación Aullido."
 ways.druid.boon.r3a.name,Colmillo lunar
-ways.druid.boon.r3a.desc,Golpes depredadores más agudos bajo cielos nocturnos.
+ways.druid.boon.r3a.desc,+5 % daño garras/sin armas (límite 45 %).
 ways.druid.boon.r3b.name,Savia renovadora
-ways.druid.boon.r3b.desc,Hierbas curativas más potentes y recuperación suave de fatiga.
+ways.druid.boon.r3b.desc,"+20 % curación Cataplasma, −4 % fatiga."
 ways.druid.boon.r4a.name,Guardián de espinas
-ways.druid.boon.r4a.desc,Resistencia mágica elevada y salvaguarda natural.
+ways.druid.boon.r4a.desc,"−3 % daño, +10 % resistencia mágica."
 ways.druid.boon.r4b.name,Vista de ala nocturna
-ways.druid.boon.r4b.desc,Sentidos más agudos en la oscuridad y caídas más suaves desde altura.
+ways.druid.boon.r4b.desc,"−15 % daño caída, +0.06 visión nocturna."
 ways.druid.boon.r5a.name,Cima primigenia
-ways.druid.boon.r5a.desc,Máxima ferocidad en forma salvaje dentro del límite mortal.
+ways.druid.boon.r5a.desc,+6 % daño arma/garras (límite 45 %).
 ways.druid.boon.r5b.name,Anciano del Wyrd
-ways.druid.boon.r5b.desc,"Amplia armonía con la naturaleza, resistiendo frío, calor y veneno."
+ways.druid.boon.r5b.desc,"+8° frío/calor, +15 % resistencia veneno."
 ways.ranger.name,Senda del Montaraz
 ways.ranger.short,Montaraz
 ways.ranger.desc,"Dominio de flechas especiales, cadencia de arco, trampas de campo, rastreo de presa y saber montaraz."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Guardián de lo Salvaje
 ways.ranger.rank.5,Maestro Cazador
 ways.ranger.tenet.1,+ Armonía: rastrea y abate presas marcadas; evade o flanquea emboscadas en los caminos.
 ways.ranger.tenet.2,+ Armonía: atrapa enemigos con trampas de campo y crea vínculos con bestias salvajes.
-ways.ranger.tenet.3,− Armonía: hiere a ciudadanos con trampas o apoya a asaltantes contra defensores y viajeros.
+ways.ranger.tenet.3,− Armonía: mata bestias apaciguadas.
 ways.ranger.boon.r1a.name,Vista lejana
-ways.ranger.boon.r1a.desc,Mayor alcance de avistamiento en mapa y puntería más firme.
+ways.ranger.boon.r1a.desc,"+120 m rastros, +40 m revelación, +5 Arquería."
 ways.ranger.boon.r1b.name,Suela blanda
-ways.ranger.boon.r1b.desc,Pasos más silenciosos y menor fatiga en marchas largas.
+ways.ranger.boon.r1b.desc,"−6 % fatiga, +5 Sigilo."
 ways.ranger.boon.r2a.name,Oficio del flechero
-ways.ranger.boon.r2a.desc,Cadencia de arco más letal y suelta más limpia.
+ways.ranger.boon.r2a.desc,+4 % daño con arco (límite 45 %).
 ways.ranger.boon.r2b.name,Manos del trampero
-ways.ranger.boon.r2b.desc,Armado más rápido de trampas y lazos más resistentes.
+ways.ranger.boon.r2b.desc,"−25 % tiempo trampa, +15 % potencia."
 ways.ranger.boon.r3a.name,Enfoque del cazador
-ways.ranger.boon.r3a.desc,Precisión aumentada contra la presa marcada.
+ways.ranger.boon.r3a.desc,"+10 acierto, +10 % emboscada a presa (2.25×)."
 ways.ranger.boon.r3b.name,Arte de campamento
-ways.ranger.boon.r3b.desc,Mayor aguante al frío y la lluvia al acampar al raso.
+ways.ranger.boon.r3b.desc,"+8° frío, +15 % protección humedad."
 ways.ranger.boon.r4a.name,Paso de escaramuzador
-ways.ranger.boon.r4a.desc,Mejor evasión y menor daño de golpes rasantes.
+ways.ranger.boon.r4a.desc,−4 % daño recibido (límite 20 %).
 ways.ranger.boon.r4b.name,Lector de vientos
-ways.ranger.boon.r4b.desc,Paso más firme frente al clima y las emboscadas.
+ways.ranger.boon.r4b.desc,"+4° frío, +8 % evasión de encuentros."
 ways.ranger.boon.r5a.name,Buscacorazones
-ways.ranger.boon.r5a.desc,Maestría suprema del arco y precisión en emboscadas.
+ways.ranger.boon.r5a.desc,+6 % daño con arco (límite 45 %).
 ways.ranger.boon.r5b.name,Señor del Rastro
-ways.ranger.boon.r5b.desc,"Resistencia, alerta y dominio inigualables del rastro salvaje."
+ways.ranger.boon.r5b.desc,"−6 % fatiga, +5 Sigilo, +80 m rastros."
 ways.corsair.name,Senda del Corsario
 ways.corsair.short,Corsario
 ways.corsair.desc,"Ritmo de alfanje y pistola, piernas marineras, cartas costeras y audaces patentes de corso."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Renombrar
 ways.wildbond.opt.saveName,Guardar
 ways.ui.harmonyExplain,+30 En sintonía: +10 % hazañas de Senda · −30 Discordante: bonificaciones pasivas a la mitad.
 ways.dialogue.epithetGreet,"Bien hallado, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Zona peligrosa
+ways.overworld.windLabel,Viento: {dir}
+ways.overworld.windCalm,Viento: calma
+ways.ui.unlocksTitle,Desbloqueos por rango
+ways.ui.howToUseTitle,Cómo usar las habilidades
+ways.druid.tenet.4,"− Armonía: apoya a furtivos o la plaga, o provoca una alarma en la ciudad en forma salvaje."
+ways.ranger.tenet.4,− Armonía: hiere a ciudadanos con trampas o apoya a asaltantes contra defensores y viajeros.
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

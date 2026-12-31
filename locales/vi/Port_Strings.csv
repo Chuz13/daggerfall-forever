@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Người Chăm Wyrd
 ways.druid.rank.4,Thủ Hộ Lõi Gỗ
 ways.druid.rank.5,Đại Druid
 ways.druid.tenet.1,"+ Hài hòa: thanh tẩy sự kiện thiên nhiên, trồng Rừng Thiêng, hái thảo mộc và giao cảm với đền thờ hoặc thời tiết."
-ways.druid.tenet.2,+ Hài hòa: thuần hóa và chăm sóc dã thú. − Hài hòa: giết dã thú đã được xoa dịu.
-ways.druid.tenet.3,"− Hài hòa: đứng về phía kẻ săn trộm hoặc dịch bệnh, hoặc gây báo động thành phố khi ở dạng thú."
+ways.druid.tenet.2,+ Hài hòa: thuần hóa và chăm sóc dã thú.
+ways.druid.tenet.3,− Hài hòa: giết dã thú đã được xoa dịu.
 ways.druid.boon.r1a.name,Bước Chân Bầy Đàn
-ways.druid.boon.r1a.desc,Tiết kiệm thể lực hơn và sải bước nhanh nhẹn nơi đất hoang.
+ways.druid.boon.r1a.desc,"−6% thể lực, +5 Chạy."
 ways.druid.boon.r1b.name,Thu Hái Nhẹ Nhàng
-ways.druid.boon.r1b.desc,Thảo dược thực địa hiệu quả hơn và chống chịu thời tiết xấu.
+ways.druid.boon.r1b.desc,"+15% chống ẩm, +1 thảo mộc."
 ways.druid.boon.r2a.name,Da Vỏ Sắt
-ways.druid.boon.r2a.desc,Sức chống chịu tự nhiên bền bỉ hơn trước đòn đánh vật lý.
+ways.druid.boon.r2a.desc,−4% sát thương nhận (trần 20%).
 ways.druid.boon.r2b.name,Tiếng Gọi Hang Ổ
-ways.druid.boon.r2b.desc,Mối liên kết sâu hơn với thú thuần hóa và sự tĩnh tại nơi hoang dã.
+ways.druid.boon.r2b.desc,"+15 tin cậy thú, +10% hồi Hú."
 ways.druid.boon.r3a.name,Nanh Ánh Trăng
-ways.druid.boon.r3a.desc,Đòn tấn công săn mồi sắc bén hơn dưới bầu trời đêm.
+ways.druid.boon.r3a.desc,+5% sát thương vuốt/tay không (trần 45%).
 ways.druid.boon.r3b.name,Nhựa Cây Hồi Sinh
-ways.druid.boon.r3b.desc,Thảo dược hồi phục mạnh hơn và hồi thể lực êm dịu hơn.
+ways.druid.boon.r3b.desc,"+20% hồi Thuốc đắp, −4% thể lực."
 ways.druid.boon.r4a.name,Thủ Hộ Gai Nhọn
-ways.druid.boon.r4a.desc,Tăng kháng phép và hộ thuẫn tự nhiên.
+ways.druid.boon.r4a.desc,"−3% sát thương, +10% kháng phép."
 ways.druid.boon.r4b.name,Tầm Nhìn Cánh Đêm
-ways.druid.boon.r4b.desc,Giác quan sắc bén trong bóng tối và tiếp đất nhẹ nhàng từ trên cao.
+ways.druid.boon.r4b.desc,"−15% sát thương rơi, +0.06 nhìn đêm."
 ways.druid.boon.r5a.name,Đỉnh Cao Nguyên Thủy
-ways.druid.boon.r5a.desc,Uy lực hoang dã cực đỉnh trong hình dạng thú thuộc giới hạn phàm nhân.
+ways.druid.boon.r5a.desc,+6% sát thương vũ khí/vuốt (trần 45%).
 ways.druid.boon.r5b.name,Trưởng Lão Wyrd
-ways.druid.boon.r5b.desc,"Hòa hợp sâu rộng với thiên nhiên, kháng băng giá, nóng bức và độc tố."
+ways.druid.boon.r5b.desc,"+8° lạnh/nóng, +15% kháng độc."
 ways.ranger.name,Đạo Kiểm Lâm
 ways.ranger.short,Kiểm Lâm
 ways.ranger.desc,"Tinh thông tên đặc chế, nhịp cung, bẫy thực địa, lần dấu con mồi và sinh tồn hoang dã."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Thủ Hộ Hoang Dã
 ways.ranger.rank.5,Bậc Thầy Săn Bắn
 ways.ranger.tenet.1,+ Hài hòa: lần dấu và hạ con mồi đã đánh dấu; né tránh hoặc đánh úp bên sườn các cuộc phục kích.
 ways.ranger.tenet.2,+ Hài hòa: bắt kẻ địch bằng bẫy dã chiến và gắn kết với dã thú.
-ways.ranger.tenet.3,− Hài hòa: làm bị thương dân thường bằng bẫy hoặc theo phe cướp chống lại người bảo vệ và lữ khách.
+ways.ranger.tenet.3,− Hài hòa: giết dã thú đã được xoa dịu.
 ways.ranger.boon.r1a.name,Viễn Nhãn
-ways.ranger.boon.r1a.desc,Tầm phát hiện xa hơn trên bản đồ và ngắm cung vững vàng hơn.
+ways.ranger.boon.r1a.desc,"+120 m dấu vết, +40 m phát hiện, +5 Bắn cung."
 ways.ranger.boon.r1b.name,Bước Chân Êm
-ways.ranger.boon.r1b.desc,Tiếng bước chân khẽ hơn và ít mệt mỏi trên hành trình dài.
+ways.ranger.boon.r1b.desc,"−6% thể lực, +5 Ẩn thân."
 ways.ranger.boon.r2a.name,Tay Nghề Làm Tên
-ways.ranger.boon.r2a.desc,Nhịp cung hiểm hóc hơn và lực thả dây gọn gàng hơn.
+ways.ranger.boon.r2a.desc,+4% sát thương cung (trần 45%).
 ways.ranger.boon.r2b.name,Bàn Tay Thợ Bẫy
-ways.ranger.boon.r2b.desc,Đặt bẫy nhanh hơn và thòng lọng thực địa bền chắc hơn.
+ways.ranger.boon.r2b.desc,"−25% thời gian bẫy, +15% uy lực."
 ways.ranger.boon.r3a.name,Tâm Điểm Thợ Săn
-ways.ranger.boon.r3a.desc,Độ chính xác nâng cao trước con mồi đã đánh dấu.
+ways.ranger.boon.r3a.desc,"+10 chính xác, +10% phục kích mồi (2.25×)."
 ways.ranger.boon.r3b.name,Kỹ Năng Dã Ngoại
-ways.ranger.boon.r3b.desc,Chống lạnh và ẩm ướt tốt hơn khi cắm trại ngoài trời.
+ways.ranger.boon.r3b.desc,"+8° lạnh, +15% chống ẩm."
 ways.ranger.boon.r4a.name,Bước Du Kích
-ways.ranger.boon.r4a.desc,Né tránh linh hoạt hơn và giảm sát thương từ đòn sượt.
+ways.ranger.boon.r4a.desc,−4% sát thương nhận (trần 20%).
 ways.ranger.boon.r4b.name,Người Đọc Gió
-ways.ranger.boon.r4b.desc,Thế đứng vững vàng hơn trước thời tiết xấu và phục kích.
+ways.ranger.boon.r4b.desc,"+4° lạnh, +8% tránh chạm trán."
 ways.ranger.boon.r5a.name,Xuyên Tâm Tiễn
-ways.ranger.boon.r5a.desc,Đỉnh cao cung thuật và độ chuẩn xác khi phục kích.
+ways.ranger.boon.r5a.desc,+6% sát thương cung (trần 45%).
 ways.ranger.boon.r5b.name,Chúa Tể Đường Mòn
-ways.ranger.boon.r5b.desc,"Sức bền, cảnh giác và khả năng làm chủ đường mòn vô song."
+ways.ranger.boon.r5b.desc,"−6% thể lực, +5 Ẩn thân, +80 m dấu vết."
 ways.corsair.name,Đạo Hải Tặc
 ways.corsair.short,Hải Tặc
 ways.corsair.desc,"Nhịp kiếm cong và súng lục, dáng đi biển cả, hải đồ ven bờ và giấy ủy nhiệm táo bạo."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Đổi tên
 ways.wildbond.opt.saveName,Lưu
 ways.ui.harmonyExplain,+30 Đồng điệu: +10% chiến tích Đạo · −30 Bất hòa: giảm một nửa thưởng bị động của Đạo.
 ways.dialogue.epithetGreet,"Rất vui được gặp, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Vùng nguy hiểm
+ways.overworld.windLabel,Gió: {dir}
+ways.overworld.windCalm,Gió: lặng
+ways.ui.unlocksTitle,Mở khóa theo bậc
+ways.ui.howToUseTitle,Cách dùng kỹ năng
+ways.druid.tenet.4,"− Hài hòa: đứng về phía kẻ săn trộm hoặc dịch bệnh, hoặc gây báo động thành phố khi ở dạng thú."
+ways.ranger.tenet.4,− Hài hòa: làm bị thương dân thường bằng bẫy hoặc theo phe cướp chống lại người bảo vệ và lữ khách.
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

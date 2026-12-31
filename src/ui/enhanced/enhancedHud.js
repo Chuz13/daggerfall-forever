@@ -1926,9 +1926,11 @@ function drawStatus(vitals, opts, live = null) {
     key: 'dff-risk-hotspot',
     kind: hotspotChip.isCrisis ? 'danger' : 'warn',
     name: hotspotChip.name,
-    foot: hotspotChip.foot,
+    foot: '',
     blink: hotspotChip.blink,
     say: hotspotChip.say,
+    meta: t('hotspots.hud.dangerZone', 'Danger zone'),
+    lines: [hotspotChip.foot],
     glyph: 'blessing',
   }] : [];
   const wayChips = activeWayHudChips(vitals, Math.floor(ownMinutes()));

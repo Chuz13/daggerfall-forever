@@ -402,7 +402,7 @@ import { createWodDebugRuntime } from './wodDebugHost.js';
 import { createFrontierHost } from './frontierHost.js';
 import { createWaysHost } from './ways/waysHost.js';
 import { waysMasterOn } from '../systems/ways/waysStore.js';
-import { noteDiscoverySignal, decorateGreetingWithEpithet } from '../systems/ways/waysCore.js';
+import { noteDiscoverySignal, decorateGreetingWithEpithet, isWayActive } from '../systems/ways/waysCore.js';
 import { isInsidePeacefulFrontierPost, canExchangeTrailReport, exchangeTrailReport } from '../systems/ways/rangerTracking.js';
 import { bowCadenceFovRad } from '../systems/ways/rangerBow.js';
 import { isDruidCastingForm, druidSprigganCastMods, hasTideSkin } from '../systems/ways/druidForms.js';
@@ -36520,6 +36520,8 @@ const _grassEyeScratch = new Float32Array(3);
     onWaypointGo: (id) => travelViewWaypointWalk(id),   // WAYPOINTS: a followed row's Go
     followDist: () => travelViewFollowDist(),   // WAYPOINTS: the followed rows' distances
     marks: () => staffView.marks(waysHost ? waysHost.filterOverworldMarks(travelViewMarks()) : travelViewMarks()),   // STAFF-VIEW1 + WAYS-W1 Tracks & Fog
+    windV: () => (gustWind && Number.isFinite(gustWind[0]) && Number.isFinite(gustWind[1]) ? [gustWind[0], gustWind[1]] : null),
+    rangerWindOn: () => Boolean(waysHost && waysMasterOn() && isWayActive('ranger')),
     route: travelViewRoute,
     sky: () => owForecast.line(performance.now()),   // OW-FORECAST: the weather ahead - the way's while a journey runs, else here
     trip: () => (tvWalking ? TRAVEL_VIEW_TEXT.travelling(tvWalking, tvHeld) : tvTripLive() ? tvTrip.line : ''),   // TV-WASD: the keys' travel says its speed - AUDIT OW5 G3: first, as it runs only with no journey driving (a stopped route kept for the Resume read "To X, by the road" over it)

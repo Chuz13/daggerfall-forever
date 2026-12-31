@@ -326,8 +326,9 @@ export function createWaysHost(deps = {}) {
         recordWayDeed('druid', { bucket: 'field', amount: 6, day, entity: ent, foeLevel: foeLv });
       }
     }
-    if (isWayActive('druid') && (opts?.foe?.ai?._druidPacified || (opts?.foe?.ai && !opts.foe.ai.isHostile && opts.foe.entity?._druidPacified))) {
-      shiftWayHarmony('druid', -6, { entity: ent });
+    if (opts?.foe?.ai?._druidPacified || (opts?.foe?.ai && !opts.foe.ai.isHostile && opts.foe.entity?._druidPacified)) {
+      if (isWayActive('druid')) shiftWayHarmony('druid', -6, { entity: ent });
+      if (isWayActive('ranger')) shiftWayHarmony('ranger', -6, { entity: ent });
     }
     // Ranger: kill with bow or marked quarry
     const q = getActiveQuarry();

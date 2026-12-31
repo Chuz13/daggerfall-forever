@@ -13554,28 +13554,28 @@ ways.druid.rank.3,ウィルドの守り手
 ways.druid.rank.4,心材の番人
 ways.druid.rank.5,大ドルイド
 ways.druid.tenet.1,+ 調和：自然の異変を浄化し、聖なる林を植え、薬草を採取し、祠や天候と交感する。
-ways.druid.tenet.2,+ 調和：野生の獣を手なずけて世話をする。− 調和：鎮めた獣を殺す。
-ways.druid.tenet.3,− 調和：密猟者や穢れに加担する、または獣の姿で街の警報を鳴らす。
+ways.druid.tenet.2,+ Harmony: Tame and care for wild beasts.
+ways.druid.tenet.3,− Harmony: Kill pacified wild beasts.
 ways.druid.boon.r1a.name,群れの歩み
-ways.druid.boon.r1a.desc,荒野でのスタミナ消費を抑え、軽快な足取りを得る。
+ways.druid.boon.r1a.desc,疲労消費−6%、走行+5。
 ways.druid.boon.r1b.name,優しき採取
-ways.druid.boon.r1b.desc,野外の薬草術と悪天候への耐性を高める。
+ways.druid.boon.r1b.desc,防水保護+15%、採取時薬草+1。
 ways.druid.boon.r2a.name,鉄樹皮の肌
-ways.druid.boon.r2a.desc,物理攻撃に対する自然な強靭さを高める。
+ways.druid.boon.r2a.desc,被ダメージ−4%（道上限20%）。
 ways.druid.boon.r2b.name,巣穴の声
-ways.druid.boon.r2b.desc,手懐けた獣との絆を深め、荒野での落ち着きを増す。
+ways.druid.boon.r2b.desc,獣の信頼+15、遠吠え回復+10%。
 ways.druid.boon.r3a.name,月光の牙
-ways.druid.boon.r3a.desc,夜空の下でより鋭い捕食の一撃を放つ。
+ways.druid.boon.r3a.desc,素手/爪ダメージ+5%（道上限45%）。
 ways.druid.boon.r3b.name,再生の樹液
-ways.druid.boon.r3b.desc,回復薬草の効果を高め、疲労回復を穏やかに促す。
+ways.druid.boon.r3b.desc,湿布回復+20%、疲労消費−4%。
 ways.druid.boon.r4a.name,茨の守護者
-ways.druid.boon.r4a.desc,魔法耐性と自然の加護を高める。
+ways.druid.boon.r4a.desc,被ダメージ−3%、魔法耐性+10%。
 ways.druid.boon.r4b.name,夜翼の視界
-ways.druid.boon.r4b.desc,暗闇での感覚を研ぎ澄まし、高所からの落下を和らげる。
+ways.druid.boon.r4b.desc,落下ダメージ−15%、暗視+0.06。
 ways.druid.boon.r5a.name,原初の頂点
-ways.druid.boon.r5a.desc,定命の限界内で獣変身の獰猛さを極める。
+ways.druid.boon.r5a.desc,武器/爪ダメージ+6%（道上限45%）。
 ways.druid.boon.r5b.name,ウィルドの長老
-ways.druid.boon.r5b.desc,自然との広範な調和により、冷気・熱・毒に抗う。
+ways.druid.boon.r5b.desc,耐寒/耐熱+8°、毒耐性+15%。
 ways.ranger.name,レンジャーの道
 ways.ranger.short,レンジャー
 ways.ranger.desc,特殊矢、弓リズム、野外罠、獲物追跡、そして荒野の野営術の極意。
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,荒野の番人
 ways.ranger.rank.5,狩りの達人
 ways.ranger.tenet.1,+ 調和：標記した獲物を追跡して倒す。街道の待ち伏せを回避または側面から突く。
 ways.ranger.tenet.2,+ 調和：野外の罠で敵を捕らえ、野生の獣と絆を結ぶ。
-ways.ranger.tenet.3,− 調和：罠で市民を傷つける、または守り手や旅人に対して襲撃側につく。
+ways.ranger.tenet.3,− Harmony: Kill pacified wild beasts.
 ways.ranger.boon.r1a.name,遠見の目
-ways.ranger.boon.r1a.desc,広域マップの視認距離を広げ、弓の照準を安定させる。
+ways.ranger.boon.r1a.desc,痕跡距離+120 m、発見距離+40 m、弓術+5。
 ways.ranger.boon.r1b.name,柔らかな足裏
-ways.ranger.boon.r1b.desc,足音を静め、長距離行軍での疲労を軽減する。
+ways.ranger.boon.r1b.desc,疲労消費−6%、隠密+5。
 ways.ranger.boon.r2a.name,矢師の技
-ways.ranger.boon.r2a.desc,弓のリズムを研ぎ澄まし、より鋭い矢放ちを得る。
+ways.ranger.boon.r2a.desc,弓ダメージ+4%（道上限45%）。
 ways.ranger.boon.r2b.name,罠師の手
-ways.ranger.boon.r2b.desc,罠の設置を早め、野外の仕掛けをより頑丈にする。
+ways.ranger.boon.r2b.desc,罠設置時間−25%、罠威力+15%。
 ways.ranger.boon.r3a.name,狩人の集中
-ways.ranger.boon.r3a.desc,印を付けた獲物に対する命中精度を高める。
+ways.ranger.boon.r3a.desc,標記獲物へ命中+10、奇襲+10%（上限2.25×）。
 ways.ranger.boon.r3b.name,野営の知恵
-ways.ranger.boon.r3b.desc,屋外で休む際の寒気や湿気への耐性を強める。
+ways.ranger.boon.r3b.desc,耐寒+8°、防水保護+15%。
 ways.ranger.boon.r4a.name,散兵の歩法
-ways.ranger.boon.r4a.desc,回避力を高め、かすり傷のダメージを抑える。
+ways.ranger.boon.r4a.desc,被ダメージ−4%（道上限20%）。
 ways.ranger.boon.r4b.name,風読み
-ways.ranger.boon.r4b.desc,悪天候や奇襲に対して確かな足取りを保つ。
+ways.ranger.boon.r4b.desc,耐寒+4°、遭遇回避+8%。
 ways.ranger.boon.r5a.name,心穿つ者
-ways.ranger.boon.r5a.desc,弓術と奇襲射撃の精度を極限まで高める。
+ways.ranger.boon.r5a.desc,弓ダメージ+6%（道上限45%）。
 ways.ranger.boon.r5b.name,獣道の覇者
-ways.ranger.boon.r5b.desc,比類なき持久力・警戒心・荒野の統率力を得る。
+ways.ranger.boon.r5b.desc,疲労消費−6%、隠密+5、痕跡距離+80 m。
 ways.corsair.name,コルセアの道
 ways.corsair.short,コルセア
 ways.corsair.desc,カトラスと短銃の連撃、船乗りの足腰、沿岸海図、そして各地の私掠免許。
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,名前を変更
 ways.wildbond.opt.saveName,保存
 ways.ui.harmonyExplain,+30 調和：道の偉業+10% · −30 不調和：道の常時ボーナス半減。
 ways.dialogue.epithetGreet,ようこそ、{epithet}。{greeting}
+hotspots.hud.dangerZone,危険地帯
+ways.overworld.windLabel,風: {dir}
+ways.overworld.windCalm,風: 無風
+ways.ui.unlocksTitle,ランク別解放
+ways.ui.howToUseTitle,アビリティの使い方
+ways.druid.tenet.4,− 調和：密猟者や穢れに加担する、または獣の姿で街の警報を鳴らす。
+ways.ranger.tenet.4,− 調和：罠で市民を傷つける、または守り手や旅人に対して襲撃側につく。
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Strážce Wyrd
 ways.druid.rank.4,Ochránce jádrového dřeva
 ways.druid.rank.5,Arcidruid
 ways.druid.tenet.1,"+ Harmonie: očišťuj přírodní události, saď Posvátné háje, sbírej byliny a rozmlouvej se svatyněmi či počasím."
-ways.druid.tenet.2,+ Harmonie: ochočuj divoká zvířata a pečuj o ně. − Harmonie: zabíjej uklidněná zvířata.
-ways.druid.tenet.3,"− Harmonie: postav se na stranu pytláků či nákazy, nebo vyvolej poplach ve městě ve zvířecí podobě."
+ways.druid.tenet.2,+ Harmonie: ochočuj divoká zvířata a pečuj o ně.
+ways.druid.tenet.3,− Harmonie: zabíjej uklidněná zvířata.
 ways.druid.boon.r1a.name,Krok smečky
-ways.druid.boon.r1a.desc,Menší výdej výdrže a svižný pohyb v divočině.
+ways.druid.boon.r1a.desc,"−6 % únava, +5 Běh."
 ways.druid.boon.r1b.name,Šetrná sklizeň
-ways.druid.boon.r1b.desc,Silnější polní bylinkářství a odolnost vůči nepohodě.
+ways.druid.boon.r1b.desc,"+15 % ochrana proti mokru, +1 bylina."
 ways.druid.boon.r2a.name,Železná kůra
-ways.druid.boon.r2a.desc,Vyšší přirozená odolnost proti fyzickým ranám.
+ways.druid.boon.r2a.desc,−4 % utrpěné poškození (limit 20 %).
 ways.druid.boon.r2b.name,Hlas doupěte
-ways.druid.boon.r2b.desc,Hlubší pouto s ochočenými šelmami a klid v divočině.
+ways.druid.boon.r2b.desc,"+15 důvěra zvířete, +10 % léčení Vytím."
 ways.druid.boon.r3a.name,Měsíční tesák
-ways.druid.boon.r3a.desc,Ostřejší dravčí údery pod noční oblohou.
+ways.druid.boon.r3a.desc,+5 % poškození drápy/beze zbraně (limit 45 %).
 ways.druid.boon.r3b.name,Míza obnovy
-ways.druid.boon.r3b.desc,Účinnější léčivé byliny a plynulejší obnova sil.
+ways.druid.boon.r3b.desc,"+20 % léčení Obkladu, −4 % únava."
 ways.druid.boon.r4a.name,Trnový strážce
-ways.druid.boon.r4a.desc,Posílená odolnost vůči magii a přírodní záštita.
+ways.druid.boon.r4a.desc,"−3 % poškození, +10 % odolnost magii."
 ways.druid.boon.r4b.name,Zrak nočního křídla
-ways.druid.boon.r4b.desc,Bystřejší smysly ve tmě a měkčí dopady z výšky.
+ways.druid.boon.r4b.desc,"−15 % poškození pádem, +0.06 noční vidění."
 ways.druid.boon.r5a.name,Prvotní vrchol
-ways.druid.boon.r5a.desc,Vrcholná dravost v divoké podobě v mezích smrtelného stropu.
+ways.druid.boon.r5a.desc,+6 % poškození zbraní/drápy (limit 45 %).
 ways.druid.boon.r5b.name,Stařešina Wyrd
-ways.druid.boon.r5b.desc,"Široký soulad s přírodou, odolnost vůči mrazu, žáru i jedu."
+ways.druid.boon.r5b.desc,"+8° chlad/horko, +15 % odolnost jedu."
 ways.ranger.name,Cesta hraničáře
 ways.ranger.short,Hraničář
 ways.ranger.desc,"Mistrovství zvláštních šípů, kadence luku, polních pastí, stopování kořisti a zálesáctví."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Strážce divočiny
 ways.ranger.rank.5,Mistr lovu
 ways.ranger.tenet.1,+ Harmonie: stopuj a zabíjej označenou kořist; vyhýbej se přepadům na cestách nebo je obcházej z boku.
 ways.ranger.tenet.2,+ Harmonie: lap nepřátele do polních pastí a navazuj pouto s divokými zvířaty.
-ways.ranger.tenet.3,− Harmonie: zraň měšťany pastmi nebo se přidej k nájezdníkům proti obráncům a pocestným.
+ways.ranger.tenet.3,− Harmonie: zabíjej uklidněná zvířata.
 ways.ranger.boon.r1a.name,Dalekozrakost
-ways.ranger.boon.r1a.desc,Delší dohled na mapě světa a pevnější míření lukem.
+ways.ranger.boon.r1a.desc,"+120 m stopy, +40 m odhalení, +5 Lukostřelba."
 ways.ranger.boon.r1b.name,Měkký došlap
-ways.ranger.boon.r1b.desc,Tišší kroky a menší únava při dlouhých pochodech.
+ways.ranger.boon.r1b.desc,"−6 % únava, +5 Plížení."
 ways.ranger.boon.r2a.name,Řemeslo šípaře
-ways.ranger.boon.r2a.desc,Smrtelnější kadence luku a čistší uvolnění tětivy.
+ways.ranger.boon.r2a.desc,+4 % poškození lukem (limit 45 %).
 ways.ranger.boon.r2b.name,Ruce lovce pastí
-ways.ranger.boon.r2b.desc,Rychlejší kladení pastí a odolnější polní oka.
+ways.ranger.boon.r2b.desc,"−25 % čas pasti, +15 % síla pastí."
 ways.ranger.boon.r3a.name,Lovcovo soustředění
-ways.ranger.boon.r3a.desc,Zvýšená přesnost proti označené kořisti.
+ways.ranger.boon.r3a.desc,"+10 zásah, +10 % přepad označené kořisti (2.25×)."
 ways.ranger.boon.r3b.name,Tábornictví
-ways.ranger.boon.r3b.desc,Silnější odolnost vůči chladu a vlhku při noclehu venku.
+ways.ranger.boon.r3b.desc,"+8° chlad, +15 % ochrana proti mokru."
 ways.ranger.boon.r4a.name,Krok harcovníka
-ways.ranger.boon.r4a.desc,Lepší uhýbání a nižší poškození od šikmých zásahů.
+ways.ranger.boon.r4a.desc,−4 % utrpěné poškození (limit 20 %).
 ways.ranger.boon.r4b.name,Čtenář větrů
-ways.ranger.boon.r4b.desc,Pevnější postoj proti nepohodě a léčkám.
+ways.ranger.boon.r4b.desc,"+4° chlad, +8 % vyhnutí střetům."
 ways.ranger.boon.r5a.name,Hledač srdcí
-ways.ranger.boon.r5a.desc,Vrcholné mistrovství luku a přesnosti ze zálohy.
+ways.ranger.boon.r5a.desc,+6 % poškození lukem (limit 45 %).
 ways.ranger.boon.r5b.name,Pán stezky
-ways.ranger.boon.r5b.desc,"Bezkonkurenční vytrvalost, bdělost a vláda nad divokou stezkou."
+ways.ranger.boon.r5b.desc,"−6 % únava, +5 Plížení, +80 m stopy."
 ways.corsair.name,Cesta korzára
 ways.corsair.short,Korzár
 ways.corsair.desc,"Tempo šavle a pistole, mořská rovnováha, pobřežní mapy a odvážné kaperské listy."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Přejmenovat
 ways.wildbond.opt.saveName,Uložit
 ways.ui.harmonyExplain,+30 Soulad: +10 % skutků Cesty · −30 Nesoulad: pasivní bonusy Cesty poloviční.
 ways.dialogue.epithetGreet,"Buď zdráv, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Nebezpečná zóna
+ways.overworld.windLabel,Vítr: {dir}
+ways.overworld.windCalm,Vítr: bezvětří
+ways.ui.unlocksTitle,Odemčeno podle hodnosti
+ways.ui.howToUseTitle,Jak používat schopnosti
+ways.druid.tenet.4,"− Harmonie: postav se na stranu pytláků či nákazy, nebo vyvolej poplach ve městě ve zvířecí podobě."
+ways.ranger.tenet.4,− Harmonie: zraň měšťany pastmi nebo se přidej k nájezdníkům proti obráncům a pocestným.
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

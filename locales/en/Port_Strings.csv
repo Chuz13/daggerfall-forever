@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Wyrd-Tender
 ways.druid.rank.4,Heartwood Keeper
 ways.druid.rank.5,Archdruid
 ways.druid.tenet.1,"+ Harmony: Cleanse nature events, plant Sacred Groves, forage herbs, and commune with shrines or weather."
-ways.druid.tenet.2,+ Harmony: Tame and care for wild beasts. − Harmony: Kill pacified beasts.
-ways.druid.tenet.3,"− Harmony: Side with poachers or blight, or trigger a town alarm in wild form."
+ways.druid.tenet.2,+ Harmony: Tame and care for wild beasts.
+ways.druid.tenet.3,− Harmony: Kill pacified wild beasts.
 ways.druid.boon.r1a.name,Pack Stride
-ways.druid.boon.r1a.desc,Greater stamina ease and swift footing across wild ground.
+ways.druid.boon.r1a.desc,"−6% fatigue cost, +5 Running."
 ways.druid.boon.r1b.name,Gentle Harvest
-ways.druid.boon.r1b.desc,Stronger field herbalism and resistance to foul weather.
+ways.druid.boon.r1b.desc,"+15% Dry protection, +1 bonus herb when foraging."
 ways.druid.boon.r2a.name,Ironbark Hide
-ways.druid.boon.r2a.desc,Tougher natural resilience against physical blows.
+ways.druid.boon.r2a.desc,−4% incoming damage (shared Ways cap 20%).
 ways.druid.boon.r2b.name,Voice of the Den
-ways.druid.boon.r2b.desc,Deeper bond with tamed beasts and steadier calm in the wilds.
+ways.druid.boon.r2b.desc,"+15 beast trust on tame/pet/feed, +10% Pack Howl beast heal."
 ways.druid.boon.r3a.name,Moonlit Fang
-ways.druid.boon.r3a.desc,Sharper predatory strikes under night skies.
+ways.druid.boon.r3a.desc,+5% unarmed/claw damage (shared Ways cap 45%).
 ways.druid.boon.r3b.name,Sap of Renewal
-ways.druid.boon.r3b.desc,Stronger restorative herbs and gentler fatigue recovery.
+ways.druid.boon.r3b.desc,"+20% Living Poultice healing, −4% fatigue cost."
 ways.druid.boon.r4a.name,Thorn-Warden
-ways.druid.boon.r4a.desc,Heightened magical resilience and natural ward.
+ways.druid.boon.r4a.desc,"−3% incoming damage, +10% Magic resistance."
 ways.druid.boon.r4b.name,Nightwing Sight
-ways.druid.boon.r4b.desc,Keener senses in darkness and gentler falls from high perches.
+ways.druid.boon.r4b.desc,"−15% fall damage, +0.06 Night Vision in Wolf/Bat form."
 ways.druid.boon.r5a.name,Primal Apex
-ways.druid.boon.r5a.desc,Peak ferocity in wild form within the mortal ceiling.
+ways.druid.boon.r5a.desc,+6% weapon/claw damage (shared Ways cap 45%).
 ways.druid.boon.r5b.name,Elder of the Wyrd
-ways.druid.boon.r5b.desc,"Broad harmony with nature, resisting frost, heat, and venom."
+ways.druid.boon.r5b.desc,"+8° Cold & Heat resistance, +15% Poison resistance."
 ways.ranger.name,Way of the Ranger
 ways.ranger.short,Ranger
 ways.ranger.desc,"Mastery of specialized arrows, bow cadence, field traps, quarry tracking, and wilderness bushcraft."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Warden of the Wilds
 ways.ranger.rank.5,Master Huntsman
 ways.ranger.tenet.1,+ Harmony: Track and slay marked quarry; evade or flank roadside ambushes.
 ways.ranger.tenet.2,+ Harmony: Catch foes in field traps and bond with wild beasts.
-ways.ranger.tenet.3,"− Harmony: Injure townsfolk with traps, or side with raiders against defenders and wayfarers."
+ways.ranger.tenet.3,− Harmony: Kill pacified wild beasts.
 ways.ranger.boon.r1a.name,Far-Sight
-ways.ranger.boon.r1a.desc,Longer overworld spotting and steadier arrow aim.
+ways.ranger.boon.r1a.desc,"+120 m Overworld spoor, +40 m reveal, +5 Archery."
 ways.ranger.boon.r1b.name,Soft-Sole
-ways.ranger.boon.r1b.desc,Quieter footsteps and lighter fatigue on long marches.
+ways.ranger.boon.r1b.desc,"−6% fatigue cost, +5 Stealth."
 ways.ranger.boon.r2a.name,Fletcher's Craft
-ways.ranger.boon.r2a.desc,Deadlier bow cadence and cleaner follow-through.
+ways.ranger.boon.r2a.desc,+4% bow damage (shared Ways cap 45%).
 ways.ranger.boon.r2b.name,Trapper's Hands
-ways.ranger.boon.r2b.desc,Faster trap preparation and tougher field snares.
+ways.ranger.boon.r2b.desc,"−25% trap arming time, +15% trap damage & potency."
 ways.ranger.boon.r3a.name,Hunter's Focus
-ways.ranger.boon.r3a.desc,Heightened precision against marked quarry.
+ways.ranger.boon.r3a.desc,+10 to-hit and +10% ambush damage vs marked Quarry (cap 2.25×).
 ways.ranger.boon.r3b.name,Campcraft
-ways.ranger.boon.r3b.desc,Stronger cold and wet endurance while sheltering outdoors.
+ways.ranger.boon.r3b.desc,"+8° Cold resistance, +15% Dry protection."
 ways.ranger.boon.r4a.name,Skirmisher's Step
-ways.ranger.boon.r4a.desc,Improved evasion and reduced glancing blow damage.
+ways.ranger.boon.r4a.desc,−4% incoming damage (shared Ways cap 20%).
 ways.ranger.boon.r4b.name,Wind-Reader
-ways.ranger.boon.r4b.desc,Steadier footing against weather and ambushes.
+ways.ranger.boon.r4b.desc,"+4° Cold resistance, +8% encounter avoidance."
 ways.ranger.boon.r5a.name,Heartseeker
-ways.ranger.boon.r5a.desc,Peak mastery of the bow and ambush precision.
+ways.ranger.boon.r5a.desc,+6% bow damage (shared Ways cap 45%).
 ways.ranger.boon.r5b.name,Lord of the Trail
-ways.ranger.boon.r5b.desc,"Unrivaled endurance, awareness, and command of the wild trail."
+ways.ranger.boon.r5b.desc,"−6% fatigue cost, +5 Stealth, +80 m Overworld spoor."
 ways.corsair.name,Way of the Corsair
 ways.corsair.short,Corsair
 ways.corsair.desc,"Cutlass and pistolet tempo, sea-legs, coastal charts, and bold letters of marque across every coast."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Rename
 ways.wildbond.opt.saveName,Save
 ways.ui.harmonyExplain,+30 Attuned: +10% Way deeds · −30 Discordant: passive Way bonuses halved.
 ways.dialogue.epithetGreet,"Well met, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Danger zone
+ways.overworld.windLabel,Wind: {dir}
+ways.overworld.windCalm,Wind: Calm
+ways.ui.unlocksTitle,Unlocked by Rank
+ways.ui.howToUseTitle,How to Use Abilities
+ways.druid.tenet.4,"− Harmony: Side with poachers or blight, or trigger a town alarm in wild form."
+ways.ranger.tenet.4,"− Harmony: Injure townsfolk with traps, or side with raiders against defenders and wayfarers."
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

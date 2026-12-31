@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Wyrd Bakıcısı
 ways.druid.rank.4,Öz Odun Koruyucusu
 ways.druid.rank.5,Başdruid
 ways.druid.tenet.1,"+ Uyum: doğa olaylarını arındır, Kutsal Korular dik, ot topla ve tapınaklarla ya da havayla uyumlan."
-ways.druid.tenet.2,+ Uyum: vahşi hayvanları evcilleştir ve onlara bak. − Uyum: sakinleştirilmiş hayvanları öldür.
-ways.druid.tenet.3,− Uyum: kaçak avcıların veya çürümenin yanında yer al ya da vahşi biçimde şehir alarmı tetikle.
+ways.druid.tenet.2,+ Uyum: vahşi hayvanları evcilleştir ve onlara bak.
+ways.druid.tenet.3,− Uyum: sakinleştirilmiş hayvanları öldür.
 ways.druid.boon.r1a.name,Sürü Adımı
-ways.druid.boon.r1a.desc,Vahşi arazide daha rahat dayanıklılık ve çevik adımlar.
+ways.druid.boon.r1a.desc,"−%6 yorgunluk, +5 Koşma."
 ways.druid.boon.r1b.name,Nazik Hasat
-ways.druid.boon.r1b.desc,Daha güçlü saha bitkiciliği ve kötü havaya direnç.
+ways.druid.boon.r1b.desc,"+%15 kuru koruma, +1 ot."
 ways.druid.boon.r2a.name,Demirkabuk Deri
-ways.druid.boon.r2a.desc,Fiziksel darbelere karşı daha sert doğal dayanıklılık.
+ways.druid.boon.r2a.desc,−%4 alınan hasar (sınır %20).
 ways.druid.boon.r2b.name,İnin Sesi
-ways.druid.boon.r2b.desc,Evcil hayvanlarla daha derin bağ ve yabanda sakinlik.
+ways.druid.boon.r2b.desc,"+15 hayvan güveni, +%10 Uluma iyileşme."
 ways.druid.boon.r3a.name,Ay Işığı Dişi
-ways.druid.boon.r3a.desc,Gece göğü altında daha keskin yırtıcı vuruşlar.
+ways.druid.boon.r3a.desc,+%5 pençe/silahsız hasar (sınır %45).
 ways.druid.boon.r3b.name,Yenilenme Özsuyu
-ways.druid.boon.r3b.desc,Daha güçlü şifalı otlar ve daha yumuşak yorgunluk toparlanması.
+ways.druid.boon.r3b.desc,"+%20 Lapa iyileşme, −%4 yorgunluk."
 ways.druid.boon.r4a.name,Diken Muhafızı
-ways.druid.boon.r4a.desc,Artmış büyü direnci ve doğal koruma.
+ways.druid.boon.r4a.desc,"−%3 hasar, +%10 büyü direnci."
 ways.druid.boon.r4b.name,Gecekanat Görüşü
-ways.druid.boon.r4b.desc,Karanlıkta keskin duyular ve yüksekten daha yumuşak inişler.
+ways.druid.boon.r4b.desc,"−%15 düşme hasarı, +0.06 gece görüşü."
 ways.druid.boon.r5a.name,İlkel Zirve
-ways.druid.boon.r5a.desc,Ölümlü sınır dahilinde vahşi surette en yüksek yırtıcılık.
+ways.druid.boon.r5a.desc,+%6 silah/pençe hasarı (sınır %45).
 ways.druid.boon.r5b.name,Wyrd’in Kadimi
-ways.druid.boon.r5b.desc,"Doğa ile geniş uyum; ayaz, sıcak ve zehre karşı direnç."
+ways.druid.boon.r5b.desc,"+8° soğuk/sıcak, +%15 zehir direnci."
 ways.ranger.name,Korucu Yolu
 ways.ranger.short,Korucu
 ways.ranger.desc,"Özel oklar, yay ritmi, saha tuzakları, av takibi ve yaban hayatta kalma ustalığı."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Yaban Muhafızı
 ways.ranger.rank.5,Usta Avcı
 ways.ranger.tenet.1,+ Uyum: işaretli avı takip edip alt et; yol pusularından kaçın veya yandan çevir.
 ways.ranger.tenet.2,+ Uyum: düşmanları saha tuzaklarına yakala ve vahşi hayvanlarla bağ kur.
-ways.ranger.tenet.3,− Uyum: tuzaklarla halkı yarala veya savunuculara ve yolculara karşı yağmacıları destekle.
+ways.ranger.tenet.3,− Uyum: sakinleştirilmiş hayvanları öldür.
 ways.ranger.boon.r1a.name,Uzak Görüş
-ways.ranger.boon.r1a.desc,Dünya haritasında daha geniş görüş ve daha sağlam ok nişanı.
+ways.ranger.boon.r1a.desc,"+120 m iz, +40 m tespit, +5 Okçuluk."
 ways.ranger.boon.r1b.name,Yumuşak Taban
-ways.ranger.boon.r1b.desc,Daha sessiz adımlar ve uzun yürüyüşlerde daha az yorgunluk.
+ways.ranger.boon.r1b.desc,"−%6 yorgunluk, +5 Gizlilik."
 ways.ranger.boon.r2a.name,Okçu Zanaatı
-ways.ranger.boon.r2a.desc,Daha ölümcül yay ritmi ve daha temiz bırakış.
+ways.ranger.boon.r2a.desc,+%4 yay hasarı (sınır %45).
 ways.ranger.boon.r2b.name,Tuzakçı Elleri
-ways.ranger.boon.r2b.desc,Daha hızlı tuzak kurulumu ve daha sağlam saha kapanları.
+ways.ranger.boon.r2b.desc,"−%25 tuzak süresi, +%15 tuzak gücü."
 ways.ranger.boon.r3a.name,Avcı Odağı
-ways.ranger.boon.r3a.desc,İşaretli ava karşı artmış isabet.
+ways.ranger.boon.r3a.desc,"+10 isabet, +%10 av pususu (2.25×)."
 ways.ranger.boon.r3b.name,Kamp Ustalığı
-ways.ranger.boon.r3b.desc,Açık havada barınırken soğuk ve yağışa daha güçlü direnç.
+ways.ranger.boon.r3b.desc,"+8° soğuk, +%15 kuru koruma."
 ways.ranger.boon.r4a.name,Çarpışma Adımı
-ways.ranger.boon.r4a.desc,Gelişmiş sıyrılma ve sıyıran darbelerden daha az hasar.
+ways.ranger.boon.r4a.desc,−%4 alınan hasar (sınır %20).
 ways.ranger.boon.r4b.name,Rüzgâr Okuyucu
-ways.ranger.boon.r4b.desc,Hava koşullarına ve pusulara karşı daha sağlam duruş.
+ways.ranger.boon.r4b.desc,"+4° soğuk, +%8 karşılaşma kaçınma."
 ways.ranger.boon.r5a.name,Yürek Avcısı
-ways.ranger.boon.r5a.desc,Yayda ve pusu isabetinde en üst düzey ustalık.
+ways.ranger.boon.r5a.desc,+%6 yay hasarı (sınır %45).
 ways.ranger.boon.r5b.name,Patikanın Efendisi
-ways.ranger.boon.r5b.desc,"Yaban izinde benzersiz dayanıklılık, farkındalık ve hâkimiyet."
+ways.ranger.boon.r5b.desc,"−%6 yorgunluk, +5 Gizlilik, +80 m iz."
 ways.corsair.name,Korsan Yolu
 ways.corsair.short,Korsan
 ways.corsair.desc,"Pala ve tabanca temposu, denizci dengesi, kıyı haritaları ve cesur korsanlık beratları."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Yeniden Adlandır
 ways.wildbond.opt.saveName,Kaydet
 ways.ui.harmonyExplain,+30 Uyumlu: +%10 Yol eylemi · −30 Uyumsuz: pasif Yol bonusları yarıya iner.
 ways.dialogue.epithetGreet,"Hoş geldin, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Tehlike bölgesi
+ways.overworld.windLabel,Rüzgâr: {dir}
+ways.overworld.windCalm,Rüzgâr: sakin
+ways.ui.unlocksTitle,Rütbeye göre açılanlar
+ways.ui.howToUseTitle,Yetenek kullanımı
+ways.druid.tenet.4,− Uyum: kaçak avcıların veya çürümenin yanında yer al ya da vahşi biçimde şehir alarmı tetikle.
+ways.ranger.tenet.4,− Uyum: tuzaklarla halkı yarala veya savunuculara ve yolculara karşı yağmacıları destekle.
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

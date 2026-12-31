@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Φροντιστής του Γουίρντ
 ways.druid.rank.4,Φύλακας του Εγκάρδιου Ξύλου
 ways.druid.rank.5,Αρχιδρυΐδης
 ways.druid.tenet.1,"+ Αρμονία: εξάγνισε φυσικά γεγονότα, φύτεψε Ιερά Άλση, μάζεψε βότανα και επικοινώνησε με ιερά ή τον καιρό."
-ways.druid.tenet.2,+ Αρμονία: εξημέρωσε και φρόντισε άγρια θηρία. − Αρμονία: σκότωσε ειρηνευμένα θηρία.
-ways.druid.tenet.3,"− Αρμονία: συμμάχησε με λαθροκυνηγούς ή τη σήψη, ή σήμανε συναγερμό στην πόλη σε ζωική μορφή."
+ways.druid.tenet.2,+ Αρμονία: εξημέρωσε και φρόντισε άγρια θηρία.
+ways.druid.tenet.3,− Αρμονία: σκότωσε ειρηνευμένα θηρία.
 ways.druid.boon.r1a.name,Βήμα της αγέλης
-ways.druid.boon.r1a.desc,Μικρότερη κόπωση και γρήγορο βήμα σε άγριο έδαφος.
+ways.druid.boon.r1a.desc,"−6% κόπωση, +5 Τρέξιμο."
 ways.druid.boon.r1b.name,Ήπια συγκομιδή
-ways.druid.boon.r1b.desc,Ισχυρότερη βοτανολογία πεδίου και αντοχή στην κακοκαιρία.
+ways.druid.boon.r1b.desc,"+15% προστασία υγρασίας, +1 βότανο."
 ways.druid.boon.r2a.name,Δέρμα σιδηρόφλοιου
-ways.druid.boon.r2a.desc,Μεγαλύτερη φυσική αντοχή απέναντι σε φυσικά χτυπήματα.
+ways.druid.boon.r2a.desc,−4% εισερχόμενη ζημιά (όριο 20%).
 ways.druid.boon.r2b.name,Φωνή της φωλιάς
-ways.druid.boon.r2b.desc,Βαθύτερος δεσμός με εξημερωμένα θηρία και ηρεμία στην άγρια φύση.
+ways.druid.boon.r2b.desc,"+15 εμπιστοσύνη θηρίου, +10% ίαση Ουρλιαχτού."
 ways.druid.boon.r3a.name,Σεληνόδοντο
-ways.druid.boon.r3a.desc,Πιο κοφτερά αρπακτικά χτυπήματα κάτω από νυχτερινό ουρανό.
+ways.druid.boon.r3a.desc,+5% ζημιά νυχιών/άοπλος (όριο 45%).
 ways.druid.boon.r3b.name,Χυμός ανανέωσης
-ways.druid.boon.r3b.desc,Πιο ισχυρά θεραπευτικά βότανα και ηπιότερη ανάκτηση αντοχής.
+ways.druid.boon.r3b.desc,"+20% ίαση Καταπλάσματος, −4% κόπωση."
 ways.druid.boon.r4a.name,Φύλακας των αγκαθιών
-ways.druid.boon.r4a.desc,Αυξημένη μαγική αντοχή και φυσική προστασία.
+ways.druid.boon.r4a.desc,"−3% ζημιά, +10% αντίσταση μαγείας."
 ways.druid.boon.r4b.name,Όραση νυχτοφτερου
-ways.druid.boon.r4b.desc,Πιο οξείες αισθήσεις στο σκοτάδι και απαλότερες πτώσεις από ύψος.
+ways.druid.boon.r4b.desc,"−15% ζημιά πτώσης, +0.06 νυχτερινή όραση."
 ways.druid.boon.r5a.name,Αρχέγονη κορυφή
-ways.druid.boon.r5a.desc,Κορυφαία αγριότητα σε θηριώδη μορφή εντός του θνητού ορίου.
+ways.druid.boon.r5a.desc,+6% ζημιά όπλου/νυχιών (όριο 45%).
 ways.druid.boon.r5b.name,Πρεσβύτερος του Γουίρντ
-ways.druid.boon.r5b.desc,"Βαθιά αρμονία με τη φύση, αντοχή σε παγετό, ζέστη και δηλητήριο."
+ways.druid.boon.r5b.desc,"+8° κρύο/ζέστη, +15% αντίσταση δηλητηρίου."
 ways.ranger.name,Δρόμος του Ιχνηλάτη
 ways.ranger.short,Ιχνηλάτης
 ways.ranger.desc,"Μαεστρία σε ειδικά βέλη, ρυθμό τόξου, παγίδες πεδίου, ιχνηλασία και τέχνη επιβίωσης."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Φύλακας της Ερημιάς
 ways.ranger.rank.5,Αρχικυνηγός
 ways.ranger.tenet.1,+ Αρμονία: εντόπισε και σκότωσε σημαδεμένο θήραμα· απέφυγε ή πλευροκόπησε ενέδρες στον δρόμο.
 ways.ranger.tenet.2,+ Αρμονία: παγίδευσε εχθρούς σε παγίδες πεδίου και δέσου με άγρια θηρία.
-ways.ranger.tenet.3,− Αρμονία: τραυμάτισε πολίτες με παγίδες ή συμμάχησε με επιδρομείς εναντίον υπερασπιστών και οδοιπόρων.
+ways.ranger.tenet.3,− Αρμονία: σκότωσε ειρηνευμένα θηρία.
 ways.ranger.boon.r1a.name,Μακρινή όραση
-ways.ranger.boon.r1a.desc,Μεγαλύτερη εμβέλεια εντοπισμού στον χάρτη και σταθερότερη στόχευση.
+ways.ranger.boon.r1a.desc,"+120 μ ίχνη, +40 μ αποκάλυψη, +5 Τοξοβολία."
 ways.ranger.boon.r1b.name,Απαλό πέλμα
-ways.ranger.boon.r1b.desc,Πιο αθόρυβα βήματα και λιγότερη κόπωση σε μακριές πορείες.
+ways.ranger.boon.r1b.desc,"−6% κόπωση, +5 Απόκρυψη."
 ways.ranger.boon.r2a.name,Τέχνη του βελοποιού
-ways.ranger.boon.r2a.desc,Πιο θανατηφόρος ρυθμός τόξου και καθαρότερη βολή.
+ways.ranger.boon.r2a.desc,+4% ζημιά τόξου (όριο 45%).
 ways.ranger.boon.r2b.name,Χέρια παγιδευτή
-ways.ranger.boon.r2b.desc,Ταχύτερη τοποθέτηση παγίδων και ανθεκτικότεροι βρόχοι.
+ways.ranger.boon.r2b.desc,"−25% χρόνος παγίδας, +15% ισχύς."
 ways.ranger.boon.r3a.name,Συγκέντρωση κυνηγού
-ways.ranger.boon.r3a.desc,Αυξημένη ακρίβεια ενάντια σε σημαδεμένο θήραμα.
+ways.ranger.boon.r3a.desc,"+10 ευστοχία, +10% ενέδρα σε θήραμα (2.25×)."
 ways.ranger.boon.r3b.name,Τέχνη καταυλισμού
-ways.ranger.boon.r3b.desc,Μεγαλύτερη αντοχή σε κρύο και υγρασία στην ύπαιθρο.
+ways.ranger.boon.r3b.desc,"+8° κρύο, +15% προστασία υγρασίας."
 ways.ranger.boon.r4a.name,Βήμα ακροβολιστή
-ways.ranger.boon.r4a.desc,Βελτιωμένη αποφυγή και μειωμένη ζημιά από ξώφαλτσα χτυπήματα.
+ways.ranger.boon.r4a.desc,−4% εισερχόμενη ζημιά (όριο 20%).
 ways.ranger.boon.r4b.name,Αναγνώστης ανέμων
-ways.ranger.boon.r4b.desc,Σταθερότερο πάτημα σε κακοκαιρία και ενέδρες.
+ways.ranger.boon.r4b.desc,"+4° κρύο, +8% αποφυγή συγκρούσεων."
 ways.ranger.boon.r5a.name,Καρδιοθήρας
-ways.ranger.boon.r5a.desc,Κορυφαία μαεστρία τόξου και ακρίβεια από ενέδρα.
+ways.ranger.boon.r5a.desc,+6% ζημιά τόξου (όριο 45%).
 ways.ranger.boon.r5b.name,Άρχοντας του Μονοπατιού
-ways.ranger.boon.r5b.desc,"Ασυναγώνιστη αντοχή, επαγρύπνηση και κυριαρχία στο άγριο μονοπάτι."
+ways.ranger.boon.r5b.desc,"−6% κόπωση, +5 Απόκρυψη, +80 μ ίχνη."
 ways.corsair.name,Δρόμος του Κουρσάρου
 ways.corsair.short,Κουρσάρος
 ways.corsair.desc,"Ρυθμός σπάθης και πιστολιού, ναυτικά πόδια, χάρτες ακτών και τολμηρά κουρσάρικα έγγραφα."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Μετονομασία
 ways.wildbond.opt.saveName,Αποθήκευση
 ways.ui.harmonyExplain,+30 Εναρμόνιση: +10% πράξεις Οδού · −30 Δυσαρμονία: παθητικά μπόνους Οδού στο μισό.
 ways.dialogue.epithetGreet,"Καλώς όρισες, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Επικίνδυνη ζώνη
+ways.overworld.windLabel,Άνεμος: {dir}
+ways.overworld.windCalm,Άνεμος: άπνοια
+ways.ui.unlocksTitle,Ξεκλείδωμα ανά βαθμό
+ways.ui.howToUseTitle,Χρήση ικανοτήτων
+ways.druid.tenet.4,"− Αρμονία: συμμάχησε με λαθροκυνηγούς ή τη σήψη, ή σήμανε συναγερμό στην πόλη σε ζωική μορφή."
+ways.ranger.tenet.4,− Αρμονία: τραυμάτισε πολίτες με παγίδες ή συμμάχησε με επιδρομείς εναντίον υπερασπιστών και οδοιπόρων.
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Пазител на Вирда
 ways.druid.rank.4,Страж на Сърцевината
 ways.druid.rank.5,Архидруид
 ways.druid.tenet.1,"+ Хармония: пречиствай природни събития, сади Свещени горички, събирай билки и общувай със светилища или времето."
-ways.druid.tenet.2,+ Хармония: опитомявай и се грижи за диви зверове. − Хармония: убивай усмирени зверове.
-ways.druid.tenet.3,"− Хармония: заставай на страната на бракониери или поквара, или вдигай градска тревога в дива форма."
+ways.druid.tenet.2,+ Хармония: опитомявай и се грижи за диви зверове.
+ways.druid.tenet.3,− Хармония: убивай усмирени зверове.
 ways.druid.boon.r1a.name,Стъпка на глутницата
-ways.druid.boon.r1a.desc,По-лека издръжливост и бърз ход по дива земя.
+ways.druid.boon.r1a.desc,"−6% умора, +5 Бягане."
 ways.druid.boon.r1b.name,Нежна беритба
-ways.druid.boon.r1b.desc,По-силно полево билкарство и устойчивост на лошо време.
+ways.druid.boon.r1b.desc,"+15% суха защита, +1 билка при събиране."
 ways.druid.boon.r2a.name,Желязна кора
-ways.druid.boon.r2a.desc,По-здрава природна издръжливост срещу физически удари.
+ways.druid.boon.r2a.desc,−4% получени щети (общ лимит 20%).
 ways.druid.boon.r2b.name,Глас на леговището
-ways.druid.boon.r2b.desc,По-дълбока връзка с опитомени зверове и покой сред дивото.
+ways.druid.boon.r2b.desc,"+15 доверие на звяра, +10% лечение от Воя."
 ways.druid.boon.r3a.name,Лунен зъб
-ways.druid.boon.r3a.desc,По-остри хищни удари под нощното небе.
+ways.druid.boon.r3a.desc,+5% щети с нокти/без оръжие (лимит 45%).
 ways.druid.boon.r3b.name,Сок на обновлението
-ways.druid.boon.r3b.desc,По-силни лечебни билки и по-леко възстановяване на силите.
+ways.druid.boon.r3b.desc,"+20% лечение от Лапа, −4% умора."
 ways.druid.boon.r4a.name,Трънен страж
-ways.druid.boon.r4a.desc,Повишена магическа устойчивост и природна закрила.
+ways.druid.boon.r4a.desc,"−3% щети, +10% магическа защита."
 ways.druid.boon.r4b.name,Взор на нощното крило
-ways.druid.boon.r4b.desc,По-остри сетива в мрака и по-меки падания от високо.
+ways.druid.boon.r4b.desc,"−15% щети от падане, +0.06 нощно зрение."
 ways.druid.boon.r5a.name,Първичен връх
-ways.druid.boon.r5a.desc,Върхова ярост в див облик в пределите на смъртния таван.
+ways.druid.boon.r5a.desc,+6% щети с оръжие/нокти (лимит 45%).
 ways.druid.boon.r5b.name,Старейшина на Вирда
-ways.druid.boon.r5b.desc,"Широка хармония с природата, устойчивост на студ, жега и отрова."
+ways.druid.boon.r5b.desc,"+8° студ/жега, +15% защита от отрова."
 ways.ranger.name,Път на Рейнджъра
 ways.ranger.short,Рейнджър
 ways.ranger.desc,"Майсторство на особени стрели, ритъм на лъка, полеви капани, следене на дивеч и горски занаят."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Страж на пустошта
 ways.ranger.rank.5,Майстор ловец
 ways.ranger.tenet.1,+ Хармония: проследявай и убивай белязана плячка; избягвай или заобикаляй засади по пътя.
 ways.ranger.tenet.2,+ Хармония: хващай врагове в полски капани и се свързвай с диви зверове.
-ways.ranger.tenet.3,− Хармония: наранявай граждани с капани или заставай на страната на нападатели срещу защитници и пътници.
+ways.ranger.tenet.3,− Хармония: убивай усмирени зверове.
 ways.ranger.boon.r1a.name,Далечен взор
-ways.ranger.boon.r1a.desc,По-далечно забелязване на картата и по-точен мерник с лък.
+ways.ranger.boon.r1a.desc,"+120 м следи, +40 м разкриване, +5 Стрелба."
 ways.ranger.boon.r1b.name,Тиха стъпка
-ways.ranger.boon.r1b.desc,По-безшумни крачки и по-малка умора при дълги преходи.
+ways.ranger.boon.r1b.desc,"−6% умора, +5 Скритност."
 ways.ranger.boon.r2a.name,Занаят на стреларя
-ways.ranger.boon.r2a.desc,По-смъртоносен ритъм на лъка и по-чист изстрел.
+ways.ranger.boon.r2a.desc,+4% щети с лък (лимит 45%).
 ways.ranger.boon.r2b.name,Ръце на капанджия
-ways.ranger.boon.r2b.desc,По-бързо залагане на капани и по-здрави примки.
+ways.ranger.boon.r2b.desc,"−25% време за капан, +15% сила на капани."
 ways.ranger.boon.r3a.name,Съсредоточие на ловеца
-ways.ranger.boon.r3a.desc,Повишена точност срещу белязан дивеч.
+ways.ranger.boon.r3a.desc,"+10 точност, +10% засада срещу плячка (2.25×)."
 ways.ranger.boon.r3b.name,Лагерно умение
-ways.ranger.boon.r3b.desc,По-добра издръжливост на студ и влага на открито.
+ways.ranger.boon.r3b.desc,"+8° студ, +15% суха защита."
 ways.ranger.boon.r4a.name,Стъпка на стрелеца
-ways.ranger.boon.r4a.desc,По-добро избягване и по-малко щети от плъзгащи удари.
+ways.ranger.boon.r4a.desc,−4% получени щети (общ лимит 20%).
 ways.ranger.boon.r4b.name,Четец на ветрове
-ways.ranger.boon.r4b.desc,По-стабилна стойка срещу бури и засади.
+ways.ranger.boon.r4b.desc,"+4° студ, +8% избягване на срещи."
 ways.ranger.boon.r5a.name,Търсач на сърца
-ways.ranger.boon.r5a.desc,Върхово майсторство на лъка и точност от засада.
+ways.ranger.boon.r5a.desc,+6% щети с лък (лимит 45%).
 ways.ranger.boon.r5b.name,Властелин на пътеката
-ways.ranger.boon.r5b.desc,"Ненадмината издръжливост, усет и власт над дивата пътека."
+ways.ranger.boon.r5b.desc,"−6% умора, +5 Скритност, +80 м следи."
 ways.corsair.name,Път на Корсара
 ways.corsair.short,Корсар
 ways.corsair.desc,"Ритъм на сабя и пистолет, морски крака, крайбрежни карти и дръзки каперски грамоти."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Преименувай
 ways.wildbond.opt.saveName,Запази
 ways.ui.harmonyExplain,+30 В синхрон: +10% деяния на Пътя · −30 Разлад: пасивните бонуси на Пътя са наполовина.
 ways.dialogue.epithetGreet,"Добре срещнат, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Опасна зона
+ways.overworld.windLabel,Вятър: {dir}
+ways.overworld.windCalm,Вятър: тихо
+ways.ui.unlocksTitle,Отключва се по ранг
+ways.ui.howToUseTitle,Как да използвате уменията
+ways.druid.tenet.4,"− Хармония: заставай на страната на бракониери или поквара, или вдигай градска тревога в дива форма."
+ways.ranger.tenet.4,− Хармония: наранявай граждани с капани или заставай на страната на нападатели срещу защитници и пътници.
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

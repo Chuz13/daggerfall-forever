@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Perawat Wyrd
 ways.druid.rank.4,Penjaga Kayu Hati
 ways.druid.rank.5,Archdruid
 ways.druid.tenet.1,"+ Harmoni: bersihkan peristiwa alam, tanam Belukar Suci, cari herbal, dan berkomunikasi dengan kuil atau cuaca."
-ways.druid.tenet.2,+ Harmoni: jinakkan dan rawat binatang liar. − Harmoni: bunuh binatang yang telah ditenangkan.
-ways.druid.tenet.3,"− Harmoni: berpihak pada pemburu liar atau wabah, atau picu alarm kota dalam wujud liar."
+ways.druid.tenet.2,+ Harmoni: jinakkan dan rawat binatang liar.
+ways.druid.tenet.3,− Harmoni: bunuh binatang yang telah ditenangkan.
 ways.druid.boon.r1a.name,Langkah Kawanan
-ways.druid.boon.r1a.desc,Stamina lebih hemat dan langkah tangkas di medan liar.
+ways.druid.boon.r1a.desc,"−6% lelah, +5 Lari."
 ways.druid.boon.r1b.name,Panen Lembut
-ways.druid.boon.r1b.desc,Herbalisme lapangan lebih kuat dan tahan terhadap cuaca buruk.
+ways.druid.boon.r1b.desc,"+15% tahan basah, +1 herbal bonus."
 ways.druid.boon.r2a.name,Kulit Kayu Besi
-ways.druid.boon.r2a.desc,Ketahanan alami lebih kokoh terhadap pukulan fisik.
+ways.druid.boon.r2a.desc,−4% kerusakan diterima (batas 20%).
 ways.druid.boon.r2b.name,Suara Sarang
-ways.druid.boon.r2b.desc,Ikatan lebih dalam dengan satwa jinak dan ketenangan di alam liar.
+ways.druid.boon.r2b.desc,"+15 kepercayaan binatang, +10% sembuh Lolongan."
 ways.druid.boon.r3a.name,Taring Rembulan
-ways.druid.boon.r3a.desc,Serangan pemangsa lebih tajam di bawah langit malam.
+ways.druid.boon.r3a.desc,+5% kerusakan cakar/tangan kosong (batas 45%).
 ways.druid.boon.r3b.name,Getah Pembaruan
-ways.druid.boon.r3b.desc,Herba penyembuh lebih ampuh dan pemulihan lelah lebih lembut.
+ways.druid.boon.r3b.desc,"+20% sembuh Tapal, −4% lelah."
 ways.druid.boon.r4a.name,Penjaga Duri
-ways.druid.boon.r4a.desc,Ketahanan sihir meningkat dan perlindungan alami.
+ways.druid.boon.r4a.desc,"−3% kerusakan, +10% tahan sihir."
 ways.druid.boon.r4b.name,Penglihatan Sayap Malam
-ways.druid.boon.r4b.desc,Indra lebih tajam di kegelapan dan pendaratan lebih lembut dari ketinggian.
+ways.druid.boon.r4b.desc,"−15% kerusakan jatuh, +0.06 penglihatan malam."
 ways.druid.boon.r5a.name,Puncak Purba
-ways.druid.boon.r5a.desc,Keganasan puncak dalam wujud liar dalam batas fana.
+ways.druid.boon.r5a.desc,+6% kerusakan senjata/cakar (batas 45%).
 ways.druid.boon.r5b.name,Tetua Wyrd
-ways.druid.boon.r5b.desc,"Keselarasan luas dengan alam, tahan terhadap beku, panas, dan bisa."
+ways.druid.boon.r5b.desc,"+8° dingin/panas, +15% tahan racun."
 ways.ranger.name,Jalan Penjelajah
 ways.ranger.short,Penjelajah
 ways.ranger.desc,"Penguasaan panah khusus, irama busur, perangkap lapangan, pelacakan buruan, dan keahlian rimba."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Penjaga Alam Liar
 ways.ranger.rank.5,Pemburu Utama
 ways.ranger.tenet.1,+ Harmoni: lacak dan kalahkan buruan bertanda; hindari atau serang sisi penyergapan di jalan.
 ways.ranger.tenet.2,+ Harmoni: tangkap musuh dengan jebakan lapangan dan jalin ikatan dengan binatang liar.
-ways.ranger.tenet.3,"− Harmoni: lukai warga dengan jebakan, atau berpihak pada perampok melawan pembela dan musafir."
+ways.ranger.tenet.3,− Harmoni: bunuh binatang yang telah ditenangkan.
 ways.ranger.boon.r1a.name,Pandangan Jauh
-ways.ranger.boon.r1a.desc,Jarak pandang peta dunia lebih jauh dan bidikan panah lebih mantap.
+ways.ranger.boon.r1a.desc,"+120 m jejak, +40 m deteksi, +5 Memanah."
 ways.ranger.boon.r1b.name,Telapak Lembut
-ways.ranger.boon.r1b.desc,Langkah lebih senyap dan lelah lebih ringan pada perjalanan jauh.
+ways.ranger.boon.r1b.desc,"−6% lelah, +5 Mengendap."
 ways.ranger.boon.r2a.name,Keahlian Perajin Panah
-ways.ranger.boon.r2a.desc,Irama busur lebih mematikan dan lepasan lebih bersih.
+ways.ranger.boon.r2a.desc,+4% kerusakan busur (batas 45%).
 ways.ranger.boon.r2b.name,Tangan Pemasang Jerat
-ways.ranger.boon.r2b.desc,Persiapan perangkap lebih cepat dan jerat lapangan lebih tangguh.
+ways.ranger.boon.r2b.desc,"−25% waktu jebakan, +15% kekuatan."
 ways.ranger.boon.r3a.name,Fokus Pemburu
-ways.ranger.boon.r3a.desc,Akurasi meningkat terhadap buruan yang ditandai.
+ways.ranger.boon.r3a.desc,"+10 akurasi, +10% sergap buruan (2.25×)."
 ways.ranger.boon.r3b.name,Ilmu Perkemahan
-ways.ranger.boon.r3b.desc,Ketahanan lebih kuat terhadap dingin dan basah saat berkemah di alam.
+ways.ranger.boon.r3b.desc,"+8° dingin, +15% tahan basah."
 ways.ranger.boon.r4a.name,Langkah Penggempur
-ways.ranger.boon.r4a.desc,Elakan lebih baik dan kerusakan berkurang dari serangan menyerempet.
+ways.ranger.boon.r4a.desc,−4% kerusakan diterima (batas 20%).
 ways.ranger.boon.r4b.name,Pembaca Angin
-ways.ranger.boon.r4b.desc,Pijakan lebih kokoh menghadapi cuaca buruk dan sergapan.
+ways.ranger.boon.r4b.desc,"+4° dingin, +8% hindari pertemuan."
 ways.ranger.boon.r5a.name,Pencari Jantung
-ways.ranger.boon.r5a.desc,Penguasaan puncak busur dan akurasi tembakan sergapan.
+ways.ranger.boon.r5a.desc,+6% kerusakan busur (batas 45%).
 ways.ranger.boon.r5b.name,Penguasa Jalur
-ways.ranger.boon.r5b.desc,"Ketahanan, kewaspadaan, dan penguasaan jalur liar tanpa tanding."
+ways.ranger.boon.r5b.desc,"−6% lelah, +5 Mengendap, +80 m jejak."
 ways.corsair.name,Jalan Korsair
 ways.corsair.short,Korsair
 ways.corsair.desc,"Tempo parang dan pistol, keseimbangan pelaut, peta pesisir, dan surat izin pelayaran berani."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Ganti Nama
 ways.wildbond.opt.saveName,Simpan
 ways.ui.harmonyExplain,+30 Selaras: +10% pencapaian Jalan · −30 Sumbang: bonus pasif Jalan berkurang setengah.
 ways.dialogue.epithetGreet,"Selamat bertemu, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Zona bahaya
+ways.overworld.windLabel,Angin: {dir}
+ways.overworld.windCalm,Angin: tenang
+ways.ui.unlocksTitle,Terbuka per peringkat
+ways.ui.howToUseTitle,Cara memakai kemampuan
+ways.druid.tenet.4,"− Harmoni: berpihak pada pemburu liar atau wabah, atau picu alarm kota dalam wujud liar."
+ways.ranger.tenet.4,"− Harmoni: lukai warga dengan jebakan, atau berpihak pada perampok melawan pembela dan musafir."
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

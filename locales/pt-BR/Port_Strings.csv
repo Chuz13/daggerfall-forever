@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Guardião do Wyrd
 ways.druid.rank.4,Protetor do Cerne
 ways.druid.rank.5,Arquidruida
 ways.druid.tenet.1,"+ Harmonia: purifique eventos naturais, plante Bosques Sagrados, colha ervas e comungue com santuários ou o clima."
-ways.druid.tenet.2,+ Harmonia: dome e cuide de feras selvagens. − Harmonia: mate feras apaziguadas.
-ways.druid.tenet.3,"− Harmonia: fique ao lado de caçadores ilegais ou praga, ou acione alarme urbano em forma selvagem."
+ways.druid.tenet.2,+ Harmonia: dome e cuide de feras selvagens.
+ways.druid.tenet.3,− Harmonia: mate feras apaziguadas.
 ways.druid.boon.r1a.name,Passo da alcateia
-ways.druid.boon.r1a.desc,Menor gasto de vigor e passo ágil em terreno selvagem.
+ways.druid.boon.r1a.desc,"−6% fadiga, +5 Corrida."
 ways.druid.boon.r1b.name,Colheita gentil
-ways.druid.boon.r1b.desc,Herborismo de campo mais forte e resistência ao mau tempo.
+ways.druid.boon.r1b.desc,"+15% proteção seca, +1 erva extra."
 ways.druid.boon.r2a.name,Pele de casca-férrea
-ways.druid.boon.r2a.desc,Maior resistência natural contra golpes físicos.
+ways.druid.boon.r2a.desc,−4% dano recebido (limite 20%).
 ways.druid.boon.r2b.name,Voz da toca
-ways.druid.boon.r2b.desc,Laço mais fundo com feras domadas e serenidade na mata.
+ways.druid.boon.r2b.desc,"+15 confiança animal, +10% cura Uivo."
 ways.druid.boon.r3a.name,Presa lunar
-ways.druid.boon.r3a.desc,Golpes predatórios mais afiados sob o céu noturno.
+ways.druid.boon.r3a.desc,+5% dano garras/desarmado (limite 45%).
 ways.druid.boon.r3b.name,Seiva renovadora
-ways.druid.boon.r3b.desc,Ervas curativas mais fortes e recuperação suave de fadiga.
+ways.druid.boon.r3b.desc,"+20% cura Cataplasma, −4% fadiga."
 ways.druid.boon.r4a.name,Guardião dos espinhos
-ways.druid.boon.r4a.desc,Resistência mágica elevada e proteção natural.
+ways.druid.boon.r4a.desc,"−3% dano, +10% resistência mágica."
 ways.druid.boon.r4b.name,Visão de asa noturna
-ways.druid.boon.r4b.desc,Sentidos aguçados no escuro e quedas mais suaves de lugares altos.
+ways.druid.boon.r4b.desc,"−15% dano queda, +0.06 visão noturna."
 ways.druid.boon.r5a.name,Ápice primal
-ways.druid.boon.r5a.desc,Ferocidade máxima em forma selvagem dentro do teto mortal.
+ways.druid.boon.r5a.desc,+6% dano arma/garras (limite 45%).
 ways.druid.boon.r5b.name,Ancião do Wyrd
-ways.druid.boon.r5b.desc,"Ampla harmonia com a natureza, resistindo a frio, calor e veneno."
+ways.druid.boon.r5b.desc,"+8° frio/calor, +15% resistência veneno."
 ways.ranger.name,Caminho do Patrulheiro
 ways.ranger.short,Patrulheiro
 ways.ranger.desc,"Maestria de flechas especiais, cadência de arco, armadilhas de campo, rastreio e mateirismo."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Guardião das Selvas
 ways.ranger.rank.5,Mestre Caçador
 ways.ranger.tenet.1,+ Harmonia: rastreie e abata presas marcadas; evite ou flanqueie emboscadas nas estradas.
 ways.ranger.tenet.2,+ Harmonia: prenda inimigos em armadilhas de campo e crie laços com feras selvagens.
-ways.ranger.tenet.3,− Harmonia: fira cidadãos com armadilhas ou fique ao lado de invasores contra defensores e viajantes.
+ways.ranger.tenet.3,− Harmonia: mate feras apaziguadas.
 ways.ranger.boon.r1a.name,Visão distante
-ways.ranger.boon.r1a.desc,Avistamento mais amplo no mapa-múndi e mira mais firme.
+ways.ranger.boon.r1a.desc,"+120 m rastros, +40 m revelação, +5 Arquearia."
 ways.ranger.boon.r1b.name,Sola macia
-ways.ranger.boon.r1b.desc,Passos mais silenciosos e menos fadiga em longas marchas.
+ways.ranger.boon.r1b.desc,"−6% fadiga, +5 Furtividade."
 ways.ranger.boon.r2a.name,Ofício do flecheiro
-ways.ranger.boon.r2a.desc,Cadência de arco mais letal e disparo mais limpo.
+ways.ranger.boon.r2a.desc,+4% dano de arco (limite 45%).
 ways.ranger.boon.r2b.name,Mãos do armadilheiro
-ways.ranger.boon.r2b.desc,Preparo mais rápido de armadilhas e laços mais resistentes.
+ways.ranger.boon.r2b.desc,"−25% tempo armadilha, +15% potência."
 ways.ranger.boon.r3a.name,Foco do caçador
-ways.ranger.boon.r3a.desc,Precisão elevada contra a presa marcada.
+ways.ranger.boon.r3a.desc,"+10 acerto, +10% emboscada na presa (2.25×)."
 ways.ranger.boon.r3b.name,Arte de acampamento
-ways.ranger.boon.r3b.desc,Maior resistência ao frio e umidade ao acampar ao relento.
+ways.ranger.boon.r3b.desc,"+8° frio, +15% proteção seca."
 ways.ranger.boon.r4a.name,Passo de escaramuçador
-ways.ranger.boon.r4a.desc,Esquiva aprimorada e menos dano de golpes de raspão.
+ways.ranger.boon.r4a.desc,−4% dano recebido (limite 20%).
 ways.ranger.boon.r4b.name,Leitor de ventos
-ways.ranger.boon.r4b.desc,Passo mais firme diante de tempestades e emboscadas.
+ways.ranger.boon.r4b.desc,"+4° frio, +8% evitar encontros."
 ways.ranger.boon.r5a.name,Caça-Coração
-ways.ranger.boon.r5a.desc,Maestria máxima do arco e precisão em emboscadas.
+ways.ranger.boon.r5a.desc,+6% dano de arco (limite 45%).
 ways.ranger.boon.r5b.name,Senhor da Trilha
-ways.ranger.boon.r5b.desc,"Resistência, vigília e domínio inigualáveis da trilha selvagem."
+ways.ranger.boon.r5b.desc,"−6% fadiga, +5 Furtividade, +80 m rastros."
 ways.corsair.name,Caminho do Corsário
 ways.corsair.short,Corsário
 ways.corsair.desc,"Ritmo de sabre e pistola, pernas de marujo, cartas costeiras e ousadas cartas de corso."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Renomear
 ways.wildbond.opt.saveName,Salvar
 ways.ui.harmonyExplain,+30 Em sintonia: +10% feitos do Caminho · −30 Discordante: bônus passivos do Caminho pela metade.
 ways.dialogue.epithetGreet,"Bem-vindo, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Zona de perigo
+ways.overworld.windLabel,Vento: {dir}
+ways.overworld.windCalm,Vento: calmo
+ways.ui.unlocksTitle,Desbloqueios por posto
+ways.ui.howToUseTitle,Como usar habilidades
+ways.druid.tenet.4,"− Harmonia: fique ao lado de caçadores ilegais ou praga, ou acione alarme urbano em forma selvagem."
+ways.ranger.tenet.4,− Harmonia: fira cidadãos com armadilhas ou fique ao lado de invasores contra defensores e viajantes.
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

@@ -34,7 +34,7 @@ import { druidSenseCompassPoints, nodeMarkRgb } from '../../ui/nodeMarks.js';
 import { forceStaggerFoe } from '../../ai/tactics.js';
 import { levitateWarded } from '../../characters/playerEntity.js';
 import { waysMasterOn } from '../../systems/ways/waysStore.js';
-import { isWayActive, wayRank, activeSynergyDef, recordWayDeed, shiftWayHarmony } from '../../systems/ways/waysCore.js';
+import { isWayActive, wayRank, activeSynergyDef, recordWayDeed, shiftWayHarmony, hasWayBoon } from '../../systems/ways/waysCore.js';
 import {
   DRUID_FORMS,
   DRUID_SONAR_COOLDOWN_S,
@@ -542,7 +542,7 @@ export function createDruidHost(deps = {}) {
     deps.playSound?.(SOUND_WOLF_HOWL);
 
     const rank = Math.max(1, wayRank('druid'));
-    const healPct = Math.min(0.25, 0.15 + (rank - 1) * 0.025);
+    const healPct = Math.min(0.35, 0.15 + (rank - 1) * 0.025 + (hasWayBoon('druid', 'wild_kin') ? 0.10 : 0));
     const healedBeasts = deps.onHowlHealBeasts?.({ pct: healPct, pos: safePos, radiusM: DRUID_HOWL_RANGE_M }) ?? 0;
 
     const expiresAtMs = nowMs + 8000;

@@ -13554,28 +13554,28 @@ ways.druid.rank.3,维尔德护林人
 ways.druid.rank.4,心木守望者
 ways.druid.rank.5,大德鲁伊
 ways.druid.tenet.1,+ 和谐：净化自然事件、栽种圣林、采集草药并与神龛或天气共鸣。
-ways.druid.tenet.2,+ 和谐：驯服并照料野兽。− 和谐：杀死已被安抚的野兽。
-ways.druid.tenet.3,− 和谐：站队盗猎者或枯萎，或在兽形下触发城镇警报。
+ways.druid.tenet.2,+ Harmony: Tame and care for wild beasts.
+ways.druid.tenet.3,− Harmony: Kill pacified wild beasts.
 ways.druid.boon.r1a.name,兽群疾步
-ways.druid.boon.r1a.desc,荒野奔行更省耐力，步履更为矫健。
+ways.druid.boon.r1a.desc,疲劳消耗 −6%，奔跑 +5。
 ways.druid.boon.r1b.name,轻柔采摘
-ways.druid.boon.r1b.desc,更强的野外草药术与恶劣天气抗性。
+ways.druid.boon.r1b.desc,防潮 +15%，采集草药 +1。
 ways.druid.boon.r2a.name,铁皮树甲
-ways.druid.boon.r2a.desc,抵御物理打击的自然韧性更强。
+ways.druid.boon.r2a.desc,受到伤害 −4%（道途上限 20%）。
 ways.druid.boon.r2b.name,兽穴之声
-ways.druid.boon.r2b.desc,与驯服野兽羁绊更深，身处荒野更加从容。
+ways.druid.boon.r2b.desc,野兽信任 +15，群嚎治疗 +10%。
 ways.druid.boon.r3a.name,月影利牙
-ways.druid.boon.r3a.desc,夜空下的掠食打击更为凌厉。
+ways.druid.boon.r3a.desc,徒手/爪击伤害 +5%（道途上限 45%）。
 ways.druid.boon.r3b.name,新生树汁
-ways.druid.boon.r3b.desc,疗伤草药更见奇效，耐力恢复更温和顺畅。
+ways.druid.boon.r3b.desc,生机药膏治疗 +20%，疲劳消耗 −4%。
 ways.druid.boon.r4a.name,荆棘护卫
-ways.druid.boon.r4a.desc,提升魔法抗性与自然护佑。
+ways.druid.boon.r4a.desc,受到伤害 −3%，魔法抗性 +10%。
 ways.druid.boon.r4b.name,夜翼灵视
-ways.druid.boon.r4b.desc,暗夜感知更敏锐，高处坠落更为轻缓。
+ways.druid.boon.r4b.desc,坠落伤害 −15%，夜视 +0.06。
 ways.druid.boon.r5a.name,太古巅峰
-ways.druid.boon.r5a.desc,在凡人上限内将野性形态的凶猛发挥至极。
+ways.druid.boon.r5a.desc,武器/爪击伤害 +6%（道途上限 45%）。
 ways.druid.boon.r5b.name,维尔德长老
-ways.druid.boon.r5b.desc,与自然广博相融，抵御严寒、酷热与剧毒。
+ways.druid.boon.r5b.desc,抗寒/抗热 +8°，毒素抗性 +15%。
 ways.ranger.name,游侠之道
 ways.ranger.short,游侠
 ways.ranger.desc,精研特制箭矢、拉弓节律、野外陷阱、猎物追踪与荒野求生技艺。
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,荒野巡守
 ways.ranger.rank.5,狩猎宗师
 ways.ranger.tenet.1,+ 和谐：追踪并击杀标记猎物；规避或侧翼包抄道路伏击。
 ways.ranger.tenet.2,+ 和谐：用野外陷阱捕获敌人并与野兽结契。
-ways.ranger.tenet.3,− 和谐：用陷阱伤及市民，或站在劫匪一边对抗守卫与旅人。
+ways.ranger.tenet.3,− Harmony: Kill pacified wild beasts.
 ways.ranger.boon.r1a.name,远望之眼
-ways.ranger.boon.r1a.desc,大地图侦察距离更远，拉弓瞄准更稳。
+ways.ranger.boon.r1a.desc,大地图踪迹 +120 m，发现 +40 m，箭术 +5。
 ways.ranger.boon.r1b.name,轻步无声
-ways.ranger.boon.r1b.desc,脚步更悄然，长途跋涉不易疲惫。
+ways.ranger.boon.r1b.desc,疲劳消耗 −6%，潜行 +5。
 ways.ranger.boon.r2a.name,制箭匠艺
-ways.ranger.boon.r2a.desc,拉弓节律更具杀伤，撒放更为利落。
+ways.ranger.boon.r2a.desc,弓箭伤害 +4%（道途上限 45%）。
 ways.ranger.boon.r2b.name,巧手捕兽
-ways.ranger.boon.r2b.desc,布置陷阱更快，野外套索更坚固耐用。
+ways.ranger.boon.r2b.desc,陷阱部署 −25%，威力 +15%。
 ways.ranger.boon.r3a.name,猎手专注
-ways.ranger.boon.r3a.desc,对已标记猎物的命中精度显著提高。
+ways.ranger.boon.r3a.desc,标记猎物命中 +10，伏击 +10%（上限 2.25×）。
 ways.ranger.boon.r3b.name,扎营老手
-ways.ranger.boon.r3b.desc,露宿野外时更能抵御严寒与潮湿。
+ways.ranger.boon.r3b.desc,抗寒 +8°，防潮 +15%。
 ways.ranger.boon.r4a.name,游击步法
-ways.ranger.boon.r4a.desc,闪避更灵活，降低擦伤所受的伤害。
+ways.ranger.boon.r4a.desc,受到伤害 −4%（道途上限 20%）。
 ways.ranger.boon.r4b.name,听风辨势
-ways.ranger.boon.r4b.desc,面对风雨与伏击时步伐更加沉稳。
+ways.ranger.boon.r4b.desc,抗寒 +4°，规避遭遇 +8%。
 ways.ranger.boon.r5a.name,穿心之箭
-ways.ranger.boon.r5a.desc,弓术与伏击精准度臻至化境。
+ways.ranger.boon.r5a.desc,弓箭伤害 +6%（道途上限 45%）。
 ways.ranger.boon.r5b.name,荒径之主
-ways.ranger.boon.r5b.desc,无与伦比的耐力、警觉与荒野掌控力。
+ways.ranger.boon.r5b.desc,疲劳消耗 −6%，潜行 +5，踪迹 +80 m。
 ways.corsair.name,海盗之道
 ways.corsair.short,海盗
 ways.corsair.desc,弯刀与手铳节拍、海员步态、沿岸海图以及纵横各海的私掠特许状。
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,重命名
 ways.wildbond.opt.saveName,保存
 ways.ui.harmonyExplain,+30 契合：道途功绩 +10% · −30 失衡：道途被动加成减半。
 ways.dialogue.epithetGreet,幸会，{epithet}。{greeting}
+hotspots.hud.dangerZone,危险区域
+ways.overworld.windLabel,风向：{dir}
+ways.overworld.windCalm,风向：无风
+ways.ui.unlocksTitle,按阶级解锁
+ways.ui.howToUseTitle,如何使用能力
+ways.druid.tenet.4,− 和谐：站队盗猎者或枯萎，或在兽形下触发城镇警报。
+ways.ranger.tenet.4,− 和谐：用陷阱伤及市民，或站在劫匪一边对抗守卫与旅人。
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

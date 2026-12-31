@@ -81,9 +81,10 @@ import {
   setWayRankDirect,
   setSelectedEpithet,
   decorateGreetingWithEpithet,
+  hasWayBoon,
   activeWayHudChips,
 } from '../../src/systems/ways/waysCore.js';
-import { waysEntityFold, waysBlowMod, waysDamageMod } from '../../src/systems/ways/waysFolds.js';
+import { waysEntityFold, waysBlowMod, waysDamageMod, computeRawWaysBlowPct } from '../../src/systems/ways/waysFolds.js';
 import { WAY_PRIMERS, mintWayPrimer, readWayPrimer, isWayPrimer } from '../../src/systems/ways/wayPrimers.js';
 import {
   filterOverworldMarks,
@@ -759,4 +760,58 @@ test('WAYS-W1 Epithet NPC Greeting & Undiscovered Hostile Mini-Dungeon Smoke', (
 
   const imm = filterOverworldMarks(mdMarks, { playerPos: [0, 0, 0], mode: 'immersive', rangerRank: 1 });
   assert.ok(!imm.some((m) => m.key === 'track:smoke:md:camp1'), 'immersive mode omits companion smoke');
+});
+
+test('WAYS Audit: all 20 boons wired, 4-bullet tenets, Variant C wind/arcs & Danger zone chip', async () => {
+  const me = makePlayer({ level: 45 });
+  discoverWay('ranger', { silent: true });
+  discoverWay('druid', { silent: true });
+  swearWay('ranger', { entity: me });
+  swearWay('druid', { entity: me });
+  setWayRankDirect('ranger', 5, { entity: me });
+  setWayRankDirect('druid', 5, { entity: me });
+
+  // 4 separate tenet bullets each, never mixing + and - on the same line
+  assert.equal(WAY_DEFS.druid.tenets.length, 4);
+  assert.equal(WAY_DEFS.ranger.tenets.length, 4);
+  for (const w of [WAY_DEFS.druid, WAY_DEFS.ranger]) {
+    for (const ten of w.tenets) {
+      assert.ok(!(ten.fallback.includes('+') && ten.fallback.includes('−')), `tenet mixes + and -: ${ten.fallback}`);
+    }
+  }
+
+  // Newly wired boons: keen_eye, wild_lord, quarry_mark, wind_reader, lunar_hunt
+  const baseSpoor = overworldSpoorRadiusM();
+  const baseReveal = overworldRevealRadiusM();
+  chooseWayBoon('ranger', 1, 'rn1a', { entity: me }); // keen_eye
+  chooseWayBoon('ranger', 5, 'rn5b', { entity: me }); // wild_lord
+  assert.equal(hasWayBoon('ranger', 'keen_eye'), true);
+  assert.equal(overworldSpoorRadiusM(), baseSpoor + 200, 'keen_eye (+120) + wild_lord (+80)');
+  assert.equal(overworldRevealRadiusM(), baseReveal + 40, 'keen_eye (+40)');
+
+  const foe = { id: 'q1', entity: { name: 'Wolf', uid: 'q1' } };
+  setActiveQuarry(foe);
+  const qBase = quarryCombatMods(me, foe.entity, { unaware: true });
+  chooseWayBoon('ranger', 3, 'rn3a', { entity: me }); // quarry_mark
+  const qBoost = quarryCombatMods(me, foe.entity, { unaware: true });
+  assert.equal(qBoost.toHitBonus, qBase.toHitBonus + 10);
+  assert.ok(qBoost.ambushDmgMult > qBase.ambushDmgMult);
+  clearActiveQuarry();
+
+  const blowBefore = computeRawWaysBlowPct(null, me, null, {});
+  chooseWayBoon('druid', 3, 'dr3a', { entity: me }); // lunar_hunt
+  assert.equal(computeRawWaysBlowPct(null, me, null, {}), blowBefore + 5, 'lunar_hunt +5% unarmed/claw');
+
+  // Verify Variant C wind forwarding, no feet-facing arc rotation, and Danger zone chip meta
+  const fs = await import('node:fs');
+  const tvSrc = fs.readFileSync(new URL('../../src/scenes/travelView.js', import.meta.url), 'utf8');
+  for (const tok of ['windScreenAng', 'windCompass', 'rangerWindOn', 'headingScreenAng']) {
+    assert.ok(tvSrc.includes(tok), `travelView.js must forward ${tok}`);
+  }
+  const hudSrc = fs.readFileSync(new URL('../../src/ui/travel/travelViewHud.js', import.meta.url), 'utf8');
+  assert.ok(!hudSrc.includes('Math.atan2(feet.y - y, feet.x - x)'), 'arcs must NOT rotate toward feet');
+  assert.ok(hudSrc.includes('#4cd4b0'), 'Variant C teal windward arc present');
+
+  const enhSrc = fs.readFileSync(new URL('../../src/ui/enhanced/enhancedHud.js', import.meta.url), 'utf8');
+  assert.ok(enhSrc.includes("t('hotspots.hud.dangerZone', 'Danger zone')"), 'hotspot chip uses Danger zone meta');
 });

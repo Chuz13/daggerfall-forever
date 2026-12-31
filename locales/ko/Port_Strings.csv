@@ -13554,28 +13554,28 @@ ways.druid.rank.3,위르드 지킴이
 ways.druid.rank.4,심재 수호자
 ways.druid.rank.5,대드루이드
 ways.druid.tenet.1,+ 조화: 자연 사건을 정화하고 신성한 숲을 심으며 약초를 채집하고 성소나 날씨와 교감합니다.
-ways.druid.tenet.2,+ 조화: 야생 짐승을 길들이고 돌봅니다. − 조화: 진정된 짐승을 죽입니다.
-ways.druid.tenet.3,− 조화: 밀렵꾼이나 역병 편에 서거나 야수 형상으로 도시 경보를 울립니다.
+ways.druid.tenet.2,+ 조화: 야생 짐승을 길들이고 돌봅니다.
+ways.druid.tenet.3,− 조화: 진정된 짐승을 죽입니다.
 ways.druid.boon.r1a.name,무리의 발걸음
-ways.druid.boon.r1a.desc,거친 지형에서 기력 부담이 줄고 발걸음이 빨라집니다.
+ways.druid.boon.r1a.desc,"피로 소모 −6%, 달리기 +5."
 ways.druid.boon.r1b.name,조심스러운 채집
-ways.druid.boon.r1b.desc,현장 약초학이 강해지고 악천후 저항이 높아집니다.
+ways.druid.boon.r1b.desc,"방수 보호 +15%, 채집 약초 +1."
 ways.druid.boon.r2a.name,무쇠껍질 가죽
-ways.druid.boon.r2a.desc,물리 타격에 대한 자연 방어력이 단단해집니다.
+ways.druid.boon.r2a.desc,받는 피해 −4% (도 한도 20%).
 ways.druid.boon.r2b.name,굴의 목소리
-ways.druid.boon.r2b.desc,길들인 야수와의 유대가 깊어지고 야생에서 침착함을 유지합니다.
+ways.druid.boon.r2b.desc,"야수 신뢰 +15, 울부짖음 치유 +10%."
 ways.druid.boon.r3a.name,달빛 송곳니
-ways.druid.boon.r3a.desc,밤하늘 아래에서 포식자의 일격이 더욱 날카로워집니다.
+ways.druid.boon.r3a.desc,맨손/발톱 피해 +5% (도 한도 45%).
 ways.druid.boon.r3b.name,재생의 수액
-ways.druid.boon.r3b.desc,회복 약초의 효능이 강해지고 피로가 부드럽게 회복됩니다.
+ways.druid.boon.r3b.desc,"습포 치유 +20%, 피로 소모 −4%."
 ways.druid.boon.r4a.name,가시 수호자
-ways.druid.boon.r4a.desc,마법 저항과 자연의 보호막이 강화됩니다.
+ways.druid.boon.r4a.desc,"받는 피해 −3%, 마법 저항 +10%."
 ways.druid.boon.r4b.name,밤날개 시야
-ways.druid.boon.r4b.desc,어둠 속 감각이 예리해지고 높은 곳에서의 낙하가 부드러워집니다.
+ways.druid.boon.r4b.desc,"낙하 피해 −15%, 야간 시야 +0.06."
 ways.druid.boon.r5a.name,원초의 정점
-ways.druid.boon.r5a.desc,필멸의 상한 내에서 야수 형상의 맹렬함을 극대화합니다.
+ways.druid.boon.r5a.desc,무기/발톱 피해 +6% (도 한도 45%).
 ways.druid.boon.r5b.name,위르드의 장로
-ways.druid.boon.r5b.desc,자연과의 깊은 조화로 냉기·열기·독에 저항합니다.
+ways.druid.boon.r5b.desc,"냉기/열 저항 +8°, 독 저항 +15%."
 ways.ranger.name,순찰자의 길
 ways.ranger.short,순찰자
 ways.ranger.desc,"특수 화살, 활 리듬, 현장 덫, 사냥감 추적, 그리고 야생 생존술의 숙련."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,황야의 감시자
 ways.ranger.rank.5,사냥 명인
 ways.ranger.tenet.1,+ 조화: 표시한 사냥감을 추적해 처치하고 도로 매복을 피하거나 측면을 기습합니다.
 ways.ranger.tenet.2,+ 조화: 야전 덫으로 적을 잡고 야생 짐승과 유대를 맺습니다.
-ways.ranger.tenet.3,− 조화: 덫으로 시민을 다치게 하거나 수비자와 여행자에 맞서 약탈자 편에 섭니다.
+ways.ranger.tenet.3,− 조화: 진정된 짐승을 죽입니다.
 ways.ranger.boon.r1a.name,천리안
-ways.ranger.boon.r1a.desc,오버월드 시야가 넓어지고 활 조준이 안정됩니다.
+ways.ranger.boon.r1a.desc,"흔적 +120 m, 탐지 +40 m, 궁술 +5."
 ways.ranger.boon.r1b.name,부드러운 발바닥
-ways.ranger.boon.r1b.desc,발소리가 조용해지고 장거리 행군의 피로가 줄어듭니다.
+ways.ranger.boon.r1b.desc,"피로 소모 −6%, 은신 +5."
 ways.ranger.boon.r2a.name,화살장의 솜씨
-ways.ranger.boon.r2a.desc,활 리듬이 더 치명적이 되고 시위 해방이 깔끔해집니다.
+ways.ranger.boon.r2a.desc,활 피해 +4% (도 한도 45%).
 ways.ranger.boon.r2b.name,덫 사냥꾼의 손
-ways.ranger.boon.r2b.desc,덫 준비가 빨라지고 현장 올무가 더 튼튼해집니다.
+ways.ranger.boon.r2b.desc,"덫 설치 −25%, 덫 위력 +15%."
 ways.ranger.boon.r3a.name,사냥꾼의 집중
-ways.ranger.boon.r3a.desc,표식된 사냥감에 대한 명중 정밀도가 높아집니다.
+ways.ranger.boon.r3a.desc,"표적 사냥감 명중 +10, 기습 +10% (2.25×)."
 ways.ranger.boon.r3b.name,야영술
-ways.ranger.boon.r3b.desc,야외에서 쉴 때 추위와 습기에 더 강하게 버팁니다.
+ways.ranger.boon.r3b.desc,"냉기 저항 +8°, 방수 보호 +15%."
 ways.ranger.boon.r4a.name,척후의 보법
-ways.ranger.boon.r4a.desc,회피력이 향상되고 스치는 타격의 피해가 줄어듭니다.
+ways.ranger.boon.r4a.desc,받는 피해 −4% (도 한도 20%).
 ways.ranger.boon.r4b.name,바람 독해자
-ways.ranger.boon.r4b.desc,악천후와 매복에 맞서 흔들림 없는 발디딤을 유지합니다.
+ways.ranger.boon.r4b.desc,"냉기 저항 +4°, 조우 회피 +8%."
 ways.ranger.boon.r5a.name,심장 추적자
-ways.ranger.boon.r5a.desc,활술과 매복 사격 정밀도의 정점에 이릅니다.
+ways.ranger.boon.r5a.desc,활 피해 +6% (도 한도 45%).
 ways.ranger.boon.r5b.name,오솔길의 군주
-ways.ranger.boon.r5b.desc,"비할 데 없는 지구력, 경계심, 야생 길 장악력을 얻습니다."
+ways.ranger.boon.r5b.desc,"피로 소모 −6%, 은신 +5, 흔적 +80 m."
 ways.corsair.name,해적의 길
 ways.corsair.short,해적
 ways.corsair.desc,"커틀러스와 권총의 리듬, 선원의 균형감, 연안 해도, 그리고 대담한 사략 면허."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,이름 변경
 ways.wildbond.opt.saveName,저장
 ways.ui.harmonyExplain,+30 조화: 길 업적 +10% · −30 불화: 길 지속 보너스 절반 감소.
 ways.dialogue.epithetGreet,"반갑습니다, {epithet}. {greeting}"
+hotspots.hud.dangerZone,위험 지대
+ways.overworld.windLabel,바람: {dir}
+ways.overworld.windCalm,바람: 고요함
+ways.ui.unlocksTitle,등급별 해금
+ways.ui.howToUseTitle,능력 사용법
+ways.druid.tenet.4,− 조화: 밀렵꾼이나 역병 편에 서거나 야수 형상으로 도시 경보를 울립니다.
+ways.ranger.tenet.4,− 조화: 덫으로 시민을 다치게 하거나 수비자와 여행자에 맞서 약탈자 편에 섭니다.
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

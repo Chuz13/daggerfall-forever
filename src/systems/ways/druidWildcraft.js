@@ -53,7 +53,7 @@ import {
   notifyWaysChanged,
   registerWaysCleanupHandler,
 } from './waysStore.js';
-import { isWayActive, wayRank, recordWayDeed, shiftWayHarmony, registerWayHudChipProvider } from './waysCore.js';
+import { isWayActive, wayRank, recordWayDeed, shiftWayHarmony, hasWayBoon, registerWayHudChipProvider } from './waysCore.js';
 import { registerWayStaminaMod } from '../../combat/combatStamina.js';
 import {
   ensureWaysItemArchiveTextures,
@@ -764,7 +764,8 @@ function commitWildcraftEffect(item, def, entity, ctx = {}) {
       return feedWildBeast(ctx.targetBeastId, entity, ctx.targetBeastRec ?? null);
     }
     const maxHp = Math.max(20, Number(entity?.maxHealth) || 50);
-    _poulticeHot = { remainingS: 25, totalHp: Math.round(maxHp * 0.35), tickAccumS: 0 };
+    const menderMult = hasWayBoon('druid', 'grove_mender') ? 1.2 : 1.0;
+    _poulticeHot = { remainingS: 25, totalHp: Math.round(maxHp * 0.35 * menderMult), tickAccumS: 0 };
     const surv = entity?.survival;
     if (surv && typeof surv === 'object') {
       surv.wetUntil = 0;
@@ -1086,7 +1087,7 @@ export function forageFloraStandalone(entity, ctx) {
   const intBand = attributeBand(Number(entity?.stats?.intelligence ?? 50));
   const baseQty = 1 + (intBand >= 2 ? 1 : 0) + (hasSickle ? 1 : 0);
   const gentle = gentleHarvestBonus(entity, tpl);
-  const totalQty = baseQty + gentle.bonusCount;
+  const totalQty = baseQty + gentle.bonusCount + (hasWayBoon('druid', 'green_thumb') ? 1 : 0);
 
   _standaloneForaged.add(key);
   entity.items ??= [];

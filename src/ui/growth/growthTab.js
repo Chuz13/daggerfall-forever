@@ -163,8 +163,12 @@ export function drawGrowthTab(body, ctx) {
   wrap.append(rail);
   const detail = el('div', 'px-qdetail px-sys gr-pane');
   ({ level: levelPage, specs: specsPage, ways: waysPage, firmament: firmamentPage, captain: captainPage })[sec]?.(detail, ctx);
-  // a face on the stage fills the page below its title; a page of text scrolls in it
-  detail.className += stageLive() ? ' gr-staged' : ' gr-scrolls';
+  // a face on the stage fills the page below its title; a page of text scrolls in it (Ways pins its oath bar + grid above its own scroll body)
+  if (sec === 'ways' && waysMasterOn()) {
+    detail.className += ' gr-ways-fixed';
+  } else {
+    detail.className += stageLive() ? ' gr-staged' : ' gr-scrolls';
+  }
   wrap.append(detail);
   body.append(wrap);
 }
@@ -360,7 +364,8 @@ function waysPage(detail, ctx) {
   if (activeSyn) {
     oathBar.append(el('p', 'way-synergy-note', `${t(activeSyn.nameKey, activeSyn.nameFallback)}: ${t(activeSyn.descKey, activeSyn.descFallback)}`));
   }
-  detail.append(oathBar);
+  const stickyHead = el('div', 'way-sticky-head');
+  stickyHead.append(oathBar);
 
   // 2. Compact 2x3 6-Way Selector Grid
   const grid = el('div', 'way-grid');
@@ -392,11 +397,13 @@ function waysPage(detail, ctx) {
     card.onclick = () => { selectedWayId = def.id; wayNotice = null; ctx.render(); };
     grid.append(card);
   }
-  detail.append(grid);
+  stickyHead.append(grid);
+  detail.append(stickyHead);
 
-  // 3. Focused Detail Panel
+  // 3. Focused Detail Panel inside independently scrolling body
+  const scrollBody = el('div', 'way-scroll-body');
   const def = wayDef(selectedWayId) ?? WAY_LIST[0];
-  if (!def) return;
+  if (!def) { detail.append(scrollBody); return; }
   const status = wayStatus(def.id);
   const entry = getWayEntry(def.id);
   const prog = wayProgressInfo(def.id, entity);
@@ -486,6 +493,54 @@ function waysPage(detail, ctx) {
     ladder.append(step);
   }
   panel.append(ladder);
+
+  // Rank I-V Unlocks Roadmap & How to Use Abilities (Druid & Ranger)
+  if (def.id === 'druid' || def.id === 'ranger') {
+    const unlockFallbacks = def.id === 'druid'
+      ? [
+          'Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure.',
+          'Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep.',
+          'Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin.',
+          'Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast.',
+          'Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).',
+        ]
+      : [
+          'Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter\'s Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%).',
+          'Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout\'s Bivouac; Cold-Draft secrets; Spoor 720 m.',
+          'Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.',
+          'Max deployed traps 4 → 5; Spoor 840 m.',
+          'Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.',
+        ];
+    panel.append(el('div', 'way-section-head', t('ways.ui.unlocksTitle', 'Unlocked by Rank')));
+    const uList = el('div', 'way-unlocks-list');
+    for (let r = 1; r <= 5; r++) {
+      const row = el('div', `way-unlock-row${curRank >= r ? ' reached' : ''}`);
+      row.append(
+        el('span', 'way-boon-rank', `R-${ROMAN_RANK[r]}`),
+        el('span', 'way-unlock-text', t(`ways.${def.id}.unlock.r${r}`, unlockFallbacks[r - 1])),
+      );
+      uList.append(row);
+    }
+    panel.append(uList);
+
+    const howFallbacks = def.id === 'druid'
+      ? [
+          'Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0.',
+          'Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.',
+          'Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar.',
+        ]
+      : [
+          'Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching.',
+          'Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them.',
+          'Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).',
+        ];
+    panel.append(el('div', 'way-section-head', t('ways.ui.howToUseTitle', 'How to Use Abilities')));
+    const hList = el('ul', 'way-tenets way-howto');
+    for (let i = 1; i <= 3; i++) {
+      hList.append(el('li', 'way-tenet-item', t(`ways.${def.id}.howto.${i}`, howFallbacks[i - 1])));
+    }
+    panel.append(hList);
+  }
 
   // 3-Bucket Deed Progress Bar (when sworn)
   if (entry && prog) {
@@ -654,7 +709,8 @@ function waysPage(detail, ctx) {
     panel.append(satchelWrap);
   }
 
-  detail.append(panel);
+  scrollBody.append(panel);
+  detail.append(scrollBody);
 }
 
 // ── Firmament ───────────────────────────────────────────────────────
@@ -709,6 +765,7 @@ const GROWTH_CSS = `
 .gr-book > .px-qdetail.gr-pane { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 4px 6px 4px 22px; }
 .gr-book > .gr-pane.gr-staged { overflow: hidden; }
 .gr-book > .gr-pane.gr-scrolls { overflow-y: auto; overflow-x: hidden; display: block; }
+.gr-book > .gr-pane.gr-ways-fixed { overflow: hidden; display: flex; flex-direction: column; }
 .gr-book > .gr-pane > .px-divider { flex: none; }
 .gr-staged > .gr-frame { flex: 1 1 auto; min-height: 220px; }
 .gr-staged > .gr-stagebar { flex: none; }
@@ -724,6 +781,7 @@ const GROWTH_CSS = `
 :root[data-plus-dress="grimoire"] .px-journal.gr-book > .px-qdetail.gr-pane { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
 :root[data-plus-dress="grimoire"] .px-journal.gr-book > .gr-pane.gr-staged { overflow: hidden; }
 :root[data-plus-dress="grimoire"] .px-journal.gr-book > .gr-pane.gr-scrolls { overflow-y: auto; display: block; }
+:root[data-plus-dress="grimoire"] .px-journal.gr-book > .gr-pane.gr-ways-fixed { overflow: hidden; display: flex; flex-direction: column; }
 :root[data-plus-dress="grimoire"] .gr-book .gr-railsub { color: rgba(60,36,18,0.72); }
 :root[data-plus-dress="grimoire"] .px-qrow .gr-due { color: #f3e2b8; background: #8e1a10; border-color: #3a0904; font-family: inherit;
   box-shadow: inset 0 1px 0 rgba(255,190,150,0.35), inset 0 -2px 0 #5c0f08, 0 1px 0 rgba(0,0,0,0.25); }
@@ -733,8 +791,16 @@ const GROWTH_CSS = `
 ${SPEC_GUIDE_CSS}
 ${STAGE_CSS}
 /* WAYS OF TAMRIEL (Pause -> Growth -> Ways) */
-.way-oath-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; margin-bottom: 10px;
+.way-sticky-head { flex: none; display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(212, 180, 106, 0.22); }
+.way-scroll-body { flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-top: 10px; }
+.way-oath-bar { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px;
   background: rgba(18, 20, 24, 0.96); border: 1px solid rgba(212, 180, 106, 0.32); }
+.way-unlocks-list { display: flex; flex-direction: column; gap: 4px; }
+.way-unlock-row { display: flex; align-items: baseline; gap: 8px; padding: 4px 8px; background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(212, 180, 106, 0.14); font-size: 12px; color: #a69d88; }
+.way-unlock-row.reached { border-color: rgba(224, 195, 106, 0.38); color: #e8dfc6; }
+.way-unlock-text { flex: 1 1 0; line-height: 1.35; }
+.way-howto .way-tenet-item { color: #d8cfa8; }
 .way-oath-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .way-oath-label { font-size: 13px; letter-spacing: 0.05em; color: #e0c36a; text-transform: uppercase; }
 .way-oath-chips { display: flex; flex-wrap: wrap; gap: 6px; }

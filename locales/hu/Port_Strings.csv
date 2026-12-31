@@ -13554,28 +13554,28 @@ ways.druid.rank.3,Wyrd-Őrző
 ways.druid.rank.4,Szívfa-Vigyázó
 ways.druid.rank.5,Fődruida
 ways.druid.tenet.1,"+ Harmónia: tisztíts meg természeti eseményeket, ültess Szent ligeteket, gyűjts gyógynövényt és kapcsolódj szentélyekhez vagy az időjáráshoz."
-ways.druid.tenet.2,+ Harmónia: szelídíts és gondozz vadállatokat. − Harmónia: ölj meg megnyugtatott állatokat.
-ways.druid.tenet.3,"− Harmónia: állj orvvadászok vagy a rontás mellé, vagy válts ki városi riadót vad alakban."
+ways.druid.tenet.2,+ Harmónia: szelídíts és gondozz vadállatokat.
+ways.druid.tenet.3,− Harmónia: ölj meg megnyugtatott állatokat.
 ways.druid.boon.r1a.name,Falka lépte
-ways.druid.boon.r1a.desc,Könnyebb állóképesség és fürge futás vad terepen.
+ways.druid.boon.r1a.desc,"−6% fáradtság, +5 Futás."
 ways.druid.boon.r1b.name,Kíméletes szüret
-ways.druid.boon.r1b.desc,Erősebb terepi füvészet és ellenállás rossz idővel szemben.
+ways.druid.boon.r1b.desc,"+15% száraz védelem, +1 gyógynövény."
 ways.druid.boon.r2a.name,Vaskéreg bőr
-ways.druid.boon.r2a.desc,Szívósabb természetes ellenállás a fizikai csapásokkal szemben.
+ways.druid.boon.r2a.desc,−4% kapott sebzés (limit 20%).
 ways.druid.boon.r2b.name,Odú hangja
-ways.druid.boon.r2b.desc,Mélyebb kötelék a megszelídített vadakkal és nyugalom a vadonban.
+ways.druid.boon.r2b.desc,"+15 állatbizalom, +10% Üvöltés gyógyítás."
 ways.druid.boon.r3a.name,Holdfény-agyar
-ways.druid.boon.r3a.desc,Élesebb ragadozó csapások az éjszakai égbolt alatt.
+ways.druid.boon.r3a.desc,+5% karom/fegyvertelen sebzés (limit 45%).
 ways.druid.boon.r3b.name,Megújulás nedve
-ways.druid.boon.r3b.desc,Hatékonyabb gyógyfüvek és lágyabb fáradtság-regeneráció.
+ways.druid.boon.r3b.desc,"+20% Borogatás gyógyítás, −4% fáradtság."
 ways.druid.boon.r4a.name,Tövis-őrző
-ways.druid.boon.r4a.desc,Megnövelt mágikus ellenállás és természetes védelem.
+ways.druid.boon.r4a.desc,"−3% sebzés, +10% mágia-ellenállás."
 ways.druid.boon.r4b.name,Éjszárny látása
-ways.druid.boon.r4b.desc,Élesebb érzékek sötétben és lágyabb érkezés magasból.
+ways.druid.boon.r4b.desc,"−15% zuhanási sebzés, +0.06 éjjellátás."
 ways.druid.boon.r5a.name,Ősi csúcs
-ways.druid.boon.r5a.desc,Csúcsteljesítményű vadság állatalakban a halandó határon belül.
+ways.druid.boon.r5a.desc,+6% fegyver/karom sebzés (limit 45%).
 ways.druid.boon.r5b.name,A Wyrd Vénje
-ways.druid.boon.r5b.desc,"Teljes összhang a természettel, fagy-, hő- és méregellenállással."
+ways.druid.boon.r5b.desc,"+8° hideg/meleg, +15% méreg-ellenállás."
 ways.ranger.name,A Kósza Útja
 ways.ranger.short,Kósza
 ways.ranger.desc,"Különleges nyilak, íjritmus, terepcsapdák, préda-nyomkövetés és vadonjárás mestersége."
@@ -13586,27 +13586,27 @@ ways.ranger.rank.4,Vadon Őre
 ways.ranger.rank.5,Mestervadász
 ways.ranger.tenet.1,+ Harmónia: kövesd és ejtsd el a megjelölt zsákmányt; kerüld ki vagy támadd oldalba az úti lesállásokat.
 ways.ranger.tenet.2,+ Harmónia: kapd el az ellenséget csapdákkal és köss köteléket vadállatokkal.
-ways.ranger.tenet.3,"− Harmónia: sebesíts meg városlakókat csapdával, vagy állj fosztogatók mellé a védők és utazók ellen."
+ways.ranger.tenet.3,− Harmónia: ölj meg megnyugtatott állatokat.
 ways.ranger.boon.r1a.name,Messzelátás
-ways.ranger.boon.r1a.desc,Nagyobb észlelési táv a világtérképen és biztosabb íjcélzás.
+ways.ranger.boon.r1a.desc,"+120 m nyomok, +40 m felfedés, +5 Íjászat."
 ways.ranger.boon.r1b.name,Puha talp
-ways.ranger.boon.r1b.desc,Halkabb léptek és kisebb fáradás hosszú meneteléseken.
+ways.ranger.boon.r1b.desc,"−6% fáradtság, +5 Lopakodás."
 ways.ranger.boon.r2a.name,Nyílkészítő mesterség
-ways.ranger.boon.r2a.desc,Halálosabb íjritmus és tisztább oldás.
+ways.ranger.boon.r2a.desc,+4% íjsebzés (limit 45%).
 ways.ranger.boon.r2b.name,Csapdász keze
-ways.ranger.boon.r2b.desc,Gyorsabb csapdaállítás és tartósabb terephurkok.
+ways.ranger.boon.r2b.desc,"−25% csapdaidő, +15% csapdaerő."
 ways.ranger.boon.r3a.name,Vadász összpontosítása
-ways.ranger.boon.r3a.desc,Megnövelt pontosság a megjelölt préda ellen.
+ways.ranger.boon.r3a.desc,"+10 találat, +10% lesállás zsákmányra (2.25×)."
 ways.ranger.boon.r3b.name,Tábori jártasság
-ways.ranger.boon.r3b.desc,Erősebb hideg- és nedvességtűrés szabad ég alatti táborozáskor.
+ways.ranger.boon.r3b.desc,"+8° hideg, +15% száraz védelem."
 ways.ranger.boon.r4a.name,Portyázó lépte
-ways.ranger.boon.r4a.desc,Jobb kitérés és kisebb súroló sebzés.
+ways.ranger.boon.r4a.desc,−4% kapott sebzés (limit 20%).
 ways.ranger.boon.r4b.name,Szélolvasó
-ways.ranger.boon.r4b.desc,Biztosabb tartás vihar és lesből támadás ellen.
+ways.ranger.boon.r4b.desc,"+4° hideg, +8% találkozás elkerülés."
 ways.ranger.boon.r5a.name,Szívkereső
-ways.ranger.boon.r5a.desc,Az íj csúcsmestersége és halálos lesből lövés.
+ways.ranger.boon.r5a.desc,+6% íjsebzés (limit 45%).
 ways.ranger.boon.r5b.name,Az Ösvény Ura
-ways.ranger.boon.r5b.desc,"Páratlan kitartás, éberség és uralom a vad ösvényeken."
+ways.ranger.boon.r5b.desc,"−6% fáradtság, +5 Lopakodás, +80 m nyomok."
 ways.corsair.name,A Kalóz Útja
 ways.corsair.short,Kalóz
 ways.corsair.desc,"Szablya- és pisztolyritmus, tengerészláb, partvidéki térképek és merész kalózlevelek."
@@ -13932,3 +13932,26 @@ ways.wildbond.opt.rename,Átnevezés
 ways.wildbond.opt.saveName,Mentés
 ways.ui.harmonyExplain,+30 Összhangban: +10% Út-tett · −30 Széthúzó: passzív Út-bónuszok felezve.
 ways.dialogue.epithetGreet,"Üdvözöllek, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Veszélyzóna
+ways.overworld.windLabel,Szél: {dir}
+ways.overworld.windCalm,Szél: szélcsend
+ways.ui.unlocksTitle,Rangonként feloldva
+ways.ui.howToUseTitle,Képességek használata
+ways.druid.tenet.4,"− Harmónia: állj orvvadászok vagy a rontás mellé, vagy válts ki városi riadót vad alakban."
+ways.ranger.tenet.4,"− Harmónia: sebesíts meg városlakókat csapdával, vagy állj fosztogatók mellé a védők és utazók ellen."
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).

@@ -69,6 +69,7 @@ import {
 import {
   isWayActive,
   wayRank,
+  hasWayBoon,
   registerWayHudChipProvider,
 } from './waysCore.js';
 import { quarryCombatMods } from './rangerTracking.js';
@@ -1133,11 +1134,13 @@ function installHook(id, fn) {
 }
 
 function ensureDruidEngineHooks() {
-  // 1. Multi-source Night Vision (Wolf & Bat: 0.22)
+  // 1. Multi-source Night Vision (Wolf & Bat: 0.22, +0.06 with Nightwing Sight boon)
   installHook('nightVision', () => {
     registerNightVisionSource('ways', () => {
       const f = activeDruidFormId();
-      return f ? DRUID_FORMS[f].nightVision : 0;
+      if (!f) return 0;
+      const base = DRUID_FORMS[f].nightVision;
+      return base > 0 ? base + (hasWayBoon('druid', 'sky_echo') ? 0.06 : 0) : 0;
     });
   });
 

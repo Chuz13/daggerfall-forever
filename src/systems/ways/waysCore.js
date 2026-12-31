@@ -166,21 +166,22 @@ export const WAY_DEFS = Object.freeze({
     primarySkills: Object.freeze([SKILLS.Alteration, SKILLS.Restoration, SKILLS.Medical, 'dff:alchemy']),
     ranks: makeRanks('druid', ['Seedling', 'Grove-Walker', 'Wyrd-Tender', 'Heartwood Keeper', 'Archdruid']),
     boons: makeBoons('druid', [
-      [['wolf_stride', 'Pack Stride', 'Greater stamina ease and swift footing across wild ground.'],
-       ['green_thumb', 'Gentle Harvest', 'Stronger field herbalism and resistance to foul weather.']],
-      [['thick_pelt', 'Ironbark Hide', 'Tougher natural resilience against physical blows.'],
-       ['wild_kin', 'Voice of the Den', 'Deeper bond with tamed beasts and steadier calm in the wilds.']],
-      [['lunar_hunt', 'Moonlit Fang', 'Sharper predatory strikes under night skies.'],
-       ['grove_mender', 'Sap of Renewal', 'Stronger restorative herbs and gentler fatigue recovery.']],
-      [['spriggan_grace', 'Thorn-Warden', 'Heightened magical resilience and natural ward.'],
-       ['sky_echo', 'Nightwing Sight', 'Keener senses in darkness and gentler falls from high perches.']],
-      [['primal_apex', 'Primal Apex', 'Peak ferocity in wild form within the mortal ceiling.'],
-       ['elder_wyrd', 'Elder of the Wyrd', 'Broad harmony with nature, resisting frost, heat, and venom.']],
+      [['wolf_stride', 'Pack Stride', '−6% fatigue cost, +5 Running.'],
+       ['green_thumb', 'Gentle Harvest', '+15% Dry protection, +1 bonus herb when foraging.']],
+      [['thick_pelt', 'Ironbark Hide', '−4% incoming damage (shared Ways cap 20%).'],
+       ['wild_kin', 'Voice of the Den', '+15 beast trust on tame/pet/feed, +10% Pack Howl beast heal.']],
+      [['lunar_hunt', 'Moonlit Fang', '+5% unarmed/claw damage (shared Ways cap 45%).'],
+       ['grove_mender', 'Sap of Renewal', '+20% Living Poultice healing, −4% fatigue cost.']],
+      [['spriggan_grace', 'Thorn-Warden', '−3% incoming damage, +10% Magic resistance.'],
+       ['sky_echo', 'Nightwing Sight', '−15% fall damage, +0.06 Night Vision in Wolf/Bat form.']],
+      [['primal_apex', 'Primal Apex', '+6% weapon/claw damage (shared Ways cap 45%).'],
+       ['elder_wyrd', 'Elder of the Wyrd', '+8° Cold & Heat resistance, +15% Poison resistance.']],
     ]),
     tenets: Object.freeze([
       Object.freeze({ id: 'tend', key: 'ways.druid.tenet.1', fallback: '+ Harmony: Cleanse nature events, plant Sacred Groves, forage herbs, and commune with shrines or weather.' }),
-      Object.freeze({ id: 'respect', key: 'ways.druid.tenet.2', fallback: '+ Harmony: Tame and care for wild beasts. − Harmony: Kill pacified beasts.' }),
-      Object.freeze({ id: 'balance', key: 'ways.druid.tenet.3', fallback: '− Harmony: Side with poachers or blight, or trigger a town alarm in wild form.' }),
+      Object.freeze({ id: 'care', key: 'ways.druid.tenet.2', fallback: '+ Harmony: Tame and care for wild beasts.' }),
+      Object.freeze({ id: 'pacified', key: 'ways.druid.tenet.3', fallback: '− Harmony: Kill pacified wild beasts.' }),
+      Object.freeze({ id: 'balance', key: 'ways.druid.tenet.4', fallback: '− Harmony: Side with poachers or blight, or trigger a town alarm in wild form.' }),
     ]),
   }),
 
@@ -199,21 +200,22 @@ export const WAY_DEFS = Object.freeze({
     primarySkills: Object.freeze([SKILLS.Archery, SKILLS.Stealth, SKILLS.CriticalStrike, 'dff:light_armor']),
     ranks: makeRanks('ranger', ['Outrider', 'Pathfinder', 'Stalker', 'Warden of the Wilds', 'Master Huntsman']),
     boons: makeBoons('ranger', [
-      [['keen_eye', 'Far-Sight', 'Longer overworld spotting and steadier arrow aim.'],
-       ['light_tread', 'Soft-Sole', 'Quieter footsteps and lighter fatigue on long marches.']],
-      [['broadhead_edge', 'Fletcher\'s Craft', 'Deadlier bow cadence and cleaner follow-through.'],
-       ['snare_wright', 'Trapper\'s Hands', 'Faster trap preparation and tougher field snares.']],
-      [['quarry_mark', 'Hunter\'s Focus', 'Heightened precision against marked quarry.'],
-       ['bivouac', 'Campcraft', 'Stronger cold and wet endurance while sheltering outdoors.']],
-      [['evasive_step', 'Skirmisher\'s Step', 'Improved evasion and reduced glancing blow damage.'],
-       ['wind_reader', 'Wind-Reader', 'Steadier footing against weather and ambushes.']],
-      [['true_draw', 'Heartseeker', 'Peak mastery of the bow and ambush precision.'],
-       ['wild_lord', 'Lord of the Trail', 'Unrivaled endurance, awareness, and command of the wild trail.']],
+      [['keen_eye', 'Far-Sight', '+120 m Overworld spoor, +40 m reveal, +5 Archery.'],
+       ['light_tread', 'Soft-Sole', '−6% fatigue cost, +5 Stealth.']],
+      [['broadhead_edge', 'Fletcher\'s Craft', '+4% bow damage (shared Ways cap 45%).'],
+       ['snare_wright', 'Trapper\'s Hands', '−25% trap arming time, +15% trap damage & potency.']],
+      [['quarry_mark', 'Hunter\'s Focus', '+10 to-hit and +10% ambush damage vs marked Quarry (cap 2.25×).'],
+       ['bivouac', 'Campcraft', '+8° Cold resistance, +15% Dry protection.']],
+      [['evasive_step', 'Skirmisher\'s Step', '−4% incoming damage (shared Ways cap 20%).'],
+       ['wind_reader', 'Wind-Reader', '+4° Cold resistance, +8% encounter avoidance.']],
+      [['true_draw', 'Heartseeker', '+6% bow damage (shared Ways cap 45%).'],
+       ['wild_lord', 'Lord of the Trail', '−6% fatigue cost, +5 Stealth, +80 m Overworld spoor.']],
     ]),
     tenets: Object.freeze([
       Object.freeze({ id: 'track', key: 'ways.ranger.tenet.1', fallback: '+ Harmony: Track and slay marked quarry; evade or flank roadside ambushes.' }),
       Object.freeze({ id: 'prepare', key: 'ways.ranger.tenet.2', fallback: '+ Harmony: Catch foes in field traps and bond with wild beasts.' }),
-      Object.freeze({ id: 'shelter', key: 'ways.ranger.tenet.3', fallback: '− Harmony: Injure townsfolk with traps, or side with raiders against defenders and wayfarers.' }),
+      Object.freeze({ id: 'pacified', key: 'ways.ranger.tenet.3', fallback: '− Harmony: Kill pacified wild beasts.' }),
+      Object.freeze({ id: 'shelter', key: 'ways.ranger.tenet.4', fallback: '− Harmony: Injure townsfolk with traps, or side with raiders against defenders and wayfarers.' }),
     ]),
   }),
 
@@ -651,8 +653,7 @@ export function isWayActive(wayId) {
   return Boolean(getWayEntry(wayId)?.active);
 }
 
-/**
- * Current rank of `wayId` (`0` if inactive/unsworn, or `1..5`).
+/** Current rank of `wayId` (`0` if inactive/unsworn, or `1..5`).
  * Pass `{ includeDormant: true }` to inspect rank of a dormant/released Way.
  */
 export function wayRank(wayId, opts = {}) {
@@ -660,6 +661,22 @@ export function wayRank(wayId, opts = {}) {
   if (!entry) return 0;
   if (!opts.includeDormant && !isWayActive(wayId)) return 0;
   return entry.rank;
+}
+
+/** Whether `wayId` is active and has chosen boon `slug` (matches compact ID or legacy `_slug`). */
+export function hasWayBoon(wayId, slug) {
+  if (!isWayActive(wayId)) return false;
+  const def = wayDef(wayId);
+  const entry = getWayEntry(wayId);
+  if (!def || !entry?.boons?.length) return false;
+  for (let r = 1; r <= 5; r++) {
+    const pair = def.boons[r];
+    if (!pair) continue;
+    for (const b of pair) {
+      if (b.slug === slug && entry.boons.includes(b.id)) return true;
+    }
+  }
+  return entry.boons.some((id) => typeof id === 'string' && id.endsWith(`_${slug}`));
 }
 
 /** Active Ways ordered by priority (`order`, `rank`, `swornAt`). */

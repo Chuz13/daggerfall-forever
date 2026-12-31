@@ -38,6 +38,7 @@ import {
   recordWayDeed,
   noteDiscoverySignal,
   shiftWayHarmony,
+  hasWayBoon,
 } from './waysCore.js';
 
 export const MAX_WILD_BONDS = 2;
@@ -380,7 +381,7 @@ export function bondWildBeast(foe, playerEntity, opts = {}) {
   const mob = Number(foe.mobileType ?? foe.entity?.mobileType ?? MOBILE_TYPES.GrizzlyBear);
   const maxHp = Math.max(20, Math.round(Number(foe.entity?.maxHealth) || 45));
   const hp = Math.max(1, Math.min(maxHp, Math.round(Number(foe.entity?.health) || maxHp)));
-  const baseTrust = 55 + (usedLure ? 15 : 0) + (opts.poacherBonus ? 15 : 0);
+  const baseTrust = 55 + (usedLure ? 15 : 0) + (opts.poacherBonus ? 15 : 0) + (hasWayBoon('druid', 'wild_kin') ? 15 : 0);
   const originWay = isWayActive('druid') && getPref('dffWayDruidWildbond') !== false ? 'druid' : 'ranger';
 
   const beast = {
@@ -482,7 +483,8 @@ export function petWildBeast(id, nowMin = 0) {
   let unlockedEpithet = false;
   if (canGain) {
     const prevTrust = Number(b.trust) || 0;
-    b.trust = Math.min(100, prevTrust + 6);
+    const trustGain = 6 + (hasWayBoon('druid', 'wild_kin') ? 15 : 0);
+    b.trust = Math.min(100, prevTrust + trustGain);
     b.lastPetMin = nowMin;
     if (prevTrust < WILD_BOND_TRUST_EPITHET_MIN && b.trust >= WILD_BOND_TRUST_EPITHET_MIN && !b.epithetIdx) {
       b.epithetIdx = 1;
@@ -520,7 +522,8 @@ export function feedWildBeast(id, playerEntity, rec = null) {
   b.health = healedHp;
   if (rec?.entity) rec.entity.health = healedHp;
   const prevTrust = Number(b.trust) || 0;
-  b.trust = Math.min(100, prevTrust + 15);
+  const trustGain = 15 + (hasWayBoon('druid', 'wild_kin') ? 15 : 0);
+  b.trust = Math.min(100, prevTrust + trustGain);
   if (prevTrust < WILD_BOND_TRUST_EPITHET_MIN && b.trust >= WILD_BOND_TRUST_EPITHET_MIN && !b.epithetIdx) {
     b.epithetIdx = 1;
   }

@@ -237,8 +237,14 @@ function build(doc, hooks) {
   const where = el('div', 'tview-where');
   const trip = el('div', 'tview-trip');   // TV2: the journey in words
   const sky = el('div', 'tview-sky');   // OW-FORECAST: the weather ahead (scenes/overworldForecastHost.js) - the way's, or here
+  const wind = el('div', 'tview-sky tview-wind');   // WAYS Variant C: compact wind vane for active Ranger
+  const windText = el('span', 'tview-wind-text');
+  const windArrow = el('span', 'tview-wind-arrow', '→');
+  windArrow.style.cssText = 'display:inline-block;margin-left:5px;color:#4cd4b0;font-weight:700;transform-origin:center;';
+  wind.append(windText, windArrow);
+  wind.style.display = 'none';
   const hint = el('div', 'tview-hint');
-  text.append(title, where, trip, sky, hint);
+  text.append(title, where, trip, sky, wind, hint);
   // TV2: the route line, under the marks - a casing and the line over it, one path's data for both
   let route = null, casing = null, line = null;
   if (typeof doc.createElementNS === 'function') {
@@ -405,7 +411,7 @@ function build(doc, hooks) {
   if (route) r.append(route);
   r.append(canvas, you, bar, side, said, tip, owHint);
   doc.body.append(r);
-  return { root: r, parts: { you, ring, chev, canvas, bar, where, trip, sky, hint, back, route, casing, line, said, modes, modeBtns, dock, idle, idleMap, filters, filterBtns, filterNums, whoBtns, renownBtn, nodeBtn, tip, pace, side, sideHead, sideFold, wpBtns, wpPick, wpPop, wpList, owHint } };
+  return { root: r, parts: { you, ring, chev, canvas, bar, where, trip, sky, wind, windText, windArrow, hint, back, route, casing, line, said, modes, modeBtns, dock, idle, idleMap, filters, filterBtns, filterNums, whoBtns, renownBtn, nodeBtn, tip, pace, side, sideHead, sideFold, wpBtns, wpPick, wpPop, wpList, owHint } };
 }
 
 /**
@@ -763,6 +769,7 @@ function listenPointer(win, on) {
  * @param {{ feet: {x:number,y:number,front:boolean}|null, heading: number|null, yaw: number, where: string, keys?: {move?:string, out?:string}|null,
  *   touch?: boolean, fade?: number, trip?: string, sky?: string, route?: Array<{x:number,y:number,front:boolean}|null>, followDist?: Record<string,string>|null,
  *   routeDots?: Array<{x:number,y:number,c?:number}|null>|null, routeDotSizes?: readonly number[]|null,
+ *   windScreenAng?: number|null, windCompass?: string, rangerWindOn?: boolean,
  *   marks?: Array<{key:string, x:number, y:number, front:boolean, label?:string, sub?:string, kind?:string, pick?:boolean, edge?:boolean}> }} f
  *   `feet` the projected feet, `heading` the chevron's degrees (null keeps the last), `yaw` the camera's heading,
  *   `fade` 0..1 how far risen (the readout comes in with the camera and goes with it); TV2: `trip` the journey's line,
@@ -793,6 +800,20 @@ export function updateTravelViewHud(f) {
   style(parts.trip, 'trip-d', 'display', f.trip ? '' : 'none');
   put(parts.sky, 'sky', f.sky ?? '');   // OW-FORECAST
   style(parts.sky, 'sky-d', 'display', f.sky ? '' : 'none');
+  const rangerWindOn = !!f.rangerWindOn;
+  style(parts.wind, 'wind-d', 'display', rangerWindOn ? '' : 'none');
+  if (rangerWindOn) {
+    const wLabel = f.windCompass
+      ? t('ways.overworld.windLabel', 'Wind: {dir}', { dir: f.windCompass })
+      : t('ways.overworld.windCalm', 'Wind: Calm');
+    put(parts.windText, 'wind-t', wLabel);
+    const hasAng = Number.isFinite(f.windScreenAng);
+    style(parts.windArrow, 'wind-ad', 'display', hasAng ? 'inline-block' : 'none');
+    if (hasAng) {
+      const deg = Math.round((f.windScreenAng * 180) / Math.PI);
+      style(parts.windArrow, 'wind-at', 'transform', `rotate(${deg}deg)`);
+    }
+  }
   if (`${last.where}|${last.hint}|${last.trip}|${last.sky}` !== words) furniture.at = -Infinity;   // the bar's words changed: its height may have (a line wrapped, a journey's line came) - measured again next frame
   if (parts.line) {
     const d = routePath(f.route ?? [], vw, vh);   // FB0929: cut to the screen read above - a far journey's line dashed off it cost the frame
@@ -821,7 +842,7 @@ export function updateTravelViewHud(f) {
   for (const g of TV_FILTER_GROUPS) put(parts.filterNums?.[g], `fn-${g}`, String(counts[g]));
   const fl = travelViewFilters();
   if (f.followDist) paintWaypointDist(f.followDist);   // WAYPOINTS: how far each followed one is
-  drawMarks(all.filter((m) => markShown(m, fl)), vw, vh, dpr, f.feet?.front ? f.feet : null);   // OW-CROWD: my mark, the badges' nearness (off the picture, its middle)
+  drawMarks(all.filter((m) => markShown(m, fl)), vw, vh, dpr, f.feet?.front ? f.feet : null, { windScreenAng: f.windScreenAng, rangerWindOn: !!f.rangerWindOn });   // OW-CROWD + WAYS Variant C
 }
 
 /**
@@ -1360,7 +1381,7 @@ function badgeSprite(doc, m, size, party, dpr, bk = badgeKey(m.badge)) {
 }
 /** The stroke a stroked glyph is drawn at over a name (ui/nameLayer.js's glyphSvgNode width). */
 const GLYPH_NAME_W = 1.6;
-function drawMarks(marks, vw, vh, dpr, feet = null) {
+function drawMarks(marks, vw, vh, dpr, feet = null, windCtx = null) {
   const cv = parts.canvas;
   drawnKeys = marks.map((m) => m.key);
   if (!cv || (!marks.length && !canvasDrew)) { hits = []; return; }
@@ -1449,8 +1470,10 @@ function drawMarks(marks, vw, vh, dpr, feet = null) {
   // the picture this frame would draw: unchanged (a camera at rest), the canvas already shows it
   const hasDangerTrack = placed.some((q) => q.look === 'track' && (q.m.danger || /\bdanger\b/.test(q.m.kind ?? '')));
   const pulseTick = hasDangerTrack ? Math.floor(Date.now() / 160) : 0;
-  const sig = [bw, bh, hover ?? '', pulseTick];
-  for (const q of placed) sig.push(q.m.key, q.x, q.y, q.held ? Math.round(q.held.angle) : 999, q.m.label ?? '', q.m.sub ?? '', q.m.kind ?? '', q.bk, q.fade ? 1 : 0, q.m.kin ?? '', q.m.hub ? 1 : 0, q.m.color ?? '', q.m.skull ?? '', Math.round(q.m.arcPx ?? 0));   // OW-KIN, OW-HUBS; WAYPOINTS: a flag's colour; PVP-SKULL; WAYS: arc radius
+  const rangerWindOn = !!windCtx?.rangerWindOn;
+  const windScreenAng = Number.isFinite(windCtx?.windScreenAng) ? windCtx.windScreenAng : NaN;
+  const sig = [bw, bh, hover ?? '', pulseTick, rangerWindOn ? 1 : 0, Number.isFinite(windScreenAng) ? Math.round(windScreenAng * 20) : 999];
+  for (const q of placed) sig.push(q.m.key, q.x, q.y, q.held ? Math.round(q.held.angle) : 999, q.m.label ?? '', q.m.sub ?? '', q.m.kind ?? '', q.bk, q.fade ? 1 : 0, q.m.kin ?? '', q.m.hub ? 1 : 0, q.m.color ?? '', q.m.skull ?? '', Math.round(q.m.arcPx ?? 0), Number.isFinite(q.m.headingScreenAng) ? Math.round(q.m.headingScreenAng * 20) : 999);   // OW-KIN, OW-HUBS; WAYPOINTS: a flag's colour; PVP-SKULL; WAYS: arc radius & heading
   for (const q of placed) if (q.m.pick) nextHits.push({ key: q.m.key, ...pickBox(q, vw) });   // BOUNTY-SNAP: a bounty's on its ring alone
   hits = nextHits;
   sayPlaces(placed);
@@ -1558,48 +1581,92 @@ function drawMarks(marks, vw, vh, dpr, feet = null) {
       const isSmoke = Boolean(m.smoke || /\bsmoke\b/.test(m.kind ?? ''));
       const isTip = Boolean(m.tipPoint || /\btip\b/.test(m.kind ?? ''));
       const isDanger = Boolean(m.danger || /\bdanger\b/.test(m.kind ?? ''));
-      // Cartographic detection-envelope arc facing the player
+      // World-anchored danger/vision arc (never rotates toward the player!) + Ranger Windward Safe-Approach Arc
       if ((isTip || isSmoke) && Number.isFinite(m.arcPx) && m.arcPx >= 10) {
         const arcR = Math.max(18, Math.min(170, m.arcPx));
-        const faceAng = (feet && Number.isFinite(feet.x) && Number.isFinite(feet.y))
-          ? Math.atan2(feet.y - y, feet.x - x)
-          : Math.PI / 2;
-        const arcHalf = 1.35;
-        const a0 = faceAng - arcHalf;
-        const a1 = faceAng + arcHalf;
         const arcCol = isDanger ? '#ee6c4a' : '#e8b258';
         g.save();
         g.lineCap = 'round';
-        // Faint full perimeter
-        g.globalAlpha = baseAlpha * 0.22;
-        g.setLineDash([4, 6]);
-        g.strokeStyle = arcCol;
-        g.lineWidth = 1.2;
-        g.beginPath();
-        g.arc(x, y, arcR, 0, Math.PI * 2);
-        g.stroke();
-        // Swept cartographic arc facing the player (dark casing + dashed ink)
-        g.setLineDash([8, 5]);
-        g.globalAlpha = baseAlpha * 0.55;
-        g.strokeStyle = 'rgba(10, 12, 16, 0.8)';
-        g.lineWidth = 3.2;
-        g.beginPath();
-        g.arc(x, y, arcR, a0, a1);
-        g.stroke();
-        g.globalAlpha = baseAlpha * 0.72;
-        g.strokeStyle = arcCol;
-        g.lineWidth = 1.8;
-        g.beginPath();
-        g.arc(x, y, arcR, a0, a1);
-        g.stroke();
-        // Subtle end ticks
-        g.setLineDash([]);
-        for (const ang of [a0, a1]) {
-          const rIn = arcR - 4, rOut = arcR + 4;
+        if (isSmoke) {
+          // Stationary camp: calm, even dashed danger perimeter
+          g.setLineDash([6, 6]);
+          g.globalAlpha = baseAlpha * 0.42;
+          g.strokeStyle = 'rgba(10, 12, 16, 0.8)';
+          g.lineWidth = 2.8;
           g.beginPath();
-          g.moveTo(x + Math.cos(ang) * rIn, y + Math.sin(ang) * rIn);
-          g.lineTo(x + Math.cos(ang) * rOut, y + Math.sin(ang) * rOut);
+          g.arc(x, y, arcR, 0, Math.PI * 2);
           g.stroke();
+          g.globalAlpha = baseAlpha * 0.56;
+          g.strokeStyle = arcCol;
+          g.lineWidth = 1.5;
+          g.beginPath();
+          g.arc(x, y, arcR, 0, Math.PI * 2);
+          g.stroke();
+        } else {
+          // Moving band: faint full perimeter + bright front cone anchored to real travel heading
+          const fwdAng = (m.trackGroup && trackScreenHeading.has(m.trackGroup))
+            ? (trackScreenHeading.get(m.trackGroup) - Math.PI / 2)
+            : (Number.isFinite(m.headingScreenAng) ? m.headingScreenAng : NaN);
+          g.globalAlpha = baseAlpha * 0.22;
+          g.setLineDash([4, 6]);
+          g.strokeStyle = arcCol;
+          g.lineWidth = 1.2;
+          g.beginPath();
+          g.arc(x, y, arcR, 0, Math.PI * 2);
+          g.stroke();
+          if (Number.isFinite(fwdAng)) {
+            const arcHalf = 1.15;
+            const a0 = fwdAng - arcHalf;
+            const a1 = fwdAng + arcHalf;
+            g.setLineDash([8, 5]);
+            g.globalAlpha = baseAlpha * 0.55;
+            g.strokeStyle = 'rgba(10, 12, 16, 0.8)';
+            g.lineWidth = 3.2;
+            g.beginPath();
+            g.arc(x, y, arcR, a0, a1);
+            g.stroke();
+            g.globalAlpha = baseAlpha * 0.72;
+            g.strokeStyle = arcCol;
+            g.lineWidth = 1.8;
+            g.beginPath();
+            g.arc(x, y, arcR, a0, a1);
+            g.stroke();
+            g.setLineDash([]);
+            for (const ang of [a0, a1]) {
+              const rIn = arcR - 4, rOut = arcR + 4;
+              g.beginPath();
+              g.moveTo(x + Math.cos(ang) * rIn, y + Math.sin(ang) * rIn);
+              g.lineTo(x + Math.cos(ang) * rOut, y + Math.sin(ang) * rOut);
+              g.stroke();
+            }
+          }
+        }
+        // Variant C: Teal-green Windward Safe-Approach Arc matching windwardSightMult (dot >= 0.25 => ±75.5°)
+        if (rangerWindOn && Number.isFinite(windScreenAng)) {
+          const wR = arcR + 3.5;
+          const wHalf = 1.31;
+          const w0 = windScreenAng - wHalf;
+          const w1 = windScreenAng + wHalf;
+          g.setLineDash([5, 4]);
+          g.globalAlpha = baseAlpha * 0.55;
+          g.strokeStyle = 'rgba(8, 16, 16, 0.82)';
+          g.lineWidth = 3.0;
+          g.beginPath();
+          g.arc(x, y, wR, w0, w1);
+          g.stroke();
+          g.globalAlpha = baseAlpha * 0.82;
+          g.strokeStyle = '#4cd4b0';
+          g.lineWidth = 1.8;
+          g.beginPath();
+          g.arc(x, y, wR, w0, w1);
+          g.stroke();
+          g.setLineDash([]);
+          for (const ang of [w0, w1]) {
+            g.beginPath();
+            g.moveTo(x + Math.cos(ang) * (wR - 3), y + Math.sin(ang) * (wR - 3));
+            g.lineTo(x + Math.cos(ang) * (wR + 3), y + Math.sin(ang) * (wR + 3));
+            g.stroke();
+          }
         }
         g.restore();
       }

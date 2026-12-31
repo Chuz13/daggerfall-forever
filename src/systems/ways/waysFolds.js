@@ -83,18 +83,30 @@ export function waysEntityFold(entity) {
     if (id === 'ranger') {
       addSkill(SKILLS.Archery, Math.round(rank * 2 * scale));
       addSkill(SKILLS.Stealth, Math.round(rank * 2 * scale));
-      if (hasBoon('ranger', entry, 'light_tread')) mods.fatigueLess += Math.round(6 * scale);
+      if (hasBoon('ranger', entry, 'keen_eye')) addSkill(SKILLS.Archery, Math.round(5 * scale));
+      if (hasBoon('ranger', entry, 'light_tread')) {
+        mods.fatigueLess += Math.round(6 * scale);
+        addSkill(SKILLS.Stealth, Math.round(5 * scale));
+      }
       if (hasBoon('ranger', entry, 'bivouac')) {
         mods.coldDegrees += Math.round(8 * scale);
         mods.dry += Math.round(15 * scale);
       }
       if (hasBoon('ranger', entry, 'wind_reader')) mods.coldDegrees += Math.round(4 * scale);
-      if (hasBoon('ranger', entry, 'wild_lord')) mods.fatigueLess += Math.round(6 * scale);
+      if (hasBoon('ranger', entry, 'wild_lord')) {
+        mods.fatigueLess += Math.round(6 * scale);
+        addSkill(SKILLS.Stealth, Math.round(5 * scale));
+      }
     } else if (id === 'druid') {
       addSkill(SKILLS.Alteration, Math.round(rank * 2 * scale));
       addSkill(SKILLS.Restoration, Math.round(rank * 1.5 * scale));
-      if (hasBoon('druid', entry, 'wolf_stride')) mods.fatigueLess += Math.round(6 * scale);
+      if (hasBoon('druid', entry, 'wolf_stride')) {
+        mods.fatigueLess += Math.round(6 * scale);
+        addSkill(SKILLS.Running, Math.round(5 * scale));
+      }
       if (hasBoon('druid', entry, 'green_thumb')) mods.dry += Math.round(15 * scale);
+      if (hasBoon('druid', entry, 'grove_mender')) mods.fatigueLess += Math.round(4 * scale);
+      if (hasBoon('druid', entry, 'spriggan_grace')) addResist('magic', Math.round(10 * scale));
       if (hasBoon('druid', entry, 'sky_echo')) mods.fallLess += Math.round(15 * scale);
       if (hasBoon('druid', entry, 'elder_wyrd')) {
         mods.coldDegrees += Math.round(8 * scale);
@@ -193,6 +205,7 @@ export function computeRawWaysBlowPct(weapon, attacker, _target, _info) {
     const e = getWayEntry('druid');
     if (e) {
       pct += isUnarmed ? e.rank * 4 : e.rank * 2;
+      if (hasBoon('druid', e, 'lunar_hunt') && isUnarmed) pct += 5;
       if (hasBoon('druid', e, 'primal_apex')) pct += 6;
     }
   }
