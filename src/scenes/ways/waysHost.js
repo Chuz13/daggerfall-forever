@@ -154,6 +154,7 @@ let _restoreHookRegistered = false;
  *   herbs?: () => Iterable<any>,
  *   profBook?: () => any,
  *   standingCamps?: () => any[],
+ *   spoorTargets?: () => Iterable<{ key: string, kind?: string, pos: ArrayLike<number>, mobileType?: number, label?: string }>,
  *   waterSummary?: () => { rivers?: any[], lakes?: any[] }|null,
  *   bandOk?: (x: number, z: number) => boolean,
  *   bandNowMs?: () => number,
@@ -231,6 +232,26 @@ export function createWaysHost(deps = {}) {
     bandMake: deps.bandMake,
     standingCamps: deps.standingCamps,
     alertedCampKeys: deps.alertedCampKeys,
+    spoorTargets: () => {
+      const out = [];
+      const ext = deps.spoorTargets?.();
+      if (ext) {
+        for (const item of ext) if (item) out.push(item);
+      }
+      const ep = getActiveElusivePrey();
+      if (ep) {
+        const livePos = getActiveElusivePreyPos();
+        if (livePos) {
+          out.push({ key: `elusive:${ep.id}`, kind: 'elusive', pos: livePos, mobileType: ep.mobileType, label: ep.name });
+        } else if (typeof deps.pixelTranslation === 'function') {
+          const tPos = deps.pixelTranslation(ep.px, ep.py);
+          if (tPos && tPos.length >= 3 && Number.isFinite(tPos[0]) && Number.isFinite(tPos[2])) {
+            out.push({ key: `elusive:${ep.id}`, kind: 'elusive', pos: [tPos[0], tPos[1] || 0, tPos[2]], mobileType: ep.mobileType, label: ep.name });
+          }
+        }
+      }
+      return out;
+    },
     builtPixels: deps.builtPixels,
     pixelTranslation: deps.pixelTranslation,
     automapRec: deps.automapRec,

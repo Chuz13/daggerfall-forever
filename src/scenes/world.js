@@ -13876,6 +13876,35 @@ export async function bootWorld(canvas, renderer, params, status) {
     herbs: () => gatherHost?.stoodOf?.('herb', () => true, { pos: walkMode && playerSpawned ? player.pos : cam.pos, r: 45 }) ?? [],
     profBook: () => profBook,
     standingCamps: () => travelViewCamps(),
+    spoorTargets: () => {
+      if (online) return [];
+      const out = [];
+      for (const r of bountyHost?.held?.() ?? []) {
+        const tgt = r?.posting?.target;
+        if (tgt && Number.isFinite(tgt.px) && Number.isFinite(tgt.py)) {
+          const p = state.pixelTranslation(tgt.px, tgt.py);
+          if (p && Number.isFinite(p[0]) && Number.isFinite(p[2])) {
+            out.push({ key: `bounty:${r.id}`, kind: 'bounty', pos: [p[0], p[1] || 0, p[2]], label: r.posting.title || 'Bounty' });
+          }
+        }
+      }
+      const pp = playerTravelPixel();
+      for (const hs of getActiveHotspotsFor(pp.x, pp.y, _questRegionIndex(), hotspotWorldCtx())) {
+        if (!hs || !hs.discovered || hs.cleared) continue;
+        const p = state.pixelTranslation(hs.x, hs.y);
+        if (p && Number.isFinite(p[0]) && Number.isFinite(p[2])) {
+          out.push({ key: `hotspot:${hs.id}`, kind: 'hotspot', pos: [p[0], p[1] || 0, p[2]], label: hs.name || 'Danger zone' });
+        }
+      }
+      for (const site of miniDungeonsHost?.director?.active?.values?.() ?? []) {
+        if (!site || site.cleared) continue;
+        const c = miniDungeonsHost.siteCenterWorld?.(site);
+        if (c && Number.isFinite(c[0]) && Number.isFinite(c[2])) {
+          out.push({ key: `md:${site.id}`, kind: 'minidungeon', pos: [c[0], c[1] || 0, c[2]], label: site.name || 'Mini-Dungeon' });
+        }
+      }
+      return out;
+    },
     automapRec: () => { const k = liveDungeonAutomapKey?.(); return k ? getDungeonAutomap(k) : null; },
     companionPlace: () => companionPlace({ crew: false }),
     isHostileTarget: (target, rec) => isHostileToChampions(target, rec),

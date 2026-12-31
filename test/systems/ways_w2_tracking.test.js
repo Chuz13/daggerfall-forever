@@ -667,3 +667,49 @@ test('WAYS-ELUSIVE-1: Elusive Prey gates, Tamriel-wide determinism, dry/Frontier
   assert.equal(acceptElusivePrey(hunt62), true);
   assert.equal(getActiveElusivePrey()?.id, hunt62.id);
 });
+
+// ── 12. 3-Cluster Directional Spoor Trails ───────────────────────────────────
+
+test('WAYS-APPROACH-1: directional spoor stamps 3 clusters toward target, deduplicates, honors off pref & Frontier v2', () => {
+  const flatCollider = {
+    surfaceHit(origin) {
+      return { point: [origin[0], 0, origin[2]], normal: [0, 1, 0], key: null };
+    },
+  };
+  const targets = [
+    { key: 'bounty:b1', kind: 'bounty', pos: [120, 0, 0], mobileType: MOBILE_TYPES.GrizzlyBear, label: 'Bounty Beast' },
+    { key: 'hotspot:h1', kind: 'hotspot', pos: [0, 0, 300], label: 'Too Far' },
+  ];
+  const host = createTrackingHost({
+    collider: () => flatCollider,
+    mode: () => 'exterior',
+    playerPos: () => [0, 0, 0],
+    spoorTargets: () => targets,
+    builtPixels: () => new Map([
+      ['10,10', { px: 10, py: 10, frontier: [{ kind: 'roadside_post', peaceful: true, hostile: false, scenePos: [30, 0, 0] }] }],
+    ]),
+  });
+
+  // Peaceful post at x=30 has a 48m safety buffer (excludes x=30 & x=62.4), leaving cluster 3 (2 decals)
+  const n1 = host.projectDirectionalApproachTrails(5000);
+  assert.equal(n1, 2, `expected 2 decals outside 48m Frontier v2 post buffer, got ${n1}`);
+  // Second pass deduplicates
+  assert.equal(host.projectDirectionalApproachTrails(6000), 0, 'deduplicates per site key');
+
+  // Off pref stamps nothing
+  setPref('dffWays3dTracks', 'off');
+  host.onSceneReset();
+  assert.equal(host.projectDirectionalApproachTrails(7000), 0, 'respects dffWays3dTracks=off');
+  setPref('dffWays3dTracks', 'on');
+
+  // Without peaceful post -> full 3 clusters (2 + 3 + 2 = 7 decals)
+  const hostOpen = createTrackingHost({
+    collider: () => flatCollider,
+    mode: () => 'exterior',
+    playerPos: () => [0, 0, 0],
+    spoorTargets: () => [targets[0]],
+  });
+  assert.equal(hostOpen.projectDirectionalApproachTrails(8000), 7, '3 sequential clusters (2+3+2=7 decals)');
+  host.dispose();
+  hostOpen.dispose();
+});

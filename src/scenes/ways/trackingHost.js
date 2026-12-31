@@ -315,6 +315,7 @@ function createTrackLayer(capacity) {
  *   bandMake?: (band: any) => any,
  *   standingCamps?: () => Iterable<any>,
  *   alertedCampKeys?: () => Set<string>|null,
+ *   spoorTargets?: () => Iterable<{ key: string, kind?: string, pos: ArrayLike<number>, mobileType?: number, label?: string }>,
  *   builtPixels?: () => Map<string, any>|null,
  *   pixelTranslation?: (px: number, py: number, out?: number[]) => ArrayLike<number>,
  *   automapRec?: () => any,
@@ -339,6 +340,7 @@ export function createTrackingHost(deps = {}) {
   const _trailBuf = [];
   const _projectedBandKeys = new Set();
   const _projectedCampKeys = new Set();
+  const _projectedApproachKeys = new Set();
   /** @type {WeakMap<object, number>} */
   let _lastBloodDropByFoe = new WeakMap();
   /** @type {Array<{ key: string, mark: string, at: [number, number, number], d: number, reach: number, expiresAtMs: number }>} */
@@ -539,6 +541,76 @@ export function createTrackingHost(deps = {}) {
           nowMs,
         });
         if (rec) stamped++;
+      }
+    }
+    return stamped;
+  }
+
+  /**
+   * Projects 3 sequential ground spoor clusters (2-3 staggered prints each) leading toward
+   * nearby bounties, discovered hotspots, active mini-dungeons, or Elusive Prey (`45-220m`).
+   * Deduplicated per site key; respects `dffWays3dTracks === 'off'` and Frontier v2 posts.
+   * @param {number} [nowMs]
+   */
+  function projectDirectionalApproachTrails(nowMs = Date.now()) {
+    if (activeMode() !== 'exterior' || ways3dTracksMode() === 'off') return 0;
+    const pPos = deps.playerPos?.();
+    const targets = deps.spoorTargets?.();
+    if (!isFiniteVec3(pPos) || !targets) return 0;
+
+    const built = deps.builtPixels?.();
+    const pxTrans = deps.pixelTranslation ?? null;
+    let stamped = 0;
+
+    for (const target of targets) {
+      if (!target || !target.key || !isFiniteVec3(target.pos)) continue;
+      const tKey = String(target.key);
+      if (_projectedApproachKeys.has(tKey)) continue;
+      const dx = target.pos[0] - pPos[0];
+      const dz = target.pos[2] - pPos[2];
+      const d = Math.hypot(dx, dz);
+      if (d < 45 || d > 220) continue;
+
+      _projectedApproachKeys.add(tKey);
+      if (_projectedApproachKeys.size > 64) {
+        const first = _projectedApproachKeys.values().next().value;
+        if (first !== undefined) _projectedApproachKeys.delete(first);
+      }
+
+      const ux = dx / d;
+      const uz = dz / d;
+      const px = -uz;
+      const pz = ux;
+      const heading = Math.atan2(ux, uz);
+      const arch = archetypeForMobileType(target.mobileType);
+      const label = target.label || t('ways.track.wildTrail', 'Fresh trail');
+      const distances = [
+        Math.min(35, d * 0.25),
+        Math.min(85, d * 0.52),
+        Math.min(135, d * 0.78),
+      ];
+
+      for (let c = 0; c < 3; c++) {
+        const baseD = distances[c];
+        const count = c === 1 ? 3 : 2;
+        for (let s = 0; s < count; s++) {
+          const lat = (s - (count - 1) * 0.5) * 0.85;
+          const fwd = (s % 2 === 0 ? -0.65 : 0.7) * 1.35;
+          const pt = [
+            pPos[0] + ux * (baseD + fwd) + px * lat,
+            pPos[1],
+            pPos[2] + uz * (baseD + fwd) + pz * lat,
+          ];
+          if (isInsidePeacefulFrontierPost(pt, built, pxTrans)) continue;
+          const rec = stampTrackAt(exteriorLayer, pt, heading, {
+            archetype: arch,
+            alphaScale: 0.7 + c * 0.1,
+            clusterId: `approach:${tKey}`,
+            label,
+            nowMs,
+          });
+          if (rec) stamped++;
+        }
       }
     }
     return stamped;
@@ -965,6 +1037,7 @@ export function createTrackingHost(deps = {}) {
     if (nowMs - _lastProjectMs >= 1500) {
       _lastProjectMs = nowMs;
       projectExteriorBandTrails(nowMs);
+      projectDirectionalApproachTrails(nowMs);
       if (activeMode() === 'exterior' && ways3dTracksMode() !== 'off') {
         const camps = deps.standingCamps?.();
         const pPos = deps.playerPos?.();
@@ -1073,6 +1146,7 @@ export function createTrackingHost(deps = {}) {
     }
     _projectedBandKeys.clear();
     _projectedCampKeys.clear();
+    _projectedApproachKeys.clear();
     return moved;
   }
 
@@ -1082,6 +1156,7 @@ export function createTrackingHost(deps = {}) {
     dungeonLayer.clear();
     _projectedBandKeys.clear();
     _projectedCampKeys.clear();
+    _projectedApproachKeys.clear();
     _ephemeralMarks.length = 0;
     _blazeSlots.length = 0;
     _senseCardSources.clear();
@@ -1110,6 +1185,7 @@ export function createTrackingHost(deps = {}) {
     stampDungeonTrack: (pos, heading, opts) => stampTrackAt(dungeonLayer, pos, heading, opts),
     projectExteriorBandTrails,
     projectCampForageArcs,
+    projectDirectionalApproachTrails,
     tickWoundedBloodSpoor,
     evaluateHoverWhisper,
     examineOrLock,
