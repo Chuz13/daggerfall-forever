@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Caçadores junto à lareira falam baixo de {prey}, rondand
 ways.rumor.replyFallback,"Andarilhos experientes compartilham passagens ocultas por {region}, aliviando sua jornada."
 ways.rumor.alreadyHeard,Você já ouviu rumores desta província hoje. Volte após o nascer do sol.
 ways.rumor.hudReward,Conhecimento selvagem obtido (+10 feitos de Caminho).
+ways.track.class.boot,Pegadas de botas
+ways.track.class.paw,Rastros de fera
+ways.track.class.claw,Marcas de garras
+ways.track.class.hoof,Marcas de casco
+ways.track.class.drag,Rastros de arrasto
+ways.track.size.lone,solitário
+ways.track.size.few,poucos
+ways.track.size.many,muitos
+ways.track.owWho,Rastros: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Fumaça de fogueira ({cls})
+ways.track.campWho,Acampamento: {name}
+ways.track.campWhoSize,Acampamento: {name} ({count})
+ways.track.whisperWho,Rastros frescos de {name} marcam o chão à frente.
+ways.track.whisperWhoSize,Rastros frescos de {name} ({count}) seguem adiante.

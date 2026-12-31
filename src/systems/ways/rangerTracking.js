@@ -25,8 +25,10 @@ import { NOTE_MAX_CHARACTERS } from '../automap/automap.js';
 import { grantRoadIntelBuff } from '../living/travelDirector.js';
 import { discoverHotspot } from '../riskHotspots.js';
 import { REGION_NAMES } from '../../formats/mapsTables.js';
+import { liveStat } from '../statMods.js';
 import { waysMasterOn, waysOverworldTrackingMode, registerWaysCleanupHandler, getWayData, WAY_IDS } from './waysStore.js';
 import { isWayActive, wayRank, recordWayDeed, hasWayBoon } from './waysCore.js';
+import { archetypeForMobileType } from './trackAtlas.js';
 import { getActiveElusivePrey, getRegionalElusivePrey } from './elusivePrey.js';
 
 export const OW_HINT_STORAGE_KEY = 'dff.ways.owTrackingHintDismissed';
@@ -128,6 +130,210 @@ export function shouldHideWildGiantOnMap(distM, ctx = {}) {
   return !(Number.isFinite(distM) && distM <= overworldRevealRadiusM(ctx));
 }
 
+// ── Dynamic Track Identification (Willpower/Intelligence + Ranger Rank) ──────
+
+function trackClassLabel(archetype) {
+  switch (archetype) {
+    case 'paw':
+      return t('ways.track.class.paw', 'Beast Tracks');
+    case 'claw':
+      return t('ways.track.class.claw', 'Claw Tracks');
+    case 'hoof':
+      return t('ways.track.class.hoof', 'Hoof Prints');
+    case 'drag':
+      return t('ways.track.class.drag', 'Drag Trails');
+    default:
+      return t('ways.track.class.boot', 'Boot Prints');
+  }
+}
+
+function approxGroupSizeLabel(count) {
+  if (count <= 1) return t('ways.track.size.lone', 'lone');
+  if (count <= 4) return t('ways.track.size.few', 'few');
+  return t('ways.track.size.many', 'many');
+}
+
+/**
+ * Computes canonical track-reading skill from Willpower (0.6) + Intelligence (0.4),
+ * Ranger rank (+16/rank), Druid beast-only affinity (+12 on paw/claw when Ranger=0),
+ * and night/storm penalty (0.85x).
+ * @param {{ entity?: any, rangerRank?: number, druidRank?: number, mobileType?: number|null, archetype?: string|null, night?: boolean, storm?: boolean }} [ctx]
+ */
+export function computeTrackReadingScore(ctx = {}) {
+  const wil = ctx.entity ? Number(liveStat(ctx.entity, 'willpower')) || 0 : 50;
+  const intel = ctx.entity ? Number(liveStat(ctx.entity, 'intelligence')) || 0 : 50;
+  const statBase = Math.max(0, Math.min(100, 0.6 * wil + 0.4 * intel));
+  const rRank = activeRangerRank(ctx);
+  const dRank = Number.isFinite(ctx.druidRank)
+    ? Math.max(0, Math.min(5, ctx.druidRank | 0))
+    : (isWayActive('druid') ? wayRank('druid') : 0);
+  const arch = ctx.archetype ?? (ctx.mobileType != null ? archetypeForMobileType(ctx.mobileType) : 'boot');
+  const druidBeastBonus = rRank === 0 && dRank > 0 && (arch === 'paw' || arch === 'claw') ? 12 : 0;
+  const trackSkill = statBase + rRank * 16 + druidBeastBonus;
+  const envMult = ctx.night || ctx.storm ? 0.85 : 1.0;
+  return { statBase, rangerRank: rRank, druidRank: dRank, archetype: arch, trackSkill, envMult };
+}
+
+/**
+ * Pure dynamic track description across 4 precision tiers (0 -> 1 -> 2 -> 3a -> 3b):
+ * - Tier 0: vague tracks / smoke
+ * - Tier 1: archetype class (Boot/Beast/Claw/Hoof/Drag)
+ * - Tier 2: who passed (enemy name)
+ * - Tier 3a: who + approximate size (lone / few / many) — max for non-Ranger (Rank 0)
+ * - Tier 3b: who + exact count — Ranger Rank II+ only
+ *
+ * @param {{
+ *   surface?: 'overworld_band' | 'overworld_camp' | 'ground_3d',
+ *   distM?: number,
+ *   revealM?: number,
+ *   spoorM?: number,
+ *   danger?: boolean,
+ *   mobileType?: number|null,
+ *   archetype?: string|null,
+ *   name?: string,
+ *   count?: number,
+ *   entity?: any,
+ *   rangerRank?: number,
+ *   druidRank?: number,
+ *   night?: boolean,
+ *   storm?: boolean,
+ * }} [ctx]
+ * @returns {{ tier: 0 | 1 | 2 | '3a' | '3b', clarity: number, label: string, archetype: string }}
+ */
+export function describeTrackSpoor(ctx = {}) {
+  const surface = ctx.surface ?? 'overworld_band';
+  const { trackSkill, rangerRank: rRank, envMult, archetype } = computeTrackReadingScore(ctx);
+  let closeness;
+  if (surface === 'ground_3d') {
+    closeness = 0.90;
+  } else {
+    const spoorM = Number.isFinite(ctx.spoorM) ? Number(ctx.spoorM) : 600;
+    const revealM = Number.isFinite(ctx.revealM) ? Number(ctx.revealM) : 260;
+    const distM = Number.isFinite(ctx.distM) ? Number(ctx.distM) : spoorM;
+    const span = Math.max(1, spoorM - revealM);
+    closeness = Math.max(0, Math.min(1, (spoorM - distM) / span));
+  }
+  const clarity = trackSkill * envMult + closeness * 55;
+  const cleanName = String(ctx.name ?? '').trim();
+  const n = Number.isFinite(ctx.count) && Number(ctx.count) > 0 ? Math.trunc(Number(ctx.count)) : 0;
+
+  /** @type {0 | 1 | 2 | '3a' | '3b'} */
+  let tier = 0;
+  if (clarity >= 130 && rRank >= 2 && cleanName && n > 0) tier = '3b';
+  else if (clarity >= 118 && cleanName && n > 0) tier = '3a';
+  else if (clarity >= 102 && cleanName) tier = 2;
+  else if (clarity >= 65) tier = 1;
+
+  if (surface === 'ground_3d') {
+    if (tier === '3b') {
+      return {
+        tier,
+        clarity,
+        archetype,
+        label: t('ways.track.whisperWhoSize', 'Fresh tracks of {name} ({count}) lead onward.', {
+          name: cleanName,
+          count: String(n),
+        }),
+      };
+    }
+    if (tier === '3a') {
+      return {
+        tier,
+        clarity,
+        archetype,
+        label: t('ways.track.whisperWhoSize', 'Fresh tracks of {name} ({count}) lead onward.', {
+          name: cleanName,
+          count: approxGroupSizeLabel(n),
+        }),
+      };
+    }
+    if (tier === 2) {
+      return {
+        tier,
+        clarity,
+        archetype,
+        label: t('ways.track.whisperWho', 'Fresh tracks of {name} mark the ground ahead.', {
+          name: cleanName,
+        }),
+      };
+    }
+    return { tier, clarity, archetype, label: '' };
+  }
+
+  if (surface === 'overworld_camp') {
+    if (tier === '3b') {
+      return {
+        tier,
+        clarity,
+        archetype,
+        label: t('ways.track.campWhoSize', 'Camp: {name} ({count})', { name: cleanName, count: String(n) }),
+      };
+    }
+    if (tier === '3a') {
+      return {
+        tier,
+        clarity,
+        archetype,
+        label: t('ways.track.campWhoSize', 'Camp: {name} ({count})', { name: cleanName, count: approxGroupSizeLabel(n) }),
+      };
+    }
+    if (tier === 2) {
+      return {
+        tier,
+        clarity,
+        archetype,
+        label: t('ways.track.campWho', 'Camp: {name}', { name: cleanName }),
+      };
+    }
+    if (tier === 1) {
+      return {
+        tier,
+        clarity,
+        archetype,
+        label: t('ways.track.campClass', 'Campfire Smoke ({cls})', { cls: trackClassLabel(archetype) }),
+      };
+    }
+    return { tier: 0, clarity, archetype, label: t('ways.overworld.smokeLabel', 'Campfire Smoke') };
+  }
+
+  // overworld_band
+  if (tier === '3b') {
+    return {
+      tier,
+      clarity,
+      archetype,
+      label: t('ways.track.owWhoSize', '{name} ({count})', { name: cleanName, count: String(n) }),
+    };
+  }
+  if (tier === '3a') {
+    return {
+      tier,
+      clarity,
+      archetype,
+      label: t('ways.track.owWhoSize', '{name} ({count})', { name: cleanName, count: approxGroupSizeLabel(n) }),
+    };
+  }
+  if (tier === 2) {
+    return {
+      tier,
+      clarity,
+      archetype,
+      label: t('ways.track.owWho', 'Tracks: {name}', { name: cleanName }),
+    };
+  }
+  if (tier === 1) {
+    return { tier, clarity, archetype, label: trackClassLabel(archetype) };
+  }
+  return {
+    tier: 0,
+    clarity,
+    archetype,
+    label: ctx.danger
+      ? t('ways.overworld.dangerTrackLabel', 'Nearby Spoor')
+      : t('ways.overworld.trackLabel', 'Fresh Tracks'),
+  };
+}
+
 // ── Overworld Tracks & Fog Mark Filter ───────────────────────────────────────
 
 function isFinitePos3(p) {
@@ -155,10 +361,14 @@ function isProtectedMark(m) {
  * @param {Array<any>} marks
  * @param {{
  *   playerPos?: ArrayLike<number>|null,
+ *   playerEntity?: any,
  *   night?: boolean,
+ *   storm?: boolean,
  *   mode?: 'tracks'|'immersive'|'classic',
  *   rangerRank?: number,
  *   bandTrailPoints?: (bandId: string) => Array<{ at: number[], age01?: number, heading?: number }>|null,
+ *   bandInfo?: (bandId: string) => { mobileType?: number, name?: string, count?: number }|null,
+ *   campInfo?: (campKey: string) => { mobileType?: number, name?: string, count?: number, kind?: string }|null,
  *   alertedCamps?: Set<string>|null,
  * }} [ctx]
  * @returns {Array<any>}
@@ -225,6 +435,27 @@ export function filterOverworldMarks(marks, ctx = {}) {
       const bandId = key.startsWith('band:') ? key.slice(5) : key;
       const danger = d < OW_TRACK_CONST.DANGER_TIP_M;
       const bandArcM = (rank >= 1 || danger) ? (ctx.night ? 190 : 320) : 0;
+      const useDynamicBand = Boolean(ctx.bandInfo || ctx.playerEntity);
+      let tipLabel = danger
+        ? t('ways.overworld.dangerTrackLabel', 'Nearby Spoor')
+        : t('ways.overworld.trackLabel', 'Fresh Tracks');
+      if (useDynamicBand) {
+        const info = ctx.bandInfo?.(bandId) ?? null;
+        tipLabel = describeTrackSpoor({
+          surface: 'overworld_band',
+          distM: d,
+          revealM,
+          spoorM,
+          danger,
+          mobileType: info?.mobileType ?? null,
+          name: info?.name ?? '',
+          count: info?.count ?? 0,
+          entity: ctx.playerEntity ?? null,
+          rangerRank: rank,
+          night: Boolean(ctx.night),
+          storm: Boolean(ctx.storm),
+        }).label;
+      }
       const trail = typeof ctx.bandTrailPoints === 'function' ? ctx.bandTrailPoints(bandId) : null;
       if (Array.isArray(trail) && trail.length > 0) {
         for (let j = 0; j < trail.length; j++) {
@@ -234,11 +465,7 @@ export function filterOverworldMarks(marks, ctx = {}) {
           out.push({
             key: `track:${bandId}:${j}`,
             at: pt.at,
-            label: isTip
-              ? (danger
-                ? t('ways.overworld.dangerTrackLabel', 'Nearby Spoor')
-                : t('ways.overworld.trackLabel', 'Fresh Tracks'))
-              : '',
+            label: isTip ? tipLabel : '',
             kind: isTip && danger ? 'track tip danger' : isTip ? 'track tip' : 'track',
             age01: Number.isFinite(pt.age01) ? pt.age01 : j / Math.max(1, trail.length - 1),
             heading: Number.isFinite(pt.heading) ? pt.heading : undefined,
@@ -255,9 +482,7 @@ export function filterOverworldMarks(marks, ctx = {}) {
         out.push({
           key: `track:${bandId}:0`,
           at: m.at,
-          label: danger
-            ? t('ways.overworld.dangerTrackLabel', 'Nearby Spoor')
-            : t('ways.overworld.trackLabel', 'Fresh Tracks'),
+          label: tipLabel,
           kind: danger ? 'track tip danger' : 'track tip',
           age01: 1,
           trackGroup: bandId,
@@ -283,10 +508,29 @@ export function filterOverworldMarks(marks, ctx = {}) {
       if (mode === 'immersive' || d > spoorM) {
         continue;
       }
+      const useDynamicCamp = Boolean(ctx.campInfo || ctx.playerEntity);
+      let smokeLabel = t('ways.overworld.smokeLabel', 'Campfire Smoke');
+      if (useDynamicCamp) {
+        const info = ctx.campInfo?.(campKey) ?? null;
+        smokeLabel = describeTrackSpoor({
+          surface: 'overworld_camp',
+          distM: d,
+          revealM,
+          spoorM,
+          danger: d < OW_TRACK_CONST.DANGER_TIP_M,
+          mobileType: info?.mobileType ?? null,
+          name: info?.name ?? String(m.label ?? '').replace(/^!\s*/, '').replace(/\s+(camp|pack|band),\s*\d+$/i, '').trim(),
+          count: info?.count ?? 0,
+          entity: ctx.playerEntity ?? null,
+          rangerRank: rank,
+          night: Boolean(ctx.night),
+          storm: Boolean(ctx.storm),
+        }).label;
+      }
       out.push({
         key: `track:smoke:${campKey}`,
         at: m.at,
-        label: t('ways.overworld.smokeLabel', 'Campfire Smoke'),
+        label: smokeLabel,
         kind: d < OW_TRACK_CONST.DANGER_TIP_M ? 'track smoke danger' : 'track smoke',
         smoke: true,
         ...((rank >= 1 || d < OW_TRACK_CONST.DANGER_TIP_M) ? { arcRadiusM: 140 } : {}),

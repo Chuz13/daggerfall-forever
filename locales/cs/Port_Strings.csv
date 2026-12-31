@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Lovci u ohně tlumeně mluví o {prey}, jenž slídí divo
 ways.rumor.replyFallback,Zkušení pocestní sdílejí zprávy o skrytých stezkách v {region} a ulehčují ti cestu.
 ways.rumor.alreadyHeard,Dnes jsi již v této provincii zvěsti vyslechl. Vrať se po úsvitu.
 ways.rumor.hudReward,Získány místní zvěsti z divočiny (+10 skutků Cesty).
+ways.track.class.boot,Stopy bot
+ways.track.class.paw,Zvířecí stopy
+ways.track.class.claw,Stopy drápů
+ways.track.class.hoof,Stopy kopyt
+ways.track.class.drag,Stopy vlečení
+ways.track.size.lone,jeden
+ways.track.size.few,několik
+ways.track.size.many,mnoho
+ways.track.owWho,Stopy: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Kouř ohniště ({cls})
+ways.track.campWho,Tábor: {name}
+ways.track.campWhoSize,Tábor: {name} ({count})
+ways.track.whisperWho,Před tebou jsou čerstvé stopy: {name}.
+ways.track.whisperWhoSize,Vpřed vedou čerstvé stopy: {name} ({count}).

@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Los cazadores junto al hogar hablan en voz baja de {prey},
 ways.rumor.replyFallback,"Los caminantes veteranos comparten rutas ocultas por {region}, aligerando tu viaje."
 ways.rumor.alreadyHeard,Ya has escuchado rumores de la espesura en esta provincia hoy. Vuelve tras el amanecer.
 ways.rumor.hudReward,Conocimiento de la espesura obtenido (+10 gestas de Senda).
+ways.track.class.boot,Huellas de botas
+ways.track.class.paw,Huellas de bestia
+ways.track.class.claw,Marcas de garras
+ways.track.class.hoof,Huellas de pezuña
+ways.track.class.drag,Rastros de arrastre
+ways.track.size.lone,solitario
+ways.track.size.few,pocos
+ways.track.size.many,muchos
+ways.track.owWho,Rastros: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Humo de hoguera ({cls})
+ways.track.campWho,Campamento: {name}
+ways.track.campWhoSize,Campamento: {name} ({count})
+ways.track.whisperWho,Huellas frescas de {name} marcan el suelo delante.
+ways.track.whisperWhoSize,Huellas frescas de {name} ({count}) siguen adelante.

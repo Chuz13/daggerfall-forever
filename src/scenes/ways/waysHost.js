@@ -212,6 +212,8 @@ export function createWaysHost(deps = {}) {
   let _cachedTrailMsBucket = -1;
   /** @type {Map<string, any>} */
   const _bandById = new Map();
+  /** @type {Map<string, any>} */
+  const _campByKey = new Map();
 
   // Sub-hosts (strictly lazy — zero synchronous deps getter reads at creation!)
   const trackingHost = createTrackingHost({
@@ -222,6 +224,8 @@ export function createWaysHost(deps = {}) {
     playerPos: deps.playerPos,
     playerEye: deps.playerEye,
     playerFwd: deps.playerFwd,
+    isNight: deps.isNight,
+    weatherKind: deps.weatherKind,
     isCrouching: deps.isCrouching,
     isInfoMode: deps.isInfoMode,
     foes: deps.foes,
@@ -928,10 +932,43 @@ export function createWaysHost(deps = {}) {
         if (b?.id) _bandById.set(b.id, b);
       }
     }
+    _campByKey.clear();
+    const camps = deps.standingCamps?.();
+    if (camps) {
+      for (const c of camps) {
+        const ck = String(c?.camp ?? c?.key ?? '');
+        if (ck) _campByKey.set(ck, c);
+      }
+    }
+    const wk = String(deps.weatherKind?.() ?? '');
+    const storm = wk === 'rain' || wk === 'thunder' || wk === 'snow';
     const filtered = filterOwMarks(marks, {
       playerPos: deps.playerPos?.() ?? null,
+      playerEntity: deps.playerEntity?.() ?? null,
       night: Boolean(deps.isNight?.()),
+      storm,
       bandTrailPoints,
+      bandInfo: (bandId) => {
+        const b = _bandById.get(bandId);
+        const mk = b ? deps.bandMake?.(b) : null;
+        if (!mk) return null;
+        return {
+          mobileType: mk.mobileTypes?.[0],
+          name: mk.name ?? mk.label ?? '',
+          count: mk.mobileTypes?.length ?? 0,
+        };
+      },
+      campInfo: (campKey) => {
+        const c = _campByKey.get(campKey);
+        if (!c) return null;
+        const clean = String(c.label || '').replace(/^!\s*/, '').replace(/\s+(camp|pack|band),\s*\d+$/i, '').trim();
+        return {
+          mobileType: c.type ?? c.mobileType ?? null,
+          name: clean,
+          count: Number(c.n) || 0,
+          kind: c.kind,
+        };
+      },
       alertedCamps: deps.alertedCampKeys?.() ?? null,
     });
     // Append nearby Druid Nature Defense disturbance marks (<= 3 px) when active
@@ -1013,6 +1050,7 @@ export function createWaysHost(deps = {}) {
   function onSceneReset(opts = {}) {
     _sceneTrailCache.clear();
     _bandById.clear();
+    _campByKey.clear();
     _dynamicLights.clear();
     _cachedTrailMsBucket = -1;
     _elusiveFoe = null;

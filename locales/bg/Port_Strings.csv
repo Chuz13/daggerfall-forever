@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Ловците край огнището говорят т
 ways.rumor.replyFallback,"Опитни странници споделят знания за скритите проходи из {region}, улеснявайки пътя ви."
 ways.rumor.alreadyHeard,Вече събрахте слухове в тази провинция днес. Върнете се след изгрев.
 ways.rumor.hudReward,Получени сведения за дивите земи (+10 деяния на Пътя).
+ways.track.class.boot,Следи от ботуши
+ways.track.class.paw,Зверски следи
+ways.track.class.claw,Следи от нокти
+ways.track.class.hoof,Следи от копита
+ways.track.class.drag,Следи от влачене
+ways.track.size.lone,един
+ways.track.size.few,няколко
+ways.track.size.many,много
+ways.track.owWho,Следи: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Дим от огън ({cls})
+ways.track.campWho,Лагер: {name}
+ways.track.campWhoSize,Лагер: {name} ({count})
+ways.track.whisperWho,Напред има пресни следи от {name}.
+ways.track.whisperWhoSize,Напред водят пресни следи от {name} ({count}).

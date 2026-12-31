@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Jägare vid härden talar lågt om {prey}, som stryker i {
 ways.rumor.replyFallback,Erfarna vägfarare delar kunskap om dolda pass genom {region} och lättar din färd.
 ways.rumor.alreadyHeard,Du har redan samlat rykten i denna provins idag. Återvänd efter gryningen.
 ways.rumor.hudReward,Fick insikt om vildmarken (+10 Vägens dåd).
+ways.track.class.boot,Stövelspår
+ways.track.class.paw,Djurspår
+ways.track.class.claw,Klospår
+ways.track.class.hoof,Hovspår
+ways.track.class.drag,Släpspår
+ways.track.size.lone,ensam
+ways.track.size.few,få
+ways.track.size.many,många
+ways.track.owWho,Spår: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Lägereldssrök ({cls})
+ways.track.campWho,Läger: {name}
+ways.track.campWhoSize,Läger: {name} ({count})
+ways.track.whisperWho,Färska spår av {name} syns framför.
+ways.track.whisperWhoSize,Färska spår av {name} ({count}) leder vidare.

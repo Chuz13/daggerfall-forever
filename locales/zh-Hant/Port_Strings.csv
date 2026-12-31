@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,爐邊的獵人們壓低聲音談論著在{region}遊蕩的
 ways.rumor.replyFallback,經驗豐富的旅人分享了穿越{region}的隱秘山道，使你的行程更加輕鬆。
 ways.rumor.alreadyHeard,你今天已在這片行省打聽過荒野傳聞，日出後再來吧。
 ways.rumor.hudReward,獲得了荒野情報（+10 道途功績）。
+ways.track.class.boot,靴印
+ways.track.class.paw,獸蹤
+ways.track.class.claw,爪痕
+ways.track.class.hoof,蹄印
+ways.track.class.drag,拖痕
+ways.track.size.lone,單個
+ways.track.size.few,數個
+ways.track.size.many,眾多
+ways.track.owWho,蹤跡：{name}
+ways.track.owWhoSize,{name}（{count}）
+ways.track.campClass,營火煙跡（{cls}）
+ways.track.campWho,營地：{name}
+ways.track.campWhoSize,營地：{name}（{count}）
+ways.track.whisperWho,前方地面留有{name}的新鮮蹤跡。
+ways.track.whisperWhoSize,前方延伸著{name}（{count}）的新鮮蹤跡。

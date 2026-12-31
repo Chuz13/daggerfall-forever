@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Jagers bij de haard spreken gedempt over {prey}, die ronds
 ways.rumor.replyFallback,Ervaren reizigers delen kennis over verborgen paden door {region} en verlichten je tocht.
 ways.rumor.alreadyHeard,Je hebt vandaag al geruchten in deze provincie verzameld. Keer terug na zonsopkomst.
 ways.rumor.hudReward,Inzicht in de wildernis opgedaan (+10 Weg-daden).
+ways.track.class.boot,Laarzensporen
+ways.track.class.paw,Beestensporen
+ways.track.class.claw,Klauwsporen
+ways.track.class.hoof,Hoefsporen
+ways.track.class.drag,Sleepsporen
+ways.track.size.lone,alleen
+ways.track.size.few,enkele
+ways.track.size.many,veel
+ways.track.owWho,Sporen: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Kampvuurrook ({cls})
+ways.track.campWho,Kamp: {name}
+ways.track.campWhoSize,Kamp: {name} ({count})
+ways.track.whisperWho,Verse sporen van {name} tekenen zich vooruit af.
+ways.track.whisperWhoSize,Verse sporen van {name} ({count}) leiden verder.

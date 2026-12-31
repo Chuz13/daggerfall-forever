@@ -87,6 +87,9 @@ import {
   exchangeTrailReport,
   canHearWayTavernRumor,
   hearWayTavernRumor,
+  computeTrackReadingScore,
+  describeTrackSpoor,
+  filterOverworldMarks,
   isInsidePeacefulFrontierPost,
 } from '../../src/systems/ways/rangerTracking.js';
 import { createTrackingHost, MIN_TRACK_SLOPE_NY } from '../../src/scenes/ways/trackingHost.js';
@@ -747,4 +750,115 @@ test('WAYS-RUMOR-1: Rank III+ tavern rumors throttle 1/region/day across Iliac B
   assert.equal(r62.ok, true);
   assert.equal(r62.deeds, 10);
   assert.ok(r62.leadKind === 'prey' || r62.leadKind === 'fallback');
+});
+
+// ── 14. Dynamic Stat- & Rank-Scaled Track Identification ───────────────────────
+
+test('WAYS-CLARITY-1: dynamic track identification scales by Wil/Int, Ranger rank, Druid beast bonus, distance & weather across OW bands, camps, and 3D whispers', () => {
+  const lowEnt = makePlayer(5);
+  lowEnt.stats = { strength: 40, intelligence: 30, willpower: 30, agility: 40, endurance: 40, personality: 40, speed: 40, luck: 40 };
+  const sageEnt = makePlayer(10);
+  sageEnt.stats = { strength: 40, intelligence: 80, willpower: 85, agility: 40, endurance: 40, personality: 40, speed: 40, luck: 40 };
+
+  // Formula: 0.6*Wil + 0.4*Int + 16*rangerRank (+12 Druid beast-only when Ranger=0)
+  const scLow = computeTrackReadingScore({ entity: lowEnt, rangerRank: 0, druidRank: 0, archetype: 'boot' });
+  assert.equal(scLow.statBase, 30);
+  assert.equal(scLow.trackSkill, 30);
+  const scDruidPaw = computeTrackReadingScore({ entity: lowEnt, rangerRank: 0, druidRank: 1, archetype: 'paw' });
+  assert.equal(scDruidPaw.trackSkill, 42);
+  const scDruidBoot = computeTrackReadingScore({ entity: lowEnt, rangerRank: 0, druidRank: 1, archetype: 'boot' });
+  assert.equal(scDruidBoot.trackSkill, 30, 'Druid affinity applies to paw/claw only');
+  const scStorm = computeTrackReadingScore({ entity: sageEnt, rangerRank: 2, druidRank: 0, archetype: 'boot', storm: true });
+  assert.equal(scStorm.envMult, 0.85);
+
+  // Distance progression for non-Ranger (Rank 0): Tier 0 far -> Tier 1 mid; high stats max at 3a (NEVER 3b exact count)
+  const farLow = describeTrackSpoor({
+    surface: 'overworld_band', distM: 590, revealM: 260, spoorM: 600,
+    mobileType: MOBILE_TYPES.Rogue, name: 'Rogue', count: 4, entity: lowEnt, rangerRank: 0,
+  });
+  assert.equal(farLow.tier, 0);
+  assert.equal(farLow.label, 'Fresh Tracks');
+
+  const midLow = describeTrackSpoor({
+    surface: 'overworld_band', distM: 270, revealM: 260, spoorM: 600,
+    mobileType: MOBILE_TYPES.Rogue, name: 'Rogue', count: 4, entity: lowEnt, rangerRank: 0,
+  });
+  assert.equal(midLow.tier, 1);
+  assert.equal(midLow.label, 'Boot Prints');
+
+  const closeSage = describeTrackSpoor({
+    surface: 'overworld_band', distM: 265, revealM: 260, spoorM: 600,
+    mobileType: MOBILE_TYPES.Rogue, name: 'Rogue', count: 4, entity: sageEnt, rangerRank: 0,
+  });
+  assert.equal(closeSage.tier, '3a', 'Rank 0 high Wil/Int reaches approximate size (3a), never exact count');
+  assert.equal(closeSage.label, 'Rogue (few)');
+
+  // Ranger R-II+ unlocks exact count (3b) up close; R-V near outer spoorM
+  const closeR2 = describeTrackSpoor({
+    surface: 'overworld_band', distM: 320, revealM: 308, spoorM: 720,
+    mobileType: MOBILE_TYPES.GrizzlyBear, name: 'Grizzly Bear', count: 3, entity: sageEnt, rangerRank: 2,
+  });
+  assert.equal(closeR2.tier, '3b');
+  assert.equal(closeR2.label, 'Grizzly Bear (3)');
+
+  const farR5 = describeTrackSpoor({
+    surface: 'overworld_band', distM: 880, revealM: 380, spoorM: 900,
+    mobileType: MOBILE_TYPES.Rogue, name: 'Rogue', count: 5, entity: sageEnt, rangerRank: 5,
+  });
+  assert.equal(farR5.tier, '3b', 'Ranger Rank V identifies exact count even near outer spoor edge');
+  assert.equal(farR5.label, 'Rogue (5)');
+
+  // Overworld filterOverworldMarks: legacy fallback preserved when omitted, dynamic labels when bandInfo/campInfo provided
+  const rawMarks = [
+    { key: 'band:b1', kind: 'band', label: 'Rogue band, 4', at: [420, 0, 0] },
+    { key: 'camp:c1', kind: 'camp', label: 'Orc camp, 3', at: [0, 0, 420] },
+  ];
+  const legacyOut = filterOverworldMarks(rawMarks, { playerPos: [0, 0, 0], mode: 'tracks', rangerRank: 0 });
+  assert.equal(legacyOut.find((m) => m.key === 'track:b1:0')?.label, 'Fresh Tracks');
+  assert.equal(legacyOut.find((m) => m.key === 'track:smoke:c1')?.label, 'Campfire Smoke');
+
+  const dynOut = filterOverworldMarks(rawMarks, {
+    playerPos: [0, 0, 0],
+    playerEntity: sageEnt,
+    mode: 'tracks',
+    rangerRank: 3,
+    bandInfo: (id) => (id === 'b1' ? { mobileType: MOBILE_TYPES.Rogue, name: 'Rogue', count: 4 } : null),
+    campInfo: (id) => (id === 'c1' ? { mobileType: MOBILE_TYPES.Orc, name: 'Orc', count: 3 } : null),
+  });
+  assert.equal(dynOut.find((m) => m.key === 'track:b1:0')?.label, 'Rogue (4)');
+  assert.equal(dynOut.find((m) => m.key === 'track:smoke:c1')?.label, 'Camp: Orc (3)');
+
+  // 3D ground_3d hover whisper: exact count for Ranger R-III+, falls back to base archetype whisper for low-stat Rank 0
+  const flatCollider = {
+    surfaceHit(origin) {
+      return { point: [origin[0], 0, origin[2]], normal: [0, 1, 0], key: null };
+    },
+  };
+  const said = [];
+  discoverWay('ranger', { silent: true });
+  swearWay('ranger', { entity: sageEnt });
+  setWayRankDirect('ranger', 3, { entity: sageEnt });
+  const host = createTrackingHost({
+    collider: () => flatCollider,
+    mode: () => 'exterior',
+    playerEntity: () => sageEnt,
+    playerPos: () => [0, 0, 0],
+    say: (msg) => said.push(msg),
+  });
+  host.stampExteriorTrack([0, 0, 2], 0, { archetype: 'boot', clusterId: 'c_dyn', name: 'Rogue', count: 4, nowMs: 1000 });
+  const wR3 = host.evaluateHoverWhisper([0, 1.5, 0], [0, -0.5, 0.86], 10000);
+  assert.equal(wR3, 'Fresh tracks of Rogue (4) lead onward.');
+  host.dispose();
+
+  setWayRankDirect('ranger', 0, { entity: lowEnt });
+  const hostLow = createTrackingHost({
+    collider: () => flatCollider,
+    mode: () => 'exterior',
+    playerEntity: () => lowEnt,
+    playerPos: () => [0, 0, 0],
+  });
+  hostLow.stampExteriorTrack([0, 0, 2], 0, { archetype: 'paw', clusterId: 'c_low', name: 'Wolf', count: 2, nowMs: 1000 });
+  const wLow = hostLow.evaluateHoverWhisper([0, 1.5, 0], [0, -0.5, 0.86], 20000);
+  assert.match(wLow, /pawprints/i, 'low-stat Rank 0 falls back to base archetype whisper');
+  hostLow.dispose();
 });

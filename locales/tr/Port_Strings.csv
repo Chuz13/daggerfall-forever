@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,Ocak başındaki avcılar {region} yabanında dolaşan {pre
 ways.rumor.replyFallback,Tecrübeli yolcular {region} içindeki gizli geçitleri paylaşarak yolunu kolaylaştırıyor.
 ways.rumor.alreadyHeard,Bugün bu eyalette zaten söylenti topladın. Gün doğumundan sonra dön.
 ways.rumor.hudReward,Yerel yaban bilgisi kazanıldı (+10 Yol başarısı).
+ways.track.class.boot,Çizme İzleri
+ways.track.class.paw,Hayvan İzleri
+ways.track.class.claw,Pençe İzleri
+ways.track.class.hoof,Toynak İzleri
+ways.track.class.drag,Sürüklenme İzleri
+ways.track.size.lone,tek
+ways.track.size.few,az
+ways.track.size.many,çok
+ways.track.owWho,İzler: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Kamp Dumanı ({cls})
+ways.track.campWho,Kamp: {name}
+ways.track.campWhoSize,Kamp: {name} ({count})
+ways.track.whisperWho,İleride taze {name} izleri görülüyor.
+ways.track.whisperWhoSize,İleriye doğru taze {name} ({count}) izleri uzanıyor.

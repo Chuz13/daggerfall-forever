@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,Jegere ved gruen snakker lavt om {prey} som lusker i {regio
 ways.rumor.replyFallback,Erfarne veifarende deler kunnskap om skjulte stier gjennom {region} og letter ferden din.
 ways.rumor.alreadyHeard,Du har allerede samlet rykter i denne provinsen i dag. Kom tilbake etter soloppgang.
 ways.rumor.hudReward,Fikk innsikt i villmarken (+10 Vei-dåder).
+ways.track.class.boot,Støvelspor
+ways.track.class.paw,Dyrespor
+ways.track.class.claw,Klospor
+ways.track.class.hoof,Hovspor
+ways.track.class.drag,Slepespor
+ways.track.size.lone,enslig
+ways.track.size.few,få
+ways.track.size.many,mange
+ways.track.owWho,Spor: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Bålrøyk ({cls})
+ways.track.campWho,Leir: {name}
+ways.track.campWhoSize,Leir: {name} ({count})
+ways.track.whisperWho,Ferske spor etter {name} vises foran.
+ways.track.whisperWhoSize,Ferske spor etter {name} ({count}) fører videre.

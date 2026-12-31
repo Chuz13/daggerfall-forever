@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,Hunters by the hearth speak in hushed tones of {prey} prowl
 ways.rumor.replyFallback,"Seasoned wayfarers share quiet lore of the hidden passes across {region}, lightening your road ahead."
 ways.rumor.alreadyHeard,You have already gathered wilds rumors in this province today. Return after sunrise.
 ways.rumor.hudReward,Gained local wilds insight (+10 Way deeds).
+ways.track.class.boot,Boot Prints
+ways.track.class.paw,Beast Tracks
+ways.track.class.claw,Claw Tracks
+ways.track.class.hoof,Hoof Prints
+ways.track.class.drag,Drag Trails
+ways.track.size.lone,lone
+ways.track.size.few,few
+ways.track.size.many,many
+ways.track.owWho,Tracks: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Campfire Smoke ({cls})
+ways.track.campWho,Camp: {name}
+ways.track.campWhoSize,Camp: {name} ({count})
+ways.track.whisperWho,Fresh tracks of {name} mark the ground ahead.
+ways.track.whisperWhoSize,Fresh tracks of {name} ({count}) lead onward.

@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"I cacciatori al focolare parlano sottovoce di {prey}, che 
 ways.rumor.replyFallback,"Viandanti navigati condividono i passi nascosti di {region}, alleggerendo la tua strada."
 ways.rumor.alreadyHeard,Hai già raccolto voci in questa provincia oggi. Torna dopo l’alba.
 ways.rumor.hudReward,Ottenuta conoscenza selvaggia (+10 imprese della Via).
+ways.track.class.boot,Impronte di stivali
+ways.track.class.paw,Tracce di bestia
+ways.track.class.claw,Segni di artigli
+ways.track.class.hoof,Impronte di zoccoli
+ways.track.class.drag,Segni di trascinamento
+ways.track.size.lone,solitario
+ways.track.size.few,pochi
+ways.track.size.many,molti
+ways.track.owWho,Tracce: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Fumo di campo ({cls})
+ways.track.campWho,Campo: {name}
+ways.track.campWhoSize,Campo: {name} ({count})
+ways.track.whisperWho,Tracce fresche di {name} segnano il terreno davanti.
+ways.track.whisperWhoSize,Tracce fresche di {name} ({count}) proseguono avanti.

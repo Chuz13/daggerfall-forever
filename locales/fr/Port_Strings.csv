@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Les chasseurs près de l’âtre évoquent à voix basse {
 ways.rumor.replyFallback,"Des voyageurs aguerris partagent le savoir des passages cachés de {region}, allégeant votre route."
 ways.rumor.alreadyHeard,Vous avez déjà recueilli des rumeurs dans cette province aujourd’hui. Revenez après l’aube.
 ways.rumor.hudReward,Renseignements sauvages obtenus (+10 hauts faits de Voie).
+ways.track.class.boot,Traces de bottes
+ways.track.class.paw,Traces de bête
+ways.track.class.claw,Traces de griffes
+ways.track.class.hoof,Traces de sabots
+ways.track.class.drag,Traces de traînée
+ways.track.size.lone,isolé
+ways.track.size.few,quelques
+ways.track.size.many,nombreux
+ways.track.owWho,Traces : {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Fumée de camp ({cls})
+ways.track.campWho,Camp : {name}
+ways.track.campWhoSize,Camp : {name} ({count})
+ways.track.whisperWho,Des traces fraîches de {name} marquent le sol devant.
+ways.track.whisperWhoSize,Des traces fraîches de {name} ({count}) mènent plus loin.

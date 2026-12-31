@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Охотники у очага вполголоса гов
 ways.rumor.replyFallback,"Опытные путники делятся тихими вестями о тайных тропах {region}, облегчая вам путь."
 ways.rumor.alreadyHeard,Вы уже собирали слухи диких земель в этой провинции сегодня. Вернитесь после рассвета.
 ways.rumor.hudReward,Получены вести о диких землях (+10 деяний Пути).
+ways.track.class.boot,Следы сапог
+ways.track.class.paw,Звериные следы
+ways.track.class.claw,Следы когтей
+ways.track.class.hoof,Следы копыт
+ways.track.class.drag,Следы волочения
+ways.track.size.lone,один
+ways.track.size.few,несколько
+ways.track.size.many,много
+ways.track.owWho,Следы: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Дым костра ({cls})
+ways.track.campWho,Лагерь: {name}
+ways.track.campWhoSize,Лагерь: {name} ({count})
+ways.track.whisperWho,Впереди свежие следы: {name}.
+ways.track.whisperWhoSize,Впереди свежие следы: {name} ({count}).

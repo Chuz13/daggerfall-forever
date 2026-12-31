@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,Οι κυνηγοί δίπλα στη φωτιά μιλού
 ways.rumor.replyFallback,"Παλιοί οδοιπόροι μοιράζονται μυστικά περάσματα στην {region}, κάνοντας τον δρόμο σας πιο εύκολο."
 ways.rumor.alreadyHeard,Έχετε ήδη ακούσει φήμες σε αυτή την επαρχία σήμερα. Επιστρέψτε μετά την αυγή.
 ways.rumor.hudReward,Αποκτήθηκε γνώση της ερημιάς (+10 έργα Δρόμου).
+ways.track.class.boot,Ίχνη μπότας
+ways.track.class.paw,Ίχνη θηρίων
+ways.track.class.claw,Ίχνη νυχιών
+ways.track.class.hoof,Ίχνη οπλών
+ways.track.class.drag,Ίχνη συρσίματος
+ways.track.size.lone,ένα
+ways.track.size.few,λίγοι
+ways.track.size.many,πολλοί
+ways.track.owWho,Ίχνη: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Καπνός φωτιάς ({cls})
+ways.track.campWho,Καταυλισμός: {name}
+ways.track.campWhoSize,Καταυλισμός: {name} ({count})
+ways.track.whisperWho,Φρέσκα ίχνη από {name} φαίνονται μπροστά.
+ways.track.whisperWhoSize,Φρέσκα ίχνη από {name} ({count}) οδηγούν μπροστά.

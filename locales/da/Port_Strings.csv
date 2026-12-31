@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Jægere ved arnen taler dæmpet om {prey}, der lusker i vi
 ways.rumor.replyFallback,Erfarne vejfarere deler viden om skjulte stier gennem {region} og letter din rejse.
 ways.rumor.alreadyHeard,Du har allerede samlet rygter i denne provins i dag. Vend tilbage efter solopgang.
 ways.rumor.hudReward,Opnået indsigt i vildmarken (+10 Vej-gerninger).
+ways.track.class.boot,Støvlespor
+ways.track.class.paw,Dyrespor
+ways.track.class.claw,Kløspor
+ways.track.class.hoof,Hovspor
+ways.track.class.drag,Slæbespor
+ways.track.size.lone,enlig
+ways.track.size.few,få
+ways.track.size.many,mange
+ways.track.owWho,Spor: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Bålrøg ({cls})
+ways.track.campWho,Lejr: {name}
+ways.track.campWhoSize,Lejr: {name} ({count})
+ways.track.whisperWho,Friske spor efter {name} ses forude.
+ways.track.whisperWhoSize,Friske spor efter {name} ({count}) fører fremad.

@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,Para pemburu di dekat perapian bergumam tentang {prey} yang
 ways.rumor.replyFallback,"Pengelana kawakan berbagi kabar jalur tersembunyi di {region}, meringankan perjalananmu."
 ways.rumor.alreadyHeard,Kau sudah mengumpulkan kabar liar di provinsi ini hari ini. Kembalilah setelah fajar.
 ways.rumor.hudReward,Mendapat wawasan alam liar (+10 pencapaian Jalan).
+ways.track.class.boot,Jejak Sepatu
+ways.track.class.paw,Jejak Buas
+ways.track.class.claw,Bekas Cakar
+ways.track.class.hoof,Jejak Kuku
+ways.track.class.drag,Jejak Seretan
+ways.track.size.lone,tunggal
+ways.track.size.few,beberapa
+ways.track.size.many,banyak
+ways.track.owWho,Jejak: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Asap Api Unggun ({cls})
+ways.track.campWho,Kemah: {name}
+ways.track.campWhoSize,Kemah: {name} ({count})
+ways.track.whisperWho,Jejak segar {name} tampak di tanah depan.
+ways.track.whisperWhoSize,Jejak segar {name} ({count}) mengarah ke depan.

@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,A tűz melletti vadászok halkan beszélnek a {region} vado
 ways.rumor.replyFallback,"Tapasztalt vándorok titkos átjárókról mesélnek {region} földjén, könnyítve az utadat."
 ways.rumor.alreadyHeard,Ma már gyűjtöttél szóbeszédet ebben a tartományban. Térj vissza napkelte után.
 ways.rumor.hudReward,Helyi vadonismeret szerzett (+10 Út-tett).
+ways.track.class.boot,Csizmanyomok
+ways.track.class.paw,Vadnyomok
+ways.track.class.claw,Karomnyomok
+ways.track.class.hoof,Patanyomok
+ways.track.class.drag,Vonszolásnyomok
+ways.track.size.lone,egy
+ways.track.size.few,néhány
+ways.track.size.many,sok
+ways.track.owWho,Nyomok: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Tábortűz füstje ({cls})
+ways.track.campWho,Tábor: {name}
+ways.track.campWhoSize,Tábor: {name} ({count})
+ways.track.whisperWho,Friss nyomok előtted: {name}.
+ways.track.whisperWhoSize,Friss nyomok vezetnek tovább: {name} ({count}).

@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,Thợ săn bên bếp lửa nói khẽ về {prey} đang l�
 ways.rumor.replyFallback,"Những lữ khách dày dạn chia sẻ lối mòn ẩn qua {region}, giúp hành trình của ngươi nhẹ nhàng hơn."
 ways.rumor.alreadyHeard,Hôm nay ngươi đã nghe tin đồn ở tỉnh này rồi. Hãy quay lại sau bình minh.
 ways.rumor.hudReward,Thu được hiểu biết hoang dã (+10 chiến tích Đạo).
+ways.track.class.boot,Dấu ủng
+ways.track.class.paw,Dấu thú
+ways.track.class.claw,Vết vuốt
+ways.track.class.hoof,Dấu móng
+ways.track.class.drag,Vết kéo lê
+ways.track.size.lone,đơn độc
+ways.track.size.few,vài
+ways.track.size.many,nhiều
+ways.track.owWho,Dấu vết: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Khói lửa trại ({cls})
+ways.track.campWho,Trại: {name}
+ways.track.campWhoSize,Trại: {name} ({count})
+ways.track.whisperWho,Dấu vết mới của {name} in trên mặt đất phía trước.
+ways.track.whisperWhoSize,Dấu vết mới của {name} ({count}) dẫn về phía trước.

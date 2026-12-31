@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Metsästäjät takan äärellä puhuvat hiljaa olennosta {
 ways.rumor.replyFallback,Kokeneet kulkijat jakavat tietoa kätketyistä poluista alueella {region} keventäen matkaasi.
 ways.rumor.alreadyHeard,Olet jo kuullut erämaan huhuja tässä provinssissa tänään. Palaa auringonnousun jälkeen.
 ways.rumor.hudReward,Sait paikallista erämaatietoa (+10 Polun tekoa).
+ways.track.class.boot,Saappaanjäljet
+ways.track.class.paw,Pedon jäljet
+ways.track.class.claw,Kynsijäljet
+ways.track.class.hoof,Kavionjäljet
+ways.track.class.drag,Raahausjäljet
+ways.track.size.lone,yksinäinen
+ways.track.size.few,muutama
+ways.track.size.many,monia
+ways.track.owWho,Jäljet: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Nuotionsavu ({cls})
+ways.track.campWho,Leiri: {name}
+ways.track.campWhoSize,Leiri: {name} ({count})
+ways.track.whisperWho,Edessä on tuoreita jälkiä: {name}.
+ways.track.whisperWhoSize,Eteenpäin johtaa tuoreita jälkiä: {name} ({count}).

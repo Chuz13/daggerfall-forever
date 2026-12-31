@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Jäger am Herd sprechen gedämpft von {prey}, der durch di
 ways.rumor.replyFallback,Erfahrene Wanderer teilen leise Kunde über verborgene Pässe in {region} und erleichtern euren Weg.
 ways.rumor.alreadyHeard,Ihr habt in dieser Provinz heute bereits Gerüchte gesammelt. Kehrt nach Sonnenaufgang zurück.
 ways.rumor.hudReward,Einsicht in die Wildnis erlangt (+10 Weg-Taten).
+ways.track.class.boot,Stiefelspuren
+ways.track.class.paw,Tierspuren
+ways.track.class.claw,Krallenspuren
+ways.track.class.hoof,Hufspuren
+ways.track.class.drag,Schleifspuren
+ways.track.size.lone,einzeln
+ways.track.size.few,wenige
+ways.track.size.many,viele
+ways.track.owWho,Spuren: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Lagerfeuerrauch ({cls})
+ways.track.campWho,Lager: {name}
+ways.track.campWhoSize,Lager: {name} ({count})
+ways.track.whisperWho,Frische Spuren von {name} zeichnen sich vorn ab.
+ways.track.whisperWhoSize,Frische Spuren von {name} ({count}) führen weiter.

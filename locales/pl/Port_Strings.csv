@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Łowcy przy palenisku półgłosem mówią o {prey}, któr
 ways.rumor.replyFallback,"Weterani dróg dzielą się wiedzą o ukrytych przejściach przez {region}, ułatwiając podróż."
 ways.rumor.alreadyHeard,Dzisiaj już zbierałeś wieści z dziczy w tej prowincji. Wróć po wschodzie słońca.
 ways.rumor.hudReward,Zdobyto wiedzę o dziczy (+10 czynów Drogi).
+ways.track.class.boot,Ślady butów
+ways.track.class.paw,Tropy bestii
+ways.track.class.claw,Ślady pazurów
+ways.track.class.hoof,Ślady kopyt
+ways.track.class.drag,Ślady ciągnięcia
+ways.track.size.lone,jeden
+ways.track.size.few,kilka
+ways.track.size.many,wiele
+ways.track.owWho,Tropy: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Dym z ogniska ({cls})
+ways.track.campWho,Obóz: {name}
+ways.track.campWhoSize,Obóz: {name} ({count})
+ways.track.whisperWho,Świeże tropy {name} znaczą ziemię przed tobą.
+ways.track.whisperWhoSize,Świeże tropy {name} ({count}) prowadzą dalej.

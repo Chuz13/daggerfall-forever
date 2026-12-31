@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Мисливці біля вогнища пошепки з
 ways.rumor.replyFallback,"Досвідчені мандрівники діляться таємними стежками {region}, полегшуючи ваш шлях."
 ways.rumor.alreadyHeard,Ви вже збирали чутки диких земель у цій провінції сьогодні. Повертайтеся після світанку.
 ways.rumor.hudReward,Отримано вісті про дикі землі (+10 діянь Шляху).
+ways.track.class.boot,Сліди чобіт
+ways.track.class.paw,Звірячі сліди
+ways.track.class.claw,Сліди кігтів
+ways.track.class.hoof,Сліди копит
+ways.track.class.drag,Сліди волочіння
+ways.track.size.lone,один
+ways.track.size.few,кілька
+ways.track.size.many,багато
+ways.track.owWho,Сліди: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Дим вогнища ({cls})
+ways.track.campWho,Табір: {name}
+ways.track.campWhoSize,Табір: {name} ({count})
+ways.track.whisperWho,Попереду свіжі сліди: {name}.
+ways.track.whisperWhoSize,Попереду свіжі сліди: {name} ({count}).

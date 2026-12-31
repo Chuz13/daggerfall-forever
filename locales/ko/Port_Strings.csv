@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,화롯가의 사냥꾼들이 {region}의 야생을 배회�
 ways.rumor.replyFallback,경험 많은 나그네들이 {region}의 숨은 길에 관한 지혜를 나누어 길을 한결 수월하게 합니다.
 ways.rumor.alreadyHeard,오늘 이 지역에서 이미 야생의 소문을 들었습니다. 해가 뜬 뒤 다시 오십시오.
 ways.rumor.hudReward,지역 야생 정보를 얻었습니다 (길 업적 +10).
+ways.track.class.boot,장화 자국
+ways.track.class.paw,야수 발자국
+ways.track.class.claw,발톱 자국
+ways.track.class.hoof,발굽 자국
+ways.track.class.drag,끌린 흔적
+ways.track.size.lone,단독
+ways.track.size.few,소수
+ways.track.size.many,다수
+ways.track.owWho,흔적: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,모닥불 연기 ({cls})
+ways.track.campWho,야영지: {name}
+ways.track.campWhoSize,야영지: {name} ({count})
+ways.track.whisperWho,전방에 {name}의 신선한 흔적이 있습니다.
+ways.track.whisperWhoSize,전방으로 {name} ({count})의 신선한 흔적이 이어집니다.

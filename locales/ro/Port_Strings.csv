@@ -13981,3 +13981,18 @@ ways.rumor.replyPrey,"Vânătorii de lângă vatră vorbesc în șoaptă despre 
 ways.rumor.replyFallback,"Călători încercați împărtășesc cărări ascunse prin {region}, ușurându-ți drumul."
 ways.rumor.alreadyHeard,Ai adunat deja zvonuri în această provincie astăzi. Revino după răsărit.
 ways.rumor.hudReward,Ai dobândit cunoștințe ale sălbăticiei (+10 fapte de Cale).
+ways.track.class.boot,Urme de cizme
+ways.track.class.paw,Urme de fiară
+ways.track.class.claw,Urme de gheare
+ways.track.class.hoof,Urme de copite
+ways.track.class.drag,Urme de târâre
+ways.track.size.lone,singur
+ways.track.size.few,câțiva
+ways.track.size.many,mulți
+ways.track.owWho,Urme: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Fum de tabără ({cls})
+ways.track.campWho,Tabără: {name}
+ways.track.campWhoSize,Tabără: {name} ({count})
+ways.track.whisperWho,Urme proaspete de {name} se văd în față.
+ways.track.whisperWhoSize,Urme proaspete de {name} ({count}) duc mai departe.

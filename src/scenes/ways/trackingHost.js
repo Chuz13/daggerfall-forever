@@ -56,6 +56,7 @@ import {
   detectColdDraftSecrets,
   recordBlazeAutomapNote,
   isInsidePeacefulFrontierPost,
+  describeTrackSpoor,
 } from '../../systems/ways/rangerTracking.js';
 
 export const EXTERIOR_TRACK_CAP = 96;
@@ -168,6 +169,8 @@ function createTrackLayer(capacity) {
       heading: Number.isFinite(opts.heading) ? opts.heading : 0,
       clusterId: opts.clusterId ?? null,
       label: opts.label ?? null,
+      name: typeof opts.name === 'string' && opts.name ? opts.name : null,
+      count: Number.isFinite(opts.count) && opts.count > 0 ? Math.trunc(opts.count) : 0,
       bandId: opts.bandId ?? null,
       foeRef: opts.foeRef ?? null,
       bornMs: Number.isFinite(opts.nowMs) ? opts.nowMs : Date.now(),
@@ -307,6 +310,8 @@ function createTrackLayer(capacity) {
  *   playerFwd?: () => ArrayLike<number>|null,
  *   isCrouching?: () => boolean,
  *   isInfoMode?: () => boolean,
+ *   isNight?: () => boolean,
+ *   weatherKind?: () => string|number|null,
  *   foes?: () => Iterable<any>,
  *   travelViewBands?: () => Iterable<any>,
  *   bandOk?: (x: number, z: number) => boolean,
@@ -491,7 +496,9 @@ export function createTrackingHost(deps = {}) {
           alphaScale: 0.45 + 0.55 * (step.age01 ?? 1),
           clusterId,
           bandId: band.id,
-          label: mk?.label ?? t('ways.track.wildTrail', 'Fresh trail'),
+          label: mk?.label ?? mk?.name ?? t('ways.track.wildTrail', 'Fresh trail'),
+          name: mk?.name ?? '',
+          count: mk?.mobileTypes?.length ?? 0,
           nowMs,
         });
         if (rec) stamped++;
@@ -505,7 +512,7 @@ export function createTrackingHost(deps = {}) {
    * (safely beyond `60m` camp aggro and never inside peaceful Frontier v2 roadside posts).
    * @param {string} campKey
    * @param {ArrayLike<number>} campPos
-   * @param {{ mobileType?: number, label?: string, nowMs?: number }} [opts]
+   * @param {{ mobileType?: number, label?: string, name?: string, count?: number, nowMs?: number }} [opts]
    */
   function projectCampForageArcs(campKey, campPos, opts = {}) {
     if (!campKey || !isFiniteVec3(campPos) || ways3dTracksMode() === 'off') return 0;
@@ -538,6 +545,8 @@ export function createTrackingHost(deps = {}) {
           alphaScale: 0.65 + step * 0.10,
           clusterId: `camp:${campKey}`,
           label: opts.label ?? t('ways.track.campTrail', 'Foraging tracks'),
+          name: opts.name ?? '',
+          count: Number(opts.count) || 0,
           nowMs,
         });
         if (rec) stamped++;
@@ -719,18 +728,34 @@ export function createTrackingHost(deps = {}) {
     }
     _lastWhisperMs = nowMs;
     _lastWhisperCluster = hit.clusterId;
-    const msg =
-      hit.archetype === 'blood_spoor'
-        ? t('ways.track.whisperBlood', 'Fresh crimson droplets mark a wounded trail ahead.')
-        : hit.archetype === 'paw'
-          ? t('ways.track.whisperPaw', 'Deep pawprints press into the earth—predators passed not long ago.')
-          : hit.archetype === 'claw'
-            ? t('ways.track.whisperClaw', 'Raked claw marks score the ground ahead.')
-            : hit.archetype === 'hoof'
-              ? t('ways.track.whisperHoof', 'Heavy hoofprints cut across the trail.')
-              : hit.archetype === 'drag'
-                ? t('ways.track.whisperDrag', 'Slow, heavy drag furrows scar the dirt.')
-                : t('ways.track.whisperBoot', 'Fresh bootprints lead along the ground—bandits or scouts nearby.');
+    let msg = '';
+    if (hit.archetype !== 'blood_spoor' && (hit.name || hit.label)) {
+      const wk = String(deps.weatherKind?.() ?? '');
+      const dyn = describeTrackSpoor({
+        surface: 'ground_3d',
+        archetype: hit.archetype,
+        name: hit.name || hit.label,
+        count: hit.count || 0,
+        entity: deps.playerEntity?.() ?? null,
+        night: Boolean(deps.isNight?.()),
+        storm: wk === 'rain' || wk === 'thunder' || wk === 'snow',
+      });
+      if (dyn.label) msg = dyn.label;
+    }
+    if (!msg) {
+      msg =
+        hit.archetype === 'blood_spoor'
+          ? t('ways.track.whisperBlood', 'Fresh crimson droplets mark a wounded trail ahead.')
+          : hit.archetype === 'paw'
+            ? t('ways.track.whisperPaw', 'Deep pawprints press into the earth—predators passed not long ago.')
+            : hit.archetype === 'claw'
+              ? t('ways.track.whisperClaw', 'Raked claw marks score the ground ahead.')
+              : hit.archetype === 'hoof'
+                ? t('ways.track.whisperHoof', 'Heavy hoofprints cut across the trail.')
+                : hit.archetype === 'drag'
+                  ? t('ways.track.whisperDrag', 'Slow, heavy drag furrows scar the dirt.')
+                  : t('ways.track.whisperBoot', 'Fresh bootprints lead along the ground—bandits or scouts nearby.');
+    }
     deps.say?.(msg, 4);
     return msg;
   }
@@ -1048,7 +1073,14 @@ export function createTrackingHost(deps = {}) {
             const cPos = c?.pos ?? c?.at ?? null;
             if (!cKey || !isFiniteVec3(cPos) || alerted?.has(cKey)) continue;
             if (Math.hypot(cPos[0] - pPos[0], cPos[2] - pPos[2]) > 120) continue;
-            projectCampForageArcs(cKey, cPos, { mobileType: c.type ?? c.mobileType, label: c.label, nowMs });
+            const cleanName = String(c.label || '').replace(/^!\s*/, '').replace(/\s+(camp|pack|band),\s*\d+$/i, '').trim();
+            projectCampForageArcs(cKey, cPos, {
+              mobileType: c.type ?? c.mobileType,
+              label: c.label,
+              name: cleanName,
+              count: Number(c.n) || 0,
+              nowMs,
+            });
           }
         }
       }
