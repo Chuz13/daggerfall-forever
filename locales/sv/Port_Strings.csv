@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Lokala spårare
 ways.prey.accepted,Skygg villebråd markerat: {name} ({dir}).
 ways.prey.spotted,Färska spår framför — {name} stryker nära!
 ways.prey.slain,Skygg villebråd fällt: {name}! Tjänade {gold} guld och {deeds} milstolpedåd.
+ways.druid.holdup.optBearRoar,[Björnform] Ryt mot banditerna — skräm bort dem
+ways.druid.holdup.bearTriumph,Ditt dundrande björnvrål knäcker deras nerver — de tappar {gold} guld och flyr in i snåren!
+ways.druid.holdup.bearFled,Ditt urvrål skakar vägen; banditerna bleknar och skingras utan strid.
+ways.druid.holdup.bearFail,De desperata rövarna står emot ditt vrål och anfaller med dragna klingor!

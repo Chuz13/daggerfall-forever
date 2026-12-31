@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Místní stopaři
 ways.prey.accepted,Vzácná kořist označena: {name} ({dir}).
 ways.prey.spotted,Čerstvé stopy před tebou — {name} slídí poblíž!
 ways.prey.slain,Vzácná kořist skolena: {name}! Získáno {gold} zlatých a {deeds} milníkových skutků.
+ways.druid.holdup.optBearRoar,[Medvědí podoba] Zařvat na bandity — zastrašit je
+ways.druid.holdup.bearTriumph,Tvůj hromový medvědí řev zlomí jejich odvahu — upustí {gold} zlatých a prchnou do křoví!
+ways.druid.holdup.bearFled,Tvůj prvotní řev otřese cestou; bandité zblednou a rozprchnou se bez jediné rány.
+ways.druid.holdup.bearFail,Zoufalí lupiči se vzepřou tvému řevu a vrhnou se vpřed s tasenými čepelemi!

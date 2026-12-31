@@ -946,3 +946,41 @@ test('W3-POLISH #10a: Mid-air QuickLoad / Save-Load arms 4.0s Feather-Fall safet
   assert.equal(isDruidFeatherGrace(p), true);
   shaftHost.dispose();
 });
+
+// ── 8. Bear Form Intimidation in Bandit Holdups ──────────────────────────────
+
+test('banditHoldup: Great Bear intimidation option gates on bear form & resolves loot/fled/fight', async () => {
+  const { canHoldupBearIntimidate, resolveHoldupBearForm, HOLDUP_OUTCOME } =
+    await import('../../src/systems/living/banditHoldup.js');
+  const p = makePlayer({ stats: { strength: 60, intelligence: 50, willpower: 50, agility: 50, endurance: 50, personality: 50, speed: 50, luck: 50 } });
+  discoverWay('druid', { silent: true });
+  swearWay('druid', { entity: p, silent: true });
+  setWayRankDirect('druid', 2);
+
+  // Off in human / wolf form / Druid disabled
+  assert.equal(canHoldupBearIntimidate(p), false);
+  shiftDruidForm(p, 'wolf', { noToggle: true });
+  assert.equal(canHoldupBearIntimidate(p), false);
+  shiftDruidForm(p, 'bear', { noToggle: true });
+  assert.equal(canHoldupBearIntimidate(p), true);
+  setPref('dffWayDruid', false);
+  assert.equal(canHoldupBearIntimidate(p), false, 'disabling Druid reverts & hides option');
+  setPref('dffWayDruid', true);
+  shiftDruidForm(p, 'bear', { noToggle: true });
+  assert.equal(canHoldupBearIntimidate(p), true);
+
+  // High roll (livingRolls uses roll-high; <5 is critical failure) -> peaceful victory with Harmony +4 & Deeds +8
+  const win = resolveHoldupBearForm({ playerEntity: p, leader: { level: 3 }, regionIndex: 17, rng: () => 0.99 });
+  assert.equal(win.bearIntimidated, true);
+  assert.equal(win.harmonyDelta, 4);
+  assert.equal(win.deedsDelta, 8);
+  assert.equal(win.releaseSite, true);
+  assert.ok(win.outcome === HOLDUP_OUTCOME.INTIMIDATED_LOOT || win.outcome === HOLDUP_OUTCOME.INTIMIDATED_FLED);
+
+  // Low roll (<5 critical failure) with weak stats -> fight
+  const weakP = makePlayer({ stats: { strength: 10, intelligence: 10, willpower: 10, agility: 10, endurance: 10, personality: 10, speed: 10, luck: 10 } });
+  const lose = resolveHoldupBearForm({ playerEntity: weakP, leader: { level: 30 }, regionIndex: 17, rng: () => 0.01 });
+  assert.equal(lose.startHostile, true);
+  assert.equal(lose.outcome, HOLDUP_OUTCOME.FIGHT_FULL);
+  assert.equal(lose.bearIntimidated, false);
+});

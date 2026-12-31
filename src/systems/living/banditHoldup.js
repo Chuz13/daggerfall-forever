@@ -43,6 +43,9 @@ import { addItem, goldStack } from '../inventory.js';
 import { makePotion, potionRecipeKey, POTION_RECIPES } from '../potions.js';
 import { setLightSource } from '../lightSource.js';
 import { isBagItem } from '../../net/bagLaw.js';
+import { activeDruidFormId } from '../ways/druidForms.js';
+import { waysMasterOn, wayFeatureOn } from '../ways/waysStore.js';
+import { wayRank } from '../ways/waysCore.js';
 import { isAnyLich } from '../necromancy/lichdomStatus.js';
 import { isAscendedGod } from '../apotheosis/apotheosisLive.js';
 import { checkCampFootprintSlope, snapPropToGround } from './campInjector.js';
@@ -1410,4 +1413,78 @@ export function resolveHoldupTrailSense({ choice, rangerRank = 2 }) {
     startHostile: false,
     releaseSite: false,
   });
+}
+
+/** Whether the player can use the Great Bear intimidation option in a bandit holdup. */
+export function canHoldupBearIntimidate(playerEntity) {
+  return Boolean(waysMasterOn() && wayFeatureOn('druid') && activeDruidFormId(playerEntity) === 'bear');
+}
+
+/**
+ * WAYS: Great Bear Form intimidation option in bandit holdups.
+ * Peaceful success awards +4 Druid Harmony and +8 Druid field deeds (applied by host).
+ * @param {{ playerEntity: any, leader?: any, regionIndex?: number, rng?: () => number }} params
+ */
+export function resolveHoldupBearForm({
+  playerEntity,
+  leader = null,
+  regionIndex = 0,
+  rng = Math.random,
+}) {
+  const leaderLevel = Math.max(1, Number(leader?.level ?? 1));
+  const rollRes = resolveLivingRoll({
+    formulaId: 'STREETWISE_LEVERAGE',
+    playerEntity,
+    skillId: SKILLS.HandToHand,
+    statName: 'strength',
+    difficulty: 48 + Math.min(14, Math.max(0, leaderLevel - 2)),
+    regionIndex,
+    contextBonus: 32 + wayRank('druid') * 4,
+    rng,
+  });
+
+  if (rollRes.degree === LIVING_ROLL_DEGREE.TRIUMPH) {
+    const droppedGold = 45 + leaderLevel * 15;
+    givePlayerGold(playerEntity, droppedGold);
+    syncPlayerRegionRep(playerEntity, regionIndex, 2);
+    return {
+      ...makeResolution({
+        outcome: HOLDUP_OUTCOME.INTIMIDATED_LOOT,
+        degree: rollRes.degree,
+        rollResult: rollRes,
+        goldDelta: droppedGold,
+        repDelta: 2,
+        releaseSite: true,
+      }),
+      bearIntimidated: true,
+      harmonyDelta: 4,
+      deedsDelta: 8,
+    };
+  }
+
+  if (rollRes.degree === LIVING_ROLL_DEGREE.SUCCESS || rollRes.degree === LIVING_ROLL_DEGREE.PARTIAL) {
+    return {
+      ...makeResolution({
+        outcome: HOLDUP_OUTCOME.INTIMIDATED_FLED,
+        degree: rollRes.degree,
+        rollResult: rollRes,
+        releaseSite: true,
+      }),
+      bearIntimidated: true,
+      harmonyDelta: 4,
+      deedsDelta: 8,
+    };
+  }
+
+  return {
+    ...makeResolution({
+      outcome: HOLDUP_OUTCOME.FIGHT_FULL,
+      degree: rollRes.degree,
+      rollResult: rollRes,
+      startHostile: true,
+    }),
+    bearIntimidated: false,
+    harmonyDelta: 0,
+    deedsDelta: 0,
+  };
 }

@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,지역 추적자들
 ways.prey.accepted,희귀 사냥감 표시됨: {name} ({dir}).
 ways.prey.spotted,전방에 신선한 흔적 — {name}이(가) 근처를 배회 중입니다!
 ways.prey.slain,희귀 사냥감 처치: {name}! {gold} 골드와 주요 업적 {deeds} 획득.
+ways.druid.holdup.optBearRoar,[곰 형상] 산적들에게 포효하여 위협하기
+ways.druid.holdup.bearTriumph,천둥 같은 곰의 포효에 산적들이 겁에 질려 {gold} 골드를 떨어뜨리고 수풀로 도망칩니다!
+ways.druid.holdup.bearFled,원초적인 포효가 길을 뒤흔듭니다. 산적들은 창백해져 싸움도 없이 흩어집니다.
+ways.druid.holdup.bearFail,절박한 산적들이 포효를 견디고 칼을 뽑아 달려듭니다!

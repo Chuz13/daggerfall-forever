@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Battitori locali
 ways.prey.accepted,Preda sfuggente segnata: {name} ({dir}).
 ways.prey.spotted,Tracce fresche davanti — {name} si aggira nei paraggi!
 ways.prey.slain,Preda sfuggente abbattuta: {name}! Ottenuti {gold} oro e {deeds} imprese chiave.
+ways.druid.holdup.optBearRoar,[Forma d’orso] Ruggisci contro i banditi — intimidiscili
+ways.druid.holdup.bearTriumph,Il tuo ruggito tonante spezza i loro nervi: lasciano cadere {gold} oro e fuggono nella boscaglia!
+ways.druid.holdup.bearFled,Il tuo ruggito primordiale scuote la strada; i banditi impallidiscono e si disperdono senza combattere.
+ways.druid.holdup.bearFail,I briganti disperati resistono al tuo ruggito e si avventano con le lame sguainate!

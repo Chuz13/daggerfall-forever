@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Người lần dấu địa phương
 ways.prey.accepted,Đã đánh dấu con mồi hiếm: {name} ({dir}).
 ways.prey.spotted,Dấu vết mới phía trước — {name} đang rình gần đây!
 ways.prey.slain,Đã hạ con mồi hiếm: {name}! Nhận {gold} vàng và {deeds} chiến tích.
+ways.druid.holdup.optBearRoar,[Hình dạng Gấu] Gầm vào lũ cướp — hăm dọa chúng
+ways.druid.holdup.bearTriumph,Tiếng gầm sấm sét của gấu làm chúng khiếp vía — đánh rơi {gold} vàng rồi tháo chạy vào bụi rậm!
+ways.druid.holdup.bearFled,Tiếng gầm nguyên thủy làm rung chuyển con đường; lũ cướp tái mặt và tản mát không dám đánh.
+ways.druid.holdup.bearFail,Lũ cướp liều mạng gắng gượng trước tiếng gầm và vung kiếm lao tới!

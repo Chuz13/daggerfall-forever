@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Rastreadores locais
 ways.prey.accepted,Presa esquiva marcada: {name} ({dir}).
 ways.prey.spotted,Rastros frescos à frente — {name} ronda por perto!
 ways.prey.slain,Presa esquiva abatida: {name}! Ganhou {gold} de ouro e {deeds} feitos de marco.
+ways.druid.holdup.optBearRoar,[Forma de urso] Rugir para os bandidos — intimidá-los
+ways.druid.holdup.bearTriumph,Seu rugido trovejante quebra a coragem deles — largam {gold} de ouro e fogem para o mato!
+ways.druid.holdup.bearFled,Seu rugido primal sacode a estrada; os bandidos empalidecem e se dispersam sem lutar.
+ways.druid.holdup.bearFail,Os bandidos desesperados resistem ao seu rugido e avançam com lâminas em punho!

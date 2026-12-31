@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Yerel iz sürücüler
 ways.prey.accepted,Nadir av işaretlendi: {name} ({dir}).
 ways.prey.spotted,İleride taze izler — {name} yakında dolanıyor!
 ways.prey.slain,Nadir av alt edildi: {name}! {gold} altın ve {deeds} dönüm noktası başarısı kazanıldı.
+ways.druid.holdup.optBearRoar,[Ayı Formu] Haydutlara kükre — onları korkut
+ways.druid.holdup.bearTriumph,Gök gürleten ayı kükremen cesaretlerini kırıyor — {gold} altını bırakıp çalılara kaçıyorlar!
+ways.druid.holdup.bearFled,İlkel kükremen yolu sarsıyor; haydutlar sararıp savaşmadan dağılıyor.
+ways.druid.holdup.bearFail,Çaresiz haydutlar kükremene direnip kılıçlarını çekerek saldırıyor!

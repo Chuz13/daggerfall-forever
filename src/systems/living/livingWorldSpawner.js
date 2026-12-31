@@ -245,6 +245,8 @@ import {
   resolveHoldupFight,
   resolveHoldupStreetwise,
   resolveHoldupIntimidate,
+  canHoldupBearIntimidate,
+  resolveHoldupBearForm,
   resolveHoldupBribe,
   resolveHoldupDuel,
   resolveHoldupMagic,
@@ -3900,12 +3902,7 @@ export function createLivingSceneHost(deps) {
         }
       };
 
-      deps.openChoice({
-        lines: [
-          LIVING_WORDS.holdupHeader(leader.name, titleText, totalCount),
-          greetText,
-        ],
-        options: [
+      const holdupOptions = [
           {
             code: 'Digit1',
             label: `1. ${LIVING_WORDS.holdupOptSurrender()}`,
@@ -4000,7 +3997,35 @@ export function createLivingSceneHost(deps) {
               }
             },
           },
+      ];
+      if (canHoldupBearIntimidate(player)) {
+        holdupOptions.push({
+          code: 'Digit8',
+          label: `8. ${t('ways.druid.holdup.optBearRoar', '[Bear Form] Roar at the bandits — intimidate them')}`,
+          action: () => {
+            const res = resolveHoldupBearForm({ playerEntity: player, leader, regionIndex: regIdx, rng });
+            if (res.bearIntimidated && !res.startHostile) {
+              recordWayDeed('druid', { bucket: 'field', amount: res.deedsDelta ?? 8, entity: player });
+              shiftWayHarmony('druid', res.harmonyDelta ?? 4, { entity: player });
+            }
+            applyHoldupOutcome(res, () => {
+              if (res.outcome === HOLDUP_OUTCOME.INTIMIDATED_LOOT) {
+                return [t('ways.druid.holdup.bearTriumph', 'Your thunderous bear roar breaks their nerve — they drop {gold} gold and bolt into the brush!', { gold: res.goldDelta })];
+              }
+              if (res.outcome === HOLDUP_OUTCOME.INTIMIDATED_FLED) {
+                return [t('ways.druid.holdup.bearFled', 'Your primal roar shakes the road; the bandits pale and scatter without a blow struck.')];
+              }
+              return [t('ways.druid.holdup.bearFail', 'The desperate brigands steel themselves against your roar and lunge with drawn blades!')];
+            });
+          },
+        });
+      }
+      deps.openChoice({
+        lines: [
+          LIVING_WORDS.holdupHeader(leader.name, titleText, totalCount),
+          greetText,
         ],
+        options: holdupOptions,
       });
     } else if (s.kind === LIVING_SITE_KINDS.NEMESIS_AMBUSH) {
       deps.playSound?.(LIVING_SOUNDS.DRAW_WEAPON);

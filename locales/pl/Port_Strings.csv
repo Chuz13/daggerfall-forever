@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Miejscowi tropiciele
 ways.prey.accepted,Oznaczono rzadką zwierzynę: {name} ({dir}).
 ways.prey.spotted,Świeże tropy przed tobą — {name} krąży w pobliżu!
 ways.prey.slain,Powalono nieuchwytną zwierzynę: {name}! Zdobyto {gold} złota i {deeds} kluczowych czynów.
+ways.druid.holdup.optBearRoar,[Postać niedźwiedzia] Ryknij na bandytów — zastrasz ich
+ways.druid.holdup.bearTriumph,Twój gromki ryk niedźwiedzia łamie im nerwy — rzucają {gold} złota i uciekają w zarośla!
+ways.druid.holdup.bearFled,Twój pierwotny ryk wstrząsa drogą; bandyci bledną i rozpierzchają się bez walki.
+ways.druid.holdup.bearFail,Zdesperowani rabusie opierają się rykowi i ruszają do ataku z dobytymi ostrzami!

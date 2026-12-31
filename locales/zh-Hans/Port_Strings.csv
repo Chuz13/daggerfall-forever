@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,当地追踪者
 ways.prey.accepted,已标记稀有猎物：{name}（{dir}）。
 ways.prey.spotted,前方有新鲜足迹——{name}就在附近游荡！
 ways.prey.slain,已猎杀稀有猎物：{name}！获得{gold}金币与{deeds}里程碑功绩。
+ways.druid.holdup.optBearRoar,[熊形态] 向强盗咆哮——威吓他们
+ways.druid.holdup.bearTriumph,震耳的熊吼击溃了他们的胆量——他们丢下{gold}金币逃进了灌木丛！
+ways.druid.holdup.bearFled,原始的咆哮震动了道路；强盗们面色发白，不战而散。
+ways.druid.holdup.bearFail,走投无路的强盗顶住了你的咆哮，拔出兵刃扑了过来！

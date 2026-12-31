@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,地元の追跡者
 ways.prey.accepted,幻の獲物を記録：{name}（{dir}）。
 ways.prey.spotted,前方に新しい足跡 — {name}が近くをうろついている！
 ways.prey.slain,幻の獲物を討伐：{name}！{gold}ゴールドと節目功績{deeds}を獲得。
+ways.druid.holdup.optBearRoar,［熊の姿］山賊に咆哮して威嚇する
+ways.druid.holdup.bearTriumph,轟く熊の咆哮が連中の胆を砕いた——{gold}ゴールドを落として藪へ逃げ去った！
+ways.druid.holdup.bearFled,太古の咆哮が街道を震わせる。山賊は青ざめ、一戦も交えず散り散りに逃げ出した。
+ways.druid.holdup.bearFail,追いつめられた山賊は咆哮に耐え、刃を抜いて飛びかかってきた！

@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Lokale spoorzoekers
 ways.prey.accepted,Ongrijpbare prooi gemarkeerd: {name} ({dir}).
 ways.prey.spotted,Verse sporen vooruit — {name} sluipt dichtbij!
 ways.prey.slain,Ongrijpbare prooi geveld: {name}! Verdiend: {gold} goud en {deeds} mijlpaaldaden.
+ways.druid.holdup.optBearRoar,[Berengedaante] Brul naar de bandieten — jaag ze angst aan
+ways.druid.holdup.bearTriumph,Je donderende berengebrul breekt hun moed — ze laten {gold} goud vallen en vluchten het struikgewas in!
+ways.druid.holdup.bearFled,Je oerbrul doet de weg trillen; de bandieten verbleken en stuiven zonder strijd uiteen.
+ways.druid.holdup.bearFail,De wanhopige struikrovers trotseren je gebrul en vallen met getrokken zwaarden aan!

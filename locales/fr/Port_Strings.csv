@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Pisteurs locaux
 ways.prey.accepted,Proie insaisissable marquée : {name} ({dir}).
 ways.prey.spotted,Traces fraîches devant — {name} rôde tout près !
 ways.prey.slain,Proie insaisissable abattue : {name} ! Vous gagnez {gold} or et {deeds} hauts faits.
+ways.druid.holdup.optBearRoar,[Forme d’ours] Rugir sur les bandits — les intimider
+ways.druid.holdup.bearTriumph,Votre rugissement tonitruant brise leur courage — ils lâchent {gold} or et fuient dans les fourrés !
+ways.druid.holdup.bearFled,Votre rugissement primal fait trembler la route ; les bandits pâlissent et se dispersent sans combat.
+ways.druid.holdup.bearFail,Les brigands désespérés résistent à votre rugissement et chargent lames au clair !

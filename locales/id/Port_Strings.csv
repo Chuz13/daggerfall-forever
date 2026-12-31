@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Pelacak setempat
 ways.prey.accepted,Buruan langka ditandai: {name} ({dir}).
 ways.prey.spotted,Jejak segar di depan — {name} mengintai di dekat sini!
 ways.prey.slain,Buruan langka ditumbangkan: {name}! Meraih {gold} emas dan {deeds} pencapaian.
+ways.druid.holdup.optBearRoar,[Wujud Beruang] Mengaum pada bandit — takut-takuti mereka
+ways.druid.holdup.bearTriumph,Auman beruangmu yang menggelegar meruntuhkan nyali mereka — mereka menjatuhkan {gold} emas dan lari ke semak!
+ways.druid.holdup.bearFled,Auman purbamu mengguncang jalan; para bandit pucat dan bubar tanpa perlawanan.
+ways.druid.holdup.bearFail,Para bandit nekat menahan rasa takut terhadap aumanmu dan menyerang dengan pedang terhunus!

@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Local Trackers
 ways.prey.accepted,Elusive Quarry marked: {name} to the {dir}.
 ways.prey.spotted,Fresh tracks ahead — {name} prowls nearby!
 ways.prey.slain,Elusive Quarry felled: {name}! Earned {gold} gold and {deeds} milestone deeds.
+ways.druid.holdup.optBearRoar,[Bear Form] Roar at the bandits — intimidate them
+ways.druid.holdup.bearTriumph,Your thunderous bear roar breaks their nerve — they drop {gold} gold and bolt into the brush!
+ways.druid.holdup.bearFled,Your primal roar shakes the road; the bandits pale and scatter without a blow struck.
+ways.druid.holdup.bearFail,The desperate brigands steel themselves against your roar and lunge with drawn blades!

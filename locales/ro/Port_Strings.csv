@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Căutători de urme locali
 ways.prey.accepted,Pradă rară marcată: {name} ({dir}).
 ways.prey.spotted,Urme proaspete în față — {name} pândește prin apropiere!
 ways.prey.slain,Pradă rară doborâtă: {name}! Ai primit {gold} aur și {deeds} fapte majore.
+ways.druid.holdup.optBearRoar,[Formă de urs] Răcnește la bandiți — intimidează-i
+ways.druid.holdup.bearTriumph,Răgetul tău tunător de urs le frânge curajul — lasă {gold} aur și fug în tufișuri!
+ways.druid.holdup.bearFled,Răgetul tău primal zguduie drumul; bandiții pălesc și se împrăștie fără luptă.
+ways.druid.holdup.bearFail,Tâlharii disperați înfruntă răgetul tău și se năpustesc cu săbiile scoase!

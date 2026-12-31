@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Örtliche Fährtenleser
 ways.prey.accepted,Flüchtige Beute markiert: {name} im {dir}.
 ways.prey.spotted,Frische Spuren voraus — {name} schleicht in der Nähe!
 ways.prey.slain,Flüchtige Beute erlegt: {name}! Erhalten: {gold} Gold und {deeds} Meilensteintaten.
+ways.druid.holdup.optBearRoar,[Bärengestalt] Die Banditen anbrüllen — sie einschüchtern
+ways.druid.holdup.bearTriumph,Euer donnerndes Bärengebrüll bricht ihren Mut — sie lassen {gold} Gold fallen und fliehen ins Gebüsch!
+ways.druid.holdup.bearFled,Euer urtümliches Gebrüll erschüttert die Straße; die Banditen erbleichen und zerstreuen sich kampflos.
+ways.druid.holdup.bearFail,Die verzweifelten Räuber trotzen eurem Gebrüll und stürzen mit gezogenen Klingen vor!

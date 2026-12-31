@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Lokale sporfindere
 ways.prey.accepted,Sjældent bytte markeret: {name} mod {dir}.
 ways.prey.spotted,Friske spor forude — {name} lusker i nærheden!
 ways.prey.slain,Sjældent bytte nedlagt: {name}! Optjent {gold} guld og {deeds} milepælsgerninger.
+ways.druid.holdup.optBearRoar,[Bjørneform] Brøl ad banditterne — skræm dem væk
+ways.druid.holdup.bearTriumph,Dit tordnende bjørnebrøl knækker deres mod — de taber {gold} guld og flygter ind i krattet!
+ways.druid.holdup.bearFled,Dit urbrøl ryster vejen; banditterne blegner og spredes uden et eneste slag.
+ways.druid.holdup.bearFail,De desperate røvere mander sig op mod dit brøl og angriber med trukne klinger!

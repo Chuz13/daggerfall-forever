@@ -13969,3 +13969,7 @@ ways.prey.boardFrom,Paikalliset jäljittäjät
 ways.prey.accepted,Harvinainen saalis merkitty: {name} ({dir}).
 ways.prey.spotted,Tuoreita jälkiä edessä — {name} vaanii lähellä!
 ways.prey.slain,Harvinainen saalis kaadettu: {name}! Sait {gold} kultaa ja {deeds} virstanpylvästekoa.
+ways.druid.holdup.optBearRoar,[Karhun hahmo] Karju rosvoille — pelottele heidät
+ways.druid.holdup.bearTriumph,Jylymäinen karhunkarjuntasi murtaa heidän rohkeutensa — he pudottavat {gold} kultaa ja pakenevat pusikkoon!
+ways.druid.holdup.bearFled,Alkavoimainen karjuntasi järisyttää tietä; rosvot kalpenevat ja hajaantuvat ilman taistelua.
+ways.druid.holdup.bearFail,Epätoivoiset rosvot kovettavat mielensä karjuntaasi vastaan ja hyökkäävät miekat paljastettuina!
