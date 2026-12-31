@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,Momeala Inimă-Sălbatică liniștește {count} fiară
 ways.wildbond.opt.rename,Redenumește
 ways.wildbond.opt.saveName,Salvează
 ways.ui.harmonyExplain,+30 Acordat: +10% fapte ale Căii · −30 Discordant: bonusurile pasive ale Căii înjumătățite.
+ways.dialogue.epithetGreet,"Bine te-am găsit, {epithet}. {greeting}"

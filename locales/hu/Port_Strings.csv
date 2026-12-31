@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,A Vadszív csali megnyugtat {count} közeli vadat; lé
 ways.wildbond.opt.rename,Átnevezés
 ways.wildbond.opt.saveName,Mentés
 ways.ui.harmonyExplain,+30 Összhangban: +10% Út-tett · −30 Széthúzó: passzív Út-bónuszok felezve.
+ways.dialogue.epithetGreet,"Üdvözöllek, {epithet}. {greeting}"

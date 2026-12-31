@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,L'Esca Cuor-Selvaggio placa {count} bestia/e vicina/e;
 ways.wildbond.opt.rename,Rinomina
 ways.wildbond.opt.saveName,Salva
 ways.ui.harmonyExplain,+30 In sintonia: +10% gesta della Via · −30 Discordante: bonus passivi della Via dimezzati.
+ways.dialogue.epithetGreet,"Ben trovato, {epithet}. {greeting}"

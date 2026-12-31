@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,"Przynęta Dzikiego Serca uspokaja dzikie bestie w pob
 ways.wildbond.opt.rename,Zmień imię
 ways.wildbond.opt.saveName,Zapisz
 ways.ui.harmonyExplain,+30 W zgodzie: +10% czynów Drogi · −30 Rozdźwięk: pasywne premie Drogi o połowę niższe.
+ways.dialogue.epithetGreet,"Witaj, {epithet}. {greeting}"

@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,The Wildheart Lure calms {count} wild beast(s) nearby;
 ways.wildbond.opt.rename,Rename
 ways.wildbond.opt.saveName,Save
 ways.ui.harmonyExplain,+30 Attuned: +10% Way deeds · −30 Discordant: passive Way bonuses halved.
+ways.dialogue.epithetGreet,"Well met, {epithet}. {greeting}"

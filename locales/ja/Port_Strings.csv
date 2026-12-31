@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,野心の誘いが周囲の野生獣{count}体を鎮�
 ways.wildbond.opt.rename,名前を変更
 ways.wildbond.opt.saveName,保存
 ways.ui.harmonyExplain,+30 調和：道の偉業+10% · −30 不調和：道の常時ボーナス半減。
+ways.dialogue.epithetGreet,ようこそ、{epithet}。{greeting}

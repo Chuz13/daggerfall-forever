@@ -815,6 +815,23 @@ export function selectedEpithetLabel(_entity = null) {
   return found ? found.label : null;
 }
 
+/**
+ * Prepends the player's selected Ways epithet to an NPC greeting line.
+ * Preserves outer quotation marks on quoted dialogue lines and avoids duplicates.
+ */
+export function decorateGreetingWithEpithet(greeting, entity = null) {
+  const epithet = selectedEpithetLabel(entity);
+  if (!epithet || typeof greeting !== 'string' || !greeting.trim() || greeting.includes(epithet)) {
+    return greeting;
+  }
+  const trimmed = greeting.trim();
+  if (trimmed.length >= 2 && trimmed.startsWith('"') && trimmed.endsWith('"')) {
+    const inner = trimmed.slice(1, -1);
+    return `"${t('ways.dialogue.epithetGreet', 'Well met, {epithet}. {greeting}', { epithet, greeting: inner })}"`;
+  }
+  return t('ways.dialogue.epithetGreet', 'Well met, {epithet}. {greeting}', { epithet, greeting });
+}
+
 /** Count of actionable Ways decisions for `Pause → Growth` rail badge (`growthDue()`). */
 export function waysDueCount(_entity = null) {
   if (!waysMasterOn()) return 0;

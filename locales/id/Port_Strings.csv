@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,Umpan Jantung Liar menenangkan {count} satwa liar di d
 ways.wildbond.opt.rename,Ganti Nama
 ways.wildbond.opt.saveName,Simpan
 ways.ui.harmonyExplain,+30 Selaras: +10% pencapaian Jalan · −30 Sumbang: bonus pasif Jalan berkurang setengah.
+ways.dialogue.epithetGreet,"Selamat bertemu, {epithet}. {greeting}"

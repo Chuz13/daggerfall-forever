@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,Vildhjärta-lockbete lugnar {count} vilda djur i närh
 ways.wildbond.opt.rename,Byt namn
 ways.wildbond.opt.saveName,Spara
 ways.ui.harmonyExplain,+30 I samklang: +10 % Väggärningar · −30 Disharmoni: passiva Vägbonusar halveras.
+ways.dialogue.epithetGreet,"Väl mött, {epithet}. {greeting}"

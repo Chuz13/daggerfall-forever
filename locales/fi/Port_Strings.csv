@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,Villisydämen Houkutin rauhoittaa {count} villipetoa l
 ways.wildbond.opt.rename,Nimeä uudelleen
 ways.wildbond.opt.saveName,Tallenna
 ways.ui.harmonyExplain,+30 Sopusoinnussa: +10 % Polun tekoja · −30 Epäsoinnussa: passiiviset Polku-bonukset puolitettu.
+ways.dialogue.epithetGreet,"Hyvää päivää, {epithet}. {greeting}"

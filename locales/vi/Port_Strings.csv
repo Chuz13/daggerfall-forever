@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,Mồi Hoang Tâm làm dịu {count} dã thú gần đ�
 ways.wildbond.opt.rename,Đổi tên
 ways.wildbond.opt.saveName,Lưu
 ways.ui.harmonyExplain,+30 Đồng điệu: +10% chiến tích Đạo · −30 Bất hòa: giảm một nửa thưởng bị động của Đạo.
+ways.dialogue.epithetGreet,"Rất vui được gặp, {epithet}. {greeting}"

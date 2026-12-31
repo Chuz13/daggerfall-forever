@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,"Приманка Дикого сердца успок
 ways.wildbond.opt.rename,Переименовать
 ways.wildbond.opt.saveName,Сохранить
 ways.ui.harmonyExplain,+30 Единение: +10% деяний Пути · −30 Разлад: пассивные бонусы Пути вдвое ниже.
+ways.dialogue.epithetGreet,"Рад встрече, {epithet}. {greeting}"

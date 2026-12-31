@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,El Cebo Corazón Salvaje calma a {count} bestia(s) cer
 ways.wildbond.opt.rename,Renombrar
 ways.wildbond.opt.saveName,Guardar
 ways.ui.harmonyExplain,+30 En sintonía: +10 % hazañas de Senda · −30 Discordante: bonificaciones pasivas a la mitad.
+ways.dialogue.epithetGreet,"Bien hallado, {epithet}. {greeting}"

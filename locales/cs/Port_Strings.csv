@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,Vnadidlo divokého srdce zklidní {count} divoké zvě
 ways.wildbond.opt.rename,Přejmenovat
 ways.wildbond.opt.saveName,Uložit
 ways.ui.harmonyExplain,+30 Soulad: +10 % skutků Cesty · −30 Nesoulad: pasivní bonusy Cesty poloviční.
+ways.dialogue.epithetGreet,"Buď zdráv, {epithet}. {greeting}"

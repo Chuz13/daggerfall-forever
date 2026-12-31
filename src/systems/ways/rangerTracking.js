@@ -174,13 +174,30 @@ export function filterOverworldMarks(marks, ctx = {}) {
   for (let i = 0; i < marks.length; i++) {
     const m = marks[i];
     if (!m) continue;
+    const kind = String(m.kind ?? '');
+    const key = String(m.key ?? '');
     if (isProtectedMark(m)) {
       out.push(m);
+      if (mode === 'tracks' && m.hostileUndiscoveredCamp) {
+        const d = distXZ(pPos, m.at);
+        if (d <= spoorM) {
+          const mdKey = key.startsWith('md:') ? key.slice(3) : key;
+          const danger = d < OW_TRACK_CONST.DANGER_TIP_M;
+          out.push({
+            key: `track:smoke:md:${mdKey}`,
+            at: m.at,
+            label: '',
+            kind: danger ? 'track smoke danger' : 'track smoke',
+            smoke: true,
+            ...((rank >= 1 || danger) ? { arcRadiusM: 140 } : {}),
+            danger,
+            pick: false,
+          });
+        }
+      }
       continue;
     }
 
-    const kind = String(m.kind ?? '');
-    const key = String(m.key ?? '');
     const firstWord = kind.split(' ')[0];
 
     // 1. LivingRoads 'wayfarer fight' — cap sight distance (450m Rank 0 / 800m Ranger)

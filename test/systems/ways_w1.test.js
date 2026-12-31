@@ -79,6 +79,8 @@ import {
   shiftWayHarmony,
   harmonyTier,
   setWayRankDirect,
+  setSelectedEpithet,
+  decorateGreetingWithEpithet,
   activeWayHudChips,
 } from '../../src/systems/ways/waysCore.js';
 import { waysEntityFold, waysBlowMod, waysDamageMod } from '../../src/systems/ways/waysFolds.js';
@@ -724,4 +726,37 @@ test('WAYS-W1 Bidirectional Harmony (+ and -) and Overworld Track Enrichment', a
   for (const field of ['smoke:', 'tipPoint:', 'danger:', 'age01:', 'heading:', 'trackGroup:', 'trackIdx:', 'arcPx']) {
     assert.ok(tvSrc.includes(field), `travelView.js must forward ${field}`);
   }
+});
+
+test('WAYS-W1 Epithet NPC Greeting & Undiscovered Hostile Mini-Dungeon Smoke', () => {
+  const me = makePlayer({ level: 20 });
+  discoverWay('ranger', { silent: true });
+  swearWay('ranger', { entity: me });
+
+  assert.equal(decorateGreetingWithEpithet('Good day.', me), 'Good day.', 'no epithet selected leaves greeting unchanged');
+  setSelectedEpithet('way:ranger');
+  const plain = decorateGreetingWithEpithet('Good day.', me);
+  assert.ok(plain.includes('Outrider') && plain.endsWith('Good day.'), `expected epithet prefix, got: ${plain}`);
+  assert.equal(decorateGreetingWithEpithet(plain, me), plain, 'does not double-prepend epithet');
+
+  const quoted = decorateGreetingWithEpithet('"Care to trade?"', me);
+  assert.ok(quoted.startsWith('"') && quoted.endsWith('"') && quoted.includes('Outrider'), `expected quoted epithet greeting, got: ${quoted}`);
+
+  setPref('dffWays', false);
+  assert.equal(decorateGreetingWithEpithet('Good day.', me), 'Good day.', 'Ways off leaves greeting unchanged');
+  setPref('dffWays', true);
+
+  // Undiscovered hostile mini-dungeon camp emits companion smoke in 'tracks' mode while keeping md:* intact
+  const mdMarks = [
+    { key: 'md:camp1', kind: 'place dungeon', at: [300, 0, 0], label: '?', hostileUndiscoveredCamp: true },
+    { key: 'md:safe1', kind: 'place dungeon', at: [310, 0, 0], label: '?' },
+  ];
+  const tracks = filterOverworldMarks(mdMarks, { playerPos: [0, 0, 0], mode: 'tracks', rangerRank: 1 });
+  assert.ok(tracks.some((m) => m.key === 'md:camp1'), 'protected md:camp1 mark preserved');
+  const mdSmoke = tracks.find((m) => m.key === 'track:smoke:md:camp1');
+  assert.ok(mdSmoke && mdSmoke.smoke === true && mdSmoke.arcRadiusM > 0, 'companion smoke emitted for undiscovered hostile mini-dungeon camp');
+  assert.ok(!tracks.some((m) => m.key === 'track:smoke:md:safe1'), 'peaceful/discovered mini-dungeon emits no smoke');
+
+  const imm = filterOverworldMarks(mdMarks, { playerPos: [0, 0, 0], mode: 'immersive', rangerRank: 1 });
+  assert.ok(!imm.some((m) => m.key === 'track:smoke:md:camp1'), 'immersive mode omits companion smoke');
 });

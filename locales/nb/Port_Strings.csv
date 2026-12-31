@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,Villhjerte-lokkemiddel roer {count} villdyr i nærhete
 ways.wildbond.opt.rename,Gi nytt navn
 ways.wildbond.opt.saveName,Lagre
 ways.ui.harmonyExplain,+30 Samstemt: +10 % Veigjerninger · −30 Ubalanse: passive Veibonuser halvert.
+ways.dialogue.epithetGreet,"Vel møtt, {epithet}. {greeting}"

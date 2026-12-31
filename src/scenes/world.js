@@ -402,7 +402,7 @@ import { createWodDebugRuntime } from './wodDebugHost.js';
 import { createFrontierHost } from './frontierHost.js';
 import { createWaysHost } from './ways/waysHost.js';
 import { waysMasterOn } from '../systems/ways/waysStore.js';
-import { noteDiscoverySignal } from '../systems/ways/waysCore.js';
+import { noteDiscoverySignal, decorateGreetingWithEpithet } from '../systems/ways/waysCore.js';
 import { isInsidePeacefulFrontierPost, canExchangeTrailReport, exchangeTrailReport } from '../systems/ways/rangerTracking.js';
 import { bowCadenceFovRad } from '../systems/ways/rangerBow.js';
 import { isDruidCastingForm, druidSprigganCastMods, hasTideSkin } from '../systems/ways/druidForms.js';
@@ -4672,6 +4672,7 @@ export async function bootWorld(canvas, renderer, params, status) {
           t('merchant.wayfaring.greet1', '"Greetings, wanderer! The roads are dangerous, but my wagon carries fine provisions, potions, and gear."'),
           t('merchant.wayfaring.greet2', '"Would you care to barter, or perhaps trade news of the road?"'),
         ];
+    lines[1] = decorateGreetingWithEpithet(lines[1], playerEntity);
     const options = [
       {
         code: 'Digit1',

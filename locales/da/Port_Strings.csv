@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,Vildhjerte-lokkemad beroliger {count} vildt dyr i nær
 ways.wildbond.opt.rename,Omdøb
 ways.wildbond.opt.saveName,Gem
 ways.ui.harmonyExplain,+30 Samklang: +10 % Vejsgerninger · −30 Mislyd: passive Vejbonusser halveres.
+ways.dialogue.epithetGreet,"Vel mødt, {epithet}. {greeting}"

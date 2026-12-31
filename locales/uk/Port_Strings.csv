@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,"Приманка Дикого серця заспок
 ways.wildbond.opt.rename,Перейменувати
 ways.wildbond.opt.saveName,Зберегти
 ways.ui.harmonyExplain,+30 Єднання: +10% діянь Шляху · −30 Розлад: пасивні бонуси Шляху удвічі нижчі.
+ways.dialogue.epithetGreet,"Радий зустрічі, {epithet}. {greeting}"

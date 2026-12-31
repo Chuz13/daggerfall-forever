@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,野心誘餌安撫了附近 {count} 頭野獸；走近
 ways.wildbond.opt.rename,重新命名
 ways.wildbond.opt.saveName,儲存
 ways.ui.harmonyExplain,+30 契合：道途功績 +10% · −30 失衡：道途被動加成減半。
+ways.dialogue.epithetGreet,幸會，{epithet}。{greeting}

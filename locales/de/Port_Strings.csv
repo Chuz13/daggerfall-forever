@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,"Der Wildherz-Köder beruhigt {count} wilde Bestie(n) 
 ways.wildbond.opt.rename,Umbenennen
 ways.wildbond.opt.saveName,Speichern
 ways.ui.harmonyExplain,+30 Im Einklang: +10 % Wegtaten · −30 Zwietracht: passive Wegboni halbiert.
+ways.dialogue.epithetGreet,"Seid gegrüßt, {epithet}. {greeting}"

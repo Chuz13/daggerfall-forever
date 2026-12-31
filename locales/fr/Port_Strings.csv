@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,L'Appât Cœur-Sauvage apaise {count} bête(s) sauvage
 ways.wildbond.opt.rename,Renommer
 ways.wildbond.opt.saveName,Enregistrer
 ways.ui.harmonyExplain,+30 En accord : +10 % hauts faits de Voie · −30 Discordant : bonus passifs de Voie réduits de moitié.
+ways.dialogue.epithetGreet,"Bien le bonjour, {epithet}. {greeting}"

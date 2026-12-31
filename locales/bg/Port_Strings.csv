@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,"Примамката Диво сърце укротя
 ways.wildbond.opt.rename,Преименувай
 ways.wildbond.opt.saveName,Запази
 ways.ui.harmonyExplain,+30 В синхрон: +10% деяния на Пътя · −30 Разлад: пасивните бонуси на Пътя са наполовина.
+ways.dialogue.epithetGreet,"Добре срещнат, {epithet}. {greeting}"

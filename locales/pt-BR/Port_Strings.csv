@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,A Isca Coração Selvagem acalma {count} fera(s) próx
 ways.wildbond.opt.rename,Renomear
 ways.wildbond.opt.saveName,Salvar
 ways.ui.harmonyExplain,+30 Em sintonia: +10% feitos do Caminho · −30 Discordante: bônus passivos do Caminho pela metade.
+ways.dialogue.epithetGreet,"Bem-vindo, {epithet}. {greeting}"

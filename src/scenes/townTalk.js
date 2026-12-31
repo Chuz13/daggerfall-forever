@@ -44,6 +44,7 @@ import { hudScale } from '../ui/hud/hud.js';
 import { hudRenderEnabled } from '../ui/hud/hudShortcuts.js';   // AUDIT 64 F37: DaggerfallHUD's Draw override covers popupText too
 import { setMidScreenText, midScreenText } from '../ui/midScreenText.js';   // AUDIT 64 F34: the HUD's OTHER text surface, and its notebook tail
 import { audio } from '../systems/audio.js';
+import { decorateGreetingWithEpithet } from '../systems/ways/waysCore.js';
 import { tryPlayMwNpcGreeting } from '../systems/mwAudio.js';
 import { overlayAction, actionsOf, isTextEntryTarget, isDomControlTarget, isDomFocusWalk } from '../ui/input.js';   // AUDIT 58: the mode keys read the registry, not e.code; CG2: a DOM field's key is the field's
 import { makeWindowStack, pauseWhileOpen, hidesHud } from '../ui/windowStack.js';   // ROAD-B B1: UserInterfaceManager's stack, under this host's one slot; ROAD-tail: and its PAUSE
@@ -1054,10 +1055,11 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
       emitModEvent('dialogue:closed', { npcName: String(npcName || ''), npcSeed: Number(npcSeed) || 0 });
       onClosed?.();
     };
+    const greet = decorateGreetingWithEpithet(greeting, playerEntity);
     emitNpcSpoke({
       kind: 'greeting',
       question: null,
-      answer: greeting,
+      answer: greet,
       npcName,
       npcRace: resolvedRace,
       npcGender: resolvedGender,
@@ -1068,7 +1070,7 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
     const eng = engine();
     // ET1: the door's readiness is the skin's - the panel needs no art.
     if (talkDoorReady() && directory.length) {
-      mount(createTalkWindow(greeting, {
+      mount(createTalkWindow(greet, {
         categories: () => treeCategories() ?? localCategories(),
         // B5-6: the OTHER pages, off the engine's own lists - the
         // whole reason they were blockers is that the tree computed
@@ -1251,7 +1253,7 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
       }), emitClosed);   // AUDIT 63 F44: the popup's TALK leaves its window standing under the conversation
       return;
     }
-    showGreeting(greeting, mount, emitClosed);
+    showGreeting(greet, mount, emitClosed);
   }
 
   /** TK-vi: THE WINDOW ON THE TREE. DaggerfallTalkWindow's Where-is

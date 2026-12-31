@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,Het Wildhart-lokaas kalmeert {count} wild(e) dier(en) 
 ways.wildbond.opt.rename,Hernoemen
 ways.wildbond.opt.saveName,Opslaan
 ways.ui.harmonyExplain,+30 In harmonie: +10% Wegdaden · −30 Disharmonie: passieve Wegbonussen gehalveerd.
+ways.dialogue.epithetGreet,"Goed u te treffen, {epithet}. {greeting}"

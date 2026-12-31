@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,야생심장 미끼가 주변 야수 {count}마리를 
 ways.wildbond.opt.rename,이름 변경
 ways.wildbond.opt.saveName,저장
 ways.ui.harmonyExplain,+30 조화: 길 업적 +10% · −30 불화: 길 지속 보너스 절반 감소.
+ways.dialogue.epithetGreet,"반갑습니다, {epithet}. {greeting}"

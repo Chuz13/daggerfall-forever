@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,Το Δόλωμα Άγριας Καρδιάς ηρεμ
 ways.wildbond.opt.rename,Μετονομασία
 ways.wildbond.opt.saveName,Αποθήκευση
 ways.ui.harmonyExplain,+30 Εναρμόνιση: +10% πράξεις Οδού · −30 Δυσαρμονία: παθητικά μπόνους Οδού στο μισό.
+ways.dialogue.epithetGreet,"Καλώς όρισες, {epithet}. {greeting}"

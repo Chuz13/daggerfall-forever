@@ -13931,3 +13931,4 @@ ways.wildcraft.lureCalmed,Vahşi Yürek Yemi yakındaki {count} yaban hayvanın�
 ways.wildbond.opt.rename,Yeniden Adlandır
 ways.wildbond.opt.saveName,Kaydet
 ways.ui.harmonyExplain,+30 Uyumlu: +%10 Yol eylemi · −30 Uyumsuz: pasif Yol bonusları yarıya iner.
+ways.dialogue.epithetGreet,"Hoş geldin, {epithet}. {greeting}"

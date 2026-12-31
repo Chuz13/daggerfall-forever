@@ -8,6 +8,7 @@
 // - Resets cleanly on QuickLoad / restorePlayer
 
 import { t } from '../systems/textManager.js';
+import { decorateGreetingWithEpithet } from '../systems/ways/waysCore.js';
 import {
   DOOR_ACTIVATION_DISTANCE,
   RAY_DISTANCE,
@@ -1437,11 +1438,11 @@ export function createFrontierHost(deps) {
       }
       const role = foe._frontierMeta.role;
       if (role === 'ranger') {
-        deps.say?.(t('frontier.bark.ranger', 'Keep to the road, traveler. The wilds beyond these trees are unkind.'));
+        deps.say?.(decorateGreetingWithEpithet(t('frontier.bark.ranger', 'Keep to the road, traveler. The wilds beyond these trees are unkind.')));
       } else if (role === 'pilgrim') {
-        deps.say?.(t('frontier.bark.pilgrim', 'May the Divines guide your footsteps along these roads.'));
+        deps.say?.(decorateGreetingWithEpithet(t('frontier.bark.pilgrim', 'May the Divines guide your footsteps along these roads.')));
       } else {
-        deps.say?.(t('frontier.bark.watchman', 'Move along, citizen. These roads are under the watch.'));
+        deps.say?.(decorateGreetingWithEpithet(t('frontier.bark.watchman', 'Move along, citizen. These roads are under the watch.')));
       }
       return true;
     }
