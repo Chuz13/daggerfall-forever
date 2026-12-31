@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Ayı Formu] Haydutlara kükre — onları korkut
 ways.druid.holdup.bearTriumph,Gök gürleten ayı kükremen cesaretlerini kırıyor — {gold} altını bırakıp çalılara kaçıyorlar!
 ways.druid.holdup.bearFled,İlkel kükremen yolu sarsıyor; haydutlar sararıp savaşmadan dağılıyor.
 ways.druid.holdup.bearFail,Çaresiz haydutlar kükremene direnip kılıçlarını çekerek saldırıyor!
+ways.rumor.topicLabel,Yaban söylentileri
+ways.rumor.question,Yolcular bu topraklarda garip izlerden ya da huzursuzluktan söz etti mi?
+ways.rumor.replyHotspot,"Deneyimli bir gözcü fısıldar: ""{region} içindeki {place} yakınlarında gölgeler toplanıyor. İzi işaretledim."""
+ways.rumor.replyNature,"Şifacılar, {region} içindeki {site} çevresinde doğanın huzursuz olduğunu fısıldıyor."
+ways.rumor.replyPrey,Ocak başındaki avcılar {region} yabanında dolaşan {prey} hakkında alçak sesle konuşuyor.
+ways.rumor.replyFallback,Tecrübeli yolcular {region} içindeki gizli geçitleri paylaşarak yolunu kolaylaştırıyor.
+ways.rumor.alreadyHeard,Bugün bu eyalette zaten söylenti topladın. Gün doğumundan sonra dön.
+ways.rumor.hudReward,Yerel yaban bilgisi kazanıldı (+10 Yol başarısı).

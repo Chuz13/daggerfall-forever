@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Postać niedźwiedzia] Ryknij na bandytów — za
 ways.druid.holdup.bearTriumph,Twój gromki ryk niedźwiedzia łamie im nerwy — rzucają {gold} złota i uciekają w zarośla!
 ways.druid.holdup.bearFled,Twój pierwotny ryk wstrząsa drogą; bandyci bledną i rozpierzchają się bez walki.
 ways.druid.holdup.bearFail,Zdesperowani rabusie opierają się rykowi i ruszają do ataku z dobytymi ostrzami!
+ways.rumor.topicLabel,Wieści z dziczy
+ways.rumor.question,Czy podróżni mówili o dziwnych tropach lub niepokoju w tych stronach?
+ways.rumor.replyHotspot,Doświadczony zwiadowca szepcze: „Cienie zbierają się w pobliżu {place} w krainie {region}. Zaznaczyłem szlak.”
+ways.rumor.replyNature,"Zielarze szepczą, że dzicz niepokoi się w okolicy {site} w krainie {region}."
+ways.rumor.replyPrey,"Łowcy przy palenisku półgłosem mówią o {prey}, który krąży w dziczy {region}."
+ways.rumor.replyFallback,"Weterani dróg dzielą się wiedzą o ukrytych przejściach przez {region}, ułatwiając podróż."
+ways.rumor.alreadyHeard,Dzisiaj już zbierałeś wieści z dziczy w tej prowincji. Wróć po wschodzie słońca.
+ways.rumor.hudReward,Zdobyto wiedzę o dziczy (+10 czynów Drogi).

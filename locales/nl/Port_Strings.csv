@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Berengedaante] Brul naar de bandieten — jaag ze
 ways.druid.holdup.bearTriumph,Je donderende berengebrul breekt hun moed — ze laten {gold} goud vallen en vluchten het struikgewas in!
 ways.druid.holdup.bearFled,Je oerbrul doet de weg trillen; de bandieten verbleken en stuiven zonder strijd uiteen.
 ways.druid.holdup.bearFail,De wanhopige struikrovers trotseren je gebrul en vallen met getrokken zwaarden aan!
+ways.rumor.topicLabel,Geruchten uit de wildernis
+ways.rumor.question,Hebben reizigers gesproken over vreemde sporen of onrust in deze landen?
+ways.rumor.replyHotspot,"Een doorgewinterde verkenner fluistert: ""Schaduwen verzamelen zich bij {place} in {region}. Ik heb het pad gemarkeerd."""
+ways.rumor.replyNature,Kruidenkundigen fluisteren dat de wildernis onrustig is nabij {site} in {region}.
+ways.rumor.replyPrey,"Jagers bij de haard spreken gedempt over {prey}, die rondsluipt in {region}."
+ways.rumor.replyFallback,Ervaren reizigers delen kennis over verborgen paden door {region} en verlichten je tocht.
+ways.rumor.alreadyHeard,Je hebt vandaag al geruchten in deze provincie verzameld. Keer terug na zonsopkomst.
+ways.rumor.hudReward,Inzicht in de wildernis opgedaan (+10 Weg-daden).

@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Formă de urs] Răcnește la bandiți — intimid
 ways.druid.holdup.bearTriumph,Răgetul tău tunător de urs le frânge curajul — lasă {gold} aur și fug în tufișuri!
 ways.druid.holdup.bearFled,Răgetul tău primal zguduie drumul; bandiții pălesc și se împrăștie fără luptă.
 ways.druid.holdup.bearFail,Tâlharii disperați înfruntă răgetul tău și se năpustesc cu săbiile scoase!
+ways.rumor.topicLabel,Zvonuri din sălbăticie
+ways.rumor.question,Au vorbit călătorii despre urme ciudate sau neliniște prin aceste locuri?
+ways.rumor.replyHotspot,Un iscoadă călit șoptește: „Umbre se adună lângă {place} în {region}. Am marcat poteca.”
+ways.rumor.replyNature,Vracii șoptesc că sălbăticia freamătă neliniștită lângă {site} în {region}.
+ways.rumor.replyPrey,"Vânătorii de lângă vatră vorbesc în șoaptă despre {prey}, care pândește în {region}."
+ways.rumor.replyFallback,"Călători încercați împărtășesc cărări ascunse prin {region}, ușurându-ți drumul."
+ways.rumor.alreadyHeard,Ai adunat deja zvonuri în această provincie astăzi. Revino după răsărit.
+ways.rumor.hudReward,Ai dobândit cunoștințe ale sălbăticiei (+10 fapte de Cale).

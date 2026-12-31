@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Bear Form] Roar at the bandits — intimidate the
 ways.druid.holdup.bearTriumph,Your thunderous bear roar breaks their nerve — they drop {gold} gold and bolt into the brush!
 ways.druid.holdup.bearFled,Your primal roar shakes the road; the bandits pale and scatter without a blow struck.
 ways.druid.holdup.bearFail,The desperate brigands steel themselves against your roar and lunge with drawn blades!
+ways.rumor.topicLabel,Rumors of the Wilds
+ways.rumor.question,Have travelers spoken of strange trails or unrest in these lands?
+ways.rumor.replyHotspot,"A weathered scout leans close: ""Shadows gather near {place} in {region}. I have marked the trail."""
+ways.rumor.replyNature,Herbalists whisper that the wilds stir uneasily near {site} in {region}.
+ways.rumor.replyPrey,Hunters by the hearth speak in hushed tones of {prey} prowling the wilds of {region}.
+ways.rumor.replyFallback,"Seasoned wayfarers share quiet lore of the hidden passes across {region}, lightening your road ahead."
+ways.rumor.alreadyHeard,You have already gathered wilds rumors in this province today. Return after sunrise.
+ways.rumor.hudReward,Gained local wilds insight (+10 Way deeds).

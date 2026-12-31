@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Hình dạng Gấu] Gầm vào lũ cướp — h�
 ways.druid.holdup.bearTriumph,Tiếng gầm sấm sét của gấu làm chúng khiếp vía — đánh rơi {gold} vàng rồi tháo chạy vào bụi rậm!
 ways.druid.holdup.bearFled,Tiếng gầm nguyên thủy làm rung chuyển con đường; lũ cướp tái mặt và tản mát không dám đánh.
 ways.druid.holdup.bearFail,Lũ cướp liều mạng gắng gượng trước tiếng gầm và vung kiếm lao tới!
+ways.rumor.topicLabel,Tin đồn nơi hoang dã
+ways.rumor.question,Lữ khách có nhắc đến dấu vết lạ hay điều bất an ở vùng đất này không?
+ways.rumor.replyHotspot,"Một trinh sát lão luyện thì thầm: ""Bóng tối đang tụ lại gần {place} ở {region}. Ta đã đánh dấu lối đi."""
+ways.rumor.replyNature,Các thầy thuốc thì thầm rằng hoang dã đang xáo động gần {site} tại {region}.
+ways.rumor.replyPrey,Thợ săn bên bếp lửa nói khẽ về {prey} đang lảng vảng khắp {region}.
+ways.rumor.replyFallback,"Những lữ khách dày dạn chia sẻ lối mòn ẩn qua {region}, giúp hành trình của ngươi nhẹ nhàng hơn."
+ways.rumor.alreadyHeard,Hôm nay ngươi đã nghe tin đồn ở tỉnh này rồi. Hãy quay lại sau bình minh.
+ways.rumor.hudReward,Thu được hiểu biết hoang dã (+10 chiến tích Đạo).

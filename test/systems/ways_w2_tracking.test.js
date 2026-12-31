@@ -85,6 +85,8 @@ import {
   recordBlazeAutomapNote,
   canExchangeTrailReport,
   exchangeTrailReport,
+  canHearWayTavernRumor,
+  hearWayTavernRumor,
   isInsidePeacefulFrontierPost,
 } from '../../src/systems/ways/rangerTracking.js';
 import { createTrackingHost, MIN_TRACK_SLOPE_NY } from '../../src/scenes/ways/trackingHost.js';
@@ -712,4 +714,37 @@ test('WAYS-APPROACH-1: directional spoor stamps 3 clusters toward target, dedupl
   assert.equal(hostOpen.projectDirectionalApproachTrails(8000), 7, '3 sequential clusters (2+3+2=7 decals)');
   host.dispose();
   hostOpen.dispose();
+});
+
+// ── 13. Rank III+ Tavern Rumors Across All 71 Regions ────────────────────────
+
+test('WAYS-RUMOR-1: Rank III+ tavern rumors throttle 1/region/day across Iliac Bay & outer Tamriel and award +10 deeds', () => {
+  const entity = makePlayer(18);
+  discoverWay('ranger', { silent: true });
+  swearWay('ranger', { entity });
+  setWayRankDirect('ranger', 2, { entity });
+  assert.equal(canHearWayTavernRumor(17, 1440), false, 'locked below Rank III');
+
+  setWayRankDirect('ranger', 3, { entity });
+  assert.equal(canHearWayTavernRumor(17, 1440), true, 'unlocked at Rank III in Iliac Bay');
+  assert.equal(canHearWayTavernRumor(62, 1440), true, 'unlocked at Rank III in outer Tamriel');
+
+  const hs = { id: 'dyn:rumor_hs_1', name: 'Briar Hollow' };
+  const deedsBefore = getWaysState().sworn.ranger.deeds;
+  const r1 = hearWayTavernRumor({ regionIndex: 17, nowMinutes: 1440, entity, hotspots: [hs] });
+  assert.equal(r1.ok, true);
+  assert.equal(r1.leadKind, 'hotspot');
+  assert.equal(r1.deeds, 10);
+  assert.equal(isHotspotDiscovered('dyn:rumor_hs_1'), true);
+  assert.equal(getWaysState().sworn.ranger.deeds, deedsBefore + 10);
+
+  // Same region same day -> blocked
+  assert.equal(canHearWayTavernRumor(17, 1500), false);
+  assert.equal(hearWayTavernRumor({ regionIndex: 17, nowMinutes: 1500, entity }).ok, false);
+
+  // Outer Tamriel region same day -> allowed (Elusive Prey lead or fallback)
+  const r62 = hearWayTavernRumor({ regionIndex: 62, nowMinutes: 1500, entity });
+  assert.equal(r62.ok, true);
+  assert.equal(r62.deeds, 10);
+  assert.ok(r62.leadKind === 'prey' || r62.leadKind === 'fallback');
 });

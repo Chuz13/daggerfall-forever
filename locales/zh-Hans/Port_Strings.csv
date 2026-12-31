@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[熊形态] 向强盗咆哮——威吓他们
 ways.druid.holdup.bearTriumph,震耳的熊吼击溃了他们的胆量——他们丢下{gold}金币逃进了灌木丛！
 ways.druid.holdup.bearFled,原始的咆哮震动了道路；强盗们面色发白，不战而散。
 ways.druid.holdup.bearFail,走投无路的强盗顶住了你的咆哮，拔出兵刃扑了过来！
+ways.rumor.topicLabel,荒野传闻
+ways.rumor.question,旅人们有没有提起这片土地上的怪异踪迹或异动？
+ways.rumor.replyHotspot,一位老练的斥候低声道：“阴影正在{region}的{place}附近聚集，我已替你标记了小径。”
+ways.rumor.replyNature,草药师们低语着，{region}的{site}附近荒野正躁动不安。
+ways.rumor.replyPrey,炉边的猎人们压低声音谈论着在{region}游荡的{prey}。
+ways.rumor.replyFallback,经验丰富的旅人分享了穿越{region}的隐秘山道，使你的行程更加轻松。
+ways.rumor.alreadyHeard,你今天已在这片行省打听过荒野传闻，日出后再来吧。
+ways.rumor.hudReward,获得了荒野情报（+10 道途功绩）。

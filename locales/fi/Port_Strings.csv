@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Karhun hahmo] Karju rosvoille — pelottele heid�
 ways.druid.holdup.bearTriumph,Jylymäinen karhunkarjuntasi murtaa heidän rohkeutensa — he pudottavat {gold} kultaa ja pakenevat pusikkoon!
 ways.druid.holdup.bearFled,Alkavoimainen karjuntasi järisyttää tietä; rosvot kalpenevat ja hajaantuvat ilman taistelua.
 ways.druid.holdup.bearFail,Epätoivoiset rosvot kovettavat mielensä karjuntaasi vastaan ja hyökkäävät miekat paljastettuina!
+ways.rumor.topicLabel,Erämaan huhut
+ways.rumor.question,Ovatko matkalaiset puhuneet oudoista jäljistä tai levottomuudesta näillä mailla?
+ways.rumor.replyHotspot,"Kokenut tiedustelija kuiskaa: ""Varjot kerääntyvät paikan {place} luo alueella {region}. Merkitsin polun."""
+ways.rumor.replyNature,"Yrttitietäjät kuiskaavat, että luonto on levoton paikan {site} lähellä alueella {region}."
+ways.rumor.replyPrey,"Metsästäjät takan äärellä puhuvat hiljaa olennosta {prey}, joka vaanii alueella {region}."
+ways.rumor.replyFallback,Kokeneet kulkijat jakavat tietoa kätketyistä poluista alueella {region} keventäen matkaasi.
+ways.rumor.alreadyHeard,Olet jo kuullut erämaan huhuja tässä provinssissa tänään. Palaa auringonnousun jälkeen.
+ways.rumor.hudReward,Sait paikallista erämaatietoa (+10 Polun tekoa).

@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,［熊の姿］山賊に咆哮して威嚇する
 ways.druid.holdup.bearTriumph,轟く熊の咆哮が連中の胆を砕いた——{gold}ゴールドを落として藪へ逃げ去った！
 ways.druid.holdup.bearFled,太古の咆哮が街道を震わせる。山賊は青ざめ、一戦も交えず散り散りに逃げ出した。
 ways.druid.holdup.bearFail,追いつめられた山賊は咆哮に耐え、刃を抜いて飛びかかってきた！
+ways.rumor.topicLabel,荒野の噂
+ways.rumor.question,旅人たちはこの地で奇妙な足跡や異変について話していたか？
+ways.rumor.replyHotspot,歴戦の斥候が囁く。「{region}の{place}の近くに影が集まっている。道を印しておいた。」
+ways.rumor.replyNature,薬草師たちは{region}の{site}付近で自然がざわめいていると囁いている。
+ways.rumor.replyPrey,炉端の狩人たちは{region}の荒野を徘徊する{prey}について声を潜めて話している。
+ways.rumor.replyFallback,熟練の旅人たちが{region}の隠し道の知恵を分けてくれ、旅路が軽くなった。
+ways.rumor.alreadyHeard,今日この地方の荒野の噂はすでに聞いた。夜明け後にまた来い。
+ways.rumor.hudReward,荒野の知見を得た（道の功績+10）。

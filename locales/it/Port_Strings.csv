@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Forma d’orso] Ruggisci contro i banditi — int
 ways.druid.holdup.bearTriumph,Il tuo ruggito tonante spezza i loro nervi: lasciano cadere {gold} oro e fuggono nella boscaglia!
 ways.druid.holdup.bearFled,Il tuo ruggito primordiale scuote la strada; i banditi impallidiscono e si disperdono senza combattere.
 ways.druid.holdup.bearFail,I briganti disperati resistono al tuo ruggito e si avventano con le lame sguainate!
+ways.rumor.topicLabel,Voci delle terre selvagge
+ways.rumor.question,I viaggiatori hanno parlato di tracce strane o inquietudine in queste terre?
+ways.rumor.replyHotspot,Uno scout esperto sussurra: «Ombre si radunano vicino a {place} in {region}. Ho segnato il sentiero.»
+ways.rumor.replyNature,Gli erboristi mormorano che la natura si agita vicino a {site} in {region}.
+ways.rumor.replyPrey,"I cacciatori al focolare parlano sottovoce di {prey}, che si aggira in {region}."
+ways.rumor.replyFallback,"Viandanti navigati condividono i passi nascosti di {region}, alleggerendo la tua strada."
+ways.rumor.alreadyHeard,Hai già raccolto voci in questa provincia oggi. Torna dopo l’alba.
+ways.rumor.hudReward,Ottenuta conoscenza selvaggia (+10 imprese della Via).

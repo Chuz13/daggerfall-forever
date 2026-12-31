@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Medve alak] Üvölts a banditákra — rémítsd 
 ways.druid.holdup.bearTriumph,Mennydörgő medveüvöltésed megtöri őket — eldobnak {gold} aranyat és a bozótba menekülnek!
 ways.druid.holdup.bearFled,Ősi üvöltésed megrázza az utat; a banditák elsápadnak és harc nélkül szétszóródnak.
 ways.druid.holdup.bearFail,"A kétségbeesett haramiák dacolnak az üvöltéseddel, és kivont pengével rohannak rád!"
+ways.rumor.topicLabel,A vadon szóbeszédei
+ways.rumor.question,Beszéltek az utazók furcsa nyomokról vagy nyugtalanságról ezeken a vidékeken?
+ways.rumor.replyHotspot,"Egy edzett felderítő súgja: „Árnyak gyűlnek {place} közelében, {region} földjén. Megjelöltem az ösvényt.”"
+ways.rumor.replyNature,"A gyógyfüvesek suttogják, hogy a vadon nyugtalan {site} környékén, {region} területén."
+ways.rumor.replyPrey,A tűz melletti vadászok halkan beszélnek a {region} vadonjában ólálkodó {prey} fenevadról.
+ways.rumor.replyFallback,"Tapasztalt vándorok titkos átjárókról mesélnek {region} földjén, könnyítve az utadat."
+ways.rumor.alreadyHeard,Ma már gyűjtöttél szóbeszédet ebben a tartományban. Térj vissza napkelte után.
+ways.rumor.hudReward,Helyi vadonismeret szerzett (+10 Út-tett).

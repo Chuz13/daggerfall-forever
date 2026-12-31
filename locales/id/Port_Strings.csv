@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Wujud Beruang] Mengaum pada bandit — takut-taku
 ways.druid.holdup.bearTriumph,Auman beruangmu yang menggelegar meruntuhkan nyali mereka — mereka menjatuhkan {gold} emas dan lari ke semak!
 ways.druid.holdup.bearFled,Auman purbamu mengguncang jalan; para bandit pucat dan bubar tanpa perlawanan.
 ways.druid.holdup.bearFail,Para bandit nekat menahan rasa takut terhadap aumanmu dan menyerang dengan pedang terhunus!
+ways.rumor.topicLabel,Kabar dari alam liar
+ways.rumor.question,Apakah para pelancong membicarakan jejak aneh atau keresahan di tanah ini?
+ways.rumor.replyHotspot,"Seorang pengintai berpengalaman berbisik: ""Bayangan berkumpul dekat {place} di {region}. Telah kutandai jalurnya."""
+ways.rumor.replyNature,Para tabib berbisik bahwa alam gelisah di dekat {site} di {region}.
+ways.rumor.replyPrey,Para pemburu di dekat perapian bergumam tentang {prey} yang mengintai di {region}.
+ways.rumor.replyFallback,"Pengelana kawakan berbagi kabar jalur tersembunyi di {region}, meringankan perjalananmu."
+ways.rumor.alreadyHeard,Kau sudah mengumpulkan kabar liar di provinsi ini hari ini. Kembalilah setelah fajar.
+ways.rumor.hudReward,Mendapat wawasan alam liar (+10 pencapaian Jalan).

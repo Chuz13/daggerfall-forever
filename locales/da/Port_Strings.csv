@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Bjørneform] Brøl ad banditterne — skræm dem 
 ways.druid.holdup.bearTriumph,Dit tordnende bjørnebrøl knækker deres mod — de taber {gold} guld og flygter ind i krattet!
 ways.druid.holdup.bearFled,Dit urbrøl ryster vejen; banditterne blegner og spredes uden et eneste slag.
 ways.druid.holdup.bearFail,De desperate røvere mander sig op mod dit brøl og angriber med trukne klinger!
+ways.rumor.topicLabel,Rygter fra vildmarken
+ways.rumor.question,Har rejsende talt om mærkelige spor eller uro i dette land?
+ways.rumor.replyHotspot,"En hærdet spejder hvisker: ""Skygger samler sig nær {place} i {region}. Jeg har markeret stien."""
+ways.rumor.replyNature,"Urtekendere hvisker, at vildmarken er urolig nær {site} i {region}."
+ways.rumor.replyPrey,"Jægere ved arnen taler dæmpet om {prey}, der lusker i vildmarken i {region}."
+ways.rumor.replyFallback,Erfarne vejfarere deler viden om skjulte stier gennem {region} og letter din rejse.
+ways.rumor.alreadyHeard,Du har allerede samlet rygter i denne provins i dag. Vend tilbage efter solopgang.
+ways.rumor.hudReward,Opnået indsigt i vildmarken (+10 Vej-gerninger).

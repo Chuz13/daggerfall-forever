@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Bärengestalt] Die Banditen anbrüllen — sie ei
 ways.druid.holdup.bearTriumph,Euer donnerndes Bärengebrüll bricht ihren Mut — sie lassen {gold} Gold fallen und fliehen ins Gebüsch!
 ways.druid.holdup.bearFled,Euer urtümliches Gebrüll erschüttert die Straße; die Banditen erbleichen und zerstreuen sich kampflos.
 ways.druid.holdup.bearFail,Die verzweifelten Räuber trotzen eurem Gebrüll und stürzen mit gezogenen Klingen vor!
+ways.rumor.topicLabel,Gerüchte aus der Wildnis
+ways.rumor.question,Haben Reisende von seltsamen Spuren oder Unruhe in diesen Landen berichtet?
+ways.rumor.replyHotspot,Ein erfahrener Späher flüstert: „Schatten sammeln sich nahe {place} in {region}. Ich habe den Pfad markiert.“
+ways.rumor.replyNature,"Kräuterkundige raunen, dass die Wildnis nahe {site} in {region} unruhig ist."
+ways.rumor.replyPrey,"Jäger am Herd sprechen gedämpft von {prey}, der durch die Wildnis von {region} streift."
+ways.rumor.replyFallback,Erfahrene Wanderer teilen leise Kunde über verborgene Pässe in {region} und erleichtern euren Weg.
+ways.rumor.alreadyHeard,Ihr habt in dieser Provinz heute bereits Gerüchte gesammelt. Kehrt nach Sonnenaufgang zurück.
+ways.rumor.hudReward,Einsicht in die Wildnis erlangt (+10 Weg-Taten).

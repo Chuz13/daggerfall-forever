@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Forma de urso] Rugir para os bandidos — intimid
 ways.druid.holdup.bearTriumph,Seu rugido trovejante quebra a coragem deles — largam {gold} de ouro e fogem para o mato!
 ways.druid.holdup.bearFled,Seu rugido primal sacode a estrada; os bandidos empalidecem e se dispersam sem lutar.
 ways.druid.holdup.bearFail,Os bandidos desesperados resistem ao seu rugido e avançam com lâminas em punho!
+ways.rumor.topicLabel,Rumores da natureza
+ways.rumor.question,Os viajantes falaram de rastros estranhos ou agitação nestas terras?
+ways.rumor.replyHotspot,"Um batedor experiente sussurra: ""Sombras se reúnem perto de {place} em {region}. Marquei a trilha."""
+ways.rumor.replyNature,Ervanários murmuram que a mata está inquieta perto de {site} em {region}.
+ways.rumor.replyPrey,"Caçadores junto à lareira falam baixo de {prey}, rondando as matas de {region}."
+ways.rumor.replyFallback,"Andarilhos experientes compartilham passagens ocultas por {region}, aliviando sua jornada."
+ways.rumor.alreadyHeard,Você já ouviu rumores desta província hoje. Volte após o nascer do sol.
+ways.rumor.hudReward,Conhecimento selvagem obtido (+10 feitos de Caminho).

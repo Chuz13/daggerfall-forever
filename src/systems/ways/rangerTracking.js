@@ -24,8 +24,10 @@ import { isSecretMover, boxDistance, senseCard, SENSE_FORM } from '../dungeon/du
 import { NOTE_MAX_CHARACTERS } from '../automap/automap.js';
 import { grantRoadIntelBuff } from '../living/travelDirector.js';
 import { discoverHotspot } from '../riskHotspots.js';
-import { waysMasterOn, waysOverworldTrackingMode, registerWaysCleanupHandler, getWayData } from './waysStore.js';
+import { REGION_NAMES } from '../../formats/mapsTables.js';
+import { waysMasterOn, waysOverworldTrackingMode, registerWaysCleanupHandler, getWayData, WAY_IDS } from './waysStore.js';
 import { isWayActive, wayRank, recordWayDeed, hasWayBoon } from './waysCore.js';
+import { getActiveElusivePrey, getRegionalElusivePrey } from './elusivePrey.js';
 
 export const OW_HINT_STORAGE_KEY = 'dff.ways.owTrackingHintDismissed';
 
@@ -861,6 +863,148 @@ export function exchangeTrailReport({
     reason: 'exchanged',
     roadIntel,
     hotspotDiscovered,
+    reply,
+  };
+}
+
+// ── Rank III+ Ways Tavern Rumors (1/region/day across all 71 regions) ────────
+
+const _wayRumorDays = new Map();
+
+function highestRank3Way() {
+  let best = null;
+  let bestRank = 2;
+  for (const id of WAY_IDS) {
+    if (!isWayActive(id)) continue;
+    const r = wayRank(id);
+    if (r > bestRank) {
+      bestRank = r;
+      best = id;
+    }
+  }
+  return best;
+}
+
+/**
+ * Whether the player can hear a Rank III+ Ways tavern rumor in `regionIndex` today (`1/region/day`).
+ * @param {number} regionIndex
+ * @param {number} [nowMinutes=0]
+ */
+export function canHearWayTavernRumor(regionIndex, nowMinutes = 0) {
+  if (!waysMasterOn() || !Number.isInteger(regionIndex) || regionIndex < 0) return false;
+  if (!highestRank3Way()) return false;
+  const day = Math.floor((Number(nowMinutes) || 0) / 1440);
+  return !_wayRumorDays.has(`${regionIndex}:${day}`);
+}
+
+/**
+ * Delivers an atmospheric Rank III+ Ways rumor in a tavern (Tamriel-wide across all 71 regions):
+ * - Priority: undiscovered hotspot -> active Druid nature disturbance -> Elusive Prey -> 24h Road Intel fallback
+ * - Always grants `+10` field deeds to the focal Rank III+ Way
+ * @param {{
+ *   regionIndex: number,
+ *   nowMinutes?: number,
+ *   entity?: any,
+ *   hotspots?: Array<{ id: string, name?: string }>,
+ *   natureSites?: Array<{ id?: string, title?: string, name?: string, resolved?: boolean }>,
+ * }} params
+ */
+export function hearWayTavernRumor({
+  regionIndex,
+  nowMinutes = 0,
+  entity = null,
+  hotspots = [],
+  natureSites = [],
+}) {
+  if (!waysMasterOn() || !Number.isInteger(regionIndex) || regionIndex < 0) {
+    return { ok: false, reason: 'unavailable', leadKind: null, deeds: 0, reply: '' };
+  }
+  const day = Math.floor((Number(nowMinutes) || 0) / 1440);
+  const key = `${regionIndex}:${day}`;
+  if (_wayRumorDays.has(key)) {
+    return {
+      ok: false,
+      reason: 'already_heard',
+      leadKind: null,
+      deeds: 0,
+      reply: t('ways.rumor.alreadyHeard', 'You have already gathered wilds rumors in this province today. Return after sunrise.'),
+    };
+  }
+  let focalWay = highestRank3Way();
+  if (!focalWay) {
+    return { ok: false, reason: 'rank_too_low', leadKind: null, deeds: 0, reply: '' };
+  }
+  const openNature = (natureSites ?? []).find((s) => s && !s.resolved) ?? null;
+  if (openNature && isWayActive('druid') && wayRank('druid') >= 3) {
+    focalWay = 'druid';
+  }
+
+  _wayRumorDays.set(key, true);
+  if (_wayRumorDays.size > 128) {
+    const first = _wayRumorDays.keys().next().value;
+    if (first !== undefined) _wayRumorDays.delete(first);
+  }
+
+  const regionName = REGION_NAMES[regionIndex] ?? 'these lands';
+  let leadKind = 'fallback';
+  let reply = '';
+  let hotspotDiscovered = null;
+
+  for (const hs of hotspots ?? []) {
+    if (hs?.id && discoverHotspot(hs, 'rumor', nowMinutes)) {
+      hotspotDiscovered = hs;
+      leadKind = 'hotspot';
+      reply = t(
+        'ways.rumor.replyHotspot',
+        'A weathered scout leans close: "Shadows gather near {place} in {region}. I have marked the trail."',
+        { place: hs.name || 'the wilds', region: regionName },
+      );
+      break;
+    }
+  }
+
+  if (leadKind === 'fallback' && openNature) {
+    leadKind = 'nature';
+    reply = t(
+      'ways.rumor.replyNature',
+      'Herbalists whisper that the wilds stir uneasily near {site} in {region}.',
+      { site: openNature.title || openNature.name || 'a troubled grove', region: regionName },
+    );
+  }
+
+  if (leadKind === 'fallback') {
+    const activePrey = getActiveElusivePrey();
+    const prey = activePrey && activePrey.region === regionIndex
+      ? activePrey
+      : getRegionalElusivePrey({ regionIndex, nowMinutes, forceEligible: true });
+    if (prey?.name) {
+      leadKind = 'prey';
+      reply = t(
+        'ways.rumor.replyPrey',
+        'Hunters by the hearth speak in hushed tones of {prey} prowling the wilds of {region}.',
+        { prey: prey.name, region: regionName },
+      );
+    }
+  }
+
+  if (leadKind === 'fallback') {
+    grantRoadIntelBuff(regionIndex, nowMinutes);
+    reply = t(
+      'ways.rumor.replyFallback',
+      'Seasoned wayfarers share quiet lore of the hidden passes across {region}, lightening your road ahead.',
+      { region: regionName },
+    );
+  }
+
+  recordWayDeed(focalWay, { bucket: 'field', amount: 10, entity, day });
+
+  return {
+    ok: true,
+    reason: 'heard',
+    focalWay,
+    leadKind,
+    hotspotDiscovered,
+    deeds: 10,
     reply,
   };
 }

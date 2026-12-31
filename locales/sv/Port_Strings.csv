@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Björnform] Ryt mot banditerna — skräm bort de
 ways.druid.holdup.bearTriumph,Ditt dundrande björnvrål knäcker deras nerver — de tappar {gold} guld och flyr in i snåren!
 ways.druid.holdup.bearFled,Ditt urvrål skakar vägen; banditerna bleknar och skingras utan strid.
 ways.druid.holdup.bearFail,De desperata rövarna står emot ditt vrål och anfaller med dragna klingor!
+ways.rumor.topicLabel,Rykten från vildmarken
+ways.rumor.question,Har resenärer talat om märkliga spår eller oro i dessa trakter?
+ways.rumor.replyHotspot,"En härdad spejare viskar: ""Skuggor samlas nära {place} i {region}. Jag har märkt ut stigen."""
+ways.rumor.replyNature,Örtkännare viskar att vildmarken är orolig nära {site} i {region}.
+ways.rumor.replyPrey,"Jägare vid härden talar lågt om {prey}, som stryker i {region}."
+ways.rumor.replyFallback,Erfarna vägfarare delar kunskap om dolda pass genom {region} och lättar din färd.
+ways.rumor.alreadyHeard,Du har redan samlat rykten i denna provins idag. Återvänd efter gryningen.
+ways.rumor.hudReward,Fick insikt om vildmarken (+10 Vägens dåd).

@@ -67,7 +67,7 @@ import { REGION_PEOPLE } from '../formats/mapsTables.js';   // WW-R: each region
 import { getLocalizedLocationName, getLocalizedRegionName, t } from '../systems/textManager.js'; import { shownFactionNames, generateBuildingName } from '../world/buildingNames.js';   // L10N3e: the place names shown, and the faction names a guild hall and a temple show; IC-PROPS: a building of another town named by its own
 import { isAscendedGod, getPreachQuestionText, attemptTownsfolkPreach } from '../systems/apotheosis/apotheosisCore.js';
 import { waysMasterOn } from '../systems/ways/waysStore.js';
-import { canExchangeTrailReport, exchangeTrailReport } from '../systems/ways/rangerTracking.js';
+import { canExchangeTrailReport, exchangeTrailReport, canHearWayTavernRumor, hearWayTavernRumor } from '../systems/ways/rangerTracking.js';
 import { ChoiceWindow } from '../ui/talkWindow.js';
 import { buildBuildingDirectory, questorCandidateBuildings, TOPIC_CATEGORIES, whereIsAnswer, reactionTier012, buildingHint, toneTaste } from '../systems/talk/talkTopics.js';
 import { yardDirectoryRows } from '../systems/merchantYards.js';   // YARDS-FOUND: the town's yards in its directory
@@ -1162,9 +1162,38 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
               },
             }];
           })();
+          const wayRumorRow = (() => {
+            const isTavernHost =
+              resolvedIsStatic &&
+              /inn|tavern|keeper|publican|host|bartend/i.test(String(npcName || _talkNpc?.buildingName || _talkNpc?.role || ''));
+            const reg = regionNow();
+            const nowMin = typeof nowMinutes === 'function'
+              ? nowMinutes()
+              : (Number(playerEntity?._lastWorldMinutes) || 0);
+            if (!isTavernHost || !waysMasterOn() || !Number.isInteger(reg) || reg < 0) return [];
+            if (!canHearWayTavernRumor(reg, nowMin)) return [];
+            return [{
+              topic: 'ways:rank3Rumor',
+              label: t('ways.rumor.topicLabel', 'Rumors of the Wilds'),
+              legacy: {
+                hearsTone: true,
+                question: () => t('ways.rumor.question', 'Have travelers spoken of strange trails or unrest in these lands?'),
+                answer: () => {
+                  const res = hearWayTavernRumor({
+                    regionIndex: reg,
+                    nowMinutes: nowMin,
+                    entity: playerEntity,
+                    hotspots: typeof activeHotspots === 'function' ? (activeHotspots(reg) ?? []) : [],
+                  });
+                  if (res.ok) hud.add(t('ways.rumor.hudReward', 'Gained local wilds insight (+10 Way deeds).'));
+                  return res.reply ?? '';
+                },
+              },
+            }];
+          })();
           const tree = treeFlatTopics(engine()?.tree?.listTopicTellMeAbout);
-          return (own.length || preachRow.length || hotspotRow.length || trailIntelRow.length)
-            ? [...preachRow, ...hotspotRow, ...trailIntelRow, ...own, ...(tree ?? [])]
+          return (own.length || preachRow.length || hotspotRow.length || trailIntelRow.length || wayRumorRow.length)
+            ? [...preachRow, ...hotspotRow, ...trailIntelRow, ...wayRumorRow, ...own, ...(tree ?? [])]
             : tree;
         },
         peopleTopics: () => treeFlatTopics(engine()?.tree?.listTopicPerson),

@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Forme d’ours] Rugir sur les bandits — les int
 ways.druid.holdup.bearTriumph,Votre rugissement tonitruant brise leur courage — ils lâchent {gold} or et fuient dans les fourrés !
 ways.druid.holdup.bearFled,Votre rugissement primal fait trembler la route ; les bandits pâlissent et se dispersent sans combat.
 ways.druid.holdup.bearFail,Les brigands désespérés résistent à votre rugissement et chargent lames au clair !
+ways.rumor.topicLabel,Rumeurs des terres sauvages
+ways.rumor.question,Les voyageurs ont-ils parlé de traces étranges ou de troubles dans la région ?
+ways.rumor.replyHotspot,Un éclaireur aguerri murmure : « Des ombres se rassemblent près de {place} en {region}. J’ai marqué la piste. »
+ways.rumor.replyNature,Les herboristes chuchotent que la nature s’agite près de {site} en {region}.
+ways.rumor.replyPrey,"Les chasseurs près de l’âtre évoquent à voix basse {prey}, qui rôde en {region}."
+ways.rumor.replyFallback,"Des voyageurs aguerris partagent le savoir des passages cachés de {region}, allégeant votre route."
+ways.rumor.alreadyHeard,Vous avez déjà recueilli des rumeurs dans cette province aujourd’hui. Revenez après l’aube.
+ways.rumor.hudReward,Renseignements sauvages obtenus (+10 hauts faits de Voie).

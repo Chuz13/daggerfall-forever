@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[Forma de oso] Rugir a los bandidos — intimidarl
 ways.druid.holdup.bearTriumph,Tu rugido atronador quiebra sus nervios: ¡dejan caer {gold} de oro y huyen entre la maleza!
 ways.druid.holdup.bearFled,Tu rugido primigenio sacude el camino; los bandidos palidecen y se dispersan sin luchar.
 ways.druid.holdup.bearFail,¡Los desesperados bandidos resisten tu rugido y atacan con las armas en alto!
+ways.rumor.topicLabel,Rumores de la espesura
+ways.rumor.question,¿Han hablado los viajeros de rastros extraños o agitación en estas tierras?
+ways.rumor.replyHotspot,Un explorador curtido susurra: «Se reúnen sombras cerca de {place} en {region}. He marcado el sendero».
+ways.rumor.replyNature,Los herbolarios murmuran que la naturaleza está inquieta cerca de {site} en {region}.
+ways.rumor.replyPrey,"Los cazadores junto al hogar hablan en voz baja de {prey}, que acecha en {region}."
+ways.rumor.replyFallback,"Los caminantes veteranos comparten rutas ocultas por {region}, aligerando tu viaje."
+ways.rumor.alreadyHeard,Ya has escuchado rumores de la espesura en esta provincia hoy. Vuelve tras el amanecer.
+ways.rumor.hudReward,Conocimiento de la espesura obtenido (+10 gestas de Senda).

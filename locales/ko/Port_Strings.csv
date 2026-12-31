@@ -13973,3 +13973,11 @@ ways.druid.holdup.optBearRoar,[곰 형상] 산적들에게 포효하여 위협�
 ways.druid.holdup.bearTriumph,천둥 같은 곰의 포효에 산적들이 겁에 질려 {gold} 골드를 떨어뜨리고 수풀로 도망칩니다!
 ways.druid.holdup.bearFled,원초적인 포효가 길을 뒤흔듭니다. 산적들은 창백해져 싸움도 없이 흩어집니다.
 ways.druid.holdup.bearFail,절박한 산적들이 포효를 견디고 칼을 뽑아 달려듭니다!
+ways.rumor.topicLabel,야생의 소문
+ways.rumor.question,여행자들이 이 땅의 기이한 흔적이나 불안에 대해 이야기하던가요?
+ways.rumor.replyHotspot,"노련한 정찰병이 속삭입니다: ""{region}의 {place} 근처에 그림자가 모이고 있습니다. 길을 표시해 두었습니다."""
+ways.rumor.replyNature,약초꾼들은 {region}의 {site} 근처에서 야생이 술렁인다고 수군거립니다.
+ways.rumor.replyPrey,화롯가의 사냥꾼들이 {region}의 야생을 배회하는 {prey}에 대해 낮게 이야기합니다.
+ways.rumor.replyFallback,경험 많은 나그네들이 {region}의 숨은 길에 관한 지혜를 나누어 길을 한결 수월하게 합니다.
+ways.rumor.alreadyHeard,오늘 이 지역에서 이미 야생의 소문을 들었습니다. 해가 뜬 뒤 다시 오십시오.
+ways.rumor.hudReward,지역 야생 정보를 얻었습니다 (길 업적 +10).
