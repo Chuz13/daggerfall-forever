@@ -124,6 +124,7 @@ function defaultWayData() {
       quarriesTracked: 0,
       ambushesEvaded: 0,
       rarePreySlain: 0,
+      elusivePrey: null,
     },
     corsair: {},
     artificer: {},
@@ -214,6 +215,20 @@ function sanitizeWayData(raw) {
       quarriesTracked: clampInt(raw.ranger.quarriesTracked, 0, 1_000_000, 0),
       ambushesEvaded: clampInt(raw.ranger.ambushesEvaded, 0, 1_000_000, 0),
       rarePreySlain: clampInt(raw.ranger.rarePreySlain, 0, 1_000_000, 0),
+      elusivePrey:
+        raw.ranger.elusivePrey && typeof raw.ranger.elusivePrey === 'object' && typeof raw.ranger.elusivePrey.id === 'string'
+          ? {
+              id: raw.ranger.elusivePrey.id.slice(0, 48),
+              region: clampInt(raw.ranger.elusivePrey.region, 0, 99, 0),
+              week: clampInt(raw.ranger.elusivePrey.week, 0, 1_000_000, 0),
+              px: clampInt(raw.ranger.elusivePrey.px, -10000, 10000, 0),
+              py: clampInt(raw.ranger.elusivePrey.py, -10000, 10000, 0),
+              mobileType: clampInt(raw.ranger.elusivePrey.mobileType, 0, 999, 4),
+              name: typeof raw.ranger.elusivePrey.name === 'string' ? raw.ranger.elusivePrey.name.slice(0, 64) : 'Elusive Beast',
+              accepted: Boolean(raw.ranger.elusivePrey.accepted),
+              slain: Boolean(raw.ranger.elusivePrey.slain),
+            }
+          : null,
     };
   }
   for (const id of ['corsair', 'artificer', 'vigilant', 'ansei']) {

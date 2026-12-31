@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Marker bytte
 ways.ui.actBlazeTrail,Merk sti
 ways.ui.actWhistle,Dyrefløyte
 ways.ui.actWorldOnly,Tilgjengelig i spillet.
+ways.prey.boardTitle,Sjelden bytte: {name}
+ways.prey.boardBody,Lokale jegere så {name} streife mot {dir} i {region}. Spor opp og fell udyret for {gold} gull og jegerry.
+ways.prey.boardFrom,Lokale sporfindere
+ways.prey.accepted,Sjelden bytte merket: {name} ({dir}).
+ways.prey.spotted,Ferske spor foran — {name} lusker i nærheten!
+ways.prey.slain,Sjelden bytte felt: {name}! Tjent {gold} gull og {deeds} milepælsdåder.

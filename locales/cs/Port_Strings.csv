@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Označit kořist
 ways.ui.actBlazeTrail,Značka na cestě
 ways.ui.actWhistle,Píšťala na zvěř
 ways.ui.actWorldOnly,Dostupné ve hře.
+ways.prey.boardTitle,Polapitelná kořist: {name}
+ways.prey.boardBody,Místní lovci spatřili {name} směrem na {dir} v oblasti {region}. Vystopujte a sklte šelmu za {gold} zlatých a loveckou slávu.
+ways.prey.boardFrom,Místní stopaři
+ways.prey.accepted,Vzácná kořist označena: {name} ({dir}).
+ways.prey.spotted,Čerstvé stopy před tebou — {name} slídí poblíž!
+ways.prey.slain,Vzácná kořist skolena: {name}! Získáno {gold} zlatých a {deeds} milníkových skutků.

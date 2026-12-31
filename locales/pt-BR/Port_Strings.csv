@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Marcar presa
 ways.ui.actBlazeTrail,Marcar trilha
 ways.ui.actWhistle,Apito bestial
 ways.ui.actWorldOnly,Disponível em jogo.
+ways.prey.boardTitle,Presa esquiva: {name}
+ways.prey.boardBody,Caçadores locais avistaram {name} para o lado {dir} em {region}. Rastreie e abata a fera por {gold} de ouro e renome.
+ways.prey.boardFrom,Rastreadores locais
+ways.prey.accepted,Presa esquiva marcada: {name} ({dir}).
+ways.prey.spotted,Rastros frescos à frente — {name} ronda por perto!
+ways.prey.slain,Presa esquiva abatida: {name}! Ganhou {gold} de ouro e {deeds} feitos de marco.

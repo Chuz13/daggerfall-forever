@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Отметить добычу
 ways.ui.actBlazeTrail,Зарубка на пути
 ways.ui.actWhistle,Свист зверя
 ways.ui.actWorldOnly,Доступно в живой игре.
+ways.prey.boardTitle,Неуловимая добыча: {name}
+ways.prey.boardBody,Местные охотники видели зверя {name} к {dir} в землях {region}. Выследите и сразите его за {gold} зол. и охотничью славу.
+ways.prey.boardFrom,Местные следопыты
+ways.prey.accepted,Неуловимая добыча отмечена: {name} ({dir}).
+ways.prey.spotted,Впереди свежие следы — {name} рыщет рядом!
+ways.prey.slain,Неуловимая добыча повержена: {name}! Награда: {gold} зол. и {deeds} веховых деяний.

@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Cibler la proie
 ways.ui.actBlazeTrail,Baliser la piste
 ways.ui.actWhistle,Sifflet bestial
 ways.ui.actWorldOnly,Disponible en jeu.
+ways.prey.boardTitle,Proie insaisissable : {name}
+ways.prey.boardBody,Des chasseurs locaux ont aperçu {name} vers le {dir} en {region}. Traquez et abattez la bête pour {gold} or et de la renommée.
+ways.prey.boardFrom,Pisteurs locaux
+ways.prey.accepted,Proie insaisissable marquée : {name} ({dir}).
+ways.prey.spotted,Traces fraîches devant — {name} rôde tout près !
+ways.prey.slain,Proie insaisissable abattue : {name} ! Vous gagnez {gold} or et {deeds} hauts faits.

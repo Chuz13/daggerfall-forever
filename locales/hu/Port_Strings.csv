@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Zsákmány jelölése
 ways.ui.actBlazeTrail,Ösvényjel
 ways.ui.actWhistle,Vad síp
 ways.ui.actWorldOnly,Élő játékban érhető el.
+ways.prey.boardTitle,Ritka zsákmány: {name}
+ways.prey.boardBody,Helyi vadászok {dir} irányban látták a(z) {name} fenevadat {region} földjén. Kövesd és ejtsd el {gold} aranyért és vadászhírnévért.
+ways.prey.boardFrom,Helyi nyomkeresők
+ways.prey.accepted,Ritka zsákmány megjelölve: {name} ({dir}).
+ways.prey.spotted,Friss nyomok elöl — {name} a közelben ólálkodik!
+ways.prey.slain,Ritka zsákmány elejtve: {name}! Jutalom: {gold} arany és {deeds} mérföldkőtett.

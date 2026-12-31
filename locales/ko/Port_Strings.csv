@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,사냥감 지정
 ways.ui.actBlazeTrail,길 표시
 ways.ui.actWhistle,야수 호루라기
 ways.ui.actWorldOnly,플레이 중 사용 가능.
+ways.prey.boardTitle,희귀한 사냥감: {name}
+ways.prey.boardBody,지역 사냥꾼들이 {region}의 {dir} 쪽에서 {name}을(를) 목격했습니다. 추적해 처치하면 {gold} 골드와 사냥꾼 명성을 얻습니다.
+ways.prey.boardFrom,지역 추적자들
+ways.prey.accepted,희귀 사냥감 표시됨: {name} ({dir}).
+ways.prey.spotted,전방에 신선한 흔적 — {name}이(가) 근처를 배회 중입니다!
+ways.prey.slain,희귀 사냥감 처치: {name}! {gold} 골드와 주요 업적 {deeds} 획득.

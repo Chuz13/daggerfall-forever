@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Beute markieren
 ways.ui.actBlazeTrail,Pfad markieren
 ways.ui.actWhistle,Bestienpfiff
 ways.ui.actWorldOnly,Im laufenden Spiel verfügbar.
+ways.prey.boardTitle,Flüchtige Beute: {name}
+ways.prey.boardBody,Örtliche Jäger sichteten {name} in Richtung {dir} in {region}. Spürt die Bestie auf und erlegt sie für {gold} Gold und Jägerruhm.
+ways.prey.boardFrom,Örtliche Fährtenleser
+ways.prey.accepted,Flüchtige Beute markiert: {name} im {dir}.
+ways.prey.spotted,Frische Spuren voraus — {name} schleicht in der Nähe!
+ways.prey.slain,Flüchtige Beute erlegt: {name}! Erhalten: {gold} Gold und {deeds} Meilensteintaten.

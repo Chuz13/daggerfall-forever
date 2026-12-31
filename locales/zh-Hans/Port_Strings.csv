@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,锁定猎物
 ways.ui.actBlazeTrail,标记路径
 ways.ui.actWhistle,唤兽哨
 ways.ui.actWorldOnly,仅在实机游玩中可用。
+ways.prey.boardTitle,难觅猎物：{name}
+ways.prey.boardBody,当地猎人在{region}的{dir}方向目击了{name}。追踪并猎杀这头猛兽可获得{gold}金币和猎人声望。
+ways.prey.boardFrom,当地追踪者
+ways.prey.accepted,已标记稀有猎物：{name}（{dir}）。
+ways.prey.spotted,前方有新鲜足迹——{name}就在附近游荡！
+ways.prey.slain,已猎杀稀有猎物：{name}！获得{gold}金币与{deeds}里程碑功绩。

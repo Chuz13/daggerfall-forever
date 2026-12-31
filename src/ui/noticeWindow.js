@@ -435,6 +435,7 @@ function injectSkin(doc = document) {
  *   rumour?: string[], bountyLine?: boolean, gate?: () => ({subject:string, body:string}|null),
  *   sd?: () => ({subject:string, body:string}|null),
  *   hotspotWarning?: () => any,
+ *   waysCards?: () => any[],
  *   book: any,
  *   answer?: (note: any) => ({ ok: boolean, text?: string } | void),
  *   character?: () => (string|null),
@@ -1762,6 +1763,8 @@ export function mountNoticeBoard(host, deps) {
     }); // SD2c: a found Super dungeon's card among the news, as the gate's
     const hsWarn = deps.hotspotWarning?.() ?? null;
     if (hsWarn) cards.push(hsWarn);
+    const wayCards = deps.waysCards?.() ?? [];
+    for (const wc of wayCards) if (wc) cards.push(wc);
     const news = cards.filter((c) => !c.note),
       notes = cards.filter((c) => c.note);
     if (news.length) body.append(sectionHead(BOARD_WORDS.news), gridOf(news));

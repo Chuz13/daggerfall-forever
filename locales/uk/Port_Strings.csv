@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Позначити здобич
 ways.ui.actBlazeTrail,Позначка шляху
 ways.ui.actWhistle,Свист звіра
 ways.ui.actWorldOnly,Доступно у живій грі.
+ways.prey.boardTitle,Невловима здобич: {name}
+ways.prey.boardBody,Місцеві мисливці бачили звіра {name} у напрямку {dir} в землях {region}. Вистежте й здолайте його за {gold} зол. і мисливську славу.
+ways.prey.boardFrom,Місцеві слідопити
+ways.prey.accepted,Невловима здобич позначена: {name} ({dir}).
+ways.prey.spotted,Попереду свіжі сліди — {name} нишпорить поруч!
+ways.prey.slain,Невловиму здобич здолано: {name}! Нагорода: {gold} зол. і {deeds} віхових діянь.

@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Prooi markeren
 ways.ui.actBlazeTrail,Pad markeren
 ways.ui.actWhistle,Beestenfluit
 ways.ui.actWorldOnly,Beschikbaar tijdens spelen.
+ways.prey.boardTitle,Ongrijpbare prooi: {name}
+ways.prey.boardBody,Plaatselijke jagers zagen {name} naar het {dir} zwerven in {region}. Spoor het beest op en vel het voor {gold} goud en roem.
+ways.prey.boardFrom,Lokale spoorzoekers
+ways.prey.accepted,Ongrijpbare prooi gemarkeerd: {name} ({dir}).
+ways.prey.spotted,Verse sporen vooruit — {name} sluipt dichtbij!
+ways.prey.slain,Ongrijpbare prooi geveld: {name}! Verdiend: {gold} goud en {deeds} mijlpaaldaden.

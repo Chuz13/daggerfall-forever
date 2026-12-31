@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,獲物を標記
 ways.ui.actBlazeTrail,道の印
 ways.ui.actWhistle,獣の笛
 ways.ui.actWorldOnly,プレイ中に使用可能。
+ways.prey.boardTitle,幻の獲物：{name}
+ways.prey.boardBody,地元の狩人たちが{region}の{dir}で{name}を目撃した。追跡して仕留めれば{gold}ゴールドと狩人の名声が得られる。
+ways.prey.boardFrom,地元の追跡者
+ways.prey.accepted,幻の獲物を記録：{name}（{dir}）。
+ways.prey.spotted,前方に新しい足跡 — {name}が近くをうろついている！
+ways.prey.slain,幻の獲物を討伐：{name}！{gold}ゴールドと節目功績{deeds}を獲得。

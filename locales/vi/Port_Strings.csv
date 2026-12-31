@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Đánh dấu mồi
 ways.ui.actBlazeTrail,Đánh dấu đường
 ways.ui.actWhistle,Còi dã thú
 ways.ui.actWorldOnly,Khả dụng khi đang chơi.
+ways.prey.boardTitle,Con mồi hiếm: {name}
+ways.prey.boardBody,Thợ săn địa phương thấy {name} lảng vảng về hướng {dir} ở {region}. Lần dấu và hạ gục quái thú để nhận {gold} vàng cùng danh tiếng.
+ways.prey.boardFrom,Người lần dấu địa phương
+ways.prey.accepted,Đã đánh dấu con mồi hiếm: {name} ({dir}).
+ways.prey.spotted,Dấu vết mới phía trước — {name} đang rình gần đây!
+ways.prey.slain,Đã hạ con mồi hiếm: {name}! Nhận {gold} vàng và {deeds} chiến tích.

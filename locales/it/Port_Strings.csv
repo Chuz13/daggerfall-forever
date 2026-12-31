@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Segna preda
 ways.ui.actBlazeTrail,Segna sentiero
 ways.ui.actWhistle,Fischietto ferino
 ways.ui.actWorldOnly,Disponibile in partita.
+ways.prey.boardTitle,Preda sfuggente: {name}
+ways.prey.boardBody,I cacciatori locali hanno avvistato {name} verso {dir} in {region}. Segui le tracce e abbatti la bestia per {gold} oro e fama.
+ways.prey.boardFrom,Battitori locali
+ways.prey.accepted,Preda sfuggente segnata: {name} ({dir}).
+ways.prey.spotted,Tracce fresche davanti — {name} si aggira nei paraggi!
+ways.prey.slain,Preda sfuggente abbattuta: {name}! Ottenuti {gold} oro e {deeds} imprese chiave.

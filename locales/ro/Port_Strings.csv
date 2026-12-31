@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Marchează prada
 ways.ui.actBlazeTrail,Marcaj pe drum
 ways.ui.actWhistle,Fluier de fiară
 ways.ui.actWorldOnly,Disponibil în joc.
+ways.prey.boardTitle,Pradă greu de prins: {name}
+ways.prey.boardBody,Vânătorii locali au zărit {name} spre {dir} în {region}. Urmărește și doboară fiara pentru {gold} aur și faimă.
+ways.prey.boardFrom,Căutători de urme locali
+ways.prey.accepted,Pradă rară marcată: {name} ({dir}).
+ways.prey.spotted,Urme proaspete în față — {name} pândește prin apropiere!
+ways.prey.slain,Pradă rară doborâtă: {name}! Ai primit {gold} aur și {deeds} fapte majore.

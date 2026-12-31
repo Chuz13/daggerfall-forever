@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Marcar presa
 ways.ui.actBlazeTrail,Marcar senda
 ways.ui.actWhistle,Silbato bestial
 ways.ui.actWorldOnly,Disponible en partida.
+ways.prey.boardTitle,Presa esquiva: {name}
+ways.prey.boardBody,Cazadores locales avistaron a {name} hacia el {dir} en {region}. Rastréala y abátela por {gold} de oro y renombre.
+ways.prey.boardFrom,Rastreadores locales
+ways.prey.accepted,Presa esquiva marcada: {name} hacia el {dir}.
+ways.prey.spotted,Huellas frescas delante — ¡{name} acecha cerca!
+ways.prey.slain,¡Presa esquiva abatida: {name}! Has ganado {gold} de oro y {deeds} gestas de hito.

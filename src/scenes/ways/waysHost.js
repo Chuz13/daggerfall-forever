@@ -107,6 +107,14 @@ import {
   initDruidWildcraftHooks,
   disposeDruidWildcraftHooks,
 } from '../../systems/ways/druidWildcraft.js';
+import {
+  ELUSIVE_PREY_HP_MULT,
+  getActiveElusivePrey,
+  getRegionalElusivePrey,
+  acceptElusivePrey,
+  completeElusivePreyKill,
+  buildElusivePreyNoticeCard,
+} from '../../systems/ways/elusivePrey.js';
 import { createBotanicalSightSampler } from '../herbHost.js';
 import { createTrackingHost } from './trackingHost.js';
 import { createRangerTrapHost } from './rangerTrapHost.js';
@@ -175,6 +183,8 @@ let _restoreHookRegistered = false;
  *   playSound?: (clip: number, opts?: any) => void,
  *   onTownAlarm?: (info: { formId: string, pos: number[]|null }) => void,
  *   onBandStalked?: (band: any, pos: number[]) => boolean,
+ *   spawnFoe?: (mobileType: number, pos: number[], opts?: any) => any,
+ *   heightAt?: (wx: number, wz: number) => number,
  *   dealDamage?: (foe: any, dmg: number, opts?: any) => void,
  *   onTrapCrime?: (victim: any, trap: any) => void,
  *   addLight?: (lightObj: any) => void,
@@ -362,8 +372,89 @@ export function createWaysHost(deps = {}) {
     }
   });
 
+  // Wire live Elusive Prey kill handler (isolated from regular deeds)
+  registerEnemyDeathHandler('ways:elusivePrey', (deadEntity, opts = {}) => {
+    if (!waysMasterOn() || !deadEntity || deadEntity.isPlayer) return;
+    const matchId = opts?.foe?._elusivePreyId ?? deadEntity._elusivePreyId ?? null;
+    if (!matchId) return;
+    const ent = opts?.playerEntity ?? deps.playerEntity?.() ?? null;
+    const res = completeElusivePreyKill({
+      entity: ent,
+      foe: opts?.foe ?? { entity: deadEntity },
+      nowMinutes: Number(deps.nowMinutes?.()) || 0,
+      say: deps.say,
+    });
+    if (res?.ok) {
+      _elusiveFoe = null;
+      deps.surfacePlayer?.();
+    }
+  });
+
   const _autoSlottedTags = new Set();
   let _bootSynced = false;
+  /** @type {string|null} */
+  let _elusiveSpawnedId = null;
+  /** @type {any} */
+  let _elusiveFoe = null;
+  let _elusiveCheckMs = 0;
+
+  function tickElusivePrey(nowMs) {
+    if (deps.isOnline?.() || deps.mode?.() !== 'exterior') return;
+    if (nowMs - _elusiveCheckMs < 1500) return;
+    _elusiveCheckMs = nowMs;
+    const active = getActiveElusivePrey();
+    if (!active) {
+      _elusiveFoe = null;
+      _elusiveSpawnedId = null;
+      return;
+    }
+    if (_elusiveSpawnedId === active.id) return;
+    if (typeof deps.spawnFoe !== 'function') return;
+    const pp = deps.playerPixel?.();
+    const pPos = deps.playerPos?.();
+    if (!pp || !Number.isFinite(pp.px) || !Number.isFinite(pp.py) || !pPos || pPos.length < 3) return;
+    if (Math.hypot(pp.px - active.px, pp.py - active.py) > 1.5) return;
+
+    const yaw = Number(deps.playerYaw?.()) || 0;
+    const dist = 42;
+    const sx = pPos[0] + Math.sin(yaw) * dist;
+    const sz = pPos[2] + Math.cos(yaw) * dist;
+    const gy = typeof deps.heightAt === 'function' ? deps.heightAt(sx, sz) : NaN;
+    const sy = Number.isFinite(gy) ? gy : pPos[1];
+    const rec = deps.spawnFoe(active.mobileType, [sx, sy, sz], { from: 'ways:elusivePrey' });
+    if (!rec || !rec.ai || !rec.entity) return;
+    const baseHp = Math.max(1, Number(rec.entity.maxHealth) || Number(rec.entity.health) || 60);
+    rec.entity.maxHealth = Math.round(baseHp * ELUSIVE_PREY_HP_MULT);
+    rec.entity.health = rec.entity.maxHealth;
+    rec.entity.name = active.name;
+    rec._elusivePreyId = active.id;
+    rec.entity._elusivePreyId = active.id;
+    _elusiveSpawnedId = active.id;
+    _elusiveFoe = rec;
+    deps.say?.(t('ways.prey.spotted', 'Fresh tracks ahead — {name} prowls nearby!', { name: active.name }), 5);
+  }
+
+  function buildElusivePreyCard(town, region) {
+    if (deps.isOnline?.() || !waysMasterOn()) return null;
+    if (!Number.isInteger(region) || region < 0) return null;
+    return buildElusivePreyNoticeCard({
+      town,
+      region,
+      nowMinutes: Number(deps.nowMinutes?.()) || 0,
+      builtPixels: deps.builtPixels?.() ?? null,
+      isOceanAt: deps.isOceanAt ?? null,
+      climateAt: deps.climateAt ?? null,
+      say: deps.say,
+      onChanged: () => deps.surfacePlayer?.(),
+    });
+  }
+
+  function getActiveElusivePreyPos() {
+    if (!_elusiveFoe || _elusiveFoe.dead || _elusiveFoe._gone) return null;
+    const fp = _elusiveFoe.ai?.feet ?? _elusiveFoe.pos ?? _elusiveFoe.feet ?? null;
+    if (!fp || fp.length < 3 || !Number.isFinite(fp[0]) || !Number.isFinite(fp[2])) return null;
+    return [fp[0], fp[1], fp[2]];
+  }
 
   /** Option 1: places newly unlocked Way innate spells onto the first free Hotbar slot (never overwrites occupied slots). */
   function autoSlotWaySpells(ent, { announce = true } = {}) {
@@ -749,6 +840,7 @@ export function createWaysHost(deps = {}) {
       inCombat: Boolean(frameCtx.inCombat ?? deps.inCombat?.()),
     });
     druidNatureHost.tick(dt, frameCtx);
+    tickElusivePrey(Number.isFinite(frameCtx.nowMs) ? Number(frameCtx.nowMs) : Date.now());
     stepWildcraftRuntime(dt, {
       paused: Boolean(frameCtx.paused),
       entity: ent,
@@ -902,6 +994,9 @@ export function createWaysHost(deps = {}) {
     _bandById.clear();
     _dynamicLights.clear();
     _cachedTrailMsBucket = -1;
+    _elusiveFoe = null;
+    _elusiveSpawnedId = null;
+    _elusiveCheckMs = 0;
     if (opts?.scope === 'restore' || opts?.scope === 'all') {
       _autoSlottedTags.clear();
       _bootSynced = false;
@@ -922,6 +1017,7 @@ export function createWaysHost(deps = {}) {
     onSceneReset();
     _unsubStore();
     registerEnemyDeathHandler('ways:deeds', null);
+    registerEnemyDeathHandler('ways:elusivePrey', null);
     registerBeastPeaceCheck(null);
     disposeDruidWildcraftHooks();
     setWildBondTargetChecker(null);
@@ -1025,6 +1121,25 @@ export function createWaysHost(deps = {}) {
     useWildcraft,
     craftWildcraft,
     forageFlora,
+    buildElusivePreyCard,
+    getActiveElusivePreyPos,
+    acceptElusivePreyHere: () => {
+      const pp = deps.playerPixel?.();
+      if (!pp || !Number.isFinite(pp.region)) return null;
+      const hunt = getRegionalElusivePrey({
+        regionIndex: pp.region,
+        townPx: pp.px,
+        townPy: pp.py,
+        nowMinutes: Number(deps.nowMinutes?.()) || 0,
+        builtPixels: deps.builtPixels?.() ?? null,
+        isOceanAt: deps.isOceanAt ?? null,
+        climateAt: deps.climateAt ?? null,
+      });
+      if (!hunt) return null;
+      acceptElusivePrey(hunt);
+      deps.surfacePlayer?.();
+      return hunt;
+    },
     filterOverworldMarks,
     isBandRevealed,
     compassTrackPoints,

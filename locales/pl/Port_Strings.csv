@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Oznacz zwierzynę
 ways.ui.actBlazeTrail,Oznacz szlak
 ways.ui.actWhistle,Gwizdek bestii
 ways.ui.actWorldOnly,Dostępne w grze.
+ways.prey.boardTitle,Nieuchwytna zwierzyna: {name}
+ways.prey.boardBody,Miejscowi łowcy widzieli {name} w kierunku {dir} w krainie {region}. Wytrop i powal bestię za {gold} złota i sławę łowcy.
+ways.prey.boardFrom,Miejscowi tropiciele
+ways.prey.accepted,Oznaczono rzadką zwierzynę: {name} ({dir}).
+ways.prey.spotted,Świeże tropy przed tobą — {name} krąży w pobliżu!
+ways.prey.slain,Powalono nieuchwytną zwierzynę: {name}! Zdobyto {gold} złota i {deeds} kluczowych czynów.

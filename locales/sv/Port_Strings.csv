@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Markera byte
 ways.ui.actBlazeTrail,Märk stig
 ways.ui.actWhistle,Djurvisselpipa
 ways.ui.actWorldOnly,Tillgängligt i spel.
+ways.prey.boardTitle,Skygg villebråd: {name}
+ways.prey.boardBody,Lokala jägare såg {name} ströva mot {dir} i {region}. Spåra och fäll odjuret för {gold} guld och jägarrykte.
+ways.prey.boardFrom,Lokala spårare
+ways.prey.accepted,Skygg villebråd markerat: {name} ({dir}).
+ways.prey.spotted,Färska spår framför — {name} stryker nära!
+ways.prey.slain,Skygg villebråd fällt: {name}! Tjänade {gold} guld och {deeds} milstolpedåd.

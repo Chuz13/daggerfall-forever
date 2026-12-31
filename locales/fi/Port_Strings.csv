@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Merkitse saalis
 ways.ui.actBlazeTrail,Merkitse polku
 ways.ui.actWhistle,Petopilli
 ways.ui.actWorldOnly,Saatavilla pelissä.
+ways.prey.boardTitle,Harvinainen saalis: {name}
+ways.prey.boardBody,Paikalliset metsästäjät näkivät olennon {name} suunnassa {dir} alueella {region}. Jäljitä ja kaada peto {gold} kullasta ja maineesta.
+ways.prey.boardFrom,Paikalliset jäljittäjät
+ways.prey.accepted,Harvinainen saalis merkitty: {name} ({dir}).
+ways.prey.spotted,Tuoreita jälkiä edessä — {name} vaanii lähellä!
+ways.prey.slain,Harvinainen saalis kaadettu: {name}! Sait {gold} kultaa ja {deeds} virstanpylvästekoa.

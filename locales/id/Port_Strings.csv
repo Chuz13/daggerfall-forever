@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Tandai buruan
 ways.ui.actBlazeTrail,Tandai jalur
 ways.ui.actWhistle,Peluit buas
 ways.ui.actWorldOnly,Tersedia saat bermain.
+ways.prey.boardTitle,Buruan langka: {name}
+ways.prey.boardBody,Pemburu setempat melihat {name} berkeliaran ke arah {dir} di {region}. Lacak dan tumbangkan binatang itu demi {gold} emas dan ketenaran.
+ways.prey.boardFrom,Pelacak setempat
+ways.prey.accepted,Buruan langka ditandai: {name} ({dir}).
+ways.prey.spotted,Jejak segar di depan — {name} mengintai di dekat sini!
+ways.prey.slain,Buruan langka ditumbangkan: {name}! Meraih {gold} emas dan {deeds} pencapaian.

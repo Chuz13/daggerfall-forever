@@ -13933,6 +13933,8 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     say: (msg) => townTalk?.say?.(msg),
     surfacePlayer: () => surfacePlayer(),
+    spawnFoe: (m, pos, opts) => exteriorFoes.spawnFoe(m, pos, opts),
+    heightAt: (wx, wz) => collider?.heightAt?.(wx, wz),
     isOnline: () => Boolean(online),
   });
   setConsoleWaysHost(waysHost);
@@ -30106,6 +30108,7 @@ export async function bootWorld(canvas, renderer, params, status) {
       town: { name: town.name, mapId: town.mapId }, rumour: rumour ?? [], bountyLine: !!town.bountyLine,
       offline: isOffChap,
       hotspotWarning: () => buildHotspotNoticeCard(town, region),
+      waysCards: () => { const c = waysHost?.buildElusivePreyCard?.(town, region); return c ? [c] : []; },
       gate: () => noticeGateCard(), sd: () => noticeSdCard(), answer: (note) => answerNote(note),
       work: work ? { ...work, offline: isOffChap } : null,
       suppliers: isOffChap && profBook?.state?.open === true

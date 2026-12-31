@@ -9,6 +9,17 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import {
+  isElusivePreyEligible,
+  getRegionalElusivePrey,
+  acceptElusivePrey,
+  getActiveElusivePrey,
+  completeElusivePreyKill,
+  buildElusivePreyNoticeCard,
+  ELUSIVE_PREY_MILESTONE_DEEDS,
+} from '../../src/systems/ways/elusivePrey.js';
+import { getWayData, getWaysState } from '../../src/systems/ways/waysStore.js';
+import { totalGoldAmount } from '../../src/systems/court.js';
 import { _resetForTests as resetPrefs, setPref } from '../../src/systems/uiPrefs.js';
 import { MOBILE_TYPES } from '../../src/characters/mobile/mobileTypes.js';
 import { SURFACE_LIFT } from '../../src/combat/blood/bloodDecals.js';
@@ -600,4 +611,59 @@ test('W2-TRACK-10: enemyMotor wires windward/shadowStalk sight mult & beast peac
   host.tick(0.05, { paused: false, nowMs: 5000 });
   assert.equal(host.exteriorCount, 6, 'projects 2x3 forage arc decals for unaware camp and skips alerted camp');
   host.dispose();
+});
+
+// ── 11. Elusive Prey Regional Rare Beast Hunts ───────────────────────────────
+
+test('WAYS-ELUSIVE-1: Elusive Prey gates, Tamriel-wide determinism, dry/Frontier safety, and kill reward', () => {
+  const entity = makePlayer(15);
+  assert.equal(isElusivePreyEligible(), false, 'ineligible without sworn Way');
+
+  // Ways OFF -> ineligible
+  setPref('dffWays', false);
+  assert.equal(isElusivePreyEligible(), false);
+  setPref('dffWays', true);
+
+  // Druid R-I ineligible; Druid R-II eligible
+  discoverWay('druid', { silent: true });
+  swearWay('druid', { entity });
+  assert.equal(isElusivePreyEligible(), false, 'Druid R-I alone is not eligible');
+  setWayRankDirect('druid', 2, { entity });
+  assert.equal(isElusivePreyEligible(), true, 'Druid R-II is eligible');
+
+  // Ranger R-I eligible across Iliac Bay (17) and outer Tamriel (62)
+  discoverWay('ranger', { silent: true });
+  swearWay('ranger', { entity });
+  assert.equal(isElusivePreyEligible(), true);
+
+  const hunt17 = getRegionalElusivePrey({ regionIndex: 17, townPx: 210, townPy: 180, nowMinutes: 1440 });
+  const hunt17b = getRegionalElusivePrey({ regionIndex: 17, townPx: 210, townPy: 180, nowMinutes: 1440 });
+  const hunt62 = getRegionalElusivePrey({ regionIndex: 62, townPx: 500, townPy: 320, nowMinutes: 1440 });
+  assert.ok(hunt17 && hunt62);
+  assert.deepEqual(hunt17, hunt17b, 'deterministic per region+week');
+  assert.notEqual(hunt17.id, hunt62.id, 'unique per region');
+
+  // Notice Board card accepts hunt
+  const card = buildElusivePreyNoticeCard({ town: { px: 210, py: 180, name: 'Testtown' }, region: 17, nowMinutes: 1440 });
+  assert.ok(card && card.key.startsWith('ways:elusive:17:'));
+  assert.equal(getActiveElusivePrey(), null);
+  card.onOpen();
+  const active = getActiveElusivePrey();
+  assert.ok(active && active.accepted && !active.slain && active.id === hunt17.id);
+
+  // Complete kill awards gold, +80 milestone deeds, rarePreySlain++
+  const goldBefore = totalGoldAmount(entity);
+  const deedsBefore = getWaysState().sworn.ranger.deeds;
+  const done = completeElusivePreyKill({ entity, foe: { _elusivePreyId: hunt17.id }, nowMinutes: 1440 });
+  assert.equal(done.ok, true);
+  assert.equal(done.deeds, ELUSIVE_PREY_MILESTONE_DEEDS);
+  assert.equal(totalGoldAmount(entity), goldBefore + done.gold);
+  assert.equal(getWaysState().sworn.ranger.deeds, deedsBefore + ELUSIVE_PREY_MILESTONE_DEEDS);
+  assert.equal(getWayData('ranger').rarePreySlain, 1);
+
+  // Cannot duplicate or re-offer same week in same region
+  assert.equal(getActiveElusivePrey(), null);
+  assert.equal(getRegionalElusivePrey({ regionIndex: 17, townPx: 210, townPy: 180, nowMinutes: 1440 }), null);
+  assert.equal(acceptElusivePrey(hunt62), true);
+  assert.equal(getActiveElusivePrey()?.id, hunt62.id);
 });

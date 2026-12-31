@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Avı işaretle
 ways.ui.actBlazeTrail,İz bırak
 ways.ui.actWhistle,Canavar düdüğü
 ways.ui.actWorldOnly,Oyunda kullanılabilir.
+ways.prey.boardTitle,Ele geçirilemez av: {name}
+ways.prey.boardBody,Yerel avcılar {region} bölgesinde {dir} yönünde {name} gördü. Canavarı iz sürerek avlayıp {gold} altın ve ün kazan.
+ways.prey.boardFrom,Yerel iz sürücüler
+ways.prey.accepted,Nadir av işaretlendi: {name} ({dir}).
+ways.prey.spotted,İleride taze izler — {name} yakında dolanıyor!
+ways.prey.slain,Nadir av alt edildi: {name}! {gold} altın ve {deeds} dönüm noktası başarısı kazanıldı.

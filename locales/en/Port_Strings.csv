@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Lock Quarry
 ways.ui.actBlazeTrail,Blaze Trail
 ways.ui.actWhistle,Beast Whistle
 ways.ui.actWorldOnly,Available in live play.
+ways.prey.boardTitle,Elusive Quarry: {name}
+ways.prey.boardBody,Local hunters sighted {name} roaming to the {dir} across {region}. Track and fell the beast for {gold} gold and hunter renown.
+ways.prey.boardFrom,Local Trackers
+ways.prey.accepted,Elusive Quarry marked: {name} to the {dir}.
+ways.prey.spotted,Fresh tracks ahead — {name} prowls nearby!
+ways.prey.slain,Elusive Quarry felled: {name}! Earned {gold} gold and {deeds} milestone deeds.

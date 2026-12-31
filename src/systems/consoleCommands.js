@@ -8502,6 +8502,11 @@ registerCommand(
 
     if (sub === 'quarry') {
       const arg = String(args[1] ?? 'status').trim().toLowerCase();
+      if (arg === 'elusive' || arg === 'prey') {
+        const hunt = _consoleWaysHost?.acceptElusivePreyHere?.();
+        if (hunt) return `Elusive Prey accepted: ${hunt.name} in ${hunt.regionName} at (${hunt.px}, ${hunt.py}) [${hunt.direction}], reward=${hunt.rewardGold}g.`;
+        return 'No Elusive Prey available (requires Ranger R-I+ or Druid R-II+, or already slain this week).';
+      }
       if (arg === 'clear') {
         clearActiveQuarry();
         surfacePlayer?.();

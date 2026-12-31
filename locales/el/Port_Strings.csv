@@ -13963,3 +13963,9 @@ ways.ui.actLockQuarry,Σήμανση θηράματος
 ways.ui.actBlazeTrail,Σημάδι μονοπατιού
 ways.ui.actWhistle,Σφυρίχτρα θηρίου
 ways.ui.actWorldOnly,Διαθέσιμο στο παιχνίδι.
+ways.prey.boardTitle,Άπιαστο θήραμα: {name}
+ways.prey.boardBody,Ντόπιοι κυνηγοί εντόπισαν το {name} προς {dir} στην περιοχή {region}. Εντοπίστε και καταβάλετε το θηρίο για {gold} χρυσό και φήμη.
+ways.prey.boardFrom,Ντόπιοι ιχνηλάτες
+ways.prey.accepted,Άπιαστο θήραμα σημειώθηκε: {name} ({dir}).
+ways.prey.spotted,Φρέσκα ίχνη μπροστά — το {name} παραμονεύει κοντά!
+ways.prey.slain,Άπιαστο θήραμα καταβλήθηκε: {name}! Κερδίσατε {gold} χρυσό και {deeds} ορόσημα έργων.
