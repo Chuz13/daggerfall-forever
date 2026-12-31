@@ -761,6 +761,11 @@ export function playerArrowHitFoe(m, foe, {
     hitEffects?.showBloodSplash?.(foe.entity?.basics?.bloodIndex ?? 0, bloodAt, null, bloodHit(dmg, foe.bloodOf ?? foe.entity, { fromPlayer: true, weapon: m.weapon ?? null }));   // BLOOD1b: the player's shaft drives the ladder, and the bow it came off decides the heavy branch   // ...and NO SWING: the reference reads the LIVE weapon state when blood spawns, which for a shaft that has been in the air is whatever the player's arm happens to be doing now. A shaft's blood is thrown by the shaft.
     const pain = enemyPainVoice(foe, dmg, rolls);
     if (pain && pain.clip >= 0) audio?.play3d?.(pain.clip, [at[0], at[1] + 0.9, at[2]], monsterVolume(), { maxDistance: 16, pitch: 1 + pain.pitchLift });   // AUDIT 58: EnemySounds.cs:172-175
+    // WAYS-W2: stamp last arrow hit on entity so ways:deeds detects live bow kills & penalties
+    if (foe?.entity) {
+      foe.entity._waysLastArrowAt = Date.now();
+      foe.entity._waysLastArrowWeapon = m.weapon ?? null;
+    }
     // WAYS-W2: compute Interrupt Shot K_ARROW BEFORE dealDamage so blowK({ kind: 'arrow' }) applies Sweet-Spot 1.0 / #771 1.3!
     const preK = rangerArrowInterruptK(foe, playerEntity, arrowTpl, m.cadence ?? null);
     if (preK > 0.5) m._interruptK = preK;

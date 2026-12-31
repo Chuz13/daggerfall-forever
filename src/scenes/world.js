@@ -8166,6 +8166,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     nowMinutes: () => Math.floor(playerTicker.ownMinutes),
     hotspotIntelTopic: (info) => buildHotspotTalkTopic(info),
     activeHotspots: (reg) => { const pp = playerTravelPixel(); return getActiveHotspotsFor(pp.x, pp.y, reg ?? _questRegionIndex() ?? 0, hotspotWorldCtx()); },
+    natureSites: () => waysHost?.druidNatureHost?.activeSites?.() ?? [],
     nameBank: () => provinceBankHere(),   // TESA3: past the Bay the province's people
     onCrime: () => _crimeResponse(),   // G1: late-bound - the guards mount below
     // QP1: GetBuildingList's questor half lands in the pool. Late-bound
@@ -13870,7 +13871,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     weatherKind: () => shownWeather(),
     setWeatherKind: (w) => { if (w && !weatherOverride) { setWeather(w); applyWeather(w); } },
     nowMinutes: () => Math.floor(playerTicker.ownMinutes),
-    isCrouching: () => Boolean(player?.isCrouching),
+    isCrouching: () => Boolean(player?.crouching),
     isInfoMode: () => getInteractionMode() === 'info',
     foes: () => (_mode() === 'exterior' ? exteriorFoes.foes : (modes?.liveFoes?.() ?? [])),
     herbs: () => gatherHost?.stoodOf?.('herb', () => true, { pos: walkMode && playerSpawned ? player.pos : cam.pos, r: 45 }) ?? [],
@@ -13952,7 +13953,10 @@ export async function bootWorld(canvas, renderer, params, status) {
       if (!playerEntity.crimeCommitted) setCrimeCommitted(playerEntity, CRIMES.Assault);
       _crimeResponse?.();
     },
-    onTownAlarm: () => { _crimeResponse?.(); },
+    onTownAlarm: () => {
+      if (!playerEntity.crimeCommitted) setCrimeCommitted(playerEntity, CRIMES.Trespassing);
+      _crimeResponse?.();
+    },
     onBandStalked: (band, pos) => {
       if (_bandSpent.has(band.id) || _bandChase.has(band.id)) return false;
       const mk = bandMake(band);
@@ -40013,7 +40017,7 @@ const _grassEyeScratch = new Float32Array(3);
               summoned: shot.summoned,
               arrowTemplate: shot.arrowTemplate,
               cadence: weaponRig.playerWeapon._lastBowCadence ?? null,
-              crouching: Boolean(playerEntity?.isCrouching),
+              crouching: Boolean(player?.crouching ?? playerEntity?.isCrouching),
             });
             weaponRig.noteShot?.(weaponRig.playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // #64: LastBowUsed rides the shaft - the impact prices off it   // ROAD-H H1c: ArrowFlight.fire applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
           }

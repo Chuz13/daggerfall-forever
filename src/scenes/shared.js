@@ -1993,7 +1993,7 @@ export function subscribeFoePools(ticker, pools, sinksFor) {
  * @param {number} gameMinutes the classic clock
  * @param {object} [activity]  { movingLessThanHalfSpeed }
  */
-export function sensesContext(entity, gameMinutes, { movingLessThanHalfSpeed = true, candidates = null, playerEntity = null, insideDungeonCastle = false, playerHeight = CAPSULE_HEIGHT, playerCrouching = false, wildUnaware = null } = {}) {
+export function sensesContext(entity, gameMinutes, { movingLessThanHalfSpeed = true, candidates = null, playerEntity = null, insideDungeonCastle = false, playerHeight = CAPSULE_HEIGHT, playerCrouching = false, wildUnaware = null, windV = null, playerTorchLit = false, ambient = null, inDungeon = false } = {}) {
   entity.stealthCheckBox = entity.stealthCheckBox ?? { minute: -1 };
   return {
     gameMinutes: Math.floor(gameMinutes),
@@ -2044,6 +2044,10 @@ export function sensesContext(entity, gameMinutes, { movingLessThanHalfSpeed = t
     // leave the player off such a foe's candidate list (the target machine's own noTargetMode, CAMP-REST's switch)
     // until it has. Absent: no traveller, no gate - every other host and every headless caller as before.
     wildUnaware,
+    windV,
+    playerTorchLit,
+    ambient,
+    inDungeon,
     playerEntity: playerEntity ?? entity,
   };
 }

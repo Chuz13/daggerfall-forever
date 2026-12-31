@@ -4736,7 +4736,7 @@ let _lastInteriorNecroAlertMs = 0;
       // record. talkToNpc is TalkToNpc alone; this is the other member.
       npcSession?.startNewConversation();
       host.waysHost?.onAutoRevertEvent?.('friendly_talk');
-      townTalk.openTalkWindow(talk.greeting, { npcSeed: npcData.nameSeed, npcName: officeName(pn) ?? npcShownName(npcData), portrait: staticNpcPortrait(npcData), isStatic: true, npcGender: npcData?.gender ?? null });   // the DERIVED seed (StaticNPC.Data), as the engine's own reads are; ARENA-FIX 2: an office's name where one stands; L10N3e: else the plate shows TalkManager.NameNPC, the name as shown (DaggerfallTalkWindow.cs:390) - the partner's nameNPC above stays canonical
+      townTalk.openTalkWindow(talk.greeting, { npcSeed: npcData.nameSeed, npcName: officeName(pn) ?? npcShownName(npcData), portrait: staticNpcPortrait(npcData), isStatic: true, isInnkeeper: interiorBuilding?.buildingType === BUILDING_TYPES.Tavern, npcGender: npcData?.gender ?? null });   // the DERIVED seed (StaticNPC.Data), as the engine's own reads are; ARENA-FIX 2: an office's name where one stands; L10N3e: else the plate shows TalkManager.NameNPC, the name as shown (DaggerfallTalkWindow.cs:390) - the partner's nameNPC above stays canonical
       return;
     }
     townTalk?.say?.(localizedText('youGetNoResponse', 'You get no response.'));
@@ -6112,6 +6112,7 @@ let _lastInteriorNecroAlertMs = 0;
         portrait: staticNpcPortrait(npcData),
         push: pushed,
         isStatic: true,
+        isInnkeeper: interiorBuilding?.buildingType === BUILDING_TYPES.Tavern,
         npcGender: npcData?.gender ?? null,
         onClosed: keepUnder && !pushed ? () => { if (!keepUnder.done) mountServiceWindow(keepUnder); } : null,
       });
@@ -10363,7 +10364,7 @@ let _lastInteriorNecroAlertMs = 0;
           wildBodies: () => host.wildBodies?.() ?? null, wildStrike: (id, w, sw, o) => !!host.wildStrike?.(id, w, sw, o), wildSpellMarks: () => host.wildSpellMarks?.() ?? null, wildSpellOut: (id, sp) => !!host.wildSpellOut?.(id, sp),   // PVPDUNGEON: a fair player of the zone, struck in its dungeons
           onArenaHit: (hit) => !!host.onArenaHit?.(hit),   // ARENA4: and the door a blow's number on them leaves through - to the referee
           spoilContents: (key) => host.spoilContents?.(key) ?? null,   // WB9f: a piece of his spoils, listed on the plaque
-          onActions: (data) => host.onActions?.(data), peers: () => host.peers?.() ?? null, selfId: () => host.selfId?.() ?? null, party: () => host.partyNear?.() ?? [], nodeMarks: (feet) => host.professionMarks?.(feet) ?? null, questMarks: () => dungeonQuestMarksHere(), grants: () => host.grants?.() ?? null,   // GUIDE8: the Exact tier's quest resources, on the dungeon's map and compass; NODE-MARKS: the dungeon's nodes on its compass, at its own feet; WORLD3: a door moved goes out; the peers the foes see; whose blow a puppet's is
+          onActions: (data) => host.onActions?.(data), peers: () => host.peers?.() ?? null, selfId: () => host.selfId?.() ?? null, party: () => host.partyNear?.() ?? [], nodeMarks: (feet) => host.professionMarks?.(feet) ?? null, extraNodes: (feet) => host.waysHost?.compassExtraNodes?.(feet) ?? null, questMarks: () => dungeonQuestMarksHere(), grants: () => host.grants?.() ?? null,   // GUIDE8: the Exact tier's quest resources, on the dungeon's map and compass; NODE-MARKS: the dungeon's nodes on its compass, at its own feet; WORLD3: a door moved goes out; the peers the foes see; whose blow a puppet's is
           linkItem: (item) => host.linkItem?.(item) ?? false, canPostItem: () => host.canPostItem?.() ?? false,   // CHAT-POST: the dungeon's pack links through the outer host
           allyMarks: (sp) => host.allyMarks?.(sp) ?? null,   // AID1 onto ALLY-CAST: the party mates' bodies, in the dungeon's frame - SPELL-GIFT: with the spell
           companionBodies: () => host.companionBodies?.() ?? null,   // COMPANION-KIT: my companions underground (the dungeon's own records)
@@ -10856,18 +10857,21 @@ let _lastInteriorNecroAlertMs = 0;
       return true;
     }
     if (!key.startsWith('exit:')) {
-      // WAYS-W2: Listen at Doors (crouch or Info mode at closed dungeon door -> 8s _trackPool pips)
+      // WAYS-W2: Listen at Doors (crouch or Info mode at closed dungeon door -> 8s _trackPool pips; stays closed!)
       const actObj = dungeonCtx.actions?.objects?.get?.(key);
       if (actObj?.kind === 'door' && actObj.state === 'start' && (player.crouching || getInteractionMode() === 'info')) {
-        const dPos = actObj.pivot ?? actObj.pos ?? _pick?.point ?? null;
-        if (dPos) {
-          host.waysHost?.listenAtDoor?.({
+        const dPos = actObj.matrix?.length >= 15
+          ? [actObj.matrix[12], actObj.matrix[13], actObj.matrix[14]]
+          : (actObj.pivot ?? actObj.pos ?? null);
+        if (dPos && host.waysHost?.listenAtDoor) {
+          host.waysHost.listenAtDoor({
             playerPos: player.pos,
             doorPos: dPos,
             foes: dungeonCtx.foes,
             crouching: !!player.crouching,
             infoMode: getInteractionMode() === 'info',
           });
+          return true;
         }
       }
       dungeonCtx.actions.activate(key, { steal: getInteractionMode() === 'steal', doorSpell: doorSpellFor(playerEntity) });   // X1
@@ -12139,7 +12143,7 @@ let _lastInteriorNecroAlertMs = 0;
             summoned: shot.summoned,
             arrowTemplate: shot.arrowTemplate,
             cadence: interiorWeapon.playerWeapon._lastBowCadence ?? null,
-            crouching: Boolean(playerEntity?.isCrouching),
+            crouching: Boolean(player?.crouching ?? playerEntity?.isCrouching),
           });
           interiorWeapon.noteShot?.(interiorWeapon.playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // #64: LastBowUsed rides the shaft - the impact prices off it   // ROAD-H H1c: ArrowFlight.fire applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
         }
@@ -12278,6 +12282,7 @@ let _lastInteriorNecroAlertMs = 0;
         ((Math.atan2(_hfw[0], _hfw[1]) / (Math.PI * 2)) % 1 + 1) % 1, dt,
         { detected: _detected, playerXZ: [player.pos[0], player.pos[2]],
           party: partyCompassPoints({ bodies: () => host.partyNear?.() ?? [] }),   // COMPASS-PARTY: the mates standing in this building
+          extraNodes: host.waysHost?.compassExtraNodes?.(player.pos) ?? null,
           quest: questCompassPick(interiorQuestMarksHere(), player.pos),   // GUIDE8's Exact tier, indoors (AUDIT DELVE): the followed quest's nearest, else the nearest
           // QS4: the phone's own doors, this mode's own rig - see world.js's twin.
           quickUse: (n) => interiorKeyCtx.quickUse(n), quickSwap: () => interiorKeyCtx.quickSwap(),

@@ -1308,7 +1308,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
       } else {
         rollCorpseKit(f.entity, { rolls, luck: liveStat(playerEntity, 'luck') });   // KIT-ROLL: a plain foe's kit, worn by nobody now, on its ladder - before the sigils and the chime read the body
         stampWonWeapons(f.entity.items, _sharedFoe(f) ? fightN(f) : 1, { rolls });   // SIGIL1: the body's Magic+ weapons won online may carry a sigil - here, where its list lives, whoever struck last; a bigger fight, better odds
-        raiseEnemyDeath(f.entity, { rolls, luck: liveStat(playerEntity, 'luck'), feet: f.ai?.feet ?? f.pos, mobileType: f.mobileType });   // UL1: OnEnemyDeath (:139) - the corpse's items are the entity's. AUDIT VC6: a handler that ROLLS (SURV2's food) takes this pool's own stream and the player's luck, as spawnEnemyLoot does
+        raiseEnemyDeath(f.entity, { rolls, luck: liveStat(playerEntity, 'luck'), feet: f.ai?.feet ?? f.pos, mobileType: f.mobileType, foe: f });   // UL1: OnEnemyDeath (:139) - the corpse's items are the entity's. AUDIT VC6: a handler that ROLLS (SURV2's food) takes this pool's own stream and the player's luck, as spawnEnemyLoot does
         if (!isOnlinePage() && !f.puppet && !f.entity?.summoned && !f.allied && f.entity?.team !== 'PlayerAlly' && !f.starSite) {
           const offlineExtras = rollOfflinePreApotheosisSpoils({
             source: 'foe',
@@ -1932,7 +1932,7 @@ export function createExteriorFoes({ renderer, collider, fetchBytes, getTexture,
     if (!isClassEnemyId(f.mobileType) && isAzurasStarEquipped(playerEntity) && fillEmptyTrap(playerEntity.items, f.mobileType, { azurasStarOnly: true })) say?.(SOUL_TRAP_TEXT.trapSuccess);
     reportPlayerKill(f.entity, { kind: 'melee' });   // SET2: a kill of mine
     renownFoeDied(f);
-    raiseEnemyDeath(f.entity, { rolls, luck: liveStat(playerEntity, 'luck'), feet: feet ?? f.ai?.feet ?? f.pos, mobileType: f.mobileType });   // UL1: OnEnemyDeath - its handlers' items join its pile
+    raiseEnemyDeath(f.entity, { rolls, luck: liveStat(playerEntity, 'luck'), feet: feet ?? f.ai?.feet ?? f.pos, mobileType: f.mobileType, foe: f });   // UL1: OnEnemyDeath - its handlers' items join its pile
     scatterBand(f);   // RVN6: executed - its band broke at its kneel (once)
     const items = finishExecution(playerEntity, f);
     releaseFoeBatch(f);

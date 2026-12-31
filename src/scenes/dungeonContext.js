@@ -2534,7 +2534,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         if (!isClassEnemyId(f.mobileType) && isAzurasStarEquipped(playerEntity) && fillEmptyTrap(playerEntity.items, f.mobileType, { azurasStarOnly: true })) hudText.add(SOUL_TRAP_TEXT.trapSuccess);
         reportPlayerKill(f.entity, { kind: 'melee' });
         renownFoeDied(f);
-        raiseEnemyDeath(f.entity, { luck: liveStat(playerEntity, 'luck'), feet: feet ?? f.ai?.feet ?? f.pos, mobileType: f.mobileType });
+        raiseEnemyDeath(f.entity, { luck: liveStat(playerEntity, 'luck'), feet: feet ?? f.ai?.feet ?? f.pos, mobileType: f.mobileType, foe: f });
         scatterDungeonBand(f);   // RVN7d: executed - its band broke at its kneel
         const items = finishExecution(playerEntity, f);
         f.executing = null;
@@ -7512,7 +7512,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
       spawnCorpse(foe);
       playRareDrop(audio, foe.ai.feet, foe.entity.items);   // LR3: the chime for a Rare or better on the body
       if (!_roomBody) stampWonWeapons(foe.entity.items, _sharedFoe(foe) ? fightN(foe) : 1);   // SIGIL1: the body's Magic+ weapons won online may carry a sigil; a bigger fight, better odds
-      if (!_roomBody) raiseEnemyDeath(foe.entity, { luck: liveStat(playerEntity, 'luck'), by: foe._killedBy ?? null, feet: foe.ai?.feet ?? foe.pos, mobileType: foe.mobileType }); else egFindKill(foe.entity, foe._killedBy ?? null).catch(() => {});   // EG-E3: the striker the foes stream names (a joiner's kill is the joiner's find) - a room's body raises its death in the room's base, which the find never answers, so its kill asks here (PARTY-LOOT; systems/eliteGates/egFind.js); UL1: OnEnemyDeath (EnemyDeath.cs:139) - the kill, not the load's rewind. AUDIT VC6: the player's luck, which SURV2's food rolls against - this host keeps no loot stream of its own, so the roll stays Math.random as its spawn loot's is
+      if (!_roomBody) raiseEnemyDeath(foe.entity, { luck: liveStat(playerEntity, 'luck'), by: foe._killedBy ?? null, feet: foe.ai?.feet ?? foe.pos, mobileType: foe.mobileType, foe }); else egFindKill(foe.entity, foe._killedBy ?? null).catch(() => {});   // EG-E3: the striker the foes stream names (a joiner's kill is the joiner's find) - a room's body raises its death in the room's base, which the find never answers, so its kill asks here (PARTY-LOOT; systems/eliteGates/egFind.js); UL1: OnEnemyDeath (EnemyDeath.cs:139) - the kill, not the load's rewind. AUDIT VC6: the player's luck, which SURV2's food rolls against - this host keeps no loot stream of its own, so the roll stays Math.random as its spawn loot's is
       if (!isOnlinePage() && !_roomBody && !foe.entity?.summoned && !foe.allied && foe.entity?.team !== 'PlayerAlly' && foe.entity?.mobileTeam !== 'PlayerAlly') {
         const offlineExtras = rollOfflinePreApotheosisSpoils({
           source: 'foe',
@@ -8372,7 +8372,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
             ...(speedBoost !== 1 ? { speedScale: (baseExtra.speedScale ?? 1) * speedBoost } : {}),
             arrowTemplate: shot.arrowTemplate,
             cadence,
-            crouching: Boolean(playerEntity?.isCrouching),
+            crouching: Boolean(player?.crouching ?? playerEntity?.isCrouching),
           };
           const shotDir = orbArchiveFor(playerWeapon.weapon) || cadence?.spreadMult === 0 ? lookDir : bowShotAim(lookDir, playerWeapon.weapon);
           fireArrow(eye, shotDir, playerWeapon.weapon, true, null, null, weaponRig.thunderlockMuzzle(fieldOfView()), extraShot); weaponRig.noteShot?.(playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // ROAD-H H1c: fireArrow applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
@@ -8993,7 +8993,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
         hudHidden: hidesHud(activeOverlay),   // AUDIT PRE-MERGE 0928 U8: a window that takes the HUD away outright, large HUD and all (MAP-FIELD2's word - Come Sail Away's position map, PauseGame(true, true), mounts here too)
         detected, playerXZ: playerFeet ? [playerFeet[0], playerFeet[2]] : null,
         quest: questCompassMark(playerFeet), wayOut: wayOutMark(playerFeet, eye),   // GUIDE8: the Exact tier's quest mark; WAYOUT1: the way out
-        party: partyCompassPoints({ bodies: opts.party ?? null }), nodes: playerFeet ? withFireMarks(opts.nodeMarks?.(playerFeet) ?? null, dungeonFires, playerFeet) : null,   // COMPASS-PARTY: the mates standing in this dungeon, at their feet in its frame; NODE-MARKS: the professions' nodes standing here (its veins), in its frame   // REST3: and the dungeon's own campfires, in the flame's yellow
+        party: partyCompassPoints({ bodies: opts.party ?? null }), nodes: playerFeet ? withFireMarks(opts.nodeMarks?.(playerFeet) ?? null, dungeonFires, playerFeet) : null, extraNodes: playerFeet ? (opts.extraNodes?.(playerFeet) ?? null) : null,   // COMPASS-PARTY: the mates standing in this dungeon, at their feet in its frame; NODE-MARKS: the professions' nodes standing here (its veins), in its frame   // REST3: and the dungeon's own campfires, in the flame's yellow
         largeHud: largeHudOptions({ renderer, fetchBytes, palette }, playerEntity),
         // AUDIT 39: the enhanced HUD's two hand plaques - see world.js.
         readied: magic.readied() ?? null,

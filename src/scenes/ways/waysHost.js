@@ -384,7 +384,12 @@ export function createWaysHost(deps = {}) {
         (opts?.mobileType != null && q.mobileType === opts.mobileType) ||
         (deadEntity.mobileType != null && q.mobileType === deadEntity.mobileType)),
     );
-    const usedBow = Boolean(opts?.kind === 'arrow' || opts?.weapon?.templateIndex === 129 || opts?.weapon?.templateIndex === 130);
+    const usedBow = Boolean(
+      opts?.kind === 'arrow' ||
+      opts?.weapon?.templateIndex === 129 ||
+      opts?.weapon?.templateIndex === 130 ||
+      (Number.isFinite(deadEntity._waysLastArrowAt) && Date.now() - deadEntity._waysLastArrowAt <= 3000),
+    );
     if (isQuarryKill || usedBow) {
       noteDiscoverySignal('ranger', 1);
       if (isWayActive('ranger')) {
@@ -419,6 +424,7 @@ export function createWaysHost(deps = {}) {
   let _bootSynced = false;
   /** @type {string|null} */
   let _elusiveSpawnedId = null;
+  let _elusiveSpawning = false;
   /** @type {any} */
   let _elusiveFoe = null;
   let _elusiveCheckMs = 0;
@@ -431,9 +437,10 @@ export function createWaysHost(deps = {}) {
     if (!active) {
       _elusiveFoe = null;
       _elusiveSpawnedId = null;
+      _elusiveSpawning = false;
       return;
     }
-    if (_elusiveSpawnedId === active.id) return;
+    if (_elusiveSpawnedId === active.id || _elusiveSpawning) return;
     if (typeof deps.spawnFoe !== 'function') return;
     const pp = deps.playerPixel?.();
     const pPos = deps.playerPos?.();
@@ -446,17 +453,23 @@ export function createWaysHost(deps = {}) {
     const sz = pPos[2] + Math.cos(yaw) * dist;
     const gy = typeof deps.heightAt === 'function' ? deps.heightAt(sx, sz) : NaN;
     const sy = Number.isFinite(gy) ? gy : pPos[1];
-    const rec = deps.spawnFoe(active.mobileType, [sx, sy, sz], { from: 'ways:elusivePrey' });
-    if (!rec || !rec.ai || !rec.entity) return;
-    const baseHp = Math.max(1, Number(rec.entity.maxHealth) || Number(rec.entity.health) || 60);
-    rec.entity.maxHealth = Math.round(baseHp * ELUSIVE_PREY_HP_MULT);
-    rec.entity.health = rec.entity.maxHealth;
-    rec.entity.name = active.name;
-    rec._elusivePreyId = active.id;
-    rec.entity._elusivePreyId = active.id;
-    _elusiveSpawnedId = active.id;
-    _elusiveFoe = rec;
-    deps.say?.(t('ways.prey.spotted', 'Fresh tracks ahead — {name} prowls nearby!', { name: active.name }), 5);
+    _elusiveSpawning = true;
+    const applySpawned = (rec) => {
+      _elusiveSpawning = false;
+      if (!rec || !rec.ai || !rec.entity) return;
+      const baseHp = Math.max(1, Number(rec.entity.maxHealth) || Number(rec.entity.health) || 60);
+      rec.entity.maxHealth = Math.round(baseHp * ELUSIVE_PREY_HP_MULT);
+      rec.entity.health = rec.entity.maxHealth;
+      rec.entity.name = active.name;
+      rec._elusivePreyId = active.id;
+      rec.entity._elusivePreyId = active.id;
+      _elusiveSpawnedId = active.id;
+      _elusiveFoe = rec;
+      deps.say?.(t('ways.prey.spotted', 'Fresh tracks ahead — {name} prowls nearby!', { name: active.name }), 5);
+    };
+    Promise.resolve(deps.spawnFoe(active.mobileType, [sx, sy, sz], { from: 'ways:elusivePrey' }))
+      .then(applySpawned)
+      .catch(() => { _elusiveSpawning = false; });
   }
 
   function buildElusivePreyCard(town, region) {
@@ -785,7 +798,7 @@ export function createWaysHost(deps = {}) {
       const ent = deps.playerEntity?.();
       const r = triggerBeastWhistle(ent, {
         nowMin: Number(deps.nowMinutes?.()) || 0,
-        onRecallBodies: () => wildBondHost.recallToPlayer(),
+        onRecallBodies: () => wildBondHost.frame(),
         say: deps.say,
       });
       deps.surfacePlayer?.();
@@ -1012,6 +1025,17 @@ export function createWaysHost(deps = {}) {
     return druidHost.compassSensePoints(feet);
   }
 
+  /** Zero-GC merged compass points for Dungeon/Interior `extraNodes`. */
+  const _extraCompassOut = [];
+  function compassExtraNodes(feet = deps.playerPos?.()) {
+    _extraCompassOut.length = 0;
+    const trk = compassTrackPoints(feet);
+    if (trk) for (let i = 0; i < trk.length; i++) _extraCompassOut.push(trk[i]);
+    const drd = compassSensePoints(feet);
+    if (drd) for (let i = 0; i < drd.length; i++) _extraCompassOut.push(drd[i]);
+    return _extraCompassOut.length ? _extraCompassOut : null;
+  }
+
   /** Draws 8-angle animated 2D mob billboard for Druid 3P wild forms (when 3D MW OFF / Bat / no Bloodmoon). */
   function drawDruid2dBody(rendererArg, ctx) {
     return druidHost.draw2dBody(rendererArg, ctx);
@@ -1055,6 +1079,7 @@ export function createWaysHost(deps = {}) {
     _cachedTrailMsBucket = -1;
     _elusiveFoe = null;
     _elusiveSpawnedId = null;
+    _elusiveSpawning = false;
     _elusiveCheckMs = 0;
     if (opts?.scope === 'restore' || opts?.scope === 'all') {
       _autoSlottedTags.clear();
@@ -1203,6 +1228,7 @@ export function createWaysHost(deps = {}) {
     isBandRevealed,
     compassTrackPoints,
     compassSensePoints,
+    compassExtraNodes,
     drawDruid2dBody,
     drawDecals,
     drawSenseGlow,
