@@ -46,6 +46,7 @@ import {
 } from '../../combat/tacticalConsume.js';
 import { knockedDown, playerStaggerLocked } from '../blowEffects.js';
 import { t } from '../textManager.js';
+import { debitOfflineStore, isOfflineProfessionsActive } from '../offlineProfessions.js';
 import {
   waysMasterOn,
   wayFeatureOn,
@@ -53,7 +54,7 @@ import {
   notifyWaysChanged,
   registerWaysCleanupHandler,
 } from './waysStore.js';
-import { isWayActive, wayRank, recordWayDeed, shiftWayHarmony, hasWayBoon, registerWayHudChipProvider } from './waysCore.js';
+import { isWayActive, wayRank, recordWayDeed, shiftWayHarmony, hasWayBoon, activeSynergyDef, registerWayHudChipProvider } from './waysCore.js';
 import { registerWayStaminaMod } from '../../combat/combatStamina.js';
 import {
   ensureWaysItemArchiveTextures,
@@ -449,7 +450,9 @@ function storeEntryCount(rawVal) {
   if (rawVal && typeof rawVal === 'object') {
     const own = Math.max(0, Math.trunc(Number(rawVal.own) || 0));
     const bought = Math.max(0, Math.trunc(Number(rawVal.bought) || 0));
-    return own + bought;
+    const loose = Math.max(0, Math.trunc(Number(rawVal.loose) || 0));
+    const gold = Math.max(0, Math.trunc(Number(rawVal.gold) || 0));
+    return own + bought + loose + gold;
   }
   return 0;
 }
@@ -530,18 +533,21 @@ export function spendBotanicalFamily(entity, familyId, needCount, { profBook = n
           profBook.spendStore(k, take);
         } else if (rawQty && typeof rawQty === 'object') {
           let rem = take;
-          const own = Math.max(0, Math.trunc(Number(rawQty.own) || 0));
-          const bought = Math.max(0, Math.trunc(Number(rawQty.bought) || 0));
-          const fromOwn = Math.min(own, rem);
-          rawQty.own = own - fromOwn;
-          rem -= fromOwn;
-          const fromBought = Math.min(bought, rem);
-          rawQty.bought = bought - fromBought;
-          if (rawQty.own + rawQty.bought <= 0) {
+          for (const bucket of ['own', 'bought', 'loose', 'gold']) {
+            if (rem <= 0) break;
+            const availB = Math.max(0, Math.trunc(Number(rawQty[bucket]) || 0));
+            const used = Math.min(availB, rem);
+            if (used > 0) {
+              rawQty[bucket] = availB - used;
+              rem -= used;
+            }
+          }
+          if (storeEntryCount(rawQty) <= 0) {
             if (isMap) stMap.delete(k);
             else delete stMap[k];
           }
           profBook?.applyStore?.(rawQty);
+          if (isOfflineProfessionsActive()) debitOfflineStore(k, take);
         } else if (isMap) {
           if (avail - take > 0) stMap.set(k, avail - take);
           else stMap.delete(k);
@@ -1023,11 +1029,13 @@ export function triggerWyrdPitchClawStrike(attacker, target, { nowMs = Date.now(
  * - unlocks the first undiscovered effect slot on `herbTemplateIndex` in `alchemyStore.js`!
  */
 export function gentleHarvestBonus(entity, herbTemplateIndex) {
-  if (!druidHerbalismOn() || !isWayActive('druid') || wayRank('druid') < 2) {
+  const hasGreenThumb = hasWayBoon('druid', 'green_thumb');
+  const isRank2 = isWayActive('druid') && wayRank('druid') >= 2;
+  if (!druidHerbalismOn() || (!isRank2 && !(isWayActive('druid') && hasGreenThumb))) {
     return { active: false, bonusCount: 0, ignoreRainWet: false, discoveredSlot: -1 };
   }
   let discoveredSlot = -1;
-  if (Number.isInteger(herbTemplateIndex) && ingredientEffectsOf(herbTemplateIndex)) {
+  if (isRank2 && Number.isInteger(herbTemplateIndex) && ingredientEffectsOf(herbTemplateIndex)) {
     const mask = knownMask(herbTemplateIndex);
     for (let slot = 0; slot < 4; slot++) {
       if ((mask & (1 << slot)) === 0) {
@@ -1038,9 +1046,10 @@ export function gentleHarvestBonus(entity, herbTemplateIndex) {
       }
     }
   }
+  const wyrdBonus = activeSynergyDef()?.id === 'wyrd_warden' ? 1 : 0;
   recordWayDeed('druid', { bucket: 'craft', amount: 3, entity });
   shiftWayHarmony('druid', 1, { entity });
-  return { active: true, bonusCount: 1, ignoreRainWet: true, discoveredSlot };
+  return { active: true, bonusCount: 1 + wyrdBonus, ignoreRainWet: isRank2, discoveredSlot };
 }
 
 /** @type {Set<string>} `day:px,py` keys for standalone 1/pixel/day cap */

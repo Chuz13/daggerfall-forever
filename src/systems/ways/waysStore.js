@@ -247,7 +247,8 @@ function sanitizeWildBond(raw) {
         .slice(0, 2)
         .map((b) => ({
           ...b,
-          items: Array.isArray(b.items) ? b.items.slice(0, 12).map((it) => {
+          dormant: Boolean(b.dormant),
+          items: Array.isArray(b.items) ? b.items.slice(0, 64).map((it) => {
             if (it && typeof it === 'object' && 'equipSlot' in it) {
               const copy = { ...it };
               delete copy.equipSlot;

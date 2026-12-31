@@ -197,6 +197,30 @@ export function creditOfflineStore(material, qty, origin = 'bought') {
   return { ok: true, data: { store: s } };
 }
 
+export function debitOfflineStore(material, qty) {
+  if (!material || typeof material !== 'string') return { ok: false, error: 'bad-material' };
+  let rem = Math.trunc(Number(qty) || 0);
+  if (rem < 1) return { ok: false, error: 'bad-qty' };
+  if (!_activeRecord) _activeRecord = loadOfflineRecord(_activeCharId);
+  const rec = _activeRecord;
+  const s = rec?.stores?.[material];
+  if (!s) return { ok: false, error: 'missing' };
+  for (const bucket of ['own', 'bought', 'loose', 'gold']) {
+    if (rem <= 0) break;
+    const avail = Math.max(0, Math.trunc(Number(s[bucket]) || 0));
+    const take = Math.min(avail, rem);
+    if (take > 0) {
+      s[bucket] = avail - take;
+      rem -= take;
+    }
+  }
+  const total = (Number(s.own) || 0) + (Number(s.bought) || 0) + (Number(s.loose) || 0) + (Number(s.gold) || 0);
+  if (total <= 0) delete rec.stores[material];
+  else rec.stores[material] = s;
+  if (_activeCharId) saveOfflineRecord(_activeCharId, rec);
+  return { ok: rem === 0, data: { store: total > 0 ? s : null, remaining: rem } };
+}
+
 /**
  * Set an offline profession track rank directly (`0..100`) for QA/console testing.
  * @param {'provisioning'|'herbalism'} trackKey

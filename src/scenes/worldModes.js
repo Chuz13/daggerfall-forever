@@ -9265,7 +9265,11 @@ let _lastInteriorNecroAlertMs = 0;
     if (host.livingPersonsAct?.(eye, dir, _pick?.distance ?? Infinity)) return true;   // LW8: a resident in the room, nearer than the ladder's winner - the street's own talk ray (the host's townTalk.tryActivate)
     if (_pick && _pick === _boatPick) { host.csaActivate?.(_pick); return true; }   // CSA-D: RegisterCustomActivation's silent reach - no "too far" of the port's
     const key = _pick?.key ?? null;
-    if (key === null) { if (interact && !pressCast) host.profNeed?.(); return false; }   // VEIN-NEED (INDOOR-SKIN): a body that passed E on says what it needs
+    if (key === null) {
+      if (interact && !pressCast && host.waysHost?.tryReclaimOrExamine?.(eye, dir, { allowDirectSight: getInteractionMode() === 'info' })) return true;
+      if (interact && !pressCast) host.profNeed?.();
+      return false;
+    }   // VEIN-NEED (INDOOR-SKIN): a body that passed E on says what it needs
     // AUDIT 65 MC-2: THE REFUSAL, where DFU keeps it - inside the
     // handler the one ray dispatched into. `midScreenText.js`'s header
     // named eleven `youAreTooFarAway` sites and the port could reach

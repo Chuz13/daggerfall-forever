@@ -589,6 +589,7 @@ export function createRangerTrapHost(deps = {}) {
       tr.pos[0] += offset[0];
       tr.pos[1] += offset[1];
       tr.pos[2] += offset[2];
+      tr.flat?.move?.(tr.pos);
     }
     for (const z of _zones) {
       z.pos[0] += offset[0];

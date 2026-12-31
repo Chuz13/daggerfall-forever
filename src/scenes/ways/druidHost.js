@@ -689,7 +689,7 @@ export function createDruidHost(deps = {}) {
           if (!iter) continue;
           let idx = 0;
           for (const item of iter) {
-            const ip = item?.pos ?? item?.at ?? item?.feet;
+            const ip = item?.world ?? item?.pos ?? item?.at ?? item?.feet;
             if (!isFiniteVec3(ip)) continue;
             if (Math.hypot(ip[0] - pos[0], ip[2] - pos[2]) > 35) continue;
             count++;
@@ -729,7 +729,7 @@ export function createDruidHost(deps = {}) {
     if (isFiniteVec3(pos)) {
       let i = 0;
       for (const h of deps.herbs?.() ?? []) {
-        const hp = h?.pos ?? h?.at;
+        const hp = h?.world ?? h?.pos ?? h?.at;
         if (!isFiniteVec3(hp)) continue;
         if (Math.hypot(hp[0] - pos[0], hp[2] - pos[2]) <= 60) {
           herbCount++;

@@ -597,8 +597,19 @@ function highestPrimarySkill(entity, def) {
 
 function isEntityVampireOrLich(entity) {
   const ov = entity?.racialOverride;
-  if (!ov || typeof ov !== 'object') return false;
-  return Boolean(ov.vampire || ov.isVampire || ov.lich || ov.isLich || ov.type === 'vampire' || ov.type === 'lich');
+  if (ov && typeof ov === 'object') {
+    const r = String(ov.racial ?? ov.type ?? '').toLowerCase();
+    if (
+      ov.vampire || ov.isVampire || ov.lich || ov.isLich ||
+      r === 'vampirism' || r === 'vampire' || r === 'lichdom' || r === 'lich' || r === 'ancientlichdom' || r === 'ancient_lichdom'
+    ) {
+      return true;
+    }
+  }
+  if (Array.isArray(entity?.activeEffects)) {
+    return entity.activeEffects.some((e) => !e?.ended && e?.kind === 'racialOverride' && /vampir|lich/i.test(String(e.racial ?? '')));
+  }
+  return false;
 }
 
 function syncEarnedSynergies() {

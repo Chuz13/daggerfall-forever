@@ -90,6 +90,7 @@ export function groupCamps(members, nameOf) {
   return [...by.values()].map((g) => ({
     key: g.key,
     kind: g.kind,
+    type: g.type,
     n: g.n,
     at: [g.x / g.n, g.y / g.n, g.z / g.n],
     label: campLabel(nameOf(g.type), g.kind, g.n),

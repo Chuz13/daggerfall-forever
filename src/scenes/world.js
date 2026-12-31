@@ -4826,8 +4826,8 @@ export async function bootWorld(canvas, renderer, params, status) {
       ),
     );
     if (
-      !parleyEnabled() &&
       wildBondFeatureOn() &&
+      (!parleyEnabled() || !canParleyInteract(rec)) &&
       rec &&
       !rec.dead &&
       rec.companion == null &&
@@ -4844,6 +4844,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         foe: rec,
         playerEntity,
         calmed: rec.ai?.isHostile === false || _lureCalmed,
+        poacherBonus: Boolean(rec?._poacherRescued || rec?.livingSiteKind === 'EVT_DRUID_POACHER_CAMP'),
         say: sayFn,
         onBonded: (f) => {
           if (inDungeon) modes?.dungeonCtx?.removeParleyFoe?.(f);
@@ -13885,7 +13886,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         if (tgt && Number.isFinite(tgt.px) && Number.isFinite(tgt.py)) {
           const p = state.pixelTranslation(tgt.px, tgt.py);
           if (p && Number.isFinite(p[0]) && Number.isFinite(p[2])) {
-            out.push({ key: `bounty:${r.id}`, kind: 'bounty', pos: [p[0], p[1] || 0, p[2]], label: r.posting.title || 'Bounty' });
+            out.push({ key: `bounty:${r.id}`, kind: 'bounty', pos: [p[0] + 409.6, p[1] || 0, p[2] + 409.6], label: r.posting.title || 'Bounty' });
           }
         }
       }
@@ -13894,7 +13895,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         if (!hs || !hs.discovered || hs.cleared) continue;
         const p = state.pixelTranslation(hs.x, hs.y);
         if (p && Number.isFinite(p[0]) && Number.isFinite(p[2])) {
-          out.push({ key: `hotspot:${hs.id}`, kind: 'hotspot', pos: [p[0], p[1] || 0, p[2]], label: hs.name || 'Danger zone' });
+          out.push({ key: `hotspot:${hs.id}`, kind: 'hotspot', pos: [p[0] + 409.6, p[1] || 0, p[2] + 409.6], label: hs.name || 'Danger zone' });
         }
       }
       for (const site of miniDungeonsHost?.director?.active?.values?.() ?? []) {
@@ -13930,7 +13931,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     alertedCampKeys: () => wildCampKeys(),
     builtPixels: () => built,
     pixelTranslation: (px, py, out) => state.pixelTranslation(px, py, out),
-    hitEffects: () => hitEffects,
+    hitEffects: () => (_mode() === 'interior' ? (modes?.liveHitEffects?.() ?? hitEffects) : hitEffects),
     impactFx: () => magic?.impactFx?.() ?? null,
     isShotMode: () => Boolean(shotMode),
     inTown: () => Boolean(_inAnyLocationRect(player.feetAt())),

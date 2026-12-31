@@ -189,8 +189,13 @@ function storeWildBond() {
   return st.wildBond;
 }
 
-/** Live array of bonded Wild-Bond beast records in `modData['dff.ways'].wildBond.beasts`. */
+/** Live array of active (non-dormant) bonded Wild-Bond beast records. */
 export function getWildBondBeasts() {
+  return storeWildBond().beasts.filter((b) => b && !b.dormant);
+}
+
+/** All persisted Wild-Bond beast records including dormant beasts preserved across toggles. */
+export function getAllWildBondBeasts() {
   return storeWildBond().beasts;
 }
 
@@ -726,7 +731,7 @@ export function triggerBeastWhistle(entity, { nowMin = 0, onRecallBodies = null,
  */
 export function enforceWildBondCapCleanup(scope = 'all', playerEntity = null) {
   const ent = playerEntity ?? _playerEntityProvider?.() ?? null;
-  const beasts = getWildBondBeasts();
+  const beasts = getAllWildBondBeasts();
   if (beasts.length === 0) {
     if (ent && wildBondCap() <= 0) stripWildBondInnateAbilities(ent);
     return { evicted: [], rescuedItems: 0 };
@@ -774,12 +779,23 @@ export function enforceWildBondCapCleanup(scope = 'all', playerEntity = null) {
   }
 
   let rescuedItems = 0;
-  if (evicted.length > 0) {
-    const wb = storeWildBond();
-    wb.beasts = kept;
-    for (const b of evicted) {
+  let changed = false;
+  const newlyEvicted = [];
+  for (const b of beasts) {
+    const isEvicted = evicted.includes(b);
+    if (isEvicted) {
+      if (!b.dormant) {
+        b.dormant = true;
+        changed = true;
+        newlyEvicted.push(b);
+      }
       rescuedItems += rescueWildBeastItems(b, ent);
+    } else if (b.dormant) {
+      b.dormant = false;
+      changed = true;
     }
+  }
+  if (changed || rescuedItems > 0) {
     if (rescuedItems > 0) {
       _notifySink?.(
         t('ways.wildbond.rescuedItems', 'Wild-Bond quieted: {count} carried item(s) returned to your pack.', {
@@ -790,7 +806,7 @@ export function enforceWildBondCapCleanup(scope = 'all', playerEntity = null) {
     notifyWaysChanged();
   }
   if (ent && cap <= 0) stripWildBondInnateAbilities(ent);
-  return { evicted, rescuedItems };
+  return { evicted: newlyEvicted, rescuedItems };
 }
 
 registerWildBondWatchCheck(hasActiveWildBondCampWatch);

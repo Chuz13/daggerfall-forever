@@ -74,6 +74,7 @@ import {
 import { resetBowCadence } from '../../systems/ways/rangerBow.js';
 import {
   RANGER_TRAP_TEMPLATES,
+  RANGER_TRAP_DEFS,
   rangerTrapsEnabled,
   beginTrapArming,
   stepTrapArming,
@@ -250,7 +251,7 @@ export function createWaysHost(deps = {}) {
         } else if (typeof deps.pixelTranslation === 'function') {
           const tPos = deps.pixelTranslation(ep.px, ep.py);
           if (tPos && tPos.length >= 3 && Number.isFinite(tPos[0]) && Number.isFinite(tPos[2])) {
-            out.push({ key: `elusive:${ep.id}`, kind: 'elusive', pos: [tPos[0], tPos[1] || 0, tPos[2]], mobileType: ep.mobileType, label: ep.name });
+            out.push({ key: `elusive:${ep.id}`, kind: 'elusive', pos: [tPos[0] + 409.6, tPos[1] || 0, tPos[2] + 409.6], mobileType: ep.mobileType, label: ep.name });
           }
         }
       }
@@ -741,7 +742,22 @@ export function createWaysHost(deps = {}) {
       }
       const ent = ctx?.entity ?? deps.playerEntity?.() ?? null;
       const pPos = deps.playerPos?.();
-      const targetPos = pPos && pPos.length >= 3 ? [pPos[0], pPos[1], pPos[2]] : undefined;
+      const fwd = deps.playerFwd?.();
+      const throwDist = Number(RANGER_TRAP_DEFS[tpl]?.throwRangeM) || 1.5;
+      let targetPos;
+      if (pPos && pPos.length >= 3) {
+        let tx = pPos[0];
+        let tz = pPos[2];
+        if (fwd && fwd.length >= 3 && Number.isFinite(fwd[0]) && Number.isFinite(fwd[2])) {
+          const hLen = Math.hypot(fwd[0], fwd[2]);
+          if (hLen > 1e-4) {
+            tx += (fwd[0] / hLen) * throwDist;
+            tz += (fwd[2] / hLen) * throwDist;
+          }
+        }
+        const gy = deps.mode?.() === 'exterior' && typeof deps.heightAt === 'function' ? deps.heightAt(tx, tz) : NaN;
+        targetPos = [tx, Number.isFinite(gy) ? gy : pPos[1], tz];
+      }
       const res = beginTrapArming(item, ent, {
         inCombat: Boolean(deps.inCombat?.()),
         targetPos,

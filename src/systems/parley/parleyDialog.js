@@ -246,7 +246,8 @@ export function buildParleyDealsSpec(ctx) {
           say(wbGate.message);
           return;
         }
-        const res = bondWildBeast(foe, playerEntity, { fromParley: true, consumeLure: true });
+        const alreadyLured = Boolean(foe?._wildheartCalmUntil && foe._wildheartCalmUntil > Date.now());
+        const res = bondWildBeast(foe, playerEntity, { fromParley: true, usedLure: alreadyLured, consumeLure: !alreadyLured });
         if (res.sound != null) playSound(res.sound);
         if (res.ok && res.beast) {
           onRecruited?.(foe, res.beast);

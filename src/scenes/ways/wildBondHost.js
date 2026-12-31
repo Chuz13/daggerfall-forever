@@ -68,6 +68,7 @@ export function createWildBondHost(deps = {}) {
 
   function standBlockReason(beast) {
     if (!beast) return 'invalid';
+    if (beast.dormant) return 'dormant';
     if (deps.isOnline?.()) return 'online';
     if (!wildBondFeatureOn() || wildBondCap() <= 0) return 'disabled';
     const inTownOrInt = Boolean(deps.inTown?.()) || deps.mode?.() === 'interior';
