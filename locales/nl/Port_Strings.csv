@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Vrijgespeeld per rang
 ways.ui.howToUseTitle,Vaardigheden gebruiken
 ways.druid.tenet.4,"− Harmonie: kies de kant van stropers of verderf, of sla stadalarm in diervorm."
 ways.ranger.tenet.4,− Harmonie: verwond stedelingen met vallen of kies de kant van plunderaars tegen verdedigers en reizigers.
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Boswolf-gedaante (+30% snelheid, Nachtzicht), Roedelgehuil, Eenheid met het land, Wildband (1 beest), Kompres & Wildhart-lokaas."
+ways.druid.unlock.r2,"Grote beer-gedaante (+35% gezondheid, Berengebrul), Zachte oogst (+1 kruid), Zaad van het Heilig Bos & Haardbloem-aftreksel."
+ways.druid.unlock.r3,"Reuzenvleermuis-gedaante (vlucht, Luchtsonar, 4 s Veerval), Weerharmonie, Wyrd-pekhars."
+ways.druid.unlock.r4,"Doornspriggan-gedaante (-25% mana, +20% toversnelheid, Dierenvrede), Getijdenhuid (onderwater ademen, +60% zwemmen; R-III Argoniër), 2e wilde metgezel."
+ways.druid.unlock.r5,Oerevolutie (topwaarden in vorm en Daedrische klauwen; +20% ongewapend/klauwen).
+ways.ranger.unlock.r1,"Pijlen: Breedpunt, Zilver (Zilver), Gif & Etherfakkel; IJzeren val, Doornkraaienpoten, Jagerslokaas; Wildband (1 beest); Sporen 660 m; Sluipen met de wind mee (-15%)."
+ways.ranger.unlock.r2,Pekvuur- & Rijppijlen; Pek-vuurpot & Vorstgif-strik; Vastpinnend schot; Verkennersbivak; Koude-tochtgeheimen; Sporen 720 m.
+ways.ranger.unlock.r3,Zilver → Mithril; Prooi +10% pantserdoorboring & Flankaanval; Benedenwinds (-22%); Sporen 780 m.
+ways.ranger.unlock.r4,Max. geplaatste vallen 4 → 5; Sporen 840 m.
+ways.ranger.unlock.r5,Zilver → Daedrisch; Prooi +20 treffer & +35% hinderlaag; Benedenwinds (-30%); Sporen 900 m.
+ways.druid.howto.1,"Wilde vormen, Gehuil/Gebrul/Sonar, Eenheid, Weerharmonie en Beestenfluit verschijnen automatisch in je Spreukenboek — sleep ze naar balk 1–0."
+ways.druid.howto.2,Spreek een Wilde vorm eenmaal uit om te transformeren (3e persoon); nogmaals om terug te keren.
+ways.druid.howto.3,"Pluk kruiden en maak middelen in het veldzakje hieronder, en gebruik ze via Inventaris of snelbalk."
+ways.ranger.howto.1,"Kies speciale pijlen via Inventaris → Gebruik, snelbalk, toets CycleArrow (Instellingen › Besturing) of klik op de HUD-pijlenteller."
+ways.ranger.howto.2,"Zet vallen uit via Inventaris → Gebruik of snelbalk; druk E op een afgegane ijzeren val om hem op te pakken, of schiet op vuurpotten/strikken."
+ways.ranger.howto.3,Druk E of Info op 3D-sporen om Prooi te markeren; Pad markeren & Beestenfluit verschijnen automatisch in je Spreukenboek.
 ways.ui.quickActionsTitle,Snelle acties
 ways.ui.hotbarSlotted,{ability} op vak {slot} geplaatst.
 ways.ui.actRevertForm,Vorm opheffen

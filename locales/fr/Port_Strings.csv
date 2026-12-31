@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Débloqué par rang
 ways.ui.howToUseTitle,Utiliser les capacités
 ways.druid.tenet.4,"− Harmonie : soutenez les braconniers ou la flétrissure, ou déclenchez une alarme en ville sous forme animale."
 ways.ranger.tenet.4,− Harmonie : blessez des citadins avec des pièges ou soutenez les pillards contre les défenseurs et voyageurs.
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Forme de Loup forestier (+30% vitesse, Vision nocturne), Hurlement de meute, Communion avec la terre, Lien sauvage (1 bête), Cataplasme et Appât cœur-sauvage."
+ways.druid.unlock.r2,"Forme de Grand ours (+35% santé, Rugissement d’ours), Récolte douce (+1 herbe), Graine de bosquet sacré et Infusion fleur-de-foyer."
+ways.druid.unlock.r3,"Forme de Chauve-souris géante (vol, Sonar aérien, 4 s Chute plume), Harmonie climatique, Résine de poix wyrd."
+ways.druid.unlock.r4,"Forme de Spriggan épineux (-25% mana, +20% vitesse de sort, Paix animale), Peau des marées (respiration aquatique, +60% nage ; R-III Argonien), 2e bête liée."
+ways.druid.unlock.r5,Évolution primale (stats de forme au sommet et griffes de rang daedrique ; +20% mains nues/griffes).
+ways.ranger.unlock.r1,"Flèches : Large, Argent (Argent), Venin & Fusée éthérée ; Piège à mâchoires, Chausse-trappes, Appât de chasseur ; Lien sauvage (1 bête) ; Pistes 660 m ; Discrétion sous le vent (-15%)."
+ways.ranger.unlock.r2,Flèches poix-feu & givre ; Pot de poix & Collet givre-venin ; Tir clouant ; Bivouac d’éclaireur ; Secrets de courant froid ; Pistes 720 m.
+ways.ranger.unlock.r3,Argent → Mithril ; Proie +10% perce-armure & Embuscade de flanc ; Sous le vent (-22%) ; Pistes 780 m.
+ways.ranger.unlock.r4,Pièges max. posés 4 → 5 ; Pistes 840 m.
+ways.ranger.unlock.r5,Argent → Daedrique ; Proie +20 toucher & +35% embuscade ; Sous le vent (-30%) ; Pistes 900 m.
+ways.druid.howto.1,"Formes sauvages, Hurlement/Rugissement/Sonar, Communion, Harmonie climatique et Sifflet à bêtes apparaissent automatiquement dans votre Grimoire — glissez-les sur la barre 1–0."
+ways.druid.howto.2,Lancez une Forme sauvage une fois pour vous transformer (3e personne) ; relancez la même forme pour retrouver votre apparence mortelle.
+ways.druid.howto.3,"Cueillez des herbes et préparez des remèdes dans la besace ci-dessous, puis utilisez-les depuis l’Inventaire ou la barre rapide."
+ways.ranger.howto.1,"Choisissez vos flèches spéciales via Inventaire → Utiliser, barre rapide, touche CycleArrow (Options › Commandes) ou clic sur le compteur du ATH ; fabriquez par lots en Archerie."
+ways.ranger.howto.2,"Posez des pièges via Inventaire → Utiliser ou barre rapide ; appuyez sur E sur un piège déclenché pour le récupérer, ou tirez sur pots/collets pour les déclencher."
+ways.ranger.howto.3,Appuyez sur E ou Info sur des pistes 3D pour verrouiller la Proie ; Baliser la piste et Sifflet à bêtes apparaissent automatiquement dans votre Grimoire.
 ways.ui.quickActionsTitle,Actions rapides
 ways.ui.hotbarSlotted,{ability} placé sur l’emplacement {slot}.
 ways.ui.actRevertForm,Reprendre forme

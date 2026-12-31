@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Låst op efter rang
 ways.ui.howToUseTitle,Sådan bruger du evner
 ways.druid.tenet.4,"− Harmoni: støt krybskytter eller fordærv, eller udløs byalarm i dyreform."
 ways.ranger.tenet.4,"− Harmoni: skad byfolk med fælder, eller støt røvere mod forsvarere og vejfarende."
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Skovulveform (+30% fart, Nattesyn), Flokhyl, Samklang med landet, Vildt bånd (1 dyr), Omslag og Vildhjerte-lokkemad."
+ways.druid.unlock.r2,"Storbjørneform (+35% liv, Bjørnebrøl), Skånsom høst (+1 urt), Hellig lunds frø og Arneblomst-udtræk."
+ways.druid.unlock.r3,"Kæmpeflagermus-form (flyvning, Luftsonar, 4s Fjerfald), Vejrharmoni, Urd-harpiks."
+ways.druid.unlock.r4,"Torne-sprigganform (-25% mana, +20% trylle-fart, Dyrefred), Tidevandshud (vejrtrækning under vand, +60% svømning; R-III Argonier), 2. vilde følgesvend."
+ways.druid.unlock.r5,Ur-evolution (topform-værdier og Daedrisk-klasse kløer; +20% ubevæbnet/klo-skalering).
+ways.ranger.unlock.r1,"Pile: Bredspids, Sølv-bodkin (Sølv), Gift og Æter-blus; Jernfælde, Torne-fodangler, Jægerlokkemad; Vildt bånd (1 dyr); Spor 660 m; Vindretningssnigen (-15%)."
+ways.ranger.unlock.r2,Begild- og Rimfrost-pile; Beg-ildpotte og Frost-giftfælde; Fastnaglende skud; Spejderbivuak; Koldtræk-hemmeligheder; Spor 720 m.
+ways.ranger.unlock.r3,Sølv-bodkin → Mithril; Bytte +10% rustningsgennembrud og Flankeoverfald; I læ af vinden (-22%); Spor 780 m.
+ways.ranger.unlock.r4,Maks. udlagte fælder 4 → 5; Spor 840 m.
+ways.ranger.unlock.r5,Sølv-bodkin → Daedrisk; Bytte +20 træf og +35% baghold; I læ af vinden (-30%); Spor 900 m.
+ways.druid.howto.1,"Vilde former, Flokhyl/Brøl/Sonar, Samklang, Vejrharmoni og Dyrefløjten vises automatisk i din Tryllebog — træk dem til genvejslinjen 1–0."
+ways.druid.howto.2,Kast en Vild form-trylleformular én gang for at forvandle dig (3. person); kast samme form igen for at vende tilbage.
+ways.druid.howto.3,"Saml urter og fremstil midler i feltposen nedenfor, og brug dem fra Rygsæk eller genvejslinje."
+ways.ranger.howto.1,"Vælg specialpile via Rygsæk → Brug, genvejslinje, CycleArrow-tasten (Indstillinger › Styring) eller ved at klikke på HUD-piletælleren; lav partier i Pilemageri."
+ways.ranger.howto.2,"Udlæg fælder via Rygsæk → Brug eller genvejslinje; tryk E på en udløst jernfælde for at samle den op, eller skyd ildpotter/snarer for at sprænge dem."
+ways.ranger.howto.3,Tryk E eller Info på 3D-spor for at låse Bytte; Afmærk sti og Dyrefløjten vises automatisk i din Tryllebog.
 ways.ui.quickActionsTitle,Hurtighandlinger
 ways.ui.hotbarSlotted,{ability} sat på slot {slot} på linjen.
 ways.ui.actRevertForm,Tilbage til form

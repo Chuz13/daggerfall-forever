@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Avautuu arvon mukaan
 ways.ui.howToUseTitle,Kykyjen käyttö
 ways.druid.tenet.4,− Harmonia: asetu salametsästäjien tai ruton puolelle tai laukaise kaupungin hälytys eläinmuodossa.
 ways.ranger.tenet.4,− Harmonia: vahingoita kaupunkilaisia ansoilla tai asetu ryöstäjien puolelle puolustajia ja kulkijoita vastaan.
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Metsäsuden hahmo (+30% nopeus, Pimeänäkö), Laumahuuto, Yhteys maahan, Villiside (1 peto), Hauteet ja Villisydänsyötti."
+ways.druid.unlock.r2,"Suurkarhun hahmo (+35% terveys, Karhunkarjunta), Hellä sato (+1 yrtti), Pyhän lehton siemen ja Liesikukan haude."
+ways.druid.unlock.r3,"Jättilepakon hahmo (lento, Ilmakaikuluotain, 4 s Höyhenlasku), Sään harmonia, Wyrd-piki."
+ways.druid.unlock.r4,"Okasprigganin hahmo (-25% mana, +20% loitsunopeus, Petorauha), Vuorovesi-iho (hengitys vedessä, +60% uinti; R-III Argonialainen), 2. villikumppani."
+ways.druid.unlock.r5,Alkukantainen evoluutio (huipputehot hahmoissa ja daedriset kynnet; +20% aseeton/kynsiskaalaus).
+ways.ranger.unlock.r1,"Nuolet: Leveäkärki, Hopeakärki (Hopea), Myrkky ja Eetterivalo; Rautarauta, Orapihlakat, Metsästäjänsyötti; Villiside (1 peto); Jäljet 660 m; Myötätuulihiipiminen (-15%)."
+ways.ranger.unlock.r2,Pikituli- ja Huurrenuolet; Pikipata ja Jäämyrkkyansa; Naulaava laukaus; Tiedustelijan leiri; Kylmän vedon salaisuudet; Jäljet 720 m.
+ways.ranger.unlock.r3,Hopeakärki → Mithril; Saalis +10% panssarinläpäisy ja Sivustahyökkäys; Myötätuuli (-22%); Jäljet 780 m.
+ways.ranger.unlock.r4,Enintään asetettuja ansoja 4 → 5; Jäljet 840 m.
+ways.ranger.unlock.r5,Hopeakärki → Daedrinen; Saalis +20 osuma ja +35% väijytys; Myötätuuli (-30%); Jäljet 900 m.
+ways.druid.howto.1,"Villit hahmot, Huuto/Karjunta/Luotain, Yhteys, Sään harmonia ja Petopilli ilmestyvät automaattisesti loitsukirjaasi — vedä ne pikapalkkiin 1–0."
+ways.druid.howto.2,Loitsi Villin hahmon kerran muuttuaksesi (3. persoona); loitsi sama hahmo uudelleen palataksesi kuolevaiseksi.
+ways.druid.howto.3,"Kerää yrttejä ja valmista rohtoja alla olevassa kenttälaukussa, ja käytä niitä tavaraluettelosta tai pikapalkista."
+ways.ranger.howto.1,"Valitse erikoisnuolet Tavaraluettelo → Käytä, pikapalkista, CycleArrow-näppäimellä (Asetukset › Ohjaimet) tai napsauttamalla HUD-nuolilaskuria."
+ways.ranger.howto.2,Aseta ansat Tavaraluettelo → Käytä tai pikapalkista; paina E lauenneessa rautaraudassa kerätäksesi sen takaisin tai ammu pikituliastioita/ansoja räjäyttääksesi ne.
+ways.ranger.howto.3,Paina E tai Info 3D-jälkiin lukitaksesi Saaliin; Reitin merkitseminen ja Petopilli ilmestyvät automaattisesti loitsukirjaasi.
 ways.ui.quickActionsTitle,Pikatoiminnot
 ways.ui.hotbarSlotted,{ability} asetettu paikkaan {slot}.
 ways.ui.actRevertForm,Palauta muoto

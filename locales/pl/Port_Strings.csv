@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Odblokowania wg rangi
 ways.ui.howToUseTitle,Jak używać zdolności
 ways.druid.tenet.4,"− Harmonia: stań po stronie kłusowników lub zarazy, albo wywołaj alarm w mieście w zwierzęcej postaci."
 ways.ranger.tenet.4,− Harmonia: rań mieszczan pułapkami albo stań po stronie najeźdźców przeciw obrońcom i wędrowcom.
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Postać Leśnego wilka (+30% prędkości, Widzenie w nocy), Wycie watahy, Więź z ziemią, Dzika więź (1 bestia), Okład i Przynęta dzikiego serca."
+ways.druid.unlock.r2,"Postać Wielkiego niedźwiedzia (+35% zdrowia, Ryk niedźwiedzia), Delikatny zbiór (+1 zioło), Nasiono świętego gaju i Wywar z kwiatu ogniska."
+ways.druid.unlock.r3,"Postać Wielkiego nietoperza (lot, Sonar powietrzny, 4 s Lekki upadek), Harmonia pogody, Żywica wyrd."
+ways.druid.unlock.r4,"Postać Ciernistego spriggana (-25% many, +20% szybkości zaklęć, Pokój ze zwierzętami), Skóra przypływów (oddychanie pod wodą, +60% pływania; R-III Argonianin), 2. dzika bestia."
+ways.druid.unlock.r5,Pierwotna ewolucja (szczytowe statystyki form i pazury klasy Daedra; +20% walka wręcz/pazury).
+ways.ranger.unlock.r1,"Strzały: Szerokogrot, Srebrne (Srebro), Jad i Flara eteru; Żelazne sidła, Kolczaste ciernie, Przynęta łowcy; Dzika więź (1 bestia); Tropy 660 m; Skradanie z wiatrem (-15%)."
+ways.ranger.unlock.r2,Strzały smołowe i szronowe; Garnek ognia i Sidła mrozu-jadu; Unieruchamiający strzał; Biwak zwiadowcy; Tajemne przeciągi; Tropy 720 m.
+ways.ranger.unlock.r3,Srebrne → Mitryl; Zwierzyna +10% przebicia pancerza i Atak z flanki; Z wiatrem (-22%); Tropy 780 m.
+ways.ranger.unlock.r4,Maks. rozstawionych pułapek 4 → 5; Tropy 840 m.
+ways.ranger.unlock.r5,Srebrne → Daedryczne; Zwierzyna +20 trafienia i +35% zasadzki; Z wiatrem (-30%); Tropy 900 m.
+ways.druid.howto.1,"Dzikie formy, Wycie/Ryk/Sonar, Więź, Harmonia pogody i Gwizdek na bestie pojawiają się automatycznie w Księdze zaklęć — przeciągnij je na pasek 1–0."
+ways.druid.howto.2,"Rzuć zaklęcie Dzikiej formy raz, by się przemienić (3. osoba); rzuć je ponownie, by wrócić do śmiertelnej postaci."
+ways.druid.howto.3,"Zbieraj zioła i twórz leki w sakwie polowej poniżej, a potem używaj ich z Ekwipunku lub paska skrótów."
+ways.ranger.howto.1,"Wybieraj strzały specjalne przez Ekwipunek → Użyj, pasek skrótów, klawisz CycleArrow (Ustawienia › Sterowanie) lub kliknięcie licznika na HUD."
+ways.ranger.howto.2,"Rozstawiaj pułapki przez Ekwipunek → Użyj lub pasek skrótów; naciśnij E na wyzwolonych sidłach, by je odzyskać, lub strzel w garnki/sidła."
+ways.ranger.howto.3,"Naciśnij E lub Info na tropach 3D, by oznaczyć Zwierzynę; Oznacz szlak i Gwizdek na bestie pojawiają się automatycznie w Księdze zaklęć."
 ways.ui.quickActionsTitle,Szybkie akcje
 ways.ui.hotbarSlotted,{ability} umieszczono na slocie {slot}.
 ways.ui.actRevertForm,Przywróć postać

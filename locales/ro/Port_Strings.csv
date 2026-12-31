@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Deblocări pe rang
 ways.ui.howToUseTitle,Cum folosești abilitățile
 ways.druid.tenet.4,"− Armonie: ține partea braconierilor sau a molimei, ori declanșează alarma în oraș în formă sălbatică."
 ways.ranger.tenet.4,− Armonie: rănește orășeni cu capcane sau susține tâlharii împotriva apărătorilor și călătorilor.
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Formă de Lup de pădure (+30% viteză, Vedere nocturnă), Urletul haitei, Comuniune cu pământul, Legătură sălbatică (1 fiară), Cataplasmă și Momeală inimă-sălbatică."
+ways.druid.unlock.r2,"Formă de Urs mare (+35% viață, Răget de urs), Recoltă blândă (+1 plantă), Sămânță de dumbravă sacră și Infuzie de floarea vetrei."
+ways.druid.unlock.r3,"Formă de Liliac uriaș (zbor, Sonar aerian, 4 s Cădere lină), Armonia vremii, Rășină de smoală wyrd."
+ways.druid.unlock.r4,"Formă de Spriggan spinos (-25% mana, +20% viteză vrăji, Pace cu fiarele), Pielea mareelor (respirație sub apă, +60% înot; R-III Argonian), a 2-a fiară."
+ways.druid.unlock.r5,Evoluție primală (statistici de vârf și gheare de nivel daedric; +20% fără arme/gheare).
+ways.ranger.unlock.r1,"Săgeți: Vârf lat, Argint (Argint), Venin și Semnal eteric; Capcană de fier, Ghimpi, Momeală de vânător; Legătură sălbatică (1 fiară); Urme 660 m; Furișare pe sub vânt (-15%)."
+ways.ranger.unlock.r2,Săgeți de smoală și brumă; Vas cu foc și Laț ger-venin; Lovitură țintuitoare; Bivuac de cercetaș; Secrete de curent rece; Urme 720 m.
+ways.ranger.unlock.r3,Argint → Mithril; Pradă +10% străpungere armură și Ambuscadă laterală; Sub vânt (-22%); Urme 780 m.
+ways.ranger.unlock.r4,Max. capcane puse 4 → 5; Urme 840 m.
+ways.ranger.unlock.r5,Argint → Daedric; Pradă +20 precizie și +35% ambuscadă; Sub vânt (-30%); Urme 900 m.
+ways.druid.howto.1,"Formele sălbatice, Urlet/Răget/Sonar, Comuniune, Armonia vremii și Fluierul fiarelor apar automat în Cartea de vrăji — trage-le pe bara 1–0."
+ways.druid.howto.2,Lansează o Formă sălbatică o dată pentru a te transforma (pers. a 3-a); lansează aceeași formă din nou pentru a reveni.
+ways.druid.howto.3,"Adună plante și fă leacuri în desaga de câmp de mai jos, apoi folosește-le din Inventar sau bara rapidă."
+ways.ranger.howto.1,"Alege săgeți speciale prin Inventar → Folosește, bara rapidă, tasta CycleArrow (Setări › Controale) sau clic pe contorul HUD."
+ways.ranger.howto.2,Pune capcane prin Inventar → Folosește sau bara rapidă; apasă E pe o capcană de fier declanșată pentru a o recupera sau trage în vase/lațuri.
+ways.ranger.howto.3,Apasă E sau Info pe urmele 3D pentru a bloca Prada; Marcare potecă și Fluierul fiarelor apar automat în Cartea de vrăji.
 ways.ui.quickActionsTitle,Acțiuni rapide
 ways.ui.hotbarSlotted,{ability} plasat în slotul {slot}.
 ways.ui.actRevertForm,Revino la formă

@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Отключва се по ранг
 ways.ui.howToUseTitle,Как да използвате уменията
 ways.druid.tenet.4,"− Хармония: заставай на страната на бракониери или поквара, или вдигай градска тревога в дива форма."
 ways.ranger.tenet.4,− Хармония: наранявай граждани с капани или заставай на страната на нападатели срещу защитници и пътници.
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Форма на Горски вълк (+30% скорост, Нощно зрение), Глутнически вой, Общуване със земята, Дива връзка (1 звяр), Лапа и Примамка на дивото сърце."
+ways.druid.unlock.r2,"Форма на Велика мечка (+35% здраве, Мечешки рев), Нежна реколта (+1 билка), Семе на свещена горичка и Отвара от огнищен цвят."
+ways.druid.unlock.r3,"Форма на Гигантски прилеп (полет, Въздушен сонар, 4 с Плавно падане), Хармония на времето, Смола от коварната гора."
+ways.druid.unlock.r4,"Форма на Трънлив сприган (-25% мана, +20% скорост на магии, Мир със зверове), Приливна кожа (подводно дишане, +60% плуване; Р-III аргонианец), 2-ри див спътник."
+ways.druid.unlock.r5,Първична еволюция (върхови показатели на формите и нокти от даедричен клас; +20% растеж на бой без оръжие/нокти).
+ways.ranger.unlock.r1,"Стрели: Широкоостри, Сребърни, Отровни и Етер-сигнални; Железен капан, Трънени шипове, Ловджийска примамка; Дива връзка (1 звяр); Следи 660 м; Скритост по вятъра (-15%)."
+ways.ranger.unlock.r2,Огнени и Скрежни стрели; Смолен огнен съд и Ледено-отровна примка; Приковаващ изстрел; Разузнавачески бивак; Тайни от студено течение; Следи 720 м.
+ways.ranger.unlock.r3,Сребърни стрели → Митрил; Плячка +10% пробив на броня и Засада от фланг; По вятъра (-22%); Следи 780 м.
+ways.ranger.unlock.r4,Макс. поставени капани 4 → 5; Следи 840 м.
+ways.ranger.unlock.r5,Сребърни стрели → Даедрични; Плячка +20 точност и +35% засада; По вятъра (-30%); Следи 900 м.
+ways.druid.howto.1,"Дивите форми, Воят/Ревът/Сонарът, Общуването, Хармонията на времето и Свирката за зверове се появяват автоматично в Книгата със заклинания — плъзнете ги на бързата лента 1–0."
+ways.druid.howto.2,"Използвайте заклинание за Дива форма веднъж, за да се превърнете (3-то лице); използвайте същата форма отново, за да се върнете в смъртен облик."
+ways.druid.howto.3,"Събирайте билки и приготвяйте лекове в полевата торбичка долу, след което ги използвайте от Инвентара или бързата лента."
+ways.ranger.howto.1,"Избирайте специални стрели чрез Инвентар → Използвай, бързата лента, клавиша CycleArrow (Настройки › Управление) или с клик върху брояча на HUD; изработвайте в Стрелоделие."
+ways.ranger.howto.2,"Поставяйте капани чрез Инвентар → Използвай или бързата лента; натиснете E на задействан капан, за да го приберете, или стреляйте по огнени съдове/примки за детонация."
+ways.ranger.howto.3,"Натиснете E или Инфо върху 3D следи, за да заключите Плячка; Маркиране на пътека и Свирка за зверове се появяват автоматично в Книгата със заклинания."
 ways.ui.quickActionsTitle,Бързи действия
 ways.ui.hotbarSlotted,{ability} е поставено в слот {slot} на лентата.
 ways.ui.actRevertForm,Върни форма

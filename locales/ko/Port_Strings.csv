@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,등급별 해금
 ways.ui.howToUseTitle,능력 사용법
 ways.druid.tenet.4,− 조화: 밀렵꾼이나 역병 편에 서거나 야수 형상으로 도시 경보를 울립니다.
 ways.ranger.tenet.4,− 조화: 덫으로 시민을 다치게 하거나 수비자와 여행자에 맞서 약탈자 편에 섭니다.
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"숲늑대 형상 (속도 +30%, 야간 시야), 무리 울음, 대지와의 교감, 야생의 결속 (1마리), 습포 & 야심 미끼."
+ways.druid.unlock.r2,"큰곰 형상 (체력 +35%, 곰 포효), 부드러운 채집 (약초 +1), 신성한 숲의 씨앗 & 화덕꽃 달임약."
+ways.druid.unlock.r3,"거대 박쥐 형상 (비행, 공중 음파탐지, 4초 깃털 낙하), 날씨 조화, 위어드 송진."
+ways.druid.unlock.r4,"가시 스프리건 형상 (마나 -25%, 시전 속도 +20%, 야수 평화), 조수 피부 (수중 호흡, 수영 +60%; 아르고니안 R-III), 두 번째 야생 동료."
+ways.druid.unlock.r5,원초적 진화 (형상 최대 능력치 & 데이드릭 등급 발톱; 맨손/발톱 +20%).
+ways.ranger.unlock.r1,"화살: 브로드헤드, 은촉(은), 독, 에테르 조명탄; 쇠덫, 가시 마름쇠, 사냥꾼 미끼; 야생의 결속(1마리); 흔적 660 m; 바람 아래 은신(-15%)."
+ways.ranger.unlock.r2,송진 불화살 & 서리 화살; 불단지 & 냉기 독 올가미; 고정 사격; 정찰 야영; 찬바람 비밀 통로; 흔적 720 m.
+ways.ranger.unlock.r3,은촉 → 미스릴; 사냥감 방어 관통 +10% & 측면 기습; 바람 아래(-22%); 흔적 780 m.
+ways.ranger.unlock.r4,최대 설치 덫 4 → 5; 흔적 840 m.
+ways.ranger.unlock.r5,은촉 → 데이드릭; 사냥감 명중 +20 & 기습 +35%; 바람 아래(-30%); 흔적 900 m.
+ways.druid.howto.1,"야생 형상, 울음/포효/음파탐지, 교감, 날씨 조화, 야수 호루라기는 주문서에 자동으로 추가됩니다 — 단축바 1–0에 끌어놓으세요."
+ways.druid.howto.2,"야생 형상 주문을 한 번 시전해 변신하고(3인칭), 같은 형상을 다시 시전해 본모습으로 돌아옵니다."
+ways.druid.howto.3,아래 채집 주머니에서 약초를 모아 치료약을 제작한 뒤 소지품이나 단축바에서 사용하세요.
+ways.ranger.howto.1,"특수 화살은 소지품 → 사용, 단축바, CycleArrow 키(설정 › 조작), 또는 HUD 화살 표시 클릭으로 선택하세요."
+ways.ranger.howto.2,덫은 소지품 → 사용이나 단축바로 설치하세요; 작동한 쇠덫은 E 키로 회수하고 불단지/올가미는 쏴서 기폭할 수 있습니다.
+ways.ranger.howto.3,3D 흔적에서 E 또는 Info를 눌러 사냥감을 지정하세요; 길 표시와 야수 호루라기는 주문서에 자동 추가됩니다.
 ways.ui.quickActionsTitle,빠른 행동
 ways.ui.hotbarSlotted,{ability}이(가) {slot}번 슬롯에 배치되었습니다.
 ways.ui.actRevertForm,원래 모습

@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Terbuka per peringkat
 ways.ui.howToUseTitle,Cara memakai kemampuan
 ways.druid.tenet.4,"− Harmoni: berpihak pada pemburu liar atau wabah, atau picu alarm kota dalam wujud liar."
 ways.ranger.tenet.4,"− Harmoni: lukai warga dengan jebakan, atau berpihak pada perampok melawan pembela dan musafir."
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Wujud Serigala Hutan (+30% kecepatan, Penglihatan Malam), Lolongan Kawanan, Menyatu dengan Tanah, Ikatan Liar (1 binatang), Tapal & Umpan Jantung Liar."
+ways.druid.unlock.r2,"Wujud Beruang Besar (+35% darah, Auman Beruang), Panen Lembut (+1 herba), Benih Rimbun Suci & Seduhan Bunga Perapian."
+ways.druid.unlock.r3,"Wujud Kelelawar Raksasa (terbang, Sonar Udara, 4 dtk Jatuh Bulu), Harmoni Cuaca, Getah Damar Wyrd."
+ways.druid.unlock.r4,"Wujud Spriggan Duri (-25% mana, +20% kecepatan mantra, Damai Satwa), Kulit Pasang (napas air, +60% renang; R-III Argonian), teman liar ke-2."
+ways.druid.unlock.r5,Evolusi Primal (statistik puncak & cakar tingkat Daedrik; +20% tanpa senjata/cakar).
+ways.ranger.unlock.r1,"Panah: Mata Lebar, Perak (Perak), Racun & Suar Aether; Jebakan Besi, Caltrop Duri, Umpan Pemburu; Ikatan Liar (1 binatang); Jejak 660 m; Sembunyi searah angin (-15%)."
+ways.ranger.unlock.r2,Panah Api Damar & Embun Beku; Pot Api Damar & Jerat Beku-Racun; Tembakan Memaku; Bivak Pengintai; Rahasia hembusan dingin; Jejak 720 m.
+ways.ranger.unlock.r3,Panah Perak → Mithril; Buruan +10% tembus zirah & Sergap Samping; Searah angin (-22%); Jejak 780 m.
+ways.ranger.unlock.r4,Maks. jebakan terpasang 4 → 5; Jejak 840 m.
+ways.ranger.unlock.r5,Panah Perak → Daedrik; Buruan +20 akurat & +35% sergap; Searah angin (-30%); Jejak 900 m.
+ways.druid.howto.1,"Wujud Liar, Lolongan/Auman/Sonar, Menyatu, Harmoni Cuaca & Peluit Satwa muncul otomatis di Buku Mantra — seret ke slot pintas 1–0."
+ways.druid.howto.2,Rapalkan mantra Wujud Liar sekali untuk berubah (orang ke-3); rapalkan lagi wujud yang sama untuk kembali.
+ways.druid.howto.3,"Kumpulkan herba dan racik obat di kantong lapangan bawah, lalu gunakan dari Inventaris atau bilah pintas."
+ways.ranger.howto.1,"Pilih panah khusus lewat Inventaris → Pakai, bilah pintas, tombol CycleArrow (Pengaturan › Kontrol), atau klik penghitung panah di HUD."
+ways.ranger.howto.2,"Pasang jebakan lewat Inventaris → Pakai atau bilah pintas; tekan E pada jebakan besi terpicu untuk mengambil kembali, atau panah pot api/jerat."
+ways.ranger.howto.3,Tekan E atau Info pada jejak 3D untuk mengunci Buruan; Tandai Jalur & Peluit Satwa muncul otomatis di Buku Mantra.
 ways.ui.quickActionsTitle,Aksi cepat
 ways.ui.hotbarSlotted,{ability} ditempatkan di slot {slot}.
 ways.ui.actRevertForm,Kembali ke wujud

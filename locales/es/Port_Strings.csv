@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Desbloqueos por rango
 ways.ui.howToUseTitle,Cómo usar las habilidades
 ways.druid.tenet.4,"− Armonía: apoya a furtivos o la plaga, o provoca una alarma en la ciudad en forma salvaje."
 ways.ranger.tenet.4,− Armonía: hiere a ciudadanos con trampas o apoya a asaltantes contra defensores y viajeros.
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Forma de Lobo del bosque (+30% velocidad, Visión nocturna), Aullido de manada, Comulgar con la tierra, Vínculo salvaje (1 bestia), Cataplasma y Cebo corazón salvaje."
+ways.druid.unlock.r2,"Forma de Gran oso (+35% salud, Rugido de oso), Cosecha suave (+1 hierba), Semilla de arboleda sagrada e Infusión de flor de hogar."
+ways.druid.unlock.r3,"Forma de Murciélago gigante (vuelo, Sonar aéreo, 4 s Caída pluma), Armonía climática, Resina de brea wyrd."
+ways.druid.unlock.r4,"Forma de Spriggan espinoso (-25% maná, +20% velocidad de hechizo, Paz con bestias), Piel de marea (respirar bajo el agua, +60% nado; R-III Argoniano), 2.ª bestia aliada."
+ways.druid.unlock.r5,Evolución primordial (estadísticas máximas de forma y garras de nivel daédrico; +20% sin armas/garras).
+ways.ranger.unlock.r1,"Flechas: Punta ancha, Plata (Plata), Veneno y Bengala etérea; Trampa de hierro, Abrojos, Cebo de cazador; Vínculo salvaje (1 bestia); Rastros 660 m; Sigilo a sotavento (-15%)."
+ways.ranger.unlock.r2,Flechas de brea ígnea y escarcha; Vasija de brea y Lazo gélido venenoso; Disparo inmovilizador; Vivac de explorador; Secretos de corriente fría; Rastros 720 m.
+ways.ranger.unlock.r3,Flechas de plata → Mitril; Presa +10% perforación y Emboscada lateral; Sotavento (-22%); Rastros 780 m.
+ways.ranger.unlock.r4,Máx. trampas colocadas 4 → 5; Rastros 840 m.
+ways.ranger.unlock.r5,Flechas de plata → Daédrico; Presa +20 acierto y +35% emboscada; Sotavento (-30%); Rastros 900 m.
+ways.druid.howto.1,"Las Formas salvajes, Aullido/Rugido/Sonar, Comulgar, Armonía climática y el Silbato de bestias aparecen automáticamente en tu Libro de hechizos: arrástralos a la barra 1–0."
+ways.druid.howto.2,Lanza una Forma salvaje una vez para transformarte (3.ª persona); lánzala de nuevo para volver a tu forma mortal.
+ways.druid.howto.3,"Recolecta hierbas y fabrica remedios en el zurrón inferior, luego úsalos desde el Inventario o la barra rápida."
+ways.ranger.howto.1,"Elige flechas especiales en Inventario → Usar, barra rápida, tecla CycleArrow (Ajustes › Controles) o clic en el contador del HUD; fabrica lotes en Flechería."
+ways.ranger.howto.2,"Coloca trampas en Inventario → Usar o barra rápida; pulsa E en una trampa de hierro activada para recogerla, o dispara a vasijas/lazos para detonarlos."
+ways.ranger.howto.3,Pulsa E o Info sobre rastros 3D para fijar Presa; Marcar sendero y Silbato de bestias aparecen automáticamente en tu Libro de hechizos.
 ways.ui.quickActionsTitle,Acciones rápidas
 ways.ui.hotbarSlotted,{ability} colocada en la ranura {slot}.
 ways.ui.actRevertForm,Revertir forma

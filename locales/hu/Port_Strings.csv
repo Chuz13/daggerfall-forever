@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Rangonként feloldva
 ways.ui.howToUseTitle,Képességek használata
 ways.druid.tenet.4,"− Harmónia: állj orvvadászok vagy a rontás mellé, vagy válts ki városi riadót vad alakban."
 ways.ranger.tenet.4,"− Harmónia: sebesíts meg városlakókat csapdával, vagy állj fosztogatók mellé a védők és utazók ellen."
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Erdei farkas alak (+30% sebesség, Éjszakai látás), Falkavonyítás, Kapcsolódás a földhöz, Vad kötelék (1 állat), Borogatás és Vadszív-csali."
+ways.druid.unlock.r2,"Nagy medve alak (+35% életerő, Medveüvöltés), Kíméletes szüret (+1 gyógynövény), Szent liget magja és Tűzhelyvirág-főzet."
+ways.druid.unlock.r3,"Óriásdenevér alak (repülés, Légi szonár, 4 mp Tollesés), Időjárás-harmónia, Wyrd szurokgyanta."
+ways.druid.unlock.r4,"Tövises spriggan alak (-25% mana, +20% varázslási sebesség, Vad béke), Dagálybőr (víz alatti légzés, +60% úszás; R-III Argóniai), 2. vad társ."
+ways.druid.unlock.r5,Ősi fejlődés (csúcs alakértékek és daedrikus karmok; +20% fegyvertelen/karom skálázás).
+ways.ranger.unlock.r1,"Nyilak: Széleshegyű, Ezüst (Ezüst), Méreg és Éter-jelző; Vascsapda, Tövises tövis, Vadászcsali; Vad kötelék (1 állat); Nyomok 660 m; Szél alatti lopakodás (-15%)."
+ways.ranger.unlock.r2,Szuroktűz- és Dér-nyilak; Szurok-tűzedény és Fagy-méreg hurok; Szegező lövés; Felderítő bivak; Hideg huzat titkai; Nyomok 720 m.
+ways.ranger.unlock.r3,Ezüst → Mithril; Zsákmány +10% páncéltörés és Oldaltámadás; Szél alatt (-22%); Nyomok 780 m.
+ways.ranger.unlock.r4,Max. letett csapdák 4 → 5; Nyomok 840 m.
+ways.ranger.unlock.r5,Ezüst → Daedrikus; Zsákmány +20 találat és +35% rajtaütés; Szél alatt (-30%); Nyomok 900 m.
+ways.druid.howto.1,"A Vad alakok, Vonítás/Üvöltés/Szonár, Kapcsolódás, Időjárás-harmónia és a Vadászsíp automatikusan megjelennek a Varázskönyvedben — húzd őket az 1–0 gyorsgombokra."
+ways.druid.howto.2,Mondj ki egy Vad alakot egyszer az átváltozáshoz (3. nézet); mondd ki újra ugyanezt a visszatéréshez.
+ways.druid.howto.3,"Gyűjts gyógynövényeket és készíts orvosságokat az alábbi tarisznyában, majd használd a Leltárból vagy a gyorsgombokról."
+ways.ranger.howto.1,"Válassz különleges nyilakat a Leltár → Használat, gyorsgombok, CycleArrow billentyű (Beállítások › Irányítás) vagy a HUD nyílszámlálójára kattintva."
+ways.ranger.howto.2,"Helyezz csapdákat a Leltár → Használat vagy gyorsgombok segítségével; nyomj E-t a kioldott vascsapdán a visszaszedéshez, vagy lődd le a tűzedényeket/hurkokat."
+ways.ranger.howto.3,Nyomj E-t vagy Infót a 3D nyomokon a Zsákmány rögzítéséhez; Ösvényjelölés és Vadászsíp automatikusan megjelenik a Varázskönyvedben.
 ways.ui.quickActionsTitle,Gyors műveletek
 ways.ui.hotbarSlotted,{ability} elhelyezve a(z) {slot}. helyre.
 ways.ui.actRevertForm,Alak visszaállítása

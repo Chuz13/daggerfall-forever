@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Ξεκλείδωμα ανά βαθμό
 ways.ui.howToUseTitle,Χρήση ικανοτήτων
 ways.druid.tenet.4,"− Αρμονία: συμμάχησε με λαθροκυνηγούς ή τη σήψη, ή σήμανε συναγερμό στην πόλη σε ζωική μορφή."
 ways.ranger.tenet.4,− Αρμονία: τραυμάτισε πολίτες με παγίδες ή συμμάχησε με επιδρομείς εναντίον υπερασπιστών και οδοιπόρων.
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Μορφή Δασικού Λύκου (+30% ταχύτητα, Νυχτερινή όραση), Ουρλιαχτό Αγέλης, Επαφή με τη γη, Άγριος δεσμός (1 θηρίο), Κατάπλασμα & Δόλωμα Άγριας Καρδιάς."
+ways.druid.unlock.r2,"Μορφή Μεγάλης Αρκούδας (+35% ζωή, Βρυχηθμός Αρκούδας), Ήπια συγκομιδή (+1 βότανο), Σπόρος Ιερού Άλσους & Αφέψημα Εστιακού Άνθους."
+ways.druid.unlock.r3,"Μορφή Γιγάντιας Νυχτερίδας (πτήση, Εναέριο σόναρ, 4 δ. Ελαφριά πτώση), Αρμονία Καιρού, Ρητίνη Πίσσας."
+ways.druid.unlock.r4,"Μορφή Ακανθωτού Σπρίγκαν (-25% μάνα, +20% ταχύτητα ξορκιών, Ειρήνη Θηρίων), Παλιρροϊκό δέρμα (υποβρύχια αναπνοή, +60% κολύμπι· R-III Αργκόνιαν), 2ος άγριος σύντροφος."
+ways.druid.unlock.r5,Αρχέγονη Εξέλιξη (κορυφαία στατιστικά μορφών & νύχια βαθμίδας Ντέντρα· +20% άοπλη μάχη/νύχια).
+ways.ranger.unlock.r1,"Βέλη: Πλατιάς αιχμής, Ασημένια, Δηλητηριώδη & Αιθέρα; Σιδερένια παγίδα, Αγκαθωτές αιχμές, Δόλωμα κυνηγού; Άγριος δεσμός (1 θηρίο); Ίχνη 660 μ.; Κάλυψη ανέμου (-15%)."
+ways.ranger.unlock.r2,Βέλη πίσσας-φωτιάς & πάγου; Δοχείο φωτιάς & Παγίδα πάγου-δηλητηρίου; Καθηλωτικό βέλος; Καταυλισμός ανιχνευτή; Μυστικά ρεύματος αέρα; Ίχνη 720 μ.
+ways.ranger.unlock.r3,Ασημένια βέλη → Μίθριλ; Θήραμα +10% διάτρηση πανοπλίας & Πλαγιοκόπηση; Κάλυψη ανέμου (-22%); Ίχνη 780 μ.
+ways.ranger.unlock.r4,Μέγιστες παγίδες 4 → 5; Ίχνη 840 μ.
+ways.ranger.unlock.r5,Ασημένια βέλη → Ντέντρα; Θήραμα +20 ευστοχία & +35% ενέδρα; Κάλυψη ανέμου (-30%); Ίχνη 900 μ.
+ways.druid.howto.1,"Οι Άγριες Μορφές, Ουρλιαχτό/Βρυχηθμός/Σόναρ, Επαφή, Αρμονία Καιρού και Σφυρίχτρα Θηρίων εμφανίζονται αυτόματα στο Βιβλίο Ξορκιών — σύρετέ τα στη γραμμή 1–0."
+ways.druid.howto.2,Εκτελέστε μια Άγρια Μορφή μία φορά για μεταμόρφωση (3ο πρόσωπο)· εκτελέστε την ίδια ξανά για επιστροφή.
+ways.druid.howto.3,"Μαζέψτε βότανα και φτιάξτε ιάματα στο σακίδιο πεδίου παρακάτω, έπειτα χρησιμοποιήστε τα από τα Αντικείμενα ή τη γρήγορη γραμμή."
+ways.ranger.howto.1,"Επιλέξτε ειδικά βέλη από Αντικείμενα → Χρήση, γρήγορη γραμμή, πλήκτρο CycleArrow (Ρυθμίσεις › Χειρισμός) ή κλικ στον μετρητή HUD."
+ways.ranger.howto.2,Τοποθετήστε παγίδες από Αντικείμενα → Χρήση ή γρήγορη γραμμή· πατήστε E σε σιδερένια παγίδα για ανάκτηση ή τοξεύστε δοχεία/βρόχους.
+ways.ranger.howto.3,Πατήστε E ή Info σε 3D ίχνη για κλείδωμα Θηράματος· Σήμανση Μονοπατιού και Σφυρίχτρα Θηρίων εμφανίζονται αυτόματα στο Βιβλίο Ξορκιών.
 ways.ui.quickActionsTitle,Γρήγορες ενέργειες
 ways.ui.hotbarSlotted,{ability} τοποθετήθηκε στη θέση {slot}.
 ways.ui.actRevertForm,Επαναφορά μορφής

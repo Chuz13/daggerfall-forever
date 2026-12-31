@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Nach Rang freigeschaltet
 ways.ui.howToUseTitle,Fähigkeiten nutzen
 ways.druid.tenet.4,− Harmonie: Schließe dich Wilderern oder Fäulnis an oder löse in Tiergestalt Stadtalarm aus.
 ways.ranger.tenet.4,− Harmonie: Verletzt Bürger mit Fallen oder schließe dich Plünderern gegen Verteidiger und Reisende an.
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Waldwolf-Gestalt (+30% Tempo, Nachtsicht), Rudelgeheul, Einklang mit dem Land, Wildband (1 Tier), Umschlag und Wildherz-Köder."
+ways.druid.unlock.r2,"Großbär-Gestalt (+35% Leben, Bärengebrüll), Sanfte Ernte (+1 Kraut), Saat des Heiligen Hains und Herdblüten-Aufguss."
+ways.druid.unlock.r3,"Riesenfledermaus-Gestalt (Flug, Luftsonar, 4 s Federfall), Wetterharmonie, Wyrd-Pechharz."
+ways.druid.unlock.r4,"Dornenspriggan-Gestalt (-25% Mana, +20% Zaubertempo, Tierfrieden), Gezeitenhaut (Wasseratmung, +60% Schwimmen; R-III Argonier), 2. Wildtier-Gefährte."
+ways.druid.unlock.r5,Urtümliche Entwicklung (Spitzenwerte in Tiergestalt & Daedra-Klauen; +20% waffenlos/Klauen).
+ways.ranger.unlock.r1,"Pfeile: Breitkopf, Silber-Ahle (Silber), Gift & Äther-Fackel; Eisenfalle, Dornen-Krähenfüße, Jägerköder; Wildband (1 Tier); Spuren 660 m; Windschatten-Schleichen (-15%)."
+ways.ranger.unlock.r2,Pechfeuer- & Raureif-Pfeile; Pech-Feuertopf & Frostgift-Schlinge; Festnagelnder Schuss; Späher-Biwak; Zugluft-Geheimnisse; Spuren 720 m.
+ways.ranger.unlock.r3,Silber-Ahle → Mithril; Beute +10% Rüstungsdurchschlag & Flankenangriff; Windschatten (-22%); Spuren 780 m.
+ways.ranger.unlock.r4,Max. gelegte Fallen 4 → 5; Spuren 840 m.
+ways.ranger.unlock.r5,Silber-Ahle → Daedrisch; Beute +20 Treffer & +35% Hinterhalt; Windschatten (-30%); Spuren 900 m.
+ways.druid.howto.1,"Tiergestalten, Geheul/Gebrüll/Sonar, Einklang, Wetterharmonie und Tierpfeife erscheinen automatisch in eurem Zauberbuch — zieht sie auf die Schnellleiste 1–0."
+ways.druid.howto.2,"Wirkt eine Tiergestalt einmal zur Verwandlung (3. Person); wirkt dieselbe Gestalt erneut, um in eure sterbliche Form zurückzukehren."
+ways.druid.howto.3,"Sammelt Kräuter und fertigt Heilmittel im Wildbeutel unten, dann nutzt sie aus dem Inventar oder der Schnellleiste."
+ways.ranger.howto.1,"Spezialpfeile über Inventar → Nutzen, Schnellleiste, CycleArrow-Taste (Einstellungen › Steuerung) oder Klick auf den HUD-Pfeilzähler wählen; Vorräte im Pfeilbau fertigen."
+ways.ranger.howto.2,Fallen über Inventar → Nutzen oder Schnellleiste auslegen; E auf einer ausgelösten Eisenfalle zum Bergen drücken oder Feuertöpfe/Schlingen abschießen.
+ways.ranger.howto.3,"E oder Info auf 3D-Spuren drücken, um Beute zu markieren; Pfad markieren und Tierpfeife erscheinen automatisch im Zauberbuch."
 ways.ui.quickActionsTitle,Schnellaktionen
 ways.ui.hotbarSlotted,{ability} auf Leistenplatz {slot} gelegt.
 ways.ui.actRevertForm,Gestalt ablegen

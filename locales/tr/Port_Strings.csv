@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Rütbeye göre açılanlar
 ways.ui.howToUseTitle,Yetenek kullanımı
 ways.druid.tenet.4,− Uyum: kaçak avcıların veya çürümenin yanında yer al ya da vahşi biçimde şehir alarmı tetikle.
 ways.ranger.tenet.4,− Uyum: tuzaklarla halkı yarala veya savunuculara ve yolculara karşı yağmacıları destekle.
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Orman Kurdu formu (+%30 hız, Gece Görüşü), Sürü Uluması, Toprakla Bütünleşme, Yaban Bağı (1 hayvan), Lapa ve Yaban Kalp Yemi."
+ways.druid.unlock.r2,"Büyük Ayı formu (+%35 can, Ayı Kükremesi), Nazik Hasat (+1 ot), Kutsal Koru Tohumu ve Ocak Çiçeği Demlemesi."
+ways.druid.unlock.r3,"Dev Yarasa formu (uçuş, Hava Sonarı, 4 sn Tüy Düşüşü), Hava Uyumu, Wyrd Zift Reçinesi."
+ways.druid.unlock.r4,"Dikenli Spriggan formu (-%25 mana, +%20 büyü hızı, Hayvan Barışı), Gelgit Derisi (su altında nefes, +%60 yüzme; R-III Argoniyen), 2. yaban dostu."
+ways.druid.unlock.r5,İlkel Evrim (doruk form istatistikleri ve Daedrik pençeler; +%20 silahsız/pençe).
+ways.ranger.unlock.r1,"Oklar: Geniş Uç, Gümüş (Gümüş), Zehir & Eter Fişeği; Demir Kapan, Dikenli Demir, Avcı Yemi; Yaban Bağı (1 hayvan); İz 660 m; Rüzgâr altı gizlenme (-%15)."
+ways.ranger.unlock.r2,Zift-Ateş & Kırağı okları; Zift Çömleği & Don-Zehir Kapanı; Sabitleyen Atış; Gözcü Kampı; Soğuk hava akımı sırları; İz 720 m.
+ways.ranger.unlock.r3,Gümüş → Mitril; Av +%10 zırh delme & Yandan Pusu; Rüzgâr altı (-%22); İz 780 m.
+ways.ranger.unlock.r4,En fazla kurulu tuzak 4 → 5; İz 840 m.
+ways.ranger.unlock.r5,Gümüş → Daedrik; Av +20 isabet & +%35 pusu; Rüzgâr altı (-%30); İz 900 m.
+ways.druid.howto.1,"Yaban Formları, Uluma/Kükreme/Sonar, Bütünleşme, Hava Uyumu ve Hayvan Düdüğü otomatik olarak Büyü Kitabında görünür — 1–0 kısayollarına sürükleyin."
+ways.druid.howto.2,Dönüşmek için bir Yaban Formu büyüsünü bir kez yapın (3. şahıs); ölümlü şekle dönmek için aynı formu tekrar yapın.
+ways.druid.howto.3,"Aşağıdaki saha çantasında ot toplayıp ilaç hazırlayın, ardından Envanter veya kısayol çubuğundan kullanın."
+ways.ranger.howto.1,"Özel okları Envanter → Kullan, kısayol çubuğu, CycleArrow tuşu (Ayarlar › Kontroller) veya HUD ok sayacına tıklayarak seçin."
+ways.ranger.howto.2,Tuzakları Envanter → Kullan veya kısayol çubuğuyla kurun; tetiklenen demir kapanı geri almak için E’ye basın veya çömlek/kapanları vurun.
+ways.ranger.howto.3,Avı kilitlemek için 3D izlerde E veya Bilgi’ye basın; İz İşaretle ve Hayvan Düdüğü otomatik olarak Büyü Kitabında görünür.
 ways.ui.quickActionsTitle,Hızlı eylemler
 ways.ui.hotbarSlotted,"{ability}, {slot} numaralı yuvaya eklendi."
 ways.ui.actRevertForm,Biçimi geri al

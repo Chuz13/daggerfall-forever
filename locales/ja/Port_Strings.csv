@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,ランク別解放
 ways.ui.howToUseTitle,アビリティの使い方
 ways.druid.tenet.4,− 調和：密猟者や穢れに加担する、または獣の姿で街の警報を鳴らす。
 ways.ranger.tenet.4,− 調和：罠で市民を傷つける、または守り手や旅人に対して襲撃側につく。
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,森狼の姿（速度+30%、暗視）、群れの遠吠え、大地の交感、野性の絆（1体）、湿布と野心の誘い餌。
+ways.druid.unlock.r2,大熊の姿（HP+35%、熊の咆哮）、優しき採取（薬草+1）、聖なる森の種、炉端花の煎じ薬。
+ways.druid.unlock.r3,大コウモリの姿（飛行、空中ソナー、4秒フェザーフォール）、天候の調和、ウィルド松脂。
+ways.druid.unlock.r4,棘スプリガンの姿（MP-25%、詠唱速度+20%、獣の平和）、潮肌（水中呼吸、水泳+60%、アルゴニアンR-III）、野性の絆2体目。
+ways.druid.unlock.r5,原初の進化（変身能力最大化とデイドラ級の爪；素手/爪補正+20%）。
+ways.ranger.unlock.r1,矢：ブロードヘッド、銀鏃（銀）、毒、エーテルフレア；鉄トラバサミ、茨の撒菱、狩人の誘い餌；野性の絆（1体）；痕跡660 m；風下隠密（-15%）。
+ways.ranger.unlock.r2,松脂火矢と樹氷矢；火炎壺と氷毒罠；縫い止め射撃；斥候の野営；冷気すきま風探知；痕跡720 m。
+ways.ranger.unlock.r3,銀鏃→ミスリル；獲物に防御貫通+10%と側面奇襲；風下（-22%）；痕跡780 m。
+ways.ranger.unlock.r4,最大設置罠 4→5；痕跡840 m。
+ways.ranger.unlock.r5,銀鏃→デイドラ；獲物に命中+20・奇襲+35%；風下（-30%）；痕跡900 m。
+ways.druid.howto.1,変身、遠吠え/咆哮/ソナー、交感、天候の調和、獣笛は自動的に呪文帳に追加されます — ホットバー1〜0に配置してください。
+ways.druid.howto.2,変身呪文を一度唱えると変身（三人称）；同じ変身をもう一度唱えると人の姿に戻ります。
+ways.druid.howto.3,下の野草袋で薬草を集めて調合し、持ち物またはホットバーから使用してください。
+ways.ranger.howto.1,特殊矢は持ち物→使用、ホットバー、CycleArrowキー（設定›操作）、またはHUD矢数表示クリックで選択できます。
+ways.ranger.howto.2,罠は持ち物→使用かホットバーで設置；作動した鉄トラバサミはEで回収、火炎壺や氷毒罠は射って起爆できます。
+ways.ranger.howto.3,3Dの足跡でEまたはInfoを押して獲物をロック；道標と獣笛は自動的に呪文帳に追加されます。
 ways.ui.quickActionsTitle,クイック操作
 ways.ui.hotbarSlotted,{ability}をスロット{slot}に配置しました。
 ways.ui.actRevertForm,元の姿に戻る

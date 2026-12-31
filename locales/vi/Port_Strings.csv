@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Mở khóa theo bậc
 ways.ui.howToUseTitle,Cách dùng kỹ năng
 ways.druid.tenet.4,"− Hài hòa: đứng về phía kẻ săn trộm hoặc dịch bệnh, hoặc gây báo động thành phố khi ở dạng thú."
 ways.ranger.tenet.4,− Hài hòa: làm bị thương dân thường bằng bẫy hoặc theo phe cướp chống lại người bảo vệ và lữ khách.
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Hình dạng Sói Rừng (+30% tốc độ, Nhìn Đêm), Tiếng Hú Bầy, Giao Cảm Đất Đai, Liên Kết Hoang Dã (1 thú), Thuốc Đắp & Mồi Tim Hoang."
+ways.druid.unlock.r2,"Hình dạng Gấu Lớn (+35% máu, Tiếng Gầm Gấu), Hái Nhẹ (+1 thảo mộc), Hạt Giống Rừng Thiêng & Nước Hoa Lò Sưởi."
+ways.druid.unlock.r3,"Hình dạng Dơi Khổng Lồ (bay, Sóng Âm Không Trung, 4s Rơi Nhẹ), Hòa Hợp Thời Tiết, Nhựa Thông Wyrd."
+ways.druid.unlock.r4,"Hình dạng Spriggan Gai (-25% mana, +20% tốc độ phép, Hòa Bình Muông Thú), Da Thủy Triều (thở dưới nước, +60% bơi; R-III Argonian), thú đồng hành thứ 2."
+ways.druid.unlock.r5,Tiến Hóa Nguyên Thủy (chỉ số đỉnh cao và móng vuốt cấp Daedric; +20% tay không/vuốt).
+ways.ranger.unlock.r1,"Mũi tên: Đầu Rộng, Bạc (Bạc), Độc & Pháo Sáng Aether; Bẫy Sắt, Chông Gai, Mồi Thợ Săn; Liên Kết Hoang Dã (1 thú); Dấu vết 660 m; Ẩn nấp xuôi gió (-15%)."
+ways.ranger.unlock.r2,Tên Lửa Nhựa & Sương Giá; Hũ Lửa & Bẫy Băng-Độc; Phát Bắn Ghim; Trại Trinh Sát; Bí mật luồng gió lạnh; Dấu vết 720 m.
+ways.ranger.unlock.r3,Tên Bạc → Mithril; Con Mồi +10% xuyên giáp & Phục Kích Sườn; Xuôi gió (-22%); Dấu vết 780 m.
+ways.ranger.unlock.r4,Số bẫy đặt tối đa 4 → 5; Dấu vết 840 m.
+ways.ranger.unlock.r5,Tên Bạc → Daedric; Con Mồi +20 chính xác & +35% phục kích; Xuôi gió (-30%); Dấu vết 900 m.
+ways.druid.howto.1,"Hình Dạng Hoang Dã, Hú/Gầm/Sóng Âm, Giao Cảm, Hòa Hợp Thời Tiết và Còi Gọi Thú tự động có trong Sách Phép — kéo vào thanh phím tắt 1–0."
+ways.druid.howto.2,Thi triển một Hình Dạng Hoang Dã một lần để biến hình (góc nhìn thứ 3); thi triển lại để trở về hình dạng thường.
+ways.druid.howto.3,"Thu thập thảo mộc và chế thuốc trong túi dã ngoại bên dưới, sau đó dùng từ Hành trang hoặc thanh phím tắt."
+ways.ranger.howto.1,"Chọn mũi tên đặc biệt qua Hành trang → Dùng, thanh phím tắt, phím CycleArrow (Cài đặt › Điều khiển) hoặc nhấn vào bộ đếm tên trên HUD."
+ways.ranger.howto.2,Đặt bẫy qua Hành trang → Dùng hoặc thanh phím tắt; nhấn E vào bẫy sắt đã sập để thu hồi hoặc bắn hũ lửa/bẫy để kích nổ.
+ways.ranger.howto.3,Nhấn E hoặc Info lên dấu vết 3D để khóa Con Mồi; Đánh Dấu Đường & Còi Gọi Thú tự động có trong Sách Phép.
 ways.ui.quickActionsTitle,Thao tác nhanh
 ways.ui.hotbarSlotted,{ability} đã đặt vào ô {slot}.
 ways.ui.actRevertForm,Trở về hình dạng

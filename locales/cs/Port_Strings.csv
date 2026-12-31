@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,Odemčeno podle hodnosti
 ways.ui.howToUseTitle,Jak používat schopnosti
 ways.druid.tenet.4,"− Harmonie: postav se na stranu pytláků či nákazy, nebo vyvolej poplach ve městě ve zvířecí podobě."
 ways.ranger.tenet.4,− Harmonie: zraň měšťany pastmi nebo se přidej k nájezdníkům proti obráncům a pocestným.
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,"Podoba Lesního vlka (+30 % rychlost, Noční vidění), Smečkové vytí, Rozjímání se zemí, Divoké pouto (1 zvíře), Obklad a Návnada divokého srdce."
+ways.druid.unlock.r2,"Podoba Velkého medvěda (+35 % zdraví, Medvědí řev), Šetrná sklizeň (+1 bylina), Sémě posvátného háje a Výluh krbového květu."
+ways.druid.unlock.r3,"Podoba Obřího netopýra (let, Vzdušný sonar, 4 s Lehký pád), Harmonie počasí, Pryskyřice starohvozdu."
+ways.druid.unlock.r4,"Podoba Trnového spriggama (-25 % mana, +20 % rychlost sesílání, Mír se zvěří), Přílivová kůže (dýchání pod vodou, +60 % plavání; R-III Argonijec), 2. divoký společník."
+ways.druid.unlock.r5,Prvotní evoluce (vrcholné statistiky podob a drápy úrovně Daedra; +20 % boj beze zbraně/drápy).
+ways.ranger.unlock.r1,"Šípy: Širokohroté, Stříbrné, Jedovaté a Éter-světlice; Železná past, Trnové ježky, Lovecká návnada; Divoké pouto (1 zvíře); Stopy 660 m; Plížení po větru (-15 %)."
+ways.ranger.unlock.r2,Smolné ohnivé a Jinovatkové šípy; Smolný ohnivý hrnec a Mrazivě jedovatá léčka; Přibíjející výstřel; Zvědův bivak; Tajné průvany; Stopy 720 m.
+ways.ranger.unlock.r3,Stříbrné šípy → Mitril; Kořist +10 % průraz zbroje a Přepad z boku; Po větru (-22 %); Stopy 780 m.
+ways.ranger.unlock.r4,Max. položených pastí 4 → 5; Stopy 840 m.
+ways.ranger.unlock.r5,Stříbrné šípy → Daedrické; Kořist +20 zásah a +35 % přepad; Po větru (-30 %); Stopy 900 m.
+ways.druid.howto.1,"Divoké podoby, Vytí/Řev/Sonar, Rozjímání, Harmonie počasí a Píšťalka na zvěř se automaticky objeví v Knize kouzel — přetáhni je na rychlou lištu 1–0."
+ways.druid.howto.2,Sešli kouzlo Divoké podoby jednou pro proměnu (3. osoba); sešli tutéž podobu znovu pro návrat do smrtelného těla.
+ways.druid.howto.3,"Sbírej byliny a vyráběj léčiva v polní brašně níže, pak je použij z inventáře nebo rychlé lišty."
+ways.ranger.howto.1,"Vybírej speciální šípy přes Inventář → Použít, rychlou lištu, klávesu CycleArrow (Nastavení › Ovládání) nebo kliknutím na počítadlo v HUD; vyráběj dávky v Šípářství."
+ways.ranger.howto.2,"Klaď pasti přes Inventář → Použít nebo rychlou lištu; stiskni E u sklaplé železné pasti pro její sebrání, nebo střílej do ohnivých hrnců/léček pro odpálení."
+ways.ranger.howto.3,Stiskni E nebo Info na 3D stopách pro označení Kořisti; Značení cesty a Píšťalka na zvěř se automaticky objeví v Knize kouzel.
 ways.ui.quickActionsTitle,Rychlé akce
 ways.ui.hotbarSlotted,{ability} vloženo na slot {slot} lišty.
 ways.ui.actRevertForm,Vrátit podobu

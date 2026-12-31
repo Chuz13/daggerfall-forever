@@ -13939,22 +13939,22 @@ ways.ui.unlocksTitle,按阶级解锁
 ways.ui.howToUseTitle,如何使用能力
 ways.druid.tenet.4,− 和谐：站队盗猎者或枯萎，或在兽形下触发城镇警报。
 ways.ranger.tenet.4,− 和谐：用陷阱伤及市民，或站在劫匪一边对抗守卫与旅人。
-ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
-ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
-ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
-ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
-ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
-ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
-ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
-ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
-ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
-ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
-ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
-ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
-ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
-ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
-ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
-ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.druid.unlock.r1,森狼形态（+30%速度、夜视）、群狼嚎叫、大地共鸣、野性羁绊（1只野兽）、药敷与野心诱饵。
+ways.druid.unlock.r2,巨熊形态（+35%生命、熊吼）、轻柔采摘（+1草药）、圣林之种与炉花浸液。
+ways.druid.unlock.r3,巨蝠形态（飞行、空中声呐、4秒缓落）、天候和谐、古林松脂。
+ways.druid.unlock.r4,荆棘树精形态（-25%法力、+20%施法速度、百兽安宁）、潮汐之肤（水下呼吸、+60%游泳；亚龙人R-III）、第2只野性伙伴。
+ways.druid.unlock.r5,原始进化（形态巅峰属性与魔族级利爪；+20%徒手/利爪成长）。
+ways.ranger.unlock.r1,箭矢：阔头、银簇（银）、毒箭与以太照明箭；铁兽夹、荆棘铁蒺藜、猎人诱饵；野性羁绊（1只野兽）；踪迹660米；顺风潜行（-15%）。
+ways.ranger.unlock.r2,松脂火箭与霜箭；火油罐与寒毒套索；定身射击；斥候露营；冷风密道感应；踪迹720米。
+ways.ranger.unlock.r3,银簇→秘银；猎物+10%破甲与侧翼伏击；顺风（-22%）；踪迹780米。
+ways.ranger.unlock.r4,最大布设陷阱 4→5；踪迹840米。
+ways.ranger.unlock.r5,银簇→魔族；猎物+20命中与+35%伏击；顺风（-30%）；踪迹900米。
+ways.druid.howto.1,野性形态、嚎叫/熊吼/声呐、共鸣、天候和谐与兽笛会自动加入法术书——将它们拖到快捷栏1–0。
+ways.druid.howto.2,施放一次野性形态法术即可变身（第三人称）；再次施放同一形态可恢复凡人之躯。
+ways.druid.howto.3,在下方野外草药袋中采集并调制草药，然后从背包或快捷栏使用。
+ways.ranger.howto.1,通过背包→使用、快捷栏、CycleArrow按键（设置›控制）或点击HUD箭数选择特殊箭矢；在制箭中批量制作。
+ways.ranger.howto.2,通过背包→使用或快捷栏布置陷阱；对已触发的铁兽夹按E收回，或射击火油罐/套索将其引爆。
+ways.ranger.howto.3,对着3D足迹按E或查看即可锁定猎物；标记路径与兽笛会自动加入法术书。
 ways.ui.quickActionsTitle,快捷操作
 ways.ui.hotbarSlotted,{ability} 已放入快捷栏 {slot}。
 ways.ui.actRevertForm,恢复形态
