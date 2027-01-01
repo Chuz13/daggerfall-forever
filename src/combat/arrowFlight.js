@@ -200,6 +200,9 @@ export const ARROW_LODGE_CHANCE = 0.5;
 export const STUCK_ARROW_OWNER = 'stuckArrow';
 /** The most stuck shafts a pool holds - the oldest goes when another sticks. */
 export const STUCK_ARROWS_MAX = 40;
+/** Visual-only cap & TTL for spent elemental/flare arrows (`#773/#774/#775`) that are never lootable. */
+export const SPENT_SHAFTS_MAX = 16;
+export const SPENT_SHAFT_TTL_S = 20;
 /** A pile's box is based at its pos and 0.6 tall (droppedLoot lootTargets): the shaft stands at its middle. */
 export const STUCK_ARROW_LIFT = 0.3;
 /** The share of the shaft's length that goes into what it struck. */
@@ -359,7 +362,21 @@ export class ArrowFlight {
     // which is what a host with no effects pool has always had.
     this._effects = effects;
     this._arrowGpu = null;
+    this._spentShafts = [];
     this.arrows = [];
+  }
+
+  offsetAll(offset) {
+    if (!offset) return;
+    const ox = offset[0] || 0;
+    const oy = offset[1] || 0;
+    const oz = offset[2] || 0;
+    for (const m of this.arrows) {
+      if (m?.pos) { m.pos[0] += ox; m.pos[1] += oy; m.pos[2] += oz; }
+    }
+    for (const s of this._spentShafts) {
+      s.pos[0] += ox; s.pos[1] += oy; s.pos[2] += oz;
+    }
   }
 
   _warmArrowMesh() {
@@ -434,6 +451,12 @@ export class ArrowFlight {
     let live = 0;
     const c = typeof this._collider === 'function' ? this._collider() : this._collider;
     if (this._loot) pruneStuckArrows(this._loot);   // STUCK-ARROWS: a taken shaft's pile goes
+    if (this._spentShafts.length > 0 && dt > 0) {
+      for (let i = this._spentShafts.length - 1; i >= 0; i--) {
+        this._spentShafts[i].remainingS -= dt;
+        if (this._spentShafts[i].remainingS <= 0) this._spentShafts.splice(i, 1);
+      }
+    }
     for (const m of this.arrows) {
       if (m.dead) { this._releaseOrb(m); continue; }   // FIELD-GUN14: the flat goes out with the flight - `arrows` is not compacted until every record is dead
       live++;
@@ -482,7 +505,7 @@ export class ArrowFlight {
           }
           if (tpl === 775) spawnAetherFlareLight(hitAt, { addLight, removeLight, foes: foeRefs, say });
         }
-        this._stick(m, hitAt, unit);
+        this._stick(m, hitAt, unit, false);
         m.dead = true;
         continue;
       }   // met geometry: the arrow is LOST (DFU); STUCK-ARROWS: the player's stays where it struck - the RAY's point (`unit`, the collider's units)
@@ -608,22 +631,41 @@ export class ArrowFlight {
             });
           }
         }
-        if (from) this._stick(m, landAt, m.dir);
+        if (from) this._stick(m, landAt, m.dir, true);
         m.dead = true;
       }   // STUCK-ARROWS: in the ground where the step crossed it
     }
     if (!live && this.arrows.length) { for (const m of this.arrows) this._releaseOrb(m); this.arrows.length = 0; }
   }
 
-  /** STUCK-ARROWS: a shaft that met the world stays there when it is the player's real arrow and the host has a pool. */
-  _stick(m, at, dir) {
+  /** STUCK-ARROWS: a shaft that met the world stays there when it is the player's real arrow and the host has a pool.
+   *  Non-lootable elemental/flare arrows (`#773/#774/#775`) stay visually in `_spentShafts` (capped, TTL). */
+  _stick(m, at, dir, onGround = false) {
     if (this._loot && stickable(m)) {
       const tpl = Number.isInteger(m.arrowTemplate) ? m.arrowTemplate : ARROW_TEMPLATE;
       const rec = arrowRecoveryChance(tpl, isWayActive('ranger') ? wayRank('ranger') : 0);
       if (rec.returnTemplate != null) {
-        stickArrow(this._loot, at, dir, { pixelKey: this._pixelKeyAt?.() ?? null, arrowTemplate: rec.returnTemplate });
+        const pile = stickArrow(this._loot, at, dir, { pixelKey: this._pixelKeyAt?.() ?? null, arrowTemplate: rec.returnTemplate });
+        if (pile) pile._onGround = onGround;
+        return;
       }
     }
+    this._stickSpentVisual(m, at, dir, onGround);
+  }
+
+  _stickSpentVisual(m, at, dir, onGround = false) {
+    if (!m?.fromPlayer || m.visual || m.summoned || orbArchiveFor(m.weapon) || !Array.isArray(at)) return;
+    if (stickable(m)) return;
+    const l = Math.hypot(dir[0], dir[1], dir[2]) || 1;
+    const tpl = Number.isInteger(m.arrowTemplate) ? m.arrowTemplate : ARROW_TEMPLATE;
+    this._warmArrowMesh();
+    this._spentShafts.push({
+      pos: [at[0], at[1], at[2]],
+      dir: [dir[0] / l, dir[1] / l, dir[2] / l],
+      remainingS: tpl === 775 ? 30 : SPENT_SHAFT_TTL_S,
+      onGround,
+    });
+    while (this._spentShafts.length > SPENT_SHAFTS_MAX) this._spentShafts.shift();
   }
 
   /** STUCK-ARROWS: the 99800 mesh, fetched once the first shaft stands (the host's pipeline caches it). */
@@ -650,11 +692,13 @@ export class ArrowFlight {
     this.arrows.length = 0;
     this._stuckGpu = null;   // STUCK-ARROWS: a new scene asks its own pipeline again
     this._arrowGpu = null;
+    this._spentShafts.length = 0;
   }
 
   /** Draw every live arrow (the host's mesh pass, after update). */
   draw(renderer, texRemap = undefined) {
     const sharedGpu = this._arrowGpu || this._stuckGpu || null;
+    const snowRise = Number(renderer?._snowRise) || 0;
     for (const m of this.arrows) {
       // FIELD-GUN14: an ORB is not drawn here. A billboard batch is
       // pushed into the host's own flats list and drawn on the flats'
@@ -665,8 +709,26 @@ export class ArrowFlight {
     }
     // STUCK-ARROWS: the shafts that stayed where they struck - the pool's own piles, read live
     const stuck = this._loot ? liveStuckArrows(this._loot) : [];
-    const gpu = stuck.length ? this._stuckMesh() : null;
-    if (gpu) for (const p of stuck) renderer.drawMesh(gpu, stuckArrowMatrix(p, gpu.bounds), texRemap);
+    const gpu = (stuck.length || this._spentShafts.length) ? (sharedGpu || this._stuckMesh()) : null;
+    if (gpu) {
+      for (const p of stuck) {
+        if (p._onGround && snowRise > 0) {
+          p.pos[1] += snowRise;
+          renderer.drawMesh(gpu, stuckArrowMatrix(p, gpu.bounds), texRemap);
+          p.pos[1] -= snowRise;
+        } else {
+          renderer.drawMesh(gpu, stuckArrowMatrix(p, gpu.bounds), texRemap);
+        }
+      }
+      if (this._spentShafts.length > 0) {
+        const back = stuckArrowSetBack(gpu.bounds);
+        for (const s of this._spentShafts) {
+          const d = s.dir;
+          const lift = s.onGround ? snowRise : 0;
+          renderer.drawMesh(gpu, arrowMatrix([s.pos[0] - d[0] * back, s.pos[1] + lift - d[1] * back, s.pos[2] - d[2] * back], d), texRemap);
+        }
+      }
+    }
   }
 }
 

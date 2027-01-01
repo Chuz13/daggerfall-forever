@@ -1077,3 +1077,22 @@ test('WAYS-BATCH3: Aether-Flare tracks moving foe, ArrowFlight caches mesh, Sacr
   const wmSrc = readFileSync(new URL('../../src/scenes/worldModes.js', import.meta.url), 'utf8');
   assert.match(wmSrc, /openWays:[\s\S]{0,120}waysReflect:\s*true/);
 });
+
+test('WAYS-SPENT-SHAFTS: #773/#774/#775 stay visually stuck (cap 16, TTL, offsetAll, clear) without being lootable', async () => {
+  const { ArrowFlight, SPENT_SHAFTS_MAX, stickable } = await import('../../src/combat/arrowFlight.js');
+  assert.equal(stickable({ fromPlayer: true, arrowTemplate: 775 }), false, '#775 flare is never lootable');
+  const fakeMesh = { id: 99800, bounds: [0, 0, 0, 0.5] };
+  const af = new ArrowFlight({ getGpuMesh: () => fakeMesh });
+  for (let i = 0; i < SPENT_SHAFTS_MAX + 5; i++) {
+    af._stickSpentVisual({ fromPlayer: true, arrowTemplate: 775 }, [i, 0, 0], [0, -1, 0], true);
+  }
+  assert.equal(af._spentShafts.length, SPENT_SHAFTS_MAX, 'capped at SPENT_SHAFTS_MAX');
+  assert.equal(af._spentShafts[0].pos[0], 5, 'oldest shafts dropped first');
+  af.offsetAll([10, 0, -5]);
+  assert.equal(af._spentShafts[0].pos[0], 15, 'offsetAll shifts spent shafts');
+  af.update(35, {});
+  assert.equal(af._spentShafts.length, 0, 'TTL expires spent shafts cleanly');
+  af._stickSpentVisual({ fromPlayer: true, arrowTemplate: 773 }, [1, 1, 1], [0, 0, 1], false);
+  af.clear();
+  assert.equal(af._spentShafts.length, 0, 'clear wipes spent shafts');
+});
