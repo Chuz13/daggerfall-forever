@@ -22,6 +22,7 @@ import { localizedText, t } from '../../systems/textManager.js';   // L10N3d: DF
 import { restClockLine, restVitalsLine, canReflectOnWaysAtRest, openWaysContemplation } from '../restWindow.js';   // AUDIT LIVED1 O (U3): the classic window's clock line, one home for its words
 import { REST_ACT_TEXT, ambushNight, actAtChannelEnd, channelBroken, channelHealTick, campNightStep } from '../../systems/rest/restAct.js';   // REST1: the act's words   // AUDIT REST-PARTY A2: and the night it runs
 import { setNecroRestManaLock } from '../../systems/worldTick.js';
+import { scoutsBivouacActive } from '../../systems/survival/rest.js';
 
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -299,6 +300,10 @@ export function mountEnhancedRest(hostEl, deps, ignoreAllocatedBed = false) {
     c.append(el('h2', null, 'Rest'));
     const clock = currentClockLine();
     if (clock) c.append(el('p', 'clock-line selection-clock', clock));
+    const place = deps.restPlace?.();
+    if (scoutsBivouacActive() && !place?.inTownOutside && !place?.insideBuilding) {
+      c.append(el('p', 'note bivouac-note', t('ways.rest.bivouac', "Scout's Bivouac active: no stiffness, -50% ambush risk, temperate wild sleep.")));
+    }
     const acts = el('div', 'acts selection-acts');
     const btn = (label, onClick) => { const b = el('button', 'act', label); if (label === 'Cancel') b.dataset.grimRole = 'cancel'; b.onclick = onClick; acts.append(b); };
     btn('Rest for a While', () => continueRest('while', false));

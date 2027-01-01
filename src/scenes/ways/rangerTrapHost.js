@@ -441,6 +441,7 @@ export function createRangerTrapHost(deps = {}) {
   function tick(dt, frameCtx = {}) {
     if (frameCtx.paused || !(dt > 0)) return;
     _clockS += dt;
+    if (_traps.length === 0 && _zones.length === 0 && _bleeds.length === 0) return;
     const foesArr = frameCtx.foes ? [...frameCtx.foes] : [];
     const pPos = frameCtx.playerPos ?? deps.playerPos?.() ?? null;
     const isShot = Boolean(frameCtx.isShot ?? deps.isShotMode?.());

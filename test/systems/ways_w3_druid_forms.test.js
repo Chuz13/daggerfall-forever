@@ -743,7 +743,7 @@ test('druidHost.js: TDZ-safe construction, 3D cache vs 2D 8-angle MobileUnit, Ba
   assert.equal(host.isCommuning, true);
   host.tick(2.1, { nowMs: 9100, nowMinutes: 10_000 });
   assert.equal(host.isCommuning, false);
-  assert.ok(messages.some((m) => m.includes('fresh water flows nearby')));
+  assert.ok(messages.some((m) => m.includes('fresh water nearby')));
 
   // Town 10s guard warning (exempting Kynareth temple)
   inTown = true;
@@ -983,4 +983,25 @@ test('banditHoldup: Great Bear intimidation option gates on bear form & resolves
   assert.equal(lose.startHostile, true);
   assert.equal(lose.outcome, HOLDUP_OUTCOME.FIGHT_FULL);
   assert.equal(lose.bearIntimidated, false);
+});
+
+test('ensureDruidInnateAbilities sets element=4, distinct icons, and dynamically renames form voice to Echolocation in Bat form', () => {
+  const p = makePlayer({ level: 15 });
+  swearDruidAtRank(4, p);
+  ensureDruidInnateAbilities(p);
+  const voice = () => p.spells.find((s) => s.tag === DRUID_INNATE_TAGS.ability);
+  assert.equal(voice()?.element, 4, 'way innate spells use Magic (4), never Fire (0)');
+  assert.equal(voice()?.name, 'Wild Form Voice');
+
+  shiftDruidForm(p, 'bat', { noToggle: true });
+  assert.equal(voice()?.name, 'Echolocation');
+
+  shiftDruidForm(p, 'bear', { noToggle: true });
+  assert.equal(voice()?.name, 'Bear Roar');
+
+  shiftDruidForm(p, 'wolf', { noToggle: true });
+  assert.equal(voice()?.name, 'Pack Howl');
+
+  revertDruidForm(p, { silent: true });
+  assert.equal(voice()?.name, 'Wild Form Voice');
 });

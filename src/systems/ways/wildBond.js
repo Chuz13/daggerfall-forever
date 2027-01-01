@@ -648,7 +648,7 @@ export function createBeastWhistleAbility() {
     minimumCastingCost: true,
     noSpellPointCost: true,
     rangeType: 0,
-    element: 0,
+    element: 4,
     icon: 25,
     iconIndex: 25,
     effects: [],
@@ -666,6 +666,7 @@ export function ensureWildBondInnateAbilities(entity) {
     if (!Number.isFinite(existing.index)) existing.index = WAY_WILDBOND_WHISTLE_INDEX;
     if (!Number.isInteger(existing.icon)) existing.icon = 25;
     if (!Number.isInteger(existing.iconIndex)) existing.iconIndex = 25;
+    existing.element = 4;
     return true;
   }
   entity.spells.push(createBeastWhistleAbility());

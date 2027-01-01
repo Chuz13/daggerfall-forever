@@ -946,7 +946,7 @@ export function createBlazeTrailAbility() {
     minimumCastingCost: true,
     noSpellPointCost: true,
     rangeType: 0,
-    element: 0,
+    element: 4,
     icon: 36,
     iconIndex: 36,
     effects: [],
@@ -965,6 +965,7 @@ export function ensureRangerInnateAbilities(entity) {
     if (!Number.isFinite(existing.index)) existing.index = WAY_RANGER_BLAZE_INDEX;
     if (!Number.isInteger(existing.icon)) existing.icon = 36;
     if (!Number.isInteger(existing.iconIndex)) existing.iconIndex = 36;
+    existing.element = 4;
     return true;
   }
   entity.spells.push(createBlazeTrailAbility());

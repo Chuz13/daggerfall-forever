@@ -954,3 +954,74 @@ test('WAYS-AUDIT-LIVE-1: sensesContext passthrough, groupCamps type, async Elusi
   assert.equal(crafted.ok, true);
   assert.equal(ent.goldPieces, 180);
 });
+
+test('WAYS-PLAYTEST-FIXES: gamePaused exterior tick, surfaceHit {dist,normal}, Venom HUD chip, Sacred Grove rect, Wild Form reach, Spellbook & Listen-at-Doors', async () => {
+  const { readFileSync } = await import('node:fs');
+  const worldSrc = readFileSync(new URL('../../src/scenes/world.js', import.meta.url), 'utf8');
+  assert.match(worldSrc, /waysHost\?\.tick\?\.\(dt,\s*\{\s*paused:\s*gamePaused\(\)\s*\}\)/, 'world.js must pass gamePaused() (not imported function held)');
+  assert.doesNotMatch(worldSrc, /waysHost\?\.tick\?\.\(dt,\s*\{\s*paused:\s*held\s*\}\)/, 'paused: held function bug must never return');
+
+  // 1. surfaceHit { dist, key, normal } (no .point) stamps 3D decals properly in blazeTrail
+  const th = createTrackingHost({
+    playerPos: () => [10, 2, 10],
+    playerFwd: () => [0, 0, 1],
+    collider: () => ({ surfaceHit: () => ({ dist: 2.5, key: null, normal: [0, 1, 0] }) }),
+    mode: () => 'exterior',
+    automapRec: () => null,
+  });
+  const bl = th.blazeTrail({ playerPos: [10, 2, 10], fwd: [0, 0, 1] });
+  assert.equal(bl.ok, true, 'blazeTrail succeeds with real surfaceHit {dist, normal} shape');
+  assert.ok(bl.decal, '3D chalk decal stamped');
+  th.dispose();
+
+  // 2. Listen at Doors does NOT swallow E when Ways is OFF or non-Ranger
+  const thOff = createTrackingHost({
+    playerPos: () => [0, 0, 0],
+    isCrouching: () => true,
+  });
+  const lr = thOff.listenAtDoor({ playerPos: [0, 0, 0], doorPos: [1, 0, 0], foes: [] });
+  assert.equal(lr.handled, false, 'non-Ranger must not intercept closed dungeon door E');
+  thOff.dispose();
+
+  // 3. Venom-Barbed arrow DoT surfaces Poisoned chip in enemyEffectsView
+  const { applyRangerArrowDot, clearAetherFlares } = await import('../../src/systems/ways/rangerArrows.js');
+  const { collectEnemyEffects } = await import('../../src/ui/hud/enemyEffectsView.js');
+  clearAetherFlares();
+  const foe = { dead: false, entity: { health: 50, maxHealth: 50, activeEffects: [] } };
+  applyRangerArrowDot(foe, 'poison', 6, 6);
+  const fx = collectEnemyEffects(foe);
+  assert.ok(fx.some((e) => e.glyph === 'poison' && e.key === 'wayDot:poison'), 'Venom-Barbed DoT appears as poison chip');
+  clearAetherFlares();
+
+  // 4. Sacred Grove positional rect check allows open wild soil outside wodSite/locationRect on the same pixel
+  const { checkSacredGrovePlacement } = await import('../../src/systems/ways/druidWildcraft.js');
+  const pixelWithRuin = { wodSite: { xMin: 10, xMax: 18, yMin: 10, yMax: 18 } };
+  const outsideRuin = checkSacredGrovePlacement({
+    origin: [0, 0, 0],
+    pos: [600, 0, 600],
+    pixel: pixelWithRuin,
+    px: 10,
+    py: 10,
+    inTown: false,
+  });
+  assert.equal(outsideRuin.ok, true, 'open ground far from wodSite on same pixel is allowed');
+  const insideRuin = checkSacredGrovePlacement({
+    origin: [0, 0, 0],
+    pos: [90, 0, 90],
+    pixel: pixelWithRuin,
+    px: 10,
+    py: 10,
+    inTown: false,
+  });
+  assert.equal(insideRuin.ok, false, 'standing inside wodSite rect is still blocked');
+
+  // 5. Wild Form melee reach helper & Spellbook clean descriptions/tags
+  const { playerMeleeCanHit } = await import('../../src/combat/playerWeapon.js');
+  assert.equal(playerMeleeCanHit(3.8, true, true), false, 'human reach stays 2.5m');
+  assert.equal(playerMeleeCanHit(3.8, true, true, 4.0), true, 'Bear/Bat reach 4.0m connects at 3.8m');
+
+  const { spellFrame, wayInnateDescription } = await import('../../src/ui/enhanced/enhancedSpellbook.js');
+  assert.equal(spellFrame({ tag: 'way_druid_bat', element: 4, rangeType: 0 }).element, 'Way Ability');
+  assert.notEqual(wayInnateDescription('way_druid_bat'), wayInnateDescription('way_ranger_blaze'));
+  assert.notEqual(wayInnateDescription('way_druid_commune'), wayInnateDescription('way_druid_weather'));
+});

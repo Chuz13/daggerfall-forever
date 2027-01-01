@@ -1093,7 +1093,7 @@ export function createTrackingHost(deps = {}) {
       if (nowMs >= _ephemeralMarks[i].expiresAtMs) _ephemeralMarks.splice(i, 1);
     }
 
-    // Throttled 3D wanderTrail & standing camp forage arc projection (every ~1.5s)
+    // Throttled 3D wanderTrail & standing camp forage arc projection (every ~1.5s, capped <= 4 camps/tick)
     if (nowMs - _lastProjectMs >= 1500) {
       _lastProjectMs = nowMs;
       projectExteriorBandTrails(nowMs);
@@ -1103,19 +1103,22 @@ export function createTrackingHost(deps = {}) {
         const pPos = deps.playerPos?.();
         const alerted = deps.alertedCampKeys?.();
         if (camps && isFiniteVec3(pPos)) {
+          let stampedCamps = 0;
           for (const c of camps) {
+            if (stampedCamps >= 4) break;
             const cKey = String(c?.camp ?? c?.key ?? '');
             const cPos = c?.pos ?? c?.at ?? null;
             if (!cKey || !isFiniteVec3(cPos) || alerted?.has(cKey)) continue;
             if (Math.hypot(cPos[0] - pPos[0], cPos[2] - pPos[2]) > 120) continue;
             const cleanName = String(c.label || '').replace(/^!\s*/, '').replace(/\s+(camp|pack|band),\s*\d+$/i, '').trim();
-            projectCampForageArcs(cKey, cPos, {
+            const n = projectCampForageArcs(cKey, cPos, {
               mobileType: c.type ?? c.mobileType,
               label: c.label,
               name: cleanName,
               count: Number(c.n) || 0,
               nowMs,
             });
+            if (n > 0) stampedCamps++;
           }
         }
       }

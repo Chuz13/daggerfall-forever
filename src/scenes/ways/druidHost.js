@@ -765,17 +765,25 @@ export function createDruidHost(deps = {}) {
     }
 
     const parts = [];
-    if (att.fullMoon) parts.push('full moon stirs the wild');
-    if (att.rainy) parts.push('rain enriches nearby flora');
-    if (hasWater) parts.push('fresh water flows nearby');
-    if (herbCount > 0) parts.push(`${herbCount} herbs within reach`);
-    if (distCount > 0) parts.push(`${distCount} disturbances cry out`);
-    const summary = parts.length > 0 ? parts.join('; ') : 'the wilds rest in quiet balance';
+    if (att.fullMoon) parts.push(t('ways.druid.commune.fullMoon', 'full moon boosts wild forms'));
+    else if (att.rainy) parts.push(t('ways.druid.commune.rainy', 'rain enriches nearby herbs'));
+    else parts.push(t('ways.druid.commune.clear', 'calm skies'));
+    parts.push(hasWater
+      ? t('ways.druid.commune.waterYes', 'fresh water nearby')
+      : t('ways.druid.commune.waterNo', 'no river or lake nearby'));
+    parts.push(herbCount > 0
+      ? t('ways.druid.commune.herbsSome', '{count} herbs marked on compass (20s)', { count: herbCount })
+      : t('ways.druid.commune.herbsNone', 'no herbs within 45m'));
+    parts.push(distCount > 0
+      ? t('ways.druid.commune.distSome', '{count} nature disturbances nearby', { count: distCount })
+      : t('ways.druid.commune.distNone', 'no nature disturbances'));
+    const summary = parts.join('; ');
 
     if (isWayActive('druid')) {
       recordWayDeed('druid', { bucket: 'field', amount: 4, entity: ent });
       shiftWayHarmony('druid', 3, { entity: ent });
     }
+    deps.playSound?.(125);
     const message = t('ways.druid.commune.result', 'The land answers: {summary}', { summary });
     deps.say?.(message, 5);
     return {
@@ -796,6 +804,11 @@ export function createDruidHost(deps = {}) {
    * @param {{ inCombat?: boolean, nowMinutes?: number, nowMs?: number, instant?: boolean }} [opts]
    */
   function communeWithLand(opts = {}) {
+    if (deps.isOutdoors && !deps.isOutdoors()) {
+      const message = t('ways.druid.commune.indoors', 'Commune with the Land requires open sky and wild ground.');
+      deps.say?.(message, 3);
+      return { ok: false, reason: 'indoors', message };
+    }
     if (opts.inCombat) {
       const message = t('ways.druid.commune.combat', 'You cannot commune with the land while blades are drawn.');
       deps.say?.(message, 3);

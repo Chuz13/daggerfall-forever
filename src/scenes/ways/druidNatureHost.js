@@ -482,6 +482,8 @@ export function createDruidNatureHost(deps = {}) {
     return out;
   }
 
+  let _lastLazyRetryMs = -Infinity;
+
   function tick(dt, frameCtx = {}) {
     if (frameCtx.paused || !(dt > 0) || !druidNatureEventsOn() || deps.isOnline?.()) return;
     const nowMs = Number.isFinite(frameCtx.nowMs) ? Number(frameCtx.nowMs) : Date.now();
@@ -490,11 +492,12 @@ export function createDruidNatureHost(deps = {}) {
       if (s.resolved || s.eventId !== 'EVT_DRUID_CURSED_BEAST') continue;
       for (const a of s.actors) checkCursedBeastCeasefire(a, nowMs);
     }
-    // Lazy sector check when Living Tamriel is OFF
-    if (LivingTamrielConfig?.enabled === false && isWayActive('druid')) {
+    // Lazy sector check when Living Tamriel is OFF (throttled 10s on miss to avoid watersIn spam)
+    if (LivingTamrielConfig?.enabled === false && isWayActive('druid') && (nowMs - _lastLazyRetryMs >= 10_000)) {
       const pp = deps.playerPixel?.();
       if (pp && Number.isFinite(pp.px) && Number.isFinite(pp.py)) {
-        ensureSectorSite({ px: pp.px, py: pp.py, region: pp.region ?? 0, pos: deps.playerPos?.() ?? null });
+        const res = ensureSectorSite({ px: pp.px, py: pp.py, region: pp.region ?? 0, pos: deps.playerPos?.() ?? null });
+        if (!res) _lastLazyRetryMs = nowMs;
       }
     }
   }

@@ -86,6 +86,7 @@ import {
 import {
   DRUID_INNATE_TAGS,
   activeDruidFormId,
+  isDruidWildForm,
   isPeacefulToBeasts,
   ensureDruidInnateAbilities,
   setWildBondTargetChecker,
@@ -658,8 +659,12 @@ export function createWaysHost(deps = {}) {
     deps.removeLight?.(lightObj);
   }
 
+  const EMPTY_LIGHTS = Object.freeze([]);
   /** All live Ways dynamic lights (Aether Flares + Sacred Grove + any registered dynamic lights). */
   function lights() {
+    const flares = activeAetherFlareLights();
+    const grove = activeSacredGroveLight();
+    if (flares.length === 0 && !grove && _dynamicLights.size === 0) return EMPTY_LIGHTS;
     const out = [];
     const seen = new Set();
     const pushIfValid = (l) => {
@@ -668,8 +673,8 @@ export function createWaysHost(deps = {}) {
       seen.add(l);
       out.push(l);
     };
-    for (const l of activeAetherFlareLights()) pushIfValid(l);
-    pushIfValid(activeSacredGroveLight());
+    for (const l of flares) pushIfValid(l);
+    pushIfValid(grove);
     for (const l of _dynamicLights) pushIfValid(l);
     return out;
   }
@@ -894,6 +899,9 @@ export function createWaysHost(deps = {}) {
     return Boolean(lock?.locked);
   }
 
+  let _lastSenseSampleMs = -Infinity;
+  let _druidSenseCleared = true;
+
   /** Pause-safe per-frame tick (tracking, field traps, arming progress, flares, Druid forms/rituals, Wildcraft, Nature Defense). */
   function tick(dt, frameCtx = {}) {
     if (!waysMasterOn() || frameCtx.paused || !(dt > 0)) return;
@@ -901,6 +909,7 @@ export function createWaysHost(deps = {}) {
     const foes = deps.foes?.() ?? [];
     const pPos = deps.playerPos?.() ?? null;
     const ent = deps.playerEntity?.() ?? null;
+    const curMode = deps.mode?.() ?? 'exterior';
 
     if (!_bootSynced && ent) {
       _bootSynced = true;
@@ -908,7 +917,7 @@ export function createWaysHost(deps = {}) {
     }
     trackingHost.tick(dt, frameCtx);
 
-    if (deps.mode?.() !== 'dungeon') {
+    if (curMode !== 'dungeon') {
       if (isTrapArming()) {
         const armRes = stepTrapArming(dt, {
           paused: Boolean(frameCtx.paused),
@@ -935,9 +944,12 @@ export function createWaysHost(deps = {}) {
       });
     }
 
+    const needCombat = Boolean(isDruidWildForm(ent));
     druidHost.tick(dt, {
       ...frameCtx,
-      inCombat: Boolean(frameCtx.inCombat ?? deps.inCombat?.()),
+      inCombat: frameCtx.inCombat !== undefined
+        ? Boolean(frameCtx.inCombat)
+        : (needCombat ? Boolean(deps.inCombat?.()) : false),
     });
     druidNatureHost.tick(dt, frameCtx);
     tickElusivePrey(Number.isFinite(frameCtx.nowMs) ? Number(frameCtx.nowMs) : Date.now());
@@ -948,11 +960,20 @@ export function createWaysHost(deps = {}) {
       say: deps.say,
     });
 
-    // Feed throttled Botanical Sight + Nature Defense beacons into isolated `_druidSensePool`
-    if (pPos && pPos.length >= 3) {
-      const herbMarks = sampleBotanicalSight(deps.herbs?.(), pPos);
-      druidHost.setExternalSenseMarks('ways:herbs', herbMarks);
-      druidHost.setExternalSenseMarks('ways:nature', druidNatureHost.senseMarks(pPos));
+    // Feed throttled (250ms) Botanical Sight + Nature Defense beacons into isolated `_druidSensePool`
+    if (isWayActive('druid') && curMode === 'exterior' && pPos && pPos.length >= 3) {
+      const nowMs = Number.isFinite(frameCtx.nowMs) ? Number(frameCtx.nowMs) : Date.now();
+      if (nowMs - _lastSenseSampleMs >= 250) {
+        _lastSenseSampleMs = nowMs;
+        _druidSenseCleared = false;
+        const herbMarks = sampleBotanicalSight(deps.herbs?.(), pPos);
+        druidHost.setExternalSenseMarks('ways:herbs', herbMarks);
+        druidHost.setExternalSenseMarks('ways:nature', druidNatureHost.senseMarks(pPos));
+      }
+    } else if (!_druidSenseCleared) {
+      _druidSenseCleared = true;
+      druidHost.setExternalSenseMarks('ways:herbs', []);
+      druidHost.setExternalSenseMarks('ways:nature', []);
     }
   }
 
