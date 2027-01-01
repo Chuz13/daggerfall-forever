@@ -287,6 +287,7 @@ function waysPage(detail, ctx) {
   }
 
   const st = getWaysState();
+  const canReflect = Boolean(ctx.waysReflect);
   const activeIds = activeWayIds();
   if (!WAY_LIST.some((w) => w.id === selectedWayId)) selectedWayId = activeIds[0] ?? WAY_LIST[0]?.id ?? 'ranger';
 
@@ -336,8 +337,8 @@ function waysPage(detail, ctx) {
     synSel.append(opt);
   }
   if (!activeSyn) noneOpt.selected = true;
-  synSel.disabled = synergies.length === 0;
-  synSel.onchange = () => { setActiveSynergy(synSel.value || null, { entity }); ctx.render(); };
+  synSel.disabled = !canReflect || synergies.length === 0;
+  synSel.onchange = () => { if (!canReflect) return; setActiveSynergy(synSel.value || null, { entity }); ctx.render(); };
   synBox.append(synSel);
   selectorsRow.append(synBox);
 
@@ -355,8 +356,8 @@ function waysPage(detail, ctx) {
     epSel.append(opt);
   }
   if (!st.epithet) epNone.selected = true;
-  epSel.disabled = epithets.length === 0;
-  epSel.onchange = () => { setSelectedEpithet(epSel.value || null); ctx.render(); };
+  epSel.disabled = !canReflect || epithets.length === 0;
+  epSel.onchange = () => { if (!canReflect) return; setSelectedEpithet(epSel.value || null); ctx.render(); };
   epBox.append(epSel);
   selectorsRow.append(epBox);
   oathBar.append(selectorsRow);
@@ -364,6 +365,9 @@ function waysPage(detail, ctx) {
   if (activeSyn) {
     oathBar.append(el('p', 'way-synergy-note', `${t(activeSyn.nameKey, activeSyn.nameFallback)}: ${t(activeSyn.descKey, activeSyn.descFallback)}`));
   }
+  oathBar.append(el('p', canReflect ? 'way-synergy-note' : 'way-muted', canReflect
+    ? t('ways.ui.reflectActive', 'Reflecting in stillness — you may swear or release Ways, switch Synergies, and change your Epithet.')
+    : t('ways.ui.reflectRequired', 'Rest at a Camp, Sacred Grove, Shrine, Owned Home, or Rented Inn Room (Rest › Reflect on Your Ways) to change oaths, synergies, or your epithet.')));
   const stickyHead = el('div', 'way-sticky-head');
   stickyHead.append(oathBar);
 
@@ -431,7 +435,10 @@ function waysPage(detail, ctx) {
         ? t('ways.ui.btnSwear', 'Swear Oath')
         : t('ways.ui.btnReaffirm', 'Reaffirm Oath'));
       swearBtn.type = 'button';
+      swearBtn.disabled = !canReflect;
+      if (!canReflect) swearBtn.title = t('ways.ui.reflectRequired', 'Rest at a Camp, Sacred Grove, Shrine, Owned Home, or Rented Inn Room (Rest › Reflect on Your Ways) to change oaths, synergies, or your epithet.');
       swearBtn.onclick = () => {
+        if (!canReflect) return;
         const res = swearWay(def.id, { entity });
         wayNotice = res?.ok ? null : (
           res?.reason === 'oath_limit'
@@ -445,12 +452,15 @@ function waysPage(detail, ctx) {
       if (entry && entry.order !== 1 && activeIds.length > 1) {
         const primBtn = el('button', 'act way-btn', t('ways.ui.btnMakePrimary', 'Make Primary'));
         primBtn.type = 'button';
-        primBtn.onclick = () => { makePrimaryWay(def.id); wayNotice = null; ctx.render(); };
+        primBtn.disabled = !canReflect;
+        primBtn.onclick = () => { if (!canReflect) return; makePrimaryWay(def.id); wayNotice = null; ctx.render(); };
         acts.append(primBtn);
       }
       const relBtn = el('button', 'act way-btn', t('ways.ui.btnRelease', 'Rite of Release'));
       relBtn.type = 'button';
+      relBtn.disabled = !canReflect;
       relBtn.onclick = () => {
+        if (!canReflect) return;
         const doRelease = () => { releaseWay(def.id, { entity }); wayNotice = null; ctx.render(); };
         if (typeof ctx.askCard === 'function') {
           ctx.askCard([
@@ -476,10 +486,11 @@ function waysPage(detail, ctx) {
     const curRankQ = entry?.rank ?? 0;
     panel.append(el('div', 'way-section-head', t('ways.ui.quickActionsTitle', 'Quick Actions')));
     const qRow = el('div', 'way-actions');
-    const addAct = (label, handler, { primary = false } = {}) => {
+    const addAct = (label, handler, { primary = false, title = '' } = {}) => {
       const btn = el('button', `act way-btn${primary ? ' primary' : ''}`, label);
       btn.type = 'button';
       btn.disabled = !uiActs;
+      if (title) btn.title = title;
       btn.onclick = () => {
         const res = handler?.();
         wayNotice = res?.message || (res?.ok === false ? (res?.reason ?? null) : null);
@@ -520,7 +531,11 @@ function waysPage(detail, ctx) {
     } else if (def.id === 'ranger') {
       const arrowName = uiActs?.selectedArrowLabel?.() || 'Arrow';
       addAct(t('ways.ui.actCycleArrow', 'Arrow: {name}', { name: arrowName }), () => uiActs?.cycleArrow?.());
-      addAct(t('ways.ui.actLockQuarry', 'Lock Quarry'), () => uiActs?.lockQuarry?.());
+      addAct(
+        t('ways.ui.actLockQuarry', 'Lock Quarry'),
+        () => uiActs?.lockQuarry?.(),
+        { title: t('ways.ui.actLockQuarryTip', 'Marks the nearest enemy or track (45m) as your Quarry for 120s: compass tracking + Ranger/Wolf combat bonuses.') },
+      );
       addAct(t('ways.ui.actBlazeTrail', 'Blaze Trail'), () => uiActs?.blazeTrail?.());
       if (uiActs?.craftTrap) {
         addAct(t('ways.trap.craftJaw', 'Craft Jaw Trap (20g)'), () => uiActs.craftTrap(785));

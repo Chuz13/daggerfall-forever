@@ -14036,3 +14036,8 @@ ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunem
 ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
 ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
 ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Preda agganciata: {name} (120s) — tracciata sulla bussola con bonus.
+ways.quarry.noneNearby,Nessun nemico o traccia fresca entro 45m.
+ways.ui.actLockQuarryTip,Segna il nemico o la traccia più vicina (45m) come preda per 120s.
+ways.ui.reflectRequired,"Riposa a un campo, santuario, casa o locanda (Rifletti sulle tue Vie) per cambiare i giuramenti."
+ways.ui.reflectActive,"Riflessione attiva — puoi cambiare giuramenti, sinergie ed epiteto."

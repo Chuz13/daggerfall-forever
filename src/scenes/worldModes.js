@@ -13084,7 +13084,7 @@ let _lastInteriorNecroAlertMs = 0;
   // marker CanRest picked (PlayerMotor.transform.position +
   // FixStanding; the port's spawn does the standing fix).
   const interiorRestDeps = createRestDeps(playerEntity, {
-    openWays: () => openPauseFlow((w) => mountInterior(w), { at: 'ways', ...interiorPauseHooks() }),
+    openWays: () => openPauseFlow((w) => mountInterior(w), { at: 'ways', waysReflect: true, ...interiorPauseHooks() }),
     onClosedUnrested: () => host.cancelPartyRestStart?.(),   // PARTY-REST29: the window closed with no rest chosen (restDoor.js)
     partyRest: () => host.partyRestHere?.() === true,   // OVH4: a party's rest opens the party card on either skin (restDoor.js)
     // ROAD-B B5: `uiManager.TopWindow` for TickRest's two top-window

@@ -14036,3 +14036,8 @@ ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunem
 ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
 ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
 ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Плячката е маркирана: {name} (120с) — на компаса с бойни бонуси.
+ways.quarry.noneNearby,Няма враг или прясна следа в рамките на 45м.
+ways.ui.actLockQuarryTip,Маркира най-близкия враг или следа (45м) за 120с.
+ways.ui.reflectRequired,"Починете при лагер, светилище, дом или стая в хан (Размисъл за Пътищата), за да сменяте клетви."
+ways.ui.reflectActive,"Спокойствие за размисъл — можете да променяте клетви, синергии и епитет."

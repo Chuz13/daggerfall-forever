@@ -649,6 +649,10 @@ export function activeSacredGroveLight() {
   return _groveLightRec?.light ?? null;
 }
 
+export function activeSacredGrovePos() {
+  return _groveLightRec?.pos ?? null;
+}
+
 export function clearSacredGroveLight() {
   if (_groveLightRec) {
     _groveLightRec.removeLight?.(_groveLightRec.light);

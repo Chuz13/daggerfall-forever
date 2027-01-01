@@ -14036,3 +14036,8 @@ ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunem
 ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
 ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
 ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Zdobycz oznaczona: {name} (120s) — śledzona na kompasie z premiami.
+ways.quarry.noneNearby,Brak wroga lub świeżego tropu w promieniu 45m.
+ways.ui.actLockQuarryTip,Oznacza najbliższego wroga lub trop (45m) jako zdobycz na 120s.
+ways.ui.reflectRequired,"Odpocznij przy obozie, kapliczce, w domu lub karczmie (Refleksja nad Drogami), aby zmieniać przysięgi."
+ways.ui.reflectActive,"Refleksja aktywna — możesz zmieniać przysięgi, synergie i przydomek."

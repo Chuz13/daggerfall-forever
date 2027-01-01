@@ -14036,3 +14036,8 @@ ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunem
 ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
 ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
 ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Quarry locked: {name} (120s) — tracked on compass with Ranger/Wolf combat bonuses.
+ways.quarry.noneNearby,No hostile enemy or fresh track within 45m to mark as Quarry.
+ways.ui.actLockQuarryTip,Marks the nearest enemy or track (45m) as your Quarry for 120s: compass tracking + Ranger/Wolf combat bonuses.
+ways.ui.reflectRequired,"Rest at a Camp, Sacred Grove, Shrine, Owned Home, or Rented Inn Room (Rest › Reflect on Your Ways) to change oaths, synergies, or your epithet."
+ways.ui.reflectActive,"Reflecting in stillness — you may swear or release Ways, switch Synergies, and change your Epithet."

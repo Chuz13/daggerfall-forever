@@ -358,7 +358,24 @@ export class ArrowFlight {
     // Null is an answer: the flight is unchanged and nothing is drawn,
     // which is what a host with no effects pool has always had.
     this._effects = effects;
+    this._arrowGpu = null;
     this.arrows = [];
+  }
+
+  _warmArrowMesh() {
+    if (this._arrowGpu === null) {
+      this._arrowGpu = false;
+      Promise.resolve(this.getGpuMesh(ARROW_MODEL_ID)).then((g) => {
+        if (g) {
+          this._arrowGpu = g;
+          if (!this._stuckGpu) this._stuckGpu = g;
+          for (const m of this.arrows) {
+            if (!m.dead && !m.orb && !m.gpu) m.gpu = g;
+          }
+        }
+      }, () => {});
+    }
+    return this._arrowGpu || null;
   }
 
   /** X2-slice: `meta` rides the arrow record - an ENEMY arrow
@@ -406,7 +423,8 @@ export class ArrowFlight {
     const origin = meta.fromPlayer
       ? playerShotOrigin(from, dir, meta.muzzle)
       : [...from];
-    this.arrows.push({ pos: origin, dir: [...dir], age: 0, gpu: null, dead: false, orb, orbFlat: null, ...meta });   // ROAD-H H1c: a PLAYER shaft leaves the BOW HAND - GetAimPosition (DaggerfallMissile.cs:540-550) offsets the camera position 0.11 DOWN the camera's own up and 0.15 to the hand (the other way under FPSWeapon.FlipHorizontal), and it runs INSIDE the missile in DFU (:471), so it runs here rather than at each host's loose; an ENEMY shaft arrives with its own origin already applied (enemyTargets.enemyArrowOrigin)
+    const cachedGpu = orb ? null : this._warmArrowMesh();
+    this.arrows.push({ pos: origin, dir: [...dir], age: 0, gpu: cachedGpu, dead: false, orb, orbFlat: null, ...meta });   // ROAD-H H1c: a PLAYER shaft leaves the BOW HAND - GetAimPosition (DaggerfallMissile.cs:540-550) offsets the camera position 0.11 DOWN the camera's own up and 0.15 to the hand (the other way under FPSWeapon.FlipHorizontal), and it runs INSIDE the missile in DFU (:471), so it runs here rather than at each host's loose; an ENEMY shaft arrives with its own origin already applied (enemyTargets.enemyArrowOrigin)
   }
 
   update(dt, { playerFeet = null, playerHeight = CAPSULE_HEIGHT, onPlayerHit = null, foeTargets = null, onFoeHit = null,
@@ -436,9 +454,8 @@ export class ArrowFlight {
             onTexture: (t, archive, record) => noteOrbColour(t?.getColor32?.(t.getDFBitmap(record, 0), 0)),
           }) ?? false;
         }
-      } else if (m.gpu === null) {   // lazy model fetch, in-flight guard
-        m.gpu = false;
-        Promise.resolve(this.getGpuMesh(ARROW_MODEL_ID)).then((g) => { if (g && !m.dead) m.gpu = g; });
+      } else if (m.gpu === null) {   // lazy model fetch, shared cache
+        m.gpu = this._warmArrowMesh() || false;
       }
       m.age += dt;
       if (m.age > MISSILE_LIFESPAN_S) { m.dead = true; continue; }
@@ -632,16 +649,19 @@ export class ArrowFlight {
     for (const m of this.arrows) { this._releaseOrb(m); m.dead = true; }
     this.arrows.length = 0;
     this._stuckGpu = null;   // STUCK-ARROWS: a new scene asks its own pipeline again
+    this._arrowGpu = null;
   }
 
   /** Draw every live arrow (the host's mesh pass, after update). */
   draw(renderer, texRemap = undefined) {
+    const sharedGpu = this._arrowGpu || this._stuckGpu || null;
     for (const m of this.arrows) {
       // FIELD-GUN14: an ORB is not drawn here. A billboard batch is
       // pushed into the host's own flats list and drawn on the flats'
       // axis, so the pool paints it - this pass is the MESH pass, and
       // a shaft is the only thing in this module that is a mesh.
-      if (!m.dead && !m.orb && m.gpu) renderer.drawMesh(m.gpu, arrowMatrix(m.pos, m.dir), texRemap);
+      const mesh = m.gpu || sharedGpu;
+      if (!m.dead && !m.orb && mesh) renderer.drawMesh(mesh, arrowMatrix(m.pos, m.dir), texRemap);
     }
     // STUCK-ARROWS: the shafts that stayed where they struck - the pool's own piles, read live
     const stuck = this._loot ? liveStuckArrows(this._loot) : [];
@@ -824,11 +844,12 @@ export function playerArrowHitFoe(m, foe, {
     }
   }
   if (aMods.flare) {
-    spawnAetherFlareLight(at, {
+    spawnAetherFlareLight(bloodAt, {
       addLight: m._flareCtx?.addLight,
       removeLight: m._flareCtx?.removeLight,
       foes: splashPool ?? undefined,
       say: m._flareCtx?.say ?? say,
+      attachedFoe: foe,
     });
   }
   // :627/:630's unconditional pair, whatever the fork above did - and

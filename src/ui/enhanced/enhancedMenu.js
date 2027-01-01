@@ -5502,6 +5502,7 @@ function pauseWindow() {
 function pauseGrowth(body) {
   drawGrowthTab(body, {
     el, divider: pxDivider, skillMeter, askCard, entity: playerEntity, render, hooks, captain: holdingsProvider()?.captain ?? null, owner: windowOwner,
+    waysReflect: Boolean(hooks?.waysReflect),
     openMaster: () => { releaseGrowthTab(); pauseTab = 'stats'; statsSec = 'master'; _masterNote = null; render(); },
   });
 }

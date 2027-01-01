@@ -14036,3 +14036,8 @@ ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunem
 ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
 ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
 ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Prada marcată: {name} (120s) — urmărită pe busolă cu bonusuri.
+ways.quarry.noneNearby,Niciun inamic sau urmă proaspătă la 45m.
+ways.ui.actLockQuarryTip,Marchează cel mai apropiat inamic sau urmă (45m) timp de 120s.
+ways.ui.reflectRequired,"Odihnește-te la tabără, altar, acasă sau han (Reflecție asupra Căilor) pentru a schimba jurămintele."
+ways.ui.reflectActive,"Reflecție activă — poți schimba jurămintele, sinergia și epitetul."

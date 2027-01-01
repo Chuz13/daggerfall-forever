@@ -52,6 +52,7 @@ import {
   filterOverworldMarks as filterOwMarks,
   isBandSpriteRevealed,
   getActiveQuarry,
+  setActiveQuarry,
   ensureRangerInnateAbilities,
   WAY_RANGER_BLAZE_TAG,
 } from '../../systems/ways/rangerTracking.js';
@@ -187,6 +188,7 @@ let _restoreHookRegistered = false;
  *   unsheatheWeapon?: () => void,
  *   getTexture?: (archive: number) => Promise<any>,
  *   uploadRecordFrame?: (archive: number, record: number, frame: number) => void,
+ *   getGpuMesh?: (id: number) => Promise<any>|any,
  *   playSound?: (clip: number, opts?: any) => void,
  *   onTownAlarm?: (info: { formId: string, pos: number[]|null }) => void,
  *   onBandStalked?: (band: any, pos: number[]) => boolean,
@@ -355,6 +357,7 @@ export function createWaysHost(deps = {}) {
     unsheatheWeapon: deps.unsheatheWeapon,
     getTexture: deps.getTexture,
     uploadRecordFrame: deps.uploadRecordFrame,
+    getGpuMesh: deps.getGpuMesh,
   });
 
   const sampleBotanicalSight = createBotanicalSightSampler();
@@ -874,7 +877,37 @@ export function createWaysHost(deps = {}) {
       return res;
     },
     blazeTrail: () => trackingHost.blazeTrail({}),
-    lockQuarry: () => trackingHost.examineOrLock({ allowDirectSight: true }),
+    lockQuarry: () => {
+      const res = trackingHost.examineOrLock({ allowDirectSight: true });
+      if (res?.locked && res.quarry) {
+        const msg = t('ways.quarry.lockedMsg', 'Quarry locked: {name} (120s) — tracked on compass with Ranger/Wolf combat bonuses.', { name: res.quarry.label });
+        deps.say?.(msg, 4);
+        deps.surfacePlayer?.();
+        return { ok: true, locked: true, quarry: res.quarry, message: msg };
+      }
+      const pPos = deps.playerPos?.();
+      const foes = deps.foes?.() ?? [];
+      let best = null;
+      let bestD = 45;
+      for (const f of foes) {
+        if (!f || f.dead || f.allied || f.hostile === false) continue;
+        const fp = f.ai?.feet ?? f.pos;
+        if (!pPos || !fp || fp.length < 3 || pPos.length < 3) continue;
+        const d = Math.hypot(fp[0] - pPos[0], fp[2] - pPos[2]);
+        if (d <= bestD) { bestD = d; best = f; }
+      }
+      if (best) {
+        const q = setActiveQuarry(best);
+        const name = q?.label || best.entity?.name || 'Quarry';
+        const msg = t('ways.quarry.lockedMsg', 'Quarry locked: {name} (120s) — tracked on compass with Ranger/Wolf combat bonuses.', { name });
+        deps.say?.(msg, 4);
+        deps.surfacePlayer?.();
+        return { ok: true, locked: true, quarry: q, message: msg };
+      }
+      const msg = t('ways.quarry.noneNearby', 'No hostile enemy or fresh track within 45m to mark as Quarry.');
+      deps.say?.(msg, 3);
+      return { ok: false, locked: false, message: msg };
+    },
     wildBondCount: () => getWildBondBeasts().length,
   });
 
@@ -1140,6 +1173,11 @@ export function createWaysHost(deps = {}) {
     return druidHost.draw2dBody(rendererArg, ctx);
   }
 
+  /** Draws the planted 3D Sacred Grove shrine pedestal + Kynareth flat (0 draws when none). */
+  function drawSacredGrove(rendererArg, ctx) {
+    return druidHost.drawSacredGrove(rendererArg, ctx);
+  }
+
   /** Draws 3D track & blaze decals (strictly BEFORE `setFlatWind()` — WIND3 pin!). */
   function drawDecals() {
     return trackingHost.drawDecals();
@@ -1337,6 +1375,7 @@ export function createWaysHost(deps = {}) {
     compassSensePoints,
     compassExtraNodes,
     drawDruid2dBody,
+    drawSacredGrove,
     drawDecals,
     drawSenseGlow,
     offsetAll,

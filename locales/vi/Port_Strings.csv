@@ -14036,3 +14036,8 @@ ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunem
 ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
 ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
 ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Đã khóa con mồi: {name} (120s) — theo dõi trên la bàn với thưởng chiến đấu.
+ways.quarry.noneNearby,Không có kẻ địch hay dấu vết mới trong 45m.
+ways.ui.actLockQuarryTip,Đánh dấu kẻ địch hoặc dấu vết gần nhất (45m) làm con mồi trong 120s.
+ways.ui.reflectRequired,"Nghỉ tại trại, đền thờ, nhà riêng hoặc quán trọ (Suy ngẫm về Con đường) để đổi lời thề."
+ways.ui.reflectActive,"Đang suy ngẫm — có thể đổi lời thề, cộng hưởng và danh hiệu."

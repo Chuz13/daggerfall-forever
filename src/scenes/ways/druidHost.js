@@ -24,6 +24,8 @@
 // ═══════════════════════════════════════════════════════════════════
 
 import { t } from '../../systems/textManager.js';
+import { registerPlayerSwingListener } from '../../combat/playerWeapon.js';
+import { activeSacredGrovePos } from '../../systems/ways/druidWildcraft.js';
 import { playerTp3dOn } from '../../characters/npcBodies.js';
 import { stateAnims, FLY_ANIM_SPEED } from '../../characters/mobile/mobileUnit.js';
 import { mobileBillboardSize } from '../../world/rmbFlats.js';
@@ -152,6 +154,7 @@ export function druidBillboardOrientation(yaw, feet, eye) {
  *   use3dCreature?: () => boolean,
  *   getTexture?: (archive: number) => Promise<any>,
  *   uploadRecordFrame?: (archive: number, record: number, frame: number) => void,
+ *   getGpuMesh?: (id: number) => Promise<any>|any,
  * }} [deps]
  */
 export function createDruidHost(deps = {}) {
@@ -178,8 +181,32 @@ export function createDruidHost(deps = {}) {
 
   // 2D MobileUnit billboard runtime cache (zero-GC per frame)
   let _animClockS = 0;
+  let _attackStartClockS = 0;
   let _attackAnimUntilS = 0;
   let _hurtAnimUntilS = 0;
+  let _wasAttacking = false;
+  const _swingListenerKey = `ways:druid2dAttack:${Math.random().toString(36).slice(2, 8)}`;
+
+  function noteAttack(durationS = 0.45) {
+    _attackStartClockS = _animClockS;
+    _attackAnimUntilS = Math.max(_attackAnimUntilS, _animClockS + durationS);
+  }
+  registerPlayerSwingListener(_swingListenerKey, () => {
+    if (activeDruidFormId(deps.playerEntity?.() ?? null)) noteAttack(0.45);
+  });
+
+  // Sacred Grove (#762) 3D pedestal + Kynareth shrine flat cache (lazy, 0 draws when no grove)
+  const GROVE_PEDESTAL_MODEL_ID = 74082;
+  const GROVE_SHRINE_ARCHIVE = 97;
+  const GROVE_SHRINE_RECORD = 13;
+  let _grovePedestalGpu = null;
+  let _grovePedestalLoading = false;
+  let _groveShrineTex = null;
+  let _groveShrineLoading = false;
+  let _groveShrineBatch = null;
+  const _groveMat = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  const _groveCamRight = new Float32Array(3);
+  const _groveCamUp = new Float32Array([0, 1, 0]);
   /** @type {Map<number, { tex: any, archive: number } | { failed: true }>} */
   const _texCache = new Map();
   /** @type {Set<number>} */
@@ -1037,6 +1064,11 @@ export function createDruidHost(deps = {}) {
     const yaw = Number.isFinite(ctx?.yaw) ? Number(ctx.yaw) : Number(deps.playerYaw?.() ?? 0);
     if (!isFiniteVec3(feet) || !isFiniteVec3(eye) || !Number.isFinite(yaw)) return false;
 
+    if (ctx?.attacking && !_wasAttacking) {
+      noteAttack(0.45);
+    }
+    _wasAttacking = Boolean(ctx?.attacking);
+
     const state =
       ctx?.attacking || _animClockS < _attackAnimUntilS
         ? 'attack'
@@ -1055,8 +1087,13 @@ export function createDruidHost(deps = {}) {
 
     const archive = loaded?.archive ?? def.tex2d;
     const frameCount = Math.max(1, Number(loaded?.tex?.getFrameCount?.(row.record)) || 4);
-    const frame = Math.floor(_animClockS * fps) % frameCount;
-    const scale = Number.isFinite(def.scale) && def.scale > 0 ? def.scale : 1;
+    let frame = Math.floor(_animClockS * fps) % frameCount;
+    let scale = Number.isFinite(def.scale) && def.scale > 0 ? def.scale : 1;
+    if (state === 'attack') {
+      const atkElapsed = Math.max(0, _animClockS - _attackStartClockS);
+      frame = Math.min(frameCount - 1, Math.floor(atkElapsed * (row.fps || 10)));
+      scale *= 1 + 0.14 * Math.sin(Math.min(1, atkElapsed / 0.42) * Math.PI);
+    }
 
     _last2dPose = {
       archive,
@@ -1274,10 +1311,89 @@ export function createDruidHost(deps = {}) {
     _last2dPose = null;
   }
 
+  function drawSacredGrove(rendererArg = null, ctx = {}) {
+    const pos = activeSacredGrovePos();
+    if (!pos || !isFiniteVec3(pos)) return false;
+    if (deps.isOutdoors && !deps.isOutdoors()) return false;
+    const renderer = rendererArg ?? deps.renderer?.() ?? null;
+    if (!renderer) return false;
+    const eye = ctx?.eye ?? deps.cameraPos?.() ?? deps.playerPos?.();
+    if (isFiniteVec3(eye) && Math.hypot(pos[0] - eye[0], pos[2] - eye[2]) > 120) return false;
+
+    let drew = false;
+    // 1. Stone shrine pedestal (classic model 74082)
+    if (!_grovePedestalGpu && !_grovePedestalLoading && typeof deps.getGpuMesh === 'function') {
+      _grovePedestalLoading = true;
+      Promise.resolve(deps.getGpuMesh(GROVE_PEDESTAL_MODEL_ID)).then((g) => {
+        if (g) _grovePedestalGpu = g;
+      }, () => {});
+    }
+    if (_grovePedestalGpu && typeof renderer.drawMesh === 'function') {
+      _groveMat[12] = pos[0];
+      _groveMat[13] = pos[1];
+      _groveMat[14] = pos[2];
+      renderer.drawMesh(_grovePedestalGpu, _groveMat);
+      drew = true;
+    }
+
+    // 2. Kynareth Nature Shrine flat (TEXTURE.097 rec 13) perched atop pedestal
+    if (!_groveShrineTex && !_groveShrineLoading && typeof deps.getTexture === 'function') {
+      _groveShrineLoading = true;
+      Promise.resolve(deps.getTexture(GROVE_SHRINE_ARCHIVE)).then((tex) => {
+        if (tex) _groveShrineTex = tex;
+      }, () => {});
+    }
+    if (_groveShrineTex && typeof renderer.createBillboardBatch === 'function' && typeof renderer.drawBillboards === 'function') {
+      const rkey = `${GROVE_SHRINE_RECORD}#0`;
+      const texKey = `${GROVE_SHRINE_ARCHIVE}_${rkey}`;
+      if (!renderer.textures?.has?.(texKey)) {
+        deps.uploadRecordFrame?.(GROVE_SHRINE_ARCHIVE, GROVE_SHRINE_RECORD, 0);
+      }
+      if (!_groveShrineBatch) {
+        _groveShrineBatch = renderer.createBillboardBatch(GROVE_SHRINE_ARCHIVE, rkey, { w: 1.4, h: 2.2 }, [[0, 0, 0]]);
+        if (_groveShrineBatch) {
+          _groveShrineBatch.origin = [0, 0, 0];
+          _groveShrineBatch.size = { w: 1.4, h: 2.2 };
+        }
+      }
+      if (_groveShrineBatch) {
+        _groveShrineBatch.record = rkey;
+        _groveShrineBatch.castOnly = false;
+        _groveShrineBatch.origin[0] = pos[0];
+        _groveShrineBatch.origin[1] = pos[1] + 0.85;
+        _groveShrineBatch.origin[2] = pos[2];
+        if (isFiniteVec3(eye)) {
+          const dx = pos[0] - eye[0];
+          const dz = pos[2] - eye[2];
+          const len = Math.hypot(dx, dz);
+          if (len > 1e-4) {
+            _groveCamRight[0] = dz / len;
+            _groveCamRight[2] = -dx / len;
+          } else {
+            _groveCamRight[0] = 1;
+            _groveCamRight[2] = 0;
+          }
+        } else {
+          _groveCamRight[0] = 1;
+          _groveCamRight[2] = 0;
+        }
+        renderer.drawBillboards([_groveShrineBatch], _groveCamRight, _groveCamUp);
+        drew = true;
+      }
+    }
+    return drew;
+  }
+
   function dispose() {
+    registerPlayerSwingListener(_swingListenerKey, null);
     onSceneReset();
     _billboardBatch = null;
     _billboardArchive = -1;
+    _groveShrineBatch = null;
+    _grovePedestalGpu = null;
+    _groveShrineTex = null;
+    _grovePedestalLoading = false;
+    _groveShrineLoading = false;
     _texCache.clear();
     _texLoading.clear();
   }
@@ -1293,8 +1409,10 @@ export function createDruidHost(deps = {}) {
     weatherHarmony,
     onAutoRevertEvent,
     checkAirborneLoadSafety,
+    noteAttack,
     tick,
     draw2dBody,
+    drawSacredGrove,
     compassSensePoints,
     setExternalSenseMarks,
     offsetAll,

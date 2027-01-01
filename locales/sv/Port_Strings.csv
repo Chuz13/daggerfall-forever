@@ -14036,3 +14036,8 @@ ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunem
 ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
 ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
 ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Byte låst: {name} (120s) — spåras på kompassen med stridsbonus.
+ways.quarry.noneNearby,Ingen fiende eller färskt spår inom 45m.
+ways.ui.actLockQuarryTip,Markerar närmaste fiende eller spår (45m) som byte i 120s.
+ways.ui.reflectRequired,"Vila vid läger, helgedom, hem eller värdshus (Reflektera över dina Vägar) för att ändra eder."
+ways.ui.reflectActive,"Reflektion aktiv — du kan ändra eder, synergier och tillnamn."

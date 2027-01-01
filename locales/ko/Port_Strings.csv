@@ -14036,3 +14036,8 @@ ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunem
 ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
 ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
 ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,사냥감 지정: {name} (120초) — 나침반 추적 및 전투 보너스.
+ways.quarry.noneNearby,45m 내에 적이나 신선한 흔적이 없습니다.
+ways.ui.actLockQuarryTip,45m 내 가장 가까운 적이나 흔적을 120초 동안 사냥감으로 지정합니다.
+ways.ui.reflectRequired,"서약, 시너지, 칭호는 야영지·성소·자택·여관 휴식(길 되돌아보기)에서만 변경할 수 있습니다."
+ways.ui.reflectActive,"성찰 중 — 서약, 시너지, 칭호를 변경할 수 있습니다."

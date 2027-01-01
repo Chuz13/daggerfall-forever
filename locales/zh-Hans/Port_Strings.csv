@@ -14036,3 +14036,8 @@ ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunem
 ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
 ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
 ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,已锁定猎物：{name}（120秒）— 指南针追踪并附带战斗加成。
+ways.quarry.noneNearby,45米内没有敌人或新鲜足迹。
+ways.ui.actLockQuarryTip,将45米内最近的敌人或足迹标记为猎物（120秒）。
+ways.ui.reflectRequired,需在营地、圣地、住所或旅店休息（省思之道）时才能更改誓言、协同与称号。
+ways.ui.reflectActive,省思中 — 可更改誓言、协同与称号。

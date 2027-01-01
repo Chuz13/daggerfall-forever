@@ -14036,3 +14036,8 @@ ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunem
 ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
 ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
 ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Beute markiert: {name} (120s) — Kompassverfolgung und Kampfboni.
+ways.quarry.noneNearby,Kein Feind oder frische Spur im Umkreis von 45m.
+ways.ui.actLockQuarryTip,Markiert den nächsten Feind oder die nächste Spur (45m) für 120s als Beute.
+ways.ui.reflectRequired,"Raste an einem Lager, Hain, Schrein, Eigenheim oder Gasthauszimmer (Über Wege nachsinnen), um Eide zu ändern."
+ways.ui.reflectActive,"Besinnung aktiv — Eide, Synergien und Beiname können geändert werden."

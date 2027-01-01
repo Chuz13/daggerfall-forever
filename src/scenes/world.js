@@ -13933,6 +13933,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     },
     getTexture: (archive) => getTexture(archive),
     uploadRecordFrame: (archive, record, frame) => uploadRecordFrame(archive, record, frame),
+    getGpuMesh: (id) => getGpuMesh(id),
     playSound: (clip) => audio?.playOneShot?.(clip, 0.85),
     isOceanAt: (px, py) => maps?.getClimateIndex?.(px, py) === CLIMATES.Ocean,
     onWater: () => Boolean(player?.swimming || playerAfloat()),
@@ -16115,7 +16116,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     return !!cancelRequestFor(asking, me, _cancelSeen);
   };
   const outdoorRestDeps = createRestDeps(playerEntity, {
-    openWays: () => openPauseFlow((w) => townTalk.showOverlay(w), { at: 'ways', ...pauseDoorHooks() }),
+    openWays: () => openPauseFlow((w) => townTalk.showOverlay(w), { at: 'ways', waysReflect: true, ...pauseDoorHooks() }),
     onClosedUnrested: () => cancelPartyRestStart(),   // PARTY-REST29: the window closed with no rest chosen - the leader may vote again at once (restDoor.js)
     partyRest: () => partyRestHere(),   // OVH4: a party's rest opens the party card on either skin (restDoor.js)
     // ROAD-B B5: `uiManager.TopWindow` for TickRest's two top-window
@@ -38909,6 +38910,7 @@ const _grassEyeScratch = new Float32Array(3);
       renderer.setCloudShadow(sky?.cloudShadow ?? null);   // VC4: the frame's deck, for the body and everything before the pixel loop
       mwViewDrawBody(canvas, { proj, view, eye: mwv.eye, feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), viewYaw: mwv.viewYaw ?? cam.yaw, face: tvFace });   // DISC18: the body at the capsule's own feet, not the camera's smoothed ones
       waysHost?.drawDruid2dBody?.(renderer, { feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), eye: mwv.eye, moving: !player.standing || Math.abs(player.moveForward || 0) > 0.05 || Math.abs(player.moveStrafe || 0) > 0.05, attacking: Boolean(weaponRig?.playerWeapon?.machine?.state && weaponRig.playerWeapon.machine.state !== 'Idle') });
+      waysHost?.drawSacredGrove?.(renderer, { eye: mwv.eye });
       drawPeerBodies(proj, view, mwv.eye, tvf ? tvFace : null);   // MWBODY1: the others' bodies, the same pass; OW-PEERS: grown under the Overworld
       // COATS3D: the 3D horses (the Morrowind lane's) - Horse Cart and Cargo's, mine and the peers', and the road's teams
       hcc.draw3d(canvas, { eye: mwv.eye, proj, view, up: tvFace?.up ?? null });

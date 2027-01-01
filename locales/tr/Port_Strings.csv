@@ -14036,3 +14036,8 @@ ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunem
 ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
 ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
 ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,"Av kilitlendi: {name} (120sn) — pusulada izlenir, savaş bonusu verir."
+ways.quarry.noneNearby,45m içinde düşman veya taze iz yok.
+ways.ui.actLockQuarryTip,En yakın düşmanı veya izi (45m) 120sn boyunca av olarak işaretler.
+ways.ui.reflectRequired,"Yemin, sinerji ve unvan değiştirmek için kamp, tapınak, ev veya handa dinlenin (Yolların Üzerine Düşün)."
+ways.ui.reflectActive,"Tefekkür aktif — yemin, sinerji ve unvan değiştirebilirsiniz."

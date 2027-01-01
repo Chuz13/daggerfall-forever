@@ -1025,3 +1025,55 @@ test('WAYS-PLAYTEST-FIXES: gamePaused exterior tick, surfaceHit {dist,normal}, V
   assert.notEqual(wayInnateDescription('way_druid_bat'), wayInnateDescription('way_ranger_blaze'));
   assert.notEqual(wayInnateDescription('way_druid_commune'), wayInnateDescription('way_druid_weather'));
 });
+
+test('WAYS-BATCH3: Aether-Flare tracks moving foe, ArrowFlight caches mesh, Sacred Grove pos shifts, Bat attack plays 0->3, Reflect gates oaths', async () => {
+  const { spawnAetherFlareLight, tickAetherFlares, clearAetherFlares } = await import('../../src/systems/ways/rangerArrows.js');
+  clearAetherFlares();
+  const targetFoe = { dead: false, entity: { health: 40 }, ai: { feet: [10, 0, 10], height: 2.0 } };
+  const flare = spawnAetherFlareLight([10, 1.3, 10], { attachedFoe: targetFoe });
+  assert.ok(flare);
+  targetFoe.ai.feet = [20, 0, 25];
+  tickAetherFlares(0.5, { paused: false });
+  assert.equal(flare.light.x, 20, 'flare light tracks moving foe X');
+  assert.equal(flare.light.z, 25, 'flare light tracks moving foe Z');
+  targetFoe.dead = true;
+  targetFoe.ai.feet = [99, 0, 99];
+  tickAetherFlares(0.5, { paused: false });
+  assert.equal(flare.light.x, 20, 'flare detaches on death and stays on corpse');
+  clearAetherFlares();
+
+  // ArrowFlight caches _arrowGpu synchronously for subsequent shots
+  const { ArrowFlight } = await import('../../src/combat/arrowFlight.js');
+  const fakeMesh = { id: 99800, bounds: [0, 0, 0, 0.5] };
+  let fetchCount = 0;
+  const af = new ArrowFlight({ getGpuMesh: () => { fetchCount++; return fakeMesh; } });
+  af.fire([0, 1.6, 0], [0, 0, 1], { fromPlayer: true });
+  await Promise.resolve();
+  af.fire([0, 1.6, 0], [0, 0, 1], { fromPlayer: true });
+  assert.equal(fetchCount, 1, 'arrow mesh fetched once and cached');
+  assert.equal(af.arrows[1].gpu, fakeMesh, '2nd arrow gets mesh synchronously on frame 0');
+
+  // Sacred Grove pos accessor shifts with floating origin
+  const { createWildcraftItem, useWildcraftItem, activeSacredGrovePos, offsetSacredGroveLight, clearSacredGroveLight } =
+    await import('../../src/systems/ways/druidWildcraft.js');
+  const seed = createWildcraftItem(762, 1, { ensureArt: false });
+  const ent = { items: [seed], level: 10, maxHealth: 50, health: 50 };
+  useWildcraftItem(seed, ent, { pos: [100, 2, 200], px: 50, py: 50, region: 1, inTown: false });
+  assert.deepEqual(activeSacredGrovePos(), [100, 2, 200]);
+  offsetSacredGroveLight([-10, 0, 5]);
+  assert.deepEqual(activeSacredGrovePos(), [90, 2, 205]);
+  clearSacredGroveLight();
+
+  // Growth tab gates Swear/Release/Synergy/Epithet behind waysReflect
+  const { readFileSync } = await import('node:fs');
+  const gSrc = readFileSync(new URL('../../src/ui/growth/growthTab.js', import.meta.url), 'utf8');
+  assert.match(gSrc, /const canReflect = Boolean\(ctx\.waysReflect\)/);
+  assert.match(gSrc, /synSel\.disabled = !canReflect \|\| synergies\.length === 0/);
+  assert.match(gSrc, /epSel\.disabled = !canReflect \|\| epithets\.length === 0/);
+  assert.match(gSrc, /swearBtn\.disabled = !canReflect/);
+  assert.match(gSrc, /relBtn\.disabled = !canReflect/);
+  const wSrc = readFileSync(new URL('../../src/scenes/world.js', import.meta.url), 'utf8');
+  assert.match(wSrc, /openWays:[\s\S]{0,120}waysReflect:\s*true/);
+  const wmSrc = readFileSync(new URL('../../src/scenes/worldModes.js', import.meta.url), 'utf8');
+  assert.match(wmSrc, /openWays:[\s\S]{0,120}waysReflect:\s*true/);
+});

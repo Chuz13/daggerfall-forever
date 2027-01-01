@@ -14036,3 +14036,8 @@ ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunem
 ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
 ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
 ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Θήραμα επισημάνθηκε: {name} (120s) — εντοπισμός στην πυξίδα με μπόνους μάχης.
+ways.quarry.noneNearby,Δεν υπάρχει εχθρός ή ίχνος σε ακτίνα 45μ.
+ways.ui.actLockQuarryTip,Επισημαίνει τον πλησιέστερο εχθρό ή ίχνος (45μ) ως θήραμα για 120s.
+ways.ui.reflectRequired,"Ξεκουραστείτε σε καταυλισμό, ιερό, σπίτι ή πανδοχείο (Αναστοχασμός Δρόμων) για αλλαγή όρκων."
+ways.ui.reflectActive,"Σε αναστοχασμό — μπορείτε να αλλάξετε όρκους, συνέργειες και επίθετο."

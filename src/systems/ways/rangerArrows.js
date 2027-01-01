@@ -691,7 +691,7 @@ export const AETHER_FLARE_REVEAL_M = 10;
 export const AETHER_FLARE_LURE_M = 18;
 const AETHER_FLARE_COLOR = Object.freeze([1.0, 0.88, 0.56]);
 
-/** @type {Array<{ id: number, pos: number[], light: any, remainingS: number, revealPulseS: number, removeLight?: ((l: any) => void)|null }>} */
+/** @type {Array<{ id: number, pos: number[], light: any, attachedFoe?: any, remainingS: number, revealPulseS: number, removeLight?: ((l: any) => void)|null }>} */
 const _flares = [];
 let _flareSeq = 1;
 
@@ -703,7 +703,7 @@ function isFinitePos3(p) {
  * Spawns an Aether-Flare (#775) dynamic light (max 2 active, `{ shadow: false }`, registered via `adoptLight`)
  * and lures unalerted foes within 18m via `ai.investigate()`.
  * @param {ArrayLike<number>} pos
- * @param {{ addLight?: (l: any) => void, removeLight?: (l: any) => void, foes?: Iterable<any>, say?: (msg: string) => void }} [opts]
+ * @param {{ addLight?: (l: any) => void, removeLight?: (l: any) => void, foes?: Iterable<any>, say?: (msg: string) => void, attachedFoe?: any }} [opts]
  */
 export function spawnAetherFlareLight(pos, opts = {}) {
   if (!isFinitePos3(pos)) return null;
@@ -727,6 +727,7 @@ export function spawnAetherFlareLight(pos, opts = {}) {
     id: srcToken.seq,
     pos: [pos[0], pos[1], pos[2]],
     light,
+    attachedFoe: opts.attachedFoe ?? null,
     remainingS: AETHER_FLARE_DURATION_S,
     revealPulseS: 0,
     removeLight: opts.removeLight ?? null,
@@ -830,6 +831,21 @@ export function tickAetherFlares(dt, ctx = {}) {
       fl.removeLight?.(fl.light);
       _flares.splice(i, 1);
       continue;
+    }
+    // Track moving enemy when attached; detach on death so flare stays glowing at corpse
+    if (fl.attachedFoe) {
+      if (fl.attachedFoe.dead || (fl.attachedFoe.entity?.health ?? 1) <= 0) {
+        fl.attachedFoe = null;
+      } else if (isFinitePos3(fl.attachedFoe.ai?.feet)) {
+        const feet = fl.attachedFoe.ai.feet;
+        const hLift = (Number(fl.attachedFoe.ai.height) || 1.8) * 0.65;
+        fl.pos[0] = feet[0];
+        fl.pos[1] = feet[1] + hLift;
+        fl.pos[2] = feet[2];
+        fl.light.x = fl.pos[0];
+        fl.light.y = fl.pos[1];
+        fl.light.z = fl.pos[2];
+      }
     }
     // Fade range gently in final 4 seconds
     fl.light.range = fl.remainingS < 4
