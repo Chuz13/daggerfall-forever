@@ -148,6 +148,7 @@ export function druidBillboardOrientation(yaw, feet, eye) {
  *   surfacePlayer?: () => void,
  *   isOnline?: () => boolean,
  *   fpArm?: () => any,
+ *   unsheatheWeapon?: () => void,
  *   use3dCreature?: () => boolean,
  *   getTexture?: (archive: number) => Promise<any>,
  *   uploadRecordFrame?: (archive: number, record: number, frame: number) => void,
@@ -352,10 +353,14 @@ export function createDruidHost(deps = {}) {
       }
     } else if (res.def) {
       sync3dCreatureBody(res.def);
+      deps.unsheatheWeapon?.();
       if (!opts.silent && Number.isFinite(res.def.sounds?.bark)) {
         deps.playSound?.(res.def.sounds.bark);
       }
       if (res.message && !opts.silent) deps.say?.(res.message, 4);
+      if (!opts.silent && res.def.id === 'bat') {
+        deps.say?.(t('ways.druid.bat.hint', 'Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets.'), 5);
+      }
     }
     deps.surfacePlayer?.();
     return res;
@@ -1028,12 +1033,13 @@ export function createDruidHost(deps = {}) {
             ? 'move'
             : 'idle';
 
-    const anims = stateAnims(state, def.mobileType, true) ?? stateAnims('move', def.mobileType, true);
+    const loaded = ensure2dTextureLoaded(def);
+    const hasIdle = def.id !== 'bat' && (Number(loaded?.tex?.getRecordCount?.() ?? 20) >= 20);
+    const anims = stateAnims(state, def.mobileType, hasIdle) ?? stateAnims('move', def.mobileType, hasIdle);
     const orientation = druidBillboardOrientation(yaw, feet, eye);
     const row = anims?.[orientation] ?? { record: 0, fps: def.flyAnimSpeed, flip: false };
     const fps = def.canFly && (state === 'move' || state === 'idle') ? FLY_ANIM_SPEED : (row.fps || 6);
 
-    const loaded = ensure2dTextureLoaded(def);
     const archive = loaded?.archive ?? def.tex2d;
     const frameCount = Math.max(1, Number(loaded?.tex?.getFrameCount?.(row.record)) || 4);
     const frame = Math.floor(_animClockS * fps) % frameCount;

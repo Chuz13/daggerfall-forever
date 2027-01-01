@@ -38,6 +38,7 @@ import { liveVampirism } from '../vampirism.js';
 import { isAnyLich, isPlayerDisguised } from '../necromancy/lichdomStatus.js';
 import { getTaintTier, TAINT_TIERS } from '../necromancy/necroTaint.js';
 import { registerNightVisionSource } from '../../render/renderer.js';
+import { registerPlayerMeleeReachMod } from '../../combat/playerWeapon.js';
 import {
   registerWayStaminaMod,
   fatigueModeNow,
@@ -586,6 +587,7 @@ export function shiftDruidForm(entity, formId, opts = {}) {
 
   _druidThirdHoldHandler?.(true);
   ensureDruidEngineHooks();
+  ensureDruidInnateAbilities(entity);
   computeEntityMods(entity);
   notifyWaysChanged();
 
@@ -640,7 +642,10 @@ export function revertDruidForm(entity = null, opts = {}) {
   if (dd) dd.activeForm = null;
 
   _druidThirdHoldHandler?.(false);
-  if (ent) computeEntityMods(ent);
+  if (ent) {
+    ensureDruidInnateAbilities(ent);
+    computeEntityMods(ent);
+  }
   notifyWaysChanged();
 
   return {
@@ -812,7 +817,10 @@ export function druidClawCombatProfile(attacker, target, ctx = {}) {
 
   const ench = druidMainHandEnchantResonance(attacker);
   const lunar = ctx.nowMinutes != null ? druidSeasonalAttunement(ctx.nowMinutes) : null;
-  const toHitBonus = lunar && (formId === 'wolf' || formId === 'bat') && lunar.fullMoon ? 5 : 0;
+  const druidRank = isWayActive('druid') ? wayRank('druid') : 1;
+  // Natural predator instinct bonus so wild-form claws/bites connect reliably even on non-H2H characters
+  const instinctBonus = 12 + druidRank * 2;
+  const toHitBonus = instinctBonus + (lunar && (formId === 'wolf' || formId === 'bat') && lunar.fullMoon ? 5 : 0);
 
   return {
     active: true,
@@ -1020,6 +1028,19 @@ export function druidSeasonalAttunement(nowMinutes = 0, weatherKind = null) {
 
 // ── Hotbar Innate Abilities (0 New Keybinds) & Active-Only HUD Chips ─────────
 
+export const DRUID_FORM_REACH = Object.freeze({
+  wolf: 3.5,
+  bear: 4.0,
+  spriggan: 3.7,
+  bat: 4.0,
+});
+
+/** Effective melee reach (m) for an entity in Druid Wild Form (null/2.5 when mortal). */
+export function druidWildFormReach(entity = null) {
+  const formId = activeDruidFormId(entity);
+  return formId ? (DRUID_FORM_REACH[formId] ?? 3.5) : 2.5;
+}
+
 export const DRUID_INNATE_INDICES = Object.freeze({
   wolf: -760,
   bear: -761,
@@ -1030,6 +1051,24 @@ export const DRUID_INNATE_INDICES = Object.freeze({
   weather: -766,
 });
 
+const DRUID_INNATE_ICONS = Object.freeze({
+  wolf: 32,
+  bear: 28,
+  bat: 37,
+  spriggan: 24,
+  ability: 33,
+  commune: 34,
+  weather: 35,
+});
+
+function formVoiceLabel(formId) {
+  if (formId === 'bat') return t('ways.druid.ability.sonar.name', 'Echolocation');
+  if (formId === 'bear') return t('ways.druid.ability.roar.name', 'Bear Roar');
+  if (formId === 'spriggan') return t('ways.druid.ability.natureSense.name', 'Nature Sense');
+  if (formId === 'wolf') return t('ways.druid.ability.howl.name', 'Pack Howl');
+  return t('ways.druid.ability.voice.name', 'Wild Form Voice');
+}
+
 function makeDruidInnate(tag, index, nameKey, nameFallback, iconIndex) {
   return {
     index,
@@ -1039,14 +1078,14 @@ function makeDruidInnate(tag, index, nameKey, nameFallback, iconIndex) {
     minimumCastingCost: true,
     noSpellPointCost: true,
     rangeType: 0,
-    element: 0,
+    element: 4, // Magic (never Fire=0)
     icon: iconIndex,
     iconIndex,
     effects: [],
   };
 }
 
-/** Ensures `entity.spells` holds unlocked Druid Wild Form & ritual innate powers (upgrading legacy saves with index/icon). */
+/** Ensures `entity.spells` holds unlocked Druid Wild Form & ritual innate powers (upgrading legacy saves with index/icon/element). */
 export function ensureDruidInnateAbilities(entity) {
   if (!entity) return false;
   if (!waysMasterOn() || !isWayActive('druid')) {
@@ -1055,20 +1094,23 @@ export function ensureDruidInnateAbilities(entity) {
   if (!Array.isArray(entity.spells)) entity.spells = [];
   const rank = wayRank('druid');
   const allowShift = druidShapeshiftOn();
+  const activeForm = activeDruidFormId(entity);
   const desired = [];
 
   if (allowShift) {
     for (const fId of DRUID_FORM_IDS) {
       const def = DRUID_FORMS[fId];
       if (rank >= def.minRank) {
-        desired.push(makeDruidInnate(DRUID_INNATE_TAGS[fId], DRUID_INNATE_INDICES[fId], def.nameKey, def.nameFallback, 32));
+        desired.push(makeDruidInnate(DRUID_INNATE_TAGS[fId], DRUID_INNATE_INDICES[fId], def.nameKey, def.nameFallback, DRUID_INNATE_ICONS[fId]));
       }
     }
-    desired.push(makeDruidInnate(DRUID_INNATE_TAGS.ability, DRUID_INNATE_INDICES.ability, 'ways.druid.ability.howl.name', 'Pack Howl', 33));
+    const voiceSp = makeDruidInnate(DRUID_INNATE_TAGS.ability, DRUID_INNATE_INDICES.ability, 'ways.druid.ability.voice.name', 'Wild Form Voice', DRUID_INNATE_ICONS.ability);
+    voiceSp.name = formVoiceLabel(activeForm);
+    desired.push(voiceSp);
   }
-  desired.push(makeDruidInnate(DRUID_INNATE_TAGS.commune, DRUID_INNATE_INDICES.commune, 'ways.druid.commune.name', 'Commune with the Land', 34));
+  desired.push(makeDruidInnate(DRUID_INNATE_TAGS.commune, DRUID_INNATE_INDICES.commune, 'ways.druid.commune.name', 'Commune with the Land', DRUID_INNATE_ICONS.commune));
   if (rank >= 3) {
-    desired.push(makeDruidInnate(DRUID_INNATE_TAGS.weather, DRUID_INNATE_INDICES.weather, 'ways.druid.weather.name', 'Weather Harmony', 35));
+    desired.push(makeDruidInnate(DRUID_INNATE_TAGS.weather, DRUID_INNATE_INDICES.weather, 'ways.druid.weather.name', 'Weather Harmony', DRUID_INNATE_ICONS.weather));
   }
 
   const wantedTags = new Set(desired.map((s) => s.tag));
@@ -1078,8 +1120,9 @@ export function ensureDruidInnateAbilities(entity) {
     const existing = entity.spells.find((s) => s?.tag === sp.tag);
     if (existing) {
       if (!Number.isFinite(existing.index)) existing.index = sp.index;
-      if (!Number.isInteger(existing.icon)) existing.icon = sp.icon;
-      if (!Number.isInteger(existing.iconIndex)) existing.iconIndex = sp.iconIndex;
+      if (!Number.isInteger(existing.icon) || (existing.icon === 32 && sp.icon !== 32)) existing.icon = sp.icon;
+      if (!Number.isInteger(existing.iconIndex) || (existing.iconIndex === 32 && sp.iconIndex !== 32)) existing.iconIndex = sp.iconIndex;
+      existing.element = 4;
       existing.name = sp.name;
     } else {
       entity.spells.push(sp);
@@ -1189,6 +1232,7 @@ function ensureDruidEngineHooks() {
   installHook('combat', () => {
     registerDruidCombatHook((attacker, target, ctx) => druidClawCombatProfile(attacker, target, ctx));
     registerDruidIncomingHook((target, info) => druidIncomingDamageMult(target, info));
+    registerPlayerMeleeReachMod((entity) => druidWildFormReach(entity));
     registerPlayerStruckListener('ways:druidSprigganThorns', (attacker, target, damage) => {
       if (!attacker || attacker.isPlayer || !target?.isPlayer || !(damage > 0)) return;
       const reflect = druidSprigganThornsDamage(attacker, target, damage);

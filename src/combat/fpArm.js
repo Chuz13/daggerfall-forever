@@ -5098,7 +5098,13 @@ export function createFpArm({ allowModAnimations = false } = {}) {
     const fresh = !(movementState && movementState.playing
       && movementBase === base && movementStance === stance);
     if (fresh) {
-      const composed = composeMovementGroup(base, stance, hasGroup);
+      let composed = composeMovementGroup(base, stance, hasGroup);
+      if (!composed.group && (activeCreatureKey || nonBiped())) {
+        const fb = base.startsWith('run') && hasGroup('runforward')
+          ? 'runforward'
+          : (hasGroup('walkforward') ? 'walkforward' : null);
+        if (fb) composed = { group: fb, walked: fb === 'walkforward' && base.startsWith('run') };
+      }
       if (!composed.group) {
         if (movementState) { resetMovement(); resetIdle(); }   // :701-707 resets BOTH
         movementBase = base; movementStance = stance;
@@ -5679,7 +5685,7 @@ export function createFpArm({ allowModAnimations = false } = {}) {
       if (key === wornEquipKey) return false;
       wornEquipKey = key;
       // WEREWOLF1: THE WOLF WEARS NONE OF IT - the table is kept for the way back, and the wolf is not rebuilt
-      if (lastBuildOpts.werewolf) { lastBuildOpts = { ...lastBuildOpts, armor: pieces }; return false; }
+      if (lastBuildOpts.werewolf || activeCreatureKey) { lastBuildOpts = { ...lastBuildOpts, armor: pieces }; return false; }
       return this.build({ ...lastBuildOpts, armor: pieces, weapon: lastBuildOpts.weapon });
     },
     /**
@@ -5745,7 +5751,7 @@ export function createFpArm({ allowModAnimations = false } = {}) {
       if (upper === UPPER_BODY.Casting) return false;
       // WEREWOLF1 (AUDIT D7/C5): THE WOLF HOLDS NOTHING, whatever the hand the game hands it (the claws, a debug
       // weapon) - setTorch's and setHipLight's law; the person's hand waits in the build opts for the way back
-      if (built.werewolf) return false;
+      if (built.werewolf || activeCreatureKey) return false;
       const key = fpWeaponKey(item, hasAmmo);
       if (key === wornKey) return false;
       // AUDIT 68 X7-fparm-swap-rejection-unhandled: a swap that failed on

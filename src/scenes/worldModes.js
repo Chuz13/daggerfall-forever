@@ -11664,7 +11664,7 @@ let _lastInteriorNecroAlertMs = 0;
       renderer.beginCharacterSpriteBatch?.();
       try {
         mwViewDrawBody(canvas, { proj, view, eye: mwv.eye, feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), viewYaw: mwv.viewYaw ?? cam.yaw });   // MW-D24; DISC18: the body at the capsule's own feet, not the camera's smoothed ones
-        host.waysHost?.drawDruid2dBody?.(renderer, { feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), eye: mwv.eye, moving: !!player.moving });
+        host.waysHost?.drawDruid2dBody?.(renderer, { feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), eye: mwv.eye, moving: !player.standing || Math.abs(player.moveForward || 0) > 0.05 || Math.abs(player.moveStrafe || 0) > 0.05, attacking: Boolean(dungeonCtx?.weaponRig?.()?.playerWeapon?.machine?.state && dungeonCtx.weaponRig().playerWeapon.machine.state !== 'Idle') });
         host.drawPeerBodies?.({ proj, view, eye: mwv.eye });   // MWBODY1: the others' bodies, after the player's own
       } finally { renderer.flushCharacterSpriteBatch?.(); }   // MWNPC2: every body's picture in one bind of the sprite target
       if (isEgHall(dungeonLoc)) dungeonCtx.egSpanCull?.(proj, view);   // EG-G2: the Spire's pieces batched a kind and culled against this frame's frustum (scenes/eliteGates/egPieceBatch.js) - every one noShadow, so the shadow record never moves with a cull
@@ -11816,7 +11816,7 @@ let _lastInteriorNecroAlertMs = 0;
     renderer.beginCharacterSpriteBatch?.();
     try {
       mwViewDrawBody(canvas, { proj, view, eye: mwv.eye, feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), viewYaw: mwv.viewYaw ?? cam.yaw });   // MW-D24; DISC18: the body at the capsule's own feet, not the camera's smoothed ones
-      host.waysHost?.drawDruid2dBody?.(renderer, { feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), eye: mwv.eye, moving: !!player.moving });
+      host.waysHost?.drawDruid2dBody?.(renderer, { feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), eye: mwv.eye, moving: !player.standing || Math.abs(player.moveForward || 0) > 0.05 || Math.abs(player.moveStrafe || 0) > 0.05, attacking: Boolean(interiorWeapon?.playerWeapon?.machine?.state && interiorWeapon.playerWeapon.machine.state !== 'Idle') });
       host.drawPeerBodies?.({ proj, view, eye: mwv.eye });   // MWBODY1: the others' bodies, after the player's own
       host.drawCardRegulars?.({ proj, view, eye: mwv.eye });   // CARDS4b: the card table's regulars, in their chairs
     } finally { renderer.flushCharacterSpriteBatch?.(); }   // MWNPC2: every body's picture in one bind of the sprite target
@@ -15342,6 +15342,10 @@ let _lastInteriorNecroAlertMs = 0;
     attemptExteriorDoorBash,   // ROAD-B: WeaponEnvDamage's static-door arm (PlayerActivate.cs:1056-1079)
     frame,
     liveFoes: () => (mode === 'interior' ? interiorFoePool() : mode === 'dungeon' ? (dungeonCtx?.liveFoes?.() ?? []) : []),
+    unsheatheWeapon: () => {
+      const rig = mode === 'interior' ? interiorWeapon : mode === 'dungeon' ? (dungeonCtx?.weaponRig?.() ?? null) : null;
+      if (rig?.playerWeapon) rig.playerWeapon.sheathed = false;
+    },
     installShotProbes,
   };
   // SIT1: A CHAIR'S SEAT ON THE WIRE - the card seat's pose answers first (CARDS2b's own door, as it was), and a chair's

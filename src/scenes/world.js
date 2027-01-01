@@ -13922,6 +13922,15 @@ export async function bootWorld(canvas, renderer, params, status) {
     companionPlace: () => companionPlace({ crew: false }),
     isHostileTarget: (target, rec) => isHostileToChampions(target, rec),
     fpArm: () => fpArm,
+    unsheatheWeapon: () => {
+      try {
+        if (_mode() === 'exterior') {
+          if (weaponRig?.playerWeapon) weaponRig.playerWeapon.sheathed = false;
+        } else {
+          modes?.unsheatheWeapon?.();
+        }
+      } catch { /* TDZ guard */ }
+    },
     getTexture: (archive) => getTexture(archive),
     uploadRecordFrame: (archive, record, frame) => uploadRecordFrame(archive, record, frame),
     playSound: (clip) => audio?.playOneShot?.(clip, 0.85),
@@ -38899,7 +38908,7 @@ const _grassEyeScratch = new Float32Array(3);
       renderer.setWet(wetGround.tick({ minutes: playerTicker.classicMinutes, shown: fx.shown, intensity: fx.intensity, snow: fx.snow, tsec: now / 1000 }));   // after beginFrame, which dries it
       renderer.setCloudShadow(sky?.cloudShadow ?? null);   // VC4: the frame's deck, for the body and everything before the pixel loop
       mwViewDrawBody(canvas, { proj, view, eye: mwv.eye, feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), viewYaw: mwv.viewYaw ?? cam.yaw, face: tvFace });   // DISC18: the body at the capsule's own feet, not the camera's smoothed ones
-      waysHost?.drawDruid2dBody?.(renderer, { feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), eye: mwv.eye, moving: !!player.moving });
+      waysHost?.drawDruid2dBody?.(renderer, { feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), eye: mwv.eye, moving: !player.standing || Math.abs(player.moveForward || 0) > 0.05 || Math.abs(player.moveStrafe || 0) > 0.05, attacking: Boolean(weaponRig?.playerWeapon?.machine?.state && weaponRig.playerWeapon.machine.state !== 'Idle') });
       drawPeerBodies(proj, view, mwv.eye, tvf ? tvFace : null);   // MWBODY1: the others' bodies, the same pass; OW-PEERS: grown under the Overworld
       // COATS3D: the 3D horses (the Morrowind lane's) - Horse Cart and Cargo's, mine and the peers', and the road's teams
       hcc.draw3d(canvas, { eye: mwv.eye, proj, view, up: tvFace?.up ?? null });

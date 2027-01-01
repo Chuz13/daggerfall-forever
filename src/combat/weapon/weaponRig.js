@@ -514,6 +514,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
   // a class that forbids Hand-to-Hand throws no punch: said once a press, not every frame the button is held
   let fistsSaidAt = -Infinity;
   playerWeapon.fistsRefused = () => {
+    if (isDruidWildForm(entity)) return false;
     if (!fistsForbidden(entity?.career)) return false;
     if (performance.now() - fistsSaidAt > FISTS_SAY_MS) say(t('combat.fistsForbidden', 'Your class forbids Hand-to-Hand. You cannot fight with bare fists.'));
     fistsSaidAt = performance.now();
@@ -836,7 +837,8 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
     const beast = !!entity && isTransformedLycanthrope(entity), wolf = !!fpArm.wolfStanding?.();
     fpArm.setStandIn?.(beast ? !(wolf && isMwWerewolf(entity)) : wolf);
     playerTp3dOn();
-    fpArm.setFpOff?.(!playerFp3dOn() || (!fpArm.canThirdPerson() && eotbCamera.thirdPerson()));
+    const druidWild = !!entity && isDruidWildForm(entity);
+    fpArm.setFpOff?.(!playerFp3dOn() || druidWild || (!fpArm.canThirdPerson() && eotbCamera.thirdPerson()));
   };
   bindArm();
   // LAYERED-DUAL (2026-10-30, the owner: "We need to find a way to implement duel wielding perfectly"): a pair's right
@@ -2470,7 +2472,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
       // has no viewmodel; the body carries the weapon. ROAD-tail HOISTED
       // it above the spellcasting hands below, which are first-person
       // art by exactly the same argument.
-      if (fpArm.thirdActive()) return;
+      if (fpArm.thirdActive() || (!!entity && isDruidWildForm(entity))) return;
       // ROAD-tail: THE CLASSIC SPELLCASTING HANDS (FPSSpellCasting
       // .OnGUI :97-119). Three things about where this sits:
       //   - BEFORE the weapon, "Draw spell cast texture behind other

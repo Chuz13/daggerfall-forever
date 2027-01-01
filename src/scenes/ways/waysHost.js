@@ -183,6 +183,7 @@ let _restoreHookRegistered = false;
  *   companionPlace?: () => any,
  *   isHostileTarget?: (target: any, rec: any) => boolean,
  *   fpArm?: () => any,
+ *   unsheatheWeapon?: () => void,
  *   getTexture?: (archive: number) => Promise<any>,
  *   uploadRecordFrame?: (archive: number, record: number, frame: number) => void,
  *   playSound?: (clip: number, opts?: any) => void,
@@ -350,6 +351,7 @@ export function createWaysHost(deps = {}) {
     surfacePlayer: deps.surfacePlayer,
     isOnline: deps.isOnline,
     fpArm: deps.fpArm,
+    unsheatheWeapon: deps.unsheatheWeapon,
     getTexture: deps.getTexture,
     uploadRecordFrame: deps.uploadRecordFrame,
   });
