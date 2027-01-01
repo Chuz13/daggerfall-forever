@@ -28,6 +28,7 @@ import { addItem } from '../../systems/inventory.js';
 import { PLANT_GROUP_TEMPLATES } from '../../net/professionLaw.js';
 import { recordBestiaryPacify } from '../../systems/bestiary/bestiaryStore.js';
 import { t } from '../../systems/textManager.js';
+import { adoptLight } from '../../render/lightId.js';
 import {
   waysMasterOn,
   wayFeatureOn,
@@ -315,7 +316,7 @@ export function buildCursedBeastInteractSpec(ctx) {
 }
 
 /** Active sector site lead for Notice Boards (*Whisper of the Wilds*) & Kynareth priests. */
-/** @type {Map<string, { id: string, eventId: string, px: number, py: number, region: number, sector: string, pos: number[]|null, title: string, resolved: boolean, actors: any[] }>} */
+/** @type {Map<string, { id: string, eventId: string, px: number, py: number, region: number, sector: string, pos: number[]|null, title: string, resolved: boolean, actors: any[], hostiles: any[], _spawned: boolean, _spawning: boolean, light: any }>} */
 const _sectorSites = new Map();
 
 export function getActiveNatureSiteForRegion(regionIndex) {
@@ -353,14 +354,34 @@ export function buildWhisperOfWildsNoticeCard(regionIndex) {
  *   builtPixels?: () => Map<string, any>|null,
  *   playerPixel?: () => { px: number, py: number, region?: number }|null,
  *   playerPos?: () => ArrayLike<number>|null,
+ *   playerYaw?: () => number,
  *   playerEntity?: () => any,
+ *   mode?: () => string,
+ *   pixelTranslation?: (px: number, py: number, out?: number[]) => ArrayLike<number>,
+ *   heightAt?: (wx: number, wz: number) => number,
+ *   spawnFoe?: (mobileType: number, pos: number[], opts?: any) => any,
+ *   removeFoe?: (foe: any) => void,
+ *   addLight?: (lightObj: any) => void,
+ *   removeLight?: (lightObj: any) => void,
  *   isOnline?: () => boolean,
  *   isOceanAt?: (px: number, py: number) => boolean,
- *   say?: (msg: string) => void,
+ *   say?: (msg: string, seconds?: number) => void,
  * }} [deps]
  */
 export function createDruidNatureHost(deps = {}) {
   const _cleanupKey = `druidNatureHost:${Math.random().toString(36).slice(2, 8)}`;
+
+  function groundYAt(wx, wz, fallbackY = 0) {
+    const gy = typeof deps.heightAt === 'function' ? deps.heightAt(wx, wz) : NaN;
+    return Number.isFinite(gy) ? gy : (Number.isFinite(fallbackY) ? fallbackY : 0);
+  }
+
+  function cleanupSiteVisuals(site) {
+    if (site?.light) {
+      deps.removeLight?.(site.light);
+      site.light = null;
+    }
+  }
 
   function pickDruidEventDef(eventId = null, seed = 0) {
     if (eventId) {
@@ -372,6 +393,98 @@ export function createDruidNatureHost(deps = {}) {
     if (pool.length === 0) return null;
     const idx = Math.abs(Math.trunc(seed)) % pool.length;
     return pool[idx];
+  }
+
+  /** Spawns physical 3D actors/lights for a Nature Defense site (strictly guarded & idempotent). */
+  function spawnSiteActors(site) {
+    if (!site || site.resolved || site._spawned || site._spawning || !site.pos) return;
+    if (typeof deps.spawnFoe !== 'function' || deps.isOnline?.()) return;
+    const def = CRISIS_EVENTS.find((e) => e.id === site.eventId);
+    if (!def) return;
+
+    site._spawning = true;
+    site.pos[1] = groundYAt(site.pos[0], site.pos[2], site.pos[1]);
+
+    const ringPos = (index, total, radius = 5.5) => {
+      const ang = (index / Math.max(1, total)) * Math.PI * 2 + 0.4;
+      const wx = site.pos[0] + Math.cos(ang) * radius;
+      const wz = site.pos[2] + Math.sin(ang) * radius;
+      return [wx, groundYAt(wx, wz, site.pos[1]), wz];
+    };
+
+    /** @type {Array<Promise<any>>} */
+    const promises = [];
+    const atkCount = site.eventId === 'EVT_DRUID_CURSED_BEAST' ? 1 : Math.max(1, Number(def.baseAttackers) || 2);
+    const atkPool = Array.isArray(def.attackersPool) && def.attackersPool.length ? def.attackersPool : [1];
+    for (let i = 0; i < atkCount; i++) {
+      const mobileType = atkPool[i % atkPool.length];
+      const pt = ringPos(i, atkCount, site.eventId === 'EVT_DRUID_CURSED_BEAST' ? 2.0 : 5.5);
+      promises.push(
+        Promise.resolve(deps.spawnFoe(mobileType, pt, { from: 'ways:druidNature', livingSiteKind: site.eventId }))
+          .then((rec) => {
+            if (!rec || !rec.ai || !rec.entity || site.resolved) return;
+            rec._druidNatureSiteId = site.id;
+            rec.livingSiteKind = site.eventId;
+            if (site.eventId === 'EVT_DRUID_CURSED_BEAST') {
+              const baseHp = Math.max(1, Number(rec.entity.maxHealth) || Number(rec.entity.health) || 60);
+              rec.entity.maxHealth = Math.round(baseHp * 1.6);
+              rec.entity.health = rec.entity.maxHealth;
+              rec._isCursedBeastAlpha = true;
+            }
+            site.actors.push(rec);
+            site.hostiles.push(rec);
+          })
+          .catch(() => {}),
+      );
+    }
+
+    if (site.eventId === 'EVT_DRUID_BLIGHTED_GROVE') {
+      const blightLight = adoptLight(
+        { x: site.pos[0], y: site.pos[1] + 1.8, z: site.pos[2], range: 12, color: [0.45, 0.95, 0.35] },
+        site,
+      );
+      site.light = blightLight;
+      deps.addLight?.(blightLight);
+    } else if (site.eventId === 'EVT_DRUID_POACHER_CAMP' && Array.isArray(def.defendersPool) && def.defendersPool.length > 0) {
+      const beastType = def.defendersPool[0];
+      const pt = [site.pos[0], site.pos[1], site.pos[2]];
+      promises.push(
+        Promise.resolve(deps.spawnFoe(beastType, pt, { from: 'ways:druidNature', livingSiteKind: site.eventId }))
+          .then((rec) => {
+            if (!rec || !rec.ai || !rec.entity || site.resolved) return;
+            rec.ai.isHostile = false;
+            rec.ai.target = null;
+            rec._poacherRescued = true;
+            rec.livingSiteKind = 'EVT_DRUID_POACHER_CAMP';
+            rec._druidNatureSiteId = site.id;
+            site.actors.push(rec);
+          })
+          .catch(() => {}),
+      );
+    } else if (site.eventId === 'EVT_DRUID_ENCROACHMENT' && Array.isArray(def.defendersPool) && def.defendersPool.length > 0) {
+      const allyType = def.defendersPool[0];
+      const pt = ringPos(0, 1, 3.0);
+      promises.push(
+        Promise.resolve(deps.spawnFoe(allyType, pt, { from: 'ways:druidNature', livingSiteKind: site.eventId }))
+          .then((rec) => {
+            if (!rec || !rec.ai || !rec.entity || site.resolved) return;
+            rec.ai.isHostile = false;
+            rec.allied = true;
+            rec.livingSiteKind = 'EVT_DRUID_ENCROACHMENT';
+            rec._druidNatureSiteId = site.id;
+            site.actors.push(rec);
+          })
+          .catch(() => {}),
+      );
+    }
+
+    return Promise.allSettled(promises).then(() => {
+      site._spawning = false;
+      site._spawned = true;
+      if (!site.resolved && site.actors.length > 0) {
+        deps.say?.(t('ways.druid.nature.spawned', 'Wilds disturbed ahead: {site}.', { site: site.title }), 5);
+      }
+    });
   }
 
   /**
@@ -387,6 +500,9 @@ export function createDruidNatureHost(deps = {}) {
     const sector = natureSectorKey(px, py);
     const existing = _sectorSites.get(sector);
     if (existing && !existing.resolved && !forceEventId) return existing;
+    if (existing && forceEventId) {
+      cleanupSiteVisuals(existing);
+    }
 
     const built = deps.builtPixels?.() ?? null;
     // Try candidate offsets around (px, py) inside the same sector to guarantee dry, non-Frontier ground
@@ -410,6 +526,27 @@ export function createDruidNatureHost(deps = {}) {
     const def = pickDruidEventDef(forceEventId, chosenPx * 31 + chosenPy * 17 + region);
     if (!def) return null;
 
+    /** @type {number[]|null} */
+    let sitePos = null;
+    if (forceEventId && pos && pos.length >= 3 && Number.isFinite(pos[0]) && Number.isFinite(pos[2])) {
+      const yaw = Number.isFinite(deps.playerYaw?.()) ? Number(deps.playerYaw()) : 0;
+      const sx = pos[0] + Math.sin(yaw) * 24;
+      const sz = pos[2] + Math.cos(yaw) * 24;
+      sitePos = [sx, groundYAt(sx, sz, pos[1]), sz];
+    } else if (typeof deps.pixelTranslation === 'function') {
+      const origin = deps.pixelTranslation(chosenPx, chosenPy);
+      if (origin && origin.length >= 3 && Number.isFinite(origin[0]) && Number.isFinite(origin[2])) {
+        const cx = origin[0] + 409.6;
+        const cz = origin[2] + 409.6;
+        const gy = typeof deps.heightAt === 'function' ? deps.heightAt(cx, cz) : NaN;
+        sitePos = Number.isFinite(gy)
+          ? [cx, gy, cz]
+          : (pos && pos.length >= 3 && Number.isFinite(pos[1]) ? [cx, pos[1], cz] : null);
+      }
+    } else if (pos && pos.length >= 3 && Number.isFinite(pos[0]) && Number.isFinite(pos[2])) {
+      sitePos = [pos[0], Number.isFinite(pos[1]) ? pos[1] : 0, pos[2]];
+    }
+
     const site = {
       id: `${def.id}:${chosenPx},${chosenPy}`,
       eventId: def.id,
@@ -417,21 +554,46 @@ export function createDruidNatureHost(deps = {}) {
       py: chosenPy,
       region,
       sector,
-      pos: pos && pos.length >= 3 ? [pos[0], pos[1], pos[2]] : null,
+      pos: sitePos,
       title: def.name,
       resolved: false,
       actors: [],
+      hostiles: [],
+      _spawned: false,
+      _spawning: false,
+      light: null,
     };
     _sectorSites.set(sector, site);
+    if (forceEventId && site.pos && deps.mode?.() !== 'interior' && deps.mode?.() !== 'dungeon') {
+      spawnSiteActors(site);
+    }
     return site;
   }
 
   /** Marks a Nature Defense site cleansed/resolved and awards milestone Druid deeds. */
-  function resolveSite(sectorOrId, entity = deps.playerEntity?.()) {
+  function resolveSite(sectorOrId, entity = deps.playerEntity?.(), opts = {}) {
     for (const [k, s] of _sectorSites.entries()) {
       if (k === sectorOrId || s.id === sectorOrId) {
         if (s.resolved) return false;
         s.resolved = true;
+        cleanupSiteVisuals(s);
+        if (opts.alreadyAwarded) {
+          return true;
+        }
+        if (opts.slainWithoutCleanse) {
+          const wd = getWayData('druid');
+          if (wd) {
+            wd.natureDeeds = (Number(wd.natureDeeds) || 0) + 1;
+            if (Array.isArray(wd.tendedGroves) && !wd.tendedGroves.includes(s.id)) {
+              wd.tendedGroves.push(s.id);
+              if (wd.tendedGroves.length > 16) wd.tendedGroves.shift();
+            }
+          }
+          recordWayDeed('druid', { bucket: 'milestone', amount: 25, entity });
+          notifyWaysChanged();
+          deps.say?.(t('ways.druid.nature.cursedSlain', '{site} fell in battle; the wilds grow quiet, though the blight was not cleansed.', { site: s.title }), 5);
+          return true;
+        }
         const wd = getWayData('druid');
         if (wd) {
           wd.natureDeeds = (Number(wd.natureDeeds) || 0) + 1;
@@ -450,6 +612,19 @@ export function createDruidNatureHost(deps = {}) {
     return false;
   }
 
+  /** Resolves the Nature Defense site associated with a given actor/foe (e.g. cleansed Cursed Beast). */
+  function resolveSiteForFoe(foe, opts = {}) {
+    if (!foe) return false;
+    const sid = foe._druidNatureSiteId ?? null;
+    for (const s of _sectorSites.values()) {
+      if (s.resolved) continue;
+      if ((sid && s.id === sid) || s.actors.includes(foe)) {
+        return resolveSite(s.id, deps.playerEntity?.(), { alreadyAwarded: true, ...opts });
+      }
+    }
+    return false;
+  }
+
   /** Overworld marks for active disturbances within `3 px` for sworn Druids. */
   function overworldMarks(playerPx, playerPy) {
     if (!druidNatureEventsOn() || !isWayActive('druid')) return [];
@@ -461,6 +636,7 @@ export function createDruidNatureHost(deps = {}) {
         key: `way_nature:${s.id}`,
         px: s.px,
         py: s.py,
+        pos: s.pos,
         label: s.title,
         kind: 'way_druid',
       });
@@ -483,26 +659,80 @@ export function createDruidNatureHost(deps = {}) {
   }
 
   let _lastLazyRetryMs = -Infinity;
+  let _lastResolveCheckMs = -Infinity;
 
   function tick(dt, frameCtx = {}) {
     if (frameCtx.paused || !(dt > 0) || !druidNatureEventsOn() || deps.isOnline?.()) return;
     const nowMs = Number.isFinite(frameCtx.nowMs) ? Number(frameCtx.nowMs) : Date.now();
-    // Enforce EVT_DRUID_CURSED_BEAST 5s cease-fire across live actors
+    const pPos = deps.playerPos?.() ?? null;
+    const curMode = deps.mode?.() ?? 'exterior';
+    const checkResolve = nowMs - _lastResolveCheckMs >= 500;
+    if (checkResolve) _lastResolveCheckMs = nowMs;
+
     for (const s of _sectorSites.values()) {
-      if (s.resolved || s.eventId !== 'EVT_DRUID_CURSED_BEAST') continue;
-      for (const a of s.actors) checkCursedBeastCeasefire(a, nowMs);
+      if (s.resolved) continue;
+      // Enforce EVT_DRUID_CURSED_BEAST 5s cease-fire across live actors
+      if (s.eventId === 'EVT_DRUID_CURSED_BEAST') {
+        for (const a of s.actors) checkCursedBeastCeasefire(a, nowMs, { foes: s.actors, playerEntity: deps.playerEntity?.() });
+      }
+      // Lazy grounding once target pixel is streamed in
+      if (!s.pos && typeof deps.pixelTranslation === 'function') {
+        const origin = deps.pixelTranslation(s.px, s.py);
+        if (origin && origin.length >= 3 && Number.isFinite(origin[0]) && Number.isFinite(origin[2])) {
+          const cx = origin[0] + 409.6;
+          const cz = origin[2] + 409.6;
+          const gy = typeof deps.heightAt === 'function' ? deps.heightAt(cx, cz) : NaN;
+          if (Number.isFinite(gy)) s.pos = [cx, gy, cz];
+        }
+      }
+      // Physical proximity spawn in exterior
+      if (!s._spawned && !s._spawning && s.pos && curMode === 'exterior' && pPos && pPos.length >= 3 && Number.isFinite(pPos[0]) && Number.isFinite(pPos[2])) {
+        if (Math.hypot(s.pos[0] - pPos[0], s.pos[2] - pPos[2]) <= 85) {
+          spawnSiteActors(s);
+        }
+      }
+      // Auto-resolve check (throttled 500ms)
+      if (checkResolve && s._spawned && s.hostiles.length > 0 && s.hostiles.every((a) => !a || a.dead || a._gone || a._cursedBeastCleansed)) {
+        if (s.eventId === 'EVT_DRUID_CURSED_BEAST') {
+          const cleansed = s.hostiles.some((a) => a?._cursedBeastCleansed);
+          if (cleansed) resolveSite(s.id, deps.playerEntity?.(), { alreadyAwarded: true });
+          else resolveSite(s.id, deps.playerEntity?.(), { slainWithoutCleanse: true });
+        } else {
+          resolveSite(s.id, deps.playerEntity?.());
+        }
+      }
     }
     // Lazy sector check when Living Tamriel is OFF (throttled 10s on miss to avoid watersIn spam)
     if (LivingTamrielConfig?.enabled === false && isWayActive('druid') && (nowMs - _lastLazyRetryMs >= 10_000)) {
       const pp = deps.playerPixel?.();
       if (pp && Number.isFinite(pp.px) && Number.isFinite(pp.py)) {
-        const res = ensureSectorSite({ px: pp.px, py: pp.py, region: pp.region ?? 0, pos: deps.playerPos?.() ?? null });
+        const res = ensureSectorSite({ px: pp.px, py: pp.py, region: pp.region ?? 0, pos: pPos });
         if (!res) _lastLazyRetryMs = nowMs;
       }
     }
   }
 
+  function offsetAll(offset) {
+    if (!offset || offset.length < 3) return;
+    const ox = Number(offset[0]) || 0;
+    const oy = Number(offset[1]) || 0;
+    const oz = Number(offset[2]) || 0;
+    for (const s of _sectorSites.values()) {
+      if (s.pos && s.pos.length >= 3) {
+        s.pos[0] += ox;
+        s.pos[1] += oy;
+        s.pos[2] += oz;
+      }
+      if (s.light) {
+        s.light.x += ox;
+        s.light.y += oy;
+        s.light.z += oz;
+      }
+    }
+  }
+
   function clear() {
+    for (const s of _sectorSites.values()) cleanupSiteVisuals(s);
     _sectorSites.clear();
   }
 
@@ -518,13 +748,21 @@ export function createDruidNatureHost(deps = {}) {
   return {
     ensureSectorSite,
     resolveSite,
+    resolveSiteForFoe,
     overworldMarks,
     senseMarks,
     activeSites: () => [..._sectorSites.values()],
     tick,
+    offsetAll,
     clear,
     onSceneReset: () => {
-      for (const s of _sectorSites.values()) s.actors.length = 0;
+      for (const s of _sectorSites.values()) {
+        cleanupSiteVisuals(s);
+        s._spawned = false;
+        s._spawning = false;
+        s.actors.length = 0;
+        s.hostiles.length = 0;
+      }
     },
     dispose,
   };

@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,Không có kẻ địch hay dấu vết mới trong 45m.
 ways.ui.actLockQuarryTip,Đánh dấu kẻ địch hoặc dấu vết gần nhất (45m) làm con mồi trong 120s.
 ways.ui.reflectRequired,"Nghỉ tại trại, đền thờ, nhà riêng hoặc quán trọ (Suy ngẫm về Con đường) để đổi lời thề."
 ways.ui.reflectActive,"Đang suy ngẫm — có thể đổi lời thề, cộng hưởng và danh hiệu."
+ways.rest.sacredGrove,"Thánh địa Rừng Thiêng đang hoạt động: hơi ấm lửa trại, giảm 75% nguy cơ phục kích và mở khóa Suy ngẫm về Con đường của bạn."
+ways.druid.nature.spawned,Vùng hoang dã phía trước đang hỗn loạn: {site}.
+ways.druid.nature.cursedSlain,"{site} đã ngã xuống trong trận chiến; vùng hoang dã lặng yên, nhưng tai ương vẫn chưa được thanh tẩy."

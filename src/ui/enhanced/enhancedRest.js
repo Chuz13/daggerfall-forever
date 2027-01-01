@@ -304,6 +304,9 @@ export function mountEnhancedRest(hostEl, deps, ignoreAllocatedBed = false) {
     if (scoutsBivouacActive() && !place?.inTownOutside && !place?.insideBuilding) {
       c.append(el('p', 'note bivouac-note', t('ways.rest.bivouac', "Scout's Bivouac active: no stiffness, -50% ambush risk, temperate wild sleep.")));
     }
+    if (place?.sacredGrove && !place?.insideBuilding) {
+      c.append(el('p', 'note grove-note', t('ways.rest.sacredGrove', 'Sacred Grove sanctuary active: camp warmth, -75% ambush risk, and Reflect on Your Ways unlocked.')));
+    }
     const acts = el('div', 'acts selection-acts');
     const btn = (label, onClick) => { const b = el('button', 'act', label); if (label === 'Cancel') b.dataset.grimRole = 'cancel'; b.onclick = onClick; acts.append(b); };
     btn('Rest for a While', () => continueRest('while', false));

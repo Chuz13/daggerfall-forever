@@ -346,7 +346,8 @@ export function createTrackingHost(deps = {}) {
   const _trailBuf = [];
   const _projectedBandKeys = new Set();
   const _projectedCampKeys = new Set();
-  const _projectedApproachKeys = new Set();
+  /** @type {Map<string, [number, number]>} */
+  const _projectedApproachKeys = new Map();
   /** @type {WeakMap<object, number>} */
   let _lastBloodDropByFoe = new WeakMap();
   /** @type {Array<{ key: string, mark: string, at: [number, number, number], d: number, reach: number, expiresAtMs: number }>} */
@@ -563,8 +564,9 @@ export function createTrackingHost(deps = {}) {
 
   /**
    * Projects 3 sequential ground spoor clusters (2-3 staggered prints each) leading toward
-   * nearby bounties, discovered hotspots, active mini-dungeons, or Elusive Prey (`45-220m`).
-   * Deduplicated per site key; respects `dffWays3dTracks === 'off'` and Frontier v2 posts.
+   * nearby bounties, discovered hotspots, active mini-dungeons, or Elusive Prey (`12-320m`).
+   * Deduplicated per site key; re-projects after moving >110m from the prior anchor.
+   * Respects `dffWays3dTracks === 'off'` and Frontier v2 posts.
    * @param {number} [nowMs]
    */
   function projectDirectionalApproachTrails(nowMs = Date.now()) {
@@ -580,15 +582,16 @@ export function createTrackingHost(deps = {}) {
     for (const target of targets) {
       if (!target || !target.key || !isFiniteVec3(target.pos)) continue;
       const tKey = String(target.key);
-      if (_projectedApproachKeys.has(tKey)) continue;
+      const prev = _projectedApproachKeys.get(tKey);
+      if (prev && Math.hypot(pPos[0] - prev[0], pPos[2] - prev[1]) <= 110) continue;
       const dx = target.pos[0] - pPos[0];
       const dz = target.pos[2] - pPos[2];
       const d = Math.hypot(dx, dz);
-      if (d < 45 || d > 220) continue;
+      if (d < 12 || d > 320) continue;
 
-      _projectedApproachKeys.add(tKey);
+      _projectedApproachKeys.set(tKey, [pPos[0], pPos[2]]);
       if (_projectedApproachKeys.size > 64) {
-        const first = _projectedApproachKeys.values().next().value;
+        const first = _projectedApproachKeys.keys().next().value;
         if (first !== undefined) _projectedApproachKeys.delete(first);
       }
 
@@ -599,11 +602,9 @@ export function createTrackingHost(deps = {}) {
       const heading = Math.atan2(ux, uz);
       const arch = archetypeForMobileType(target.mobileType);
       const label = target.label || t('ways.track.wildTrail', 'Fresh trail');
-      const distances = [
-        Math.min(35, d * 0.25),
-        Math.min(85, d * 0.52),
-        Math.min(135, d * 0.78),
-      ];
+      const distances = d < 45
+        ? [d * 0.22, d * 0.50, d * 0.78]
+        : [Math.min(25, d * 0.22), Math.min(65, d * 0.52), Math.min(110, d * 0.80)];
 
       for (let c = 0; c < 3; c++) {
         const baseD = distances[c];
@@ -619,7 +620,8 @@ export function createTrackingHost(deps = {}) {
           if (isInsidePeacefulFrontierPost(pt, built, pxTrans)) continue;
           const rec = stampTrackAt(exteriorLayer, pt, heading, {
             archetype: arch,
-            alphaScale: 0.7 + c * 0.1,
+            alphaScale: 0.78 + c * 0.08,
+            size: 0.72,
             clusterId: `approach:${tKey}`,
             label,
             nowMs,
@@ -1216,7 +1218,10 @@ export function createTrackingHost(deps = {}) {
     }
     _projectedBandKeys.clear();
     _projectedCampKeys.clear();
-    _projectedApproachKeys.clear();
+    for (const anchor of _projectedApproachKeys.values()) {
+      anchor[0] += offset[0];
+      anchor[1] += offset[2];
+    }
     return moved;
   }
 

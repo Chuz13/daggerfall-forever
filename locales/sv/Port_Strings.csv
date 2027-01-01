@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,Ingen fiende eller färskt spår inom 45m.
 ways.ui.actLockQuarryTip,Markerar närmaste fiende eller spår (45m) som byte i 120s.
 ways.ui.reflectRequired,"Vila vid läger, helgedom, hem eller värdshus (Reflektera över dina Vägar) för att ändra eder."
 ways.ui.reflectActive,"Reflektion aktiv — du kan ändra eder, synergier och tillnamn."
+ways.rest.sacredGrove,"Heliga lundens fristad aktiv: lägervärme, -75 % bakhållsrisk och Reflektera över dina Vägar upplåst."
+ways.druid.nature.spawned,Vildmarken är orolig framför dig: {site}.
+ways.druid.nature.cursedSlain,"{site} föll i strid; vildmarken tystnar, men fördärvet renades inte."

@@ -21,6 +21,7 @@
 // ═══════════════════════════════════════════════════════════════════
 
 import { watersIn } from '../../world/tamriel/tamrielWaters.js';
+import { mapPixelToWorldCoords } from '../../world/streamingWorld.js';
 import { wanderTrail } from '../../systems/travel/travelBands.js';
 import { computeEntityMods } from '../../systems/entityMods.js';
 import { registerItemUseHandler } from '../../systems/item/itemTemplates.js';
@@ -29,6 +30,7 @@ import { t } from '../../systems/textManager.js';
 import { trackCompassPoints } from '../../ui/nodeMarks.js';
 import {
   waysMasterOn,
+  waysOverworldTrackingMode,
   handleWaysOffCleanup,
   initWaysStore,
   addWaysChangeListener,
@@ -102,6 +104,7 @@ import {
   DRUID_WILDCRAFT_TEMPLATES,
   druidHerbalismOn,
   activeSacredGroveLight,
+  activeSacredGrovePos,
   stepWildcraftRuntime,
   offsetSacredGroveLight,
   clearSacredGroveLight,
@@ -199,6 +202,7 @@ let _restoreHookRegistered = false;
  *   addLight?: (lightObj: any) => void,
  *   removeLight?: (lightObj: any) => void,
  *   say?: (msg: string, seconds?: number) => void,
+ *   openRest?: () => void,
  *   surfacePlayer?: () => void,
  *   isOnline?: () => boolean,
  * }} [deps]
@@ -222,6 +226,68 @@ export function createWaysHost(deps = {}) {
   const _bandById = new Map();
   /** @type {Map<string, any>} */
   const _campByKey = new Map();
+  /** @type {Map<string, any>} */
+  const _natureTvHold = new Map();
+  /** @type {Map<string, any>} */
+  const _preyTvHold = new Map();
+
+  function collectSpoorTargets() {
+    const out = [];
+    const ext = deps.spoorTargets?.();
+    if (ext) {
+      for (const item of ext) if (item) out.push(item);
+    }
+    const ep = getActiveElusivePrey();
+    if (ep) {
+      const livePos = getActiveElusivePreyPos();
+      if (livePos) {
+        out.push({ key: `elusive:${ep.id}`, kind: 'elusive', pos: livePos, mobileType: ep.mobileType, label: ep.name });
+      } else if (typeof deps.pixelTranslation === 'function') {
+        const tPos = deps.pixelTranslation(ep.px, ep.py);
+        if (tPos && tPos.length >= 3 && Number.isFinite(tPos[0]) && Number.isFinite(tPos[2])) {
+          const wx = tPos[0] + 409.6;
+          const wz = tPos[2] + 409.6;
+          const gy = typeof deps.heightAt === 'function' ? deps.heightAt(wx, wz) : NaN;
+          out.push({ key: `elusive:${ep.id}`, kind: 'elusive', pos: [wx, Number.isFinite(gy) ? gy : (tPos[1] || 0), wz], mobileType: ep.mobileType, label: ep.name });
+        }
+      }
+    }
+    return out;
+  }
+
+  function groundedMarkAt(key, holderMap, livePos, px, py) {
+    if (livePos && livePos.length >= 3 && Number.isFinite(livePos[0]) && Number.isFinite(livePos[2])) {
+      const gy = typeof deps.heightAt === 'function' ? deps.heightAt(livePos[0], livePos[2]) : NaN;
+      return [livePos[0], (Number.isFinite(gy) ? gy : (livePos[1] || 0)) + 4, livePos[2]];
+    }
+    if (typeof deps.tvScenePos === 'function') {
+      let h = holderMap.get(key);
+      if (!h) { h = {}; holderMap.set(key, h); }
+      const o = mapPixelToWorldCoords(px, py);
+      const at = deps.tvScenePos(h, o.x + 16384, o.z + 16384, 4);
+      if (at && Number.isFinite(at[0]) && Number.isFinite(at[2])) return at;
+    }
+    if (typeof deps.pixelTranslation === 'function') {
+      const origin = deps.pixelTranslation(px, py);
+      if (origin && Number.isFinite(origin[0]) && Number.isFinite(origin[2])) {
+        const wx = origin[0] + 409.6;
+        const wz = origin[2] + 409.6;
+        const gy = typeof deps.heightAt === 'function' ? deps.heightAt(wx, wz) : NaN;
+        return [wx, (Number.isFinite(gy) ? gy : (origin[1] || 0)) + 4, wz];
+      }
+    }
+    return null;
+  }
+
+  function approachBearingForKey(key) {
+    let h = 2166136261;
+    const s = String(key);
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (((h >>> 0) % 3600) / 3600) * Math.PI * 2;
+  }
 
   // Sub-hosts (strictly lazy — zero synchronous deps getter reads at creation!)
   const trackingHost = createTrackingHost({
@@ -244,26 +310,7 @@ export function createWaysHost(deps = {}) {
     bandMake: deps.bandMake,
     standingCamps: deps.standingCamps,
     alertedCampKeys: deps.alertedCampKeys,
-    spoorTargets: () => {
-      const out = [];
-      const ext = deps.spoorTargets?.();
-      if (ext) {
-        for (const item of ext) if (item) out.push(item);
-      }
-      const ep = getActiveElusivePrey();
-      if (ep) {
-        const livePos = getActiveElusivePreyPos();
-        if (livePos) {
-          out.push({ key: `elusive:${ep.id}`, kind: 'elusive', pos: livePos, mobileType: ep.mobileType, label: ep.name });
-        } else if (typeof deps.pixelTranslation === 'function') {
-          const tPos = deps.pixelTranslation(ep.px, ep.py);
-          if (tPos && tPos.length >= 3 && Number.isFinite(tPos[0]) && Number.isFinite(tPos[2])) {
-            out.push({ key: `elusive:${ep.id}`, kind: 'elusive', pos: [tPos[0] + 409.6, tPos[1] || 0, tPos[2] + 409.6], mobileType: ep.mobileType, label: ep.name });
-          }
-        }
-      }
-      return out;
-    },
+    spoorTargets: collectSpoorTargets,
     builtPixels: deps.builtPixels,
     pixelTranslation: deps.pixelTranslation,
     automapRec: deps.automapRec,
@@ -313,7 +360,15 @@ export function createWaysHost(deps = {}) {
     builtPixels: deps.builtPixels,
     playerPixel: deps.playerPixel,
     playerPos: deps.playerPos,
+    playerYaw: deps.playerYaw,
     playerEntity: deps.playerEntity,
+    mode: deps.mode,
+    pixelTranslation: deps.pixelTranslation,
+    heightAt: deps.heightAt,
+    spawnFoe: deps.spawnFoe,
+    removeFoe: deps.removeFoe,
+    addLight: (lightObj) => addDynamicLight(lightObj),
+    removeLight: (lightObj) => removeDynamicLight(lightObj),
     isOnline: deps.isOnline,
     isOceanAt: deps.isOceanAt,
     say: deps.say,
@@ -911,9 +966,26 @@ export function createWaysHost(deps = {}) {
     wildBondCount: () => getWildBondBeasts().length,
   });
 
-  /** Tries reclaiming an owned trap under crosshair, or 1-tap examining/locking a track/quarry. */
+  /** Tries interacting with the Sacred Grove shrine (opens Rest), reclaiming an owned trap, or 1-tap examining/locking a track/quarry. */
   function tryReclaimOrExamine(eye = deps.playerEye?.() ?? deps.playerPos?.(), fwd = deps.playerFwd?.(), opts = {}) {
     if (!waysMasterOn() || !eye || !fwd) return false;
+    if (deps.mode?.() === 'exterior') {
+      const gp = activeSacredGrovePos();
+      if (gp && gp.length >= 3 && Number.isFinite(gp[0]) && Number.isFinite(gp[1]) && Number.isFinite(gp[2])) {
+        const hDist = Math.hypot(gp[0] - eye[0], gp[2] - eye[2]);
+        const vDelta = Math.abs(gp[1] - eye[1]);
+        const vx = gp[0] - eye[0];
+        const vy = (gp[1] + 1.0) - eye[1];
+        const vz = gp[2] - eye[2];
+        const vLen = Math.hypot(vx, vy, vz);
+        const dot = vLen > 1e-4 ? (vx * fwd[0] + vy * fwd[1] + vz * fwd[2]) / vLen : 1;
+        if (vDelta <= 4.0 && (hDist <= 3.5 || (hDist <= 6.5 && dot >= 0.72))) {
+          deps.say?.(t('ways.rest.sacredGrove', 'Sacred Grove sanctuary active: camp warmth, -75% ambush risk, and Reflect on Your Ways unlocked.'), 5);
+          deps.openRest?.();
+          return true;
+        }
+      }
+    }
     const ent = deps.playerEntity?.();
     const trap = trapHost.nearestOwnedTrap(eye, fwd);
     if (trap && ent) {
@@ -1053,7 +1125,7 @@ export function createWaysHost(deps = {}) {
    * @param {Array<any>} marks
    */
   function filterOverworldMarks(marks) {
-    if (!Array.isArray(marks) || marks.length === 0) return marks;
+    const baseMarks = Array.isArray(marks) ? marks : [];
     _bandById.clear();
     const bands = deps.travelViewBands?.();
     if (bands) {
@@ -1071,7 +1143,8 @@ export function createWaysHost(deps = {}) {
     }
     const wk = String(deps.weatherKind?.() ?? '');
     const storm = wk === 'rain' || wk === 'thunder' || wk === 'snow';
-    const filtered = filterOwMarks(marks, {
+    const filtered = baseMarks.length > 0
+      ? filterOwMarks(baseMarks, {
       playerPos: deps.playerPos?.() ?? null,
       playerEntity: deps.playerEntity?.() ?? null,
       night: Boolean(deps.isNight?.()),
@@ -1099,42 +1172,80 @@ export function createWaysHost(deps = {}) {
         };
       },
       alertedCamps: deps.alertedCampKeys?.() ?? null,
-    });
-    // Append nearby Druid Nature Defense disturbance marks (<= 3 px) & active Elusive Prey (<= 12 px)
+    })
+      : [];
+    // Append grounded Druid Nature Defense marks (<= 3 px), Elusive Prey (<= 12 px),
+    // and deterministic 3-cluster Overworld approach trails toward bounties/hotspots/mini-dungeons.
     const pp = deps.playerPixel?.();
-    if (pp && Number.isFinite(pp.px) && Number.isFinite(pp.py) && typeof deps.pixelTranslation === 'function') {
-      const nMarks = druidNatureHost.overworldMarks(pp.px, pp.py);
-      const ep = getActiveElusivePrey();
-      const showPrey = Boolean(ep && Math.hypot(ep.px - pp.px, ep.py - pp.py) <= 12);
-      if (nMarks.length > 0 || showPrey) {
-        const out = Array.isArray(filtered) ? [...filtered] : [];
-        for (const nm of nMarks) {
-          const origin = deps.pixelTranslation(nm.px, nm.py);
-          if (origin && Number.isFinite(origin[0]) && Number.isFinite(origin[2])) {
-            out.push({
-              key: nm.key,
-              kind: 'way_druid',
-              label: nm.label,
-              at: [origin[0] + 409.6, (origin[1] || 0) + 4, origin[2] + 409.6],
-            });
-          }
+    const pPos = deps.playerPos?.();
+    const nMarks = (pp && Number.isFinite(pp.px) && Number.isFinite(pp.py))
+      ? druidNatureHost.overworldMarks(pp.px, pp.py)
+      : [];
+    const ep = getActiveElusivePrey();
+    const showPrey = Boolean(pp && Number.isFinite(pp.px) && Number.isFinite(pp.py) && ep && Math.hypot(ep.px - pp.px, ep.py - pp.py) <= 12);
+    const showApproach = waysOverworldTrackingMode() === 'tracks' && pPos && pPos.length >= 3 && Number.isFinite(pPos[0]) && Number.isFinite(pPos[2]);
+    const approachTargets = showApproach ? collectSpoorTargets() : [];
+
+    if (nMarks.length > 0 || showPrey || approachTargets.length > 0) {
+      const out = Array.isArray(filtered) ? [...filtered] : [];
+      for (const nm of nMarks) {
+        const at = groundedMarkAt(nm.key, _natureTvHold, nm.pos, nm.px, nm.py);
+        if (at && Number.isFinite(at[0]) && Number.isFinite(at[2])) {
+          out.push({
+            key: nm.key,
+            kind: 'way_druid',
+            label: nm.label,
+            edge: true,
+            at,
+          });
         }
-        if (showPrey && ep) {
-          const livePos = getActiveElusivePreyPos();
-          const origin = livePos ?? deps.pixelTranslation(ep.px, ep.py);
-          if (origin && Number.isFinite(origin[0]) && Number.isFinite(origin[2])) {
-            out.push({
-              key: `way_prey:${ep.id}`,
-              kind: 'way_prey',
-              label: ep.name,
-              at: livePos
-                ? [livePos[0], (livePos[1] || 0) + 4, livePos[2]]
-                : [origin[0] + 409.6, (origin[1] || 0) + 4, origin[2] + 409.6],
-            });
-          }
-        }
-        return out;
       }
+      if (showPrey && ep) {
+        const livePos = getActiveElusivePreyPos();
+        const at = groundedMarkAt(`way_prey:${ep.id}`, _preyTvHold, livePos, ep.px, ep.py);
+        if (at && Number.isFinite(at[0]) && Number.isFinite(at[2])) {
+          out.push({
+            key: `way_prey:${ep.id}`,
+            kind: 'way_prey',
+            label: ep.name,
+            edge: true,
+            at,
+          });
+        }
+      }
+      if (showApproach && pPos) {
+        const dists = [135, 80, 28];
+        let count = 0;
+        for (const target of approachTargets) {
+          if (count >= 8) break;
+          if (!target || !target.key || !target.pos || target.pos.length < 3) continue;
+          if (!Number.isFinite(target.pos[0]) || !Number.isFinite(target.pos[2])) continue;
+          if (Math.hypot(target.pos[0] - pPos[0], target.pos[2] - pPos[2]) > 1800) continue;
+          const theta = approachBearingForKey(target.key);
+          const s = Math.sin(theta);
+          const c = Math.cos(theta);
+          const grp = `approach:${target.key}`;
+          for (let i = 0; i < 3; i++) {
+            const bx = target.pos[0] - s * dists[i];
+            const bz = target.pos[2] - c * dists[i];
+            const gy = typeof deps.heightAt === 'function' ? deps.heightAt(bx, bz) : NaN;
+            const by = (Number.isFinite(gy) ? gy : (target.pos[1] || 0)) + 2.5;
+            out.push({
+              key: `track:${grp}:${i}`,
+              kind: i === 2 ? 'track tip' : 'track',
+              label: '',
+              at: [bx, by, bz],
+              trackGroup: grp,
+              trackIdx: i,
+              age01: 0.45 + i * 0.275,
+              tipPoint: i === 2,
+              heading: theta,
+            });
+          }
+          count++;
+        }
+      }
+      return out;
     }
     return filtered;
   }
@@ -1204,6 +1315,7 @@ export function createWaysHost(deps = {}) {
     trapHost.offsetAll(offset);
     offsetAetherFlares(offset);
     druidHost.offsetAll(offset);
+    druidNatureHost.offsetAll(offset);
     offsetSacredGroveLight(offset);
   }
 
@@ -1219,6 +1331,8 @@ export function createWaysHost(deps = {}) {
     _sceneTrailCache.clear();
     _bandById.clear();
     _campByKey.clear();
+    _natureTvHold.clear();
+    _preyTvHold.clear();
     _dynamicLights.clear();
     _cachedTrailMsBucket = -1;
     _elusiveFoe = null;

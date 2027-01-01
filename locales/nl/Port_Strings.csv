@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,Geen vijand of vers spoor binnen 45m.
 ways.ui.actLockQuarryTip,Markeert dichtstbijzijnde vijand of spoor (45m) als prooi voor 120s.
 ways.ui.reflectRequired,"Rust bij een kamp, heiligdom, huis of herberg (Bezin op je Paden) om eden te wijzigen."
 ways.ui.reflectActive,"Bezinning actief — je kunt eden, synergieën en bijnaam wijzigen."
+ways.rest.sacredGrove,"Heilig Bos-toevluchtsoord actief: kampwarmte, -75% hinderlaagrisico en Reflecteer op je Wegen ontgrendeld."
+ways.druid.nature.spawned,De wildernis is verstoord verderop: {site}.
+ways.druid.nature.cursedSlain,"{site} viel in de strijd; de wildernis wordt stil, maar het verderf werd niet gezuiverd."

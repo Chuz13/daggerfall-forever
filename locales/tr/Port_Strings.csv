@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,45m içinde düşman veya taze iz yok.
 ways.ui.actLockQuarryTip,En yakın düşmanı veya izi (45m) 120sn boyunca av olarak işaretler.
 ways.ui.reflectRequired,"Yemin, sinerji ve unvan değiştirmek için kamp, tapınak, ev veya handa dinlenin (Yolların Üzerine Düşün)."
 ways.ui.reflectActive,"Tefekkür aktif — yemin, sinerji ve unvan değiştirebilirsiniz."
+ways.rest.sacredGrove,"Kutsal Koru sığınağı etkin: kamp sıcaklığı, -%75 pusu riski ve Yolların Üzerinde Düşün açıldı."
+ways.druid.nature.spawned,İlerideki vahşi doğa huzursuz: {site}.
+ways.druid.nature.cursedSlain,{site} savaşta düştü; vahşi doğa sessizleşti ama afet arındırılmadı.

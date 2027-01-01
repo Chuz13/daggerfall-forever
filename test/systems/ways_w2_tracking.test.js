@@ -683,7 +683,7 @@ test('WAYS-APPROACH-1: directional spoor stamps 3 clusters toward target, dedupl
   };
   const targets = [
     { key: 'bounty:b1', kind: 'bounty', pos: [120, 0, 0], mobileType: MOBILE_TYPES.GrizzlyBear, label: 'Bounty Beast' },
-    { key: 'hotspot:h1', kind: 'hotspot', pos: [0, 0, 300], label: 'Too Far' },
+    { key: 'hotspot:h1', kind: 'hotspot', pos: [0, 0, 400], label: 'Too Far' },
   ];
   const host = createTrackingHost({
     collider: () => flatCollider,
@@ -1095,4 +1095,148 @@ test('WAYS-SPENT-SHAFTS: #773/#774/#775 stay visually stuck (cap 16, TTL, offset
   af._stickSpentVisual({ fromPlayer: true, arrowTemplate: 773 }, [1, 1, 1], [0, 0, 1], false);
   af.clear();
   assert.equal(af._spentShafts.length, 0, 'clear wipes spent shafts');
+});
+
+test('WAYS-FINAL-POLISH: Sacred Grove E-interact + Rest note, Nature Defense spawns/auto-resolve/grounded marks, and 3-cluster approach spoor', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { createWaysHost } = await import('../../src/scenes/ways/waysHost.js');
+  const { createDruidNatureHost } = await import('../../src/scenes/ways/druidNatureHost.js');
+  const { createWildcraftItem, useWildcraftItem, activeSacredGrovePos, clearSacredGroveLight } =
+    await import('../../src/systems/ways/druidWildcraft.js');
+
+  // 1. Sacred Grove E-interaction opens Rest and announces shelter bonus
+  const ent = makePlayer(15);
+  discoverWay('druid', { silent: true });
+  discoverWay('ranger', { silent: true });
+  swearWay('druid', { entity: ent });
+  swearWay('ranger', { entity: ent });
+  const seed = createWildcraftItem(762, 1, { ensureArt: false });
+  ent.items = [seed];
+  useWildcraftItem(seed, ent, { pos: [50, 2, 50], px: 100, py: 100, region: 17, inTown: false });
+  assert.deepEqual(activeSacredGrovePos(), [50, 2, 50]);
+
+  let restOpened = 0;
+  const said = [];
+  const host = createWaysHost({
+    mode: () => 'exterior',
+    playerEntity: () => ent,
+    playerPixel: () => ({ px: 100, py: 100, region: 17 }),
+    playerPos: () => [50, 2, 48],
+    playerEye: () => [50, 3.6, 48],
+    playerFwd: () => [0, 0, 1],
+    heightAt: () => 85,
+    openRest: () => { restOpened++; },
+    say: (m) => said.push(m),
+    spoorTargets: () => [{ key: 'bounty:wraiths', kind: 'bounty', pos: [120, 85, 50], label: 'Bounty: Wraiths' }],
+  });
+  const handled = host.tryReclaimOrExamine([50, 3.6, 48], [0, 0, 1]);
+  assert.equal(handled, true, 'E near Sacred Grove handles interaction');
+  assert.equal(restOpened, 1, 'E near Sacred Grove opens Rest');
+  assert.ok(said.some((m) => /Sacred Grove/i.test(m)), 'announces Sacred Grove sanctuary bonus');
+  clearSacredGroveLight();
+
+  // 2. enhancedRest.js renders .grove-note when place.sacredGrove is true
+  const restSrc = readFileSync(new URL('../../src/ui/enhanced/enhancedRest.js', import.meta.url), 'utf8');
+  assert.match(restSrc, /place\?\.sacredGrove[\s\S]{0,120}grove-note[\s\S]{0,120}ways\.rest\.sacredGrove/);
+
+  // 3. Overworld filterOverworldMarks emits 3-cluster approach trail pointing into bounty
+  setPref('dffWaysOverworldTrack', 'tracks');
+  const owMarks = host.filterOverworldMarks([]);
+  const approachMarks = owMarks.filter((m) => m.trackGroup === 'approach:bounty:wraiths');
+  assert.equal(approachMarks.length, 3, 'emits 3 Overworld breadcrumbs pointing into bounty');
+  assert.equal(approachMarks[2].tipPoint, true, 'last breadcrumb is leading chevron');
+  assert.equal(approachMarks[0].arcPx, undefined, 'approach trail stays clean without danger circle');
+  host.dispose();
+
+  // 4. Nature Defense spawns physical actors for all 4 event types, uses adoptLight, auto-resolves, and shifts in offsetAll
+  const addedLights = [];
+  const removedLights = [];
+  const spawned = [];
+  const nh = createDruidNatureHost({
+    mode: () => 'exterior',
+    playerEntity: () => ent,
+    playerPixel: () => ({ px: 200, py: 200, region: 17 }),
+    playerPos: () => [0, 10, 0],
+    playerYaw: () => 0,
+    heightAt: () => 85,
+    addLight: (l) => addedLights.push(l),
+    removeLight: (l) => removedLights.push(l),
+    spawnFoe: async (mobileType, pos, opts) => {
+      const rec = {
+        mobileType,
+        livingSiteKind: opts?.livingSiteKind,
+        dead: false,
+        ai: { feet: [...pos], isHostile: true, target: null },
+        entity: { name: 'Foe', health: 100, maxHealth: 100 },
+      };
+      spawned.push(rec);
+      return rec;
+    },
+  });
+
+  // 4a. Blighted Grove adds adopted point light + hostiles
+  const blight = nh.ensureSectorSite({ px: 200, py: 200, region: 17, pos: [0, 85, 0], forceEventId: 'EVT_DRUID_BLIGHTED_GROVE', force: true });
+  await new Promise((r) => setTimeout(r, 15));
+  assert.ok(blight && blight._spawned && blight.hostiles.length >= 2, 'Blighted Grove spawns hostiles');
+  assert.equal(addedLights.length, 1, 'Blighted Grove registers dynamic light');
+  assert.equal(typeof addedLights[0].x, 'number', 'light is object (not raw array)');
+  nh.offsetAll([10, 0, -5]);
+  assert.equal(blight.pos[0], 10, 'offsetAll shifts site X');
+  assert.equal(addedLights[0].x, 10, 'offsetAll shifts blight light X');
+
+  // Auto-resolve when all hostiles die
+  for (const h of blight.hostiles) h.dead = true;
+  nh.tick(0.1, { paused: false, nowMs: 10000 });
+  assert.equal(blight.resolved, true, 'Blighted Grove auto-resolves on defeat');
+  assert.equal(removedLights.length, 1, 'blight light cleaned up on resolve');
+
+  // 4b. Cursed Beast scales HP 1.6x and marks _isCursedBeastAlpha
+  const cursed = nh.ensureSectorSite({ px: 200, py: 200, region: 17, pos: [0, 85, 0], forceEventId: 'EVT_DRUID_CURSED_BEAST', force: true });
+  await new Promise((r) => setTimeout(r, 15));
+  assert.equal(cursed.hostiles.length, 1);
+  assert.equal(cursed.hostiles[0]._isCursedBeastAlpha, true);
+  assert.equal(cursed.hostiles[0].entity.maxHealth, 160);
+  nh.resolveSiteForFoe(cursed.hostiles[0], { alreadyAwarded: true });
+  assert.equal(cursed.resolved, true);
+
+  // 4c. Poacher Camp spawns rescued non-hostile beast
+  const poacher = nh.ensureSectorSite({ px: 200, py: 200, region: 17, pos: [0, 85, 0], forceEventId: 'EVT_DRUID_POACHER_CAMP', force: true });
+  await new Promise((r) => setTimeout(r, 15));
+  assert.ok(poacher.actors.some((a) => a._poacherRescued && a.ai.isHostile === false), 'Poacher Camp spawns calm rescued beast');
+
+  // 4d. Encroachment spawns allied defender
+  const enc = nh.ensureSectorSite({ px: 200, py: 200, region: 17, pos: [0, 85, 0], forceEventId: 'EVT_DRUID_ENCROACHMENT', force: true });
+  await new Promise((r) => setTimeout(r, 15));
+  assert.ok(enc.actors.some((a) => a.allied && a.ai.isHostile === false), 'Encroachment spawns allied defender');
+  nh.dispose();
+
+  // 5. Overworld way_druid mark uses grounded height (never flat y=4 when heightAt returns 85)
+  const hostGround = createWaysHost({
+    mode: () => 'exterior',
+    playerEntity: () => ent,
+    playerPixel: () => ({ px: 200, py: 200, region: 17 }),
+    playerPos: () => [0, 85, 0],
+    heightAt: () => 85,
+  });
+  hostGround.druidNatureHost.ensureSectorSite({ px: 200, py: 200, region: 17, pos: [0, 85, 0], forceEventId: 'EVT_DRUID_BLIGHTED_GROVE', force: true });
+  const gMarks = hostGround.filterOverworldMarks([]);
+  const druidMark = gMarks.find((m) => m.kind === 'way_druid');
+  assert.ok(druidMark, 'way_druid mark emitted');
+  assert.equal(druidMark.at[1], 89, 'grounded terrain height (85) + 4 lift');
+  assert.equal(druidMark.edge, true, 'nature mark pinned at edge when offscreen');
+  hostGround.dispose();
+
+  // 6. 3D directional approach trail stamps at d=25m (near 0.0 km) and re-projects after >110m move
+  let pPos = [0, 0, 0];
+  const th = createTrackingHost({
+    collider: () => ({ surfaceHit: (o) => ({ point: [o[0], 0, o[2]], normal: [0, 1, 0], key: null }) }),
+    mode: () => 'exterior',
+    playerPos: () => pPos,
+    spoorTargets: () => [{ key: 'bounty:near', kind: 'bounty', pos: [25, 0, 0], label: 'Near Bounty' }],
+  });
+  assert.equal(th.projectDirectionalApproachTrails(1000), 7, 'stamps 3 clusters even at d=25m');
+  assert.equal(th.projectDirectionalApproachTrails(2000), 0, 'deduplicates before 110m move');
+  pPos = [-130, 0, 0];
+  assert.equal(th.projectDirectionalApproachTrails(3000), 7, 're-projects after moving >110m');
+  th.dispose();
 });

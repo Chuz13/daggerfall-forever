@@ -4812,6 +4812,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         },
         onResolved: ({ outcome, foe: f }) => {
           livingSceneHostOf()?.resolveCursedBeastCeasefire?.(f, outcome);
+          waysHost?.druidNatureHost?.resolveSiteForFoe?.(f, { alreadyAwarded: true });
           if (outcome !== 'bonded') exteriorFoes?.removeFoe?.(f);
           surfacePlayer();
         },
@@ -13897,7 +13898,10 @@ export async function bootWorld(canvas, renderer, params, status) {
         if (tgt && Number.isFinite(tgt.px) && Number.isFinite(tgt.py)) {
           const p = state.pixelTranslation(tgt.px, tgt.py);
           if (p && Number.isFinite(p[0]) && Number.isFinite(p[2])) {
-            out.push({ key: `bounty:${r.id}`, kind: 'bounty', pos: [p[0] + 409.6, p[1] || 0, p[2] + 409.6], label: r.posting.title || 'Bounty' });
+            const wx = p[0] + 409.6;
+            const wz = p[2] + 409.6;
+            const gy = heightAt(wx, wz);
+            out.push({ key: `bounty:${r.id}`, kind: 'bounty', pos: [wx, Number.isFinite(gy) ? gy : (p[1] || 0), wz], label: r.posting.title || 'Bounty' });
           }
         }
       }
@@ -13906,7 +13910,10 @@ export async function bootWorld(canvas, renderer, params, status) {
         if (!hs || !hs.discovered || hs.cleared) continue;
         const p = state.pixelTranslation(hs.x, hs.y);
         if (p && Number.isFinite(p[0]) && Number.isFinite(p[2])) {
-          out.push({ key: `hotspot:${hs.id}`, kind: 'hotspot', pos: [p[0] + 409.6, p[1] || 0, p[2] + 409.6], label: hs.name || 'Danger zone' });
+          const wx = p[0] + 409.6;
+          const wz = p[2] + 409.6;
+          const gy = heightAt(wx, wz);
+          out.push({ key: `hotspot:${hs.id}`, kind: 'hotspot', pos: [wx, Number.isFinite(gy) ? gy : (p[1] || 0), wz], label: hs.name || 'Danger zone' });
         }
       }
       for (const site of miniDungeonsHost?.director?.active?.values?.() ?? []) {
@@ -13956,6 +13963,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     impactFx: () => magic?.impactFx?.() ?? null,
     isShotMode: () => Boolean(shotMode),
     inTown: () => _mode() === 'exterior' && Boolean(_inAnyLocationRect(player.feetAt())),
+    openRest: () => { townTalk.closeOverlay(); toggleRest(); },
     witnesses: () => cityGuards?.guards ?? [],
     dealDamage: (f, d, opts = null) => {
       if (!f || f.dead || !(d > 0)) return;

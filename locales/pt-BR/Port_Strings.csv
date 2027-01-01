@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,Nenhum inimigo ou rastro fresco em 45m.
 ways.ui.actLockQuarryTip,Marca o inimigo ou rastro mais próximo (45m) como presa por 120s.
 ways.ui.reflectRequired,"Descanse em um acampamento, santuário, casa ou estalagem (Refletir sobre seus Caminhos) para alterar juramentos."
 ways.ui.reflectActive,"Em reflexão — você pode alterar juramentos, sinergias e epíteto."
+ways.rest.sacredGrove,"Santuário do Bosque Sagrado ativo: calor de acampamento, -75% de risco de emboscada e Refletir sobre seus Caminhos desbloqueado."
+ways.druid.nature.spawned,A natureza está agitada à frente: {site}.
+ways.druid.nature.cursedSlain,"{site} caiu em batalha; a natureza silencia, embora a praga não tenha sido purificada."

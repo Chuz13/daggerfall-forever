@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,Brak wroga lub świeżego tropu w promieniu 45m.
 ways.ui.actLockQuarryTip,Oznacza najbliższego wroga lub trop (45m) jako zdobycz na 120s.
 ways.ui.reflectRequired,"Odpocznij przy obozie, kapliczce, w domu lub karczmie (Refleksja nad Drogami), aby zmieniać przysięgi."
 ways.ui.reflectActive,"Refleksja aktywna — możesz zmieniać przysięgi, synergie i przydomek."
+ways.rest.sacredGrove,"Sanktuarium Świętego Gaju aktywne: ciepło obozu, -75% ryzyka zasadzki i odblokowane Rozmyślania o swoich Drogach."
+ways.druid.nature.spawned,Dzicz przed tobą jest niespokojna: {site}.
+ways.druid.nature.cursedSlain,"{site} padł w walce; dzicz ucichła, lecz skaza nie została oczyszczona."

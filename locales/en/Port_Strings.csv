@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,No hostile enemy or fresh track within 45m to mark as Qua
 ways.ui.actLockQuarryTip,Marks the nearest enemy or track (45m) as your Quarry for 120s: compass tracking + Ranger/Wolf combat bonuses.
 ways.ui.reflectRequired,"Rest at a Camp, Sacred Grove, Shrine, Owned Home, or Rented Inn Room (Rest › Reflect on Your Ways) to change oaths, synergies, or your epithet."
 ways.ui.reflectActive,"Reflecting in stillness — you may swear or release Ways, switch Synergies, and change your Epithet."
+ways.rest.sacredGrove,"Sacred Grove sanctuary active: camp warmth, -75% ambush risk, and Reflect on Your Ways unlocked."
+ways.druid.nature.spawned,Wilds disturbed ahead: {site}.
+ways.druid.nature.cursedSlain,"{site} fell in battle; the wilds grow quiet, though the blight was not cleansed."

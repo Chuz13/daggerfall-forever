@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,Nessun nemico o traccia fresca entro 45m.
 ways.ui.actLockQuarryTip,Segna il nemico o la traccia più vicina (45m) come preda per 120s.
 ways.ui.reflectRequired,"Riposa a un campo, santuario, casa o locanda (Rifletti sulle tue Vie) per cambiare i giuramenti."
 ways.ui.reflectActive,"Riflessione attiva — puoi cambiare giuramenti, sinergie ed epiteto."
+ways.rest.sacredGrove,"Santuario del Bosco Sacro attivo: calore dell'accampamento, -75% rischio di imboscata e Rifletti sulle tue Vie sbloccato."
+ways.druid.nature.spawned,Le terre selvagge sono agitate davanti a te: {site}.
+ways.druid.nature.cursedSlain,"{site} è caduto in battaglia; le terre selvagge si calmano, ma il morbo non è stato purificato."

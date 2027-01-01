@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,Aucun ennemi ni piste fraîche à moins de 45m.
 ways.ui.actLockQuarryTip,Marque l’ennemi ou la piste la plus proche (45m) comme proie pendant 120s.
 ways.ui.reflectRequired,"Reposez-vous à un camp, bosquet, sanctuaire, maison ou auberge (Méditer sur vos Voies) pour changer vos serments."
 ways.ui.reflectActive,"Méditation active — vous pouvez modifier serments, synergies et épithète."
+ways.rest.sacredGrove,"Sanctuaire du Bosquet sacré actif : chaleur de camp, -75 % de risque d'embuscade et Méditer sur vos Voies débloqué."
+ways.druid.nature.spawned,La nature est troublée devant vous : {site}.
+ways.druid.nature.cursedSlain,"{site} est tombé au combat ; la nature s'apaise, mais la souillure n'a pas été purifiée."

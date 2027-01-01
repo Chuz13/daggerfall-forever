@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,V dosahu 45m není žádný nepřítel ani stopa.
 ways.ui.actLockQuarryTip,Označí nejbližšího nepřítele nebo stopu (45m) jako kořist na 120s.
 ways.ui.reflectRequired,"Odpočiňte si u tábora, svatyně, doma nebo v hospodě (Rozjímání o Cestách) pro změnu přísah."
 ways.ui.reflectActive,"Rozjímání — můžete měnit přísahy, synergie i epiteton."
+ways.rest.sacredGrove,"Svatyně Posvátného háje je aktivní: teplo tábora, -75 % riziko přepadení a odemčené Rozjímání o svých cestách."
+ways.druid.nature.spawned,Divočina před tebou je neklidná: {site}.
+ways.druid.nature.cursedSlain,"{site} padl v boji; divočina utichla, ale nákaza nebyla očištěna."

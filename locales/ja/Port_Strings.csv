@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,45m以内に敵や新しい痕跡がありません。
 ways.ui.actLockQuarryTip,45m以内の最寄りの敵や痕跡を120秒間獲物に指定します。
 ways.ui.reflectRequired,誓い・シナジー・称号の変更はキャンプ・聖域・自宅・宿屋で休憩（道を省みる）中のみ可能です。
 ways.ui.reflectActive,瞑想中 — 誓い、シナジー、称号を変更できます。
+ways.rest.sacredGrove,聖なる木立の聖域が有効：野営の暖かさ、奇襲リスク-75%、「道を省みる」が解放されました。
+ways.druid.nature.spawned,前方の荒野が乱れています：{site}。
+ways.druid.nature.cursedSlain,{site}は戦いで倒れた。荒野は静まったが、瘴気は浄化されなかった。

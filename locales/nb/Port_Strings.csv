@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,Ingen fiende eller ferskt spor innen 45m.
 ways.ui.actLockQuarryTip,Markerer nærmeste fiende eller spor (45m) som bytte i 120s.
 ways.ui.reflectRequired,"Hvil ved en leir, helligdom, hjem eller vertshus (Reflekter over Veiene dine) for å endre eder."
 ways.ui.reflectActive,"Refleksjon aktiv — du kan endre eder, synergier og tilnavn."
+ways.rest.sacredGrove,"Den hellige lundens tilfluktssted er aktivt: leirvarme, -75 % bakholdsrisiko og Reflekter over dine veier låst opp."
+ways.druid.nature.spawned,Villmarken er urolig foran deg: {site}.
+ways.druid.nature.cursedSlain,"{site} falt i kamp; villmarken ble stille, men fordervelsen ble ikke renset."

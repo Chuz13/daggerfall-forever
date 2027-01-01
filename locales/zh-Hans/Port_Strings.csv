@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,45米内没有敌人或新鲜足迹。
 ways.ui.actLockQuarryTip,将45米内最近的敌人或足迹标记为猎物（120秒）。
 ways.ui.reflectRequired,需在营地、圣地、住所或旅店休息（省思之道）时才能更改誓言、协同与称号。
 ways.ui.reflectActive,省思中 — 可更改誓言、协同与称号。
+ways.rest.sacredGrove,圣林庇护所已激活：营地温暖、伏击风险 -75%，并已解锁“省察己道”。
+ways.druid.nature.spawned,前方荒野出现异动：{site}。
+ways.druid.nature.cursedSlain,{site}在战斗中倒下；荒野恢复寂静，但疫害未被净化。

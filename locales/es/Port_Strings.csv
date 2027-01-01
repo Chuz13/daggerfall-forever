@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,No hay enemigos ni rastros frescos en 45m.
 ways.ui.actLockQuarryTip,Marca al enemigo o rastro más cercano (45m) como presa durante 120s.
 ways.ui.reflectRequired,"Descansa en un campamento, arboleda, santuario, hogar o posada (Reflexionar sobre tus Caminos) para cambiar juramentos."
 ways.ui.reflectActive,"Reflexión activa: puedes cambiar juramentos, sinergias y epíteto."
+ways.rest.sacredGrove,"Santuario de la Arboleda Sagrada activo: calor de campamento, -75% riesgo de emboscada y Reflexionar sobre tus Caminos desbloqueado."
+ways.druid.nature.spawned,La espesura se agita más adelante: {site}.
+ways.druid.nature.cursedSlain,"{site} cayó en combate; la naturaleza calla, aunque la plaga no fue purificada."

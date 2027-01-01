@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,Ei vihollista tai jälkeä 45m säteellä.
 ways.ui.actLockQuarryTip,Merkitsee lähimmän vihollisen tai jäljen (45m) saaliiksi 120s ajaksi.
 ways.ui.reflectRequired,"Lepää leirissä, pyhäkössä, kotona tai majatalossa (Pohdi polkujasi) vaihtaaksesi valoja."
 ways.ui.reflectActive,"Pohdiskelu — voit vaihtaa valoja, synergioita ja lisänimeä."
+ways.rest.sacredGrove,"Pyhän lehdikon turvapaikka aktiivinen: leirin lämpö, -75 % väijytysriski ja Pohdi teitäsi avattu."
+ways.druid.nature.spawned,Erämaa on levoton edessäpäin: {site}.
+ways.druid.nature.cursedSlain,"{site} kaatui taistelussa; erämaa hiljenee, mutta ruttoa ei puhdistettu."

@@ -14041,3 +14041,6 @@ ways.quarry.noneNearby,45m 내에 적이나 신선한 흔적이 없습니다.
 ways.ui.actLockQuarryTip,45m 내 가장 가까운 적이나 흔적을 120초 동안 사냥감으로 지정합니다.
 ways.ui.reflectRequired,"서약, 시너지, 칭호는 야영지·성소·자택·여관 휴식(길 되돌아보기)에서만 변경할 수 있습니다."
 ways.ui.reflectActive,"성찰 중 — 서약, 시너지, 칭호를 변경할 수 있습니다."
+ways.rest.sacredGrove,"신성한 숲 성역 활성화: 야영 온기, 매복 위험 -75%, 길 성찰하기 해금됨."
+ways.druid.nature.spawned,앞쪽 야생이 소란스럽습니다: {site}.
+ways.druid.nature.cursedSlain,{site}이(가) 전투에서 쓰러졌습니다. 야생은 조용해졌지만 역병은 정화되지 않았습니다.
