@@ -174,10 +174,33 @@ export function exhaustStaggerSeconds(weight, castMode = 'standard') {
  * `round` a spell's later round; `peer` a blow relayed from another client. Anything else (a fall, a poison's tick)
  * weighs nothing.
  */
-export function blowK({ kind = 'melee', weapon = null, claws = false, round = false, peer = false } = {}) {
+let _scopedArrowKOverride = null;
+
+/**
+ * Runs `fn` with a scoped `K_ARROW` override (e.g. Ranger Sweet-Spot 1.0 or Silver-Bodkin 1.3)
+ * so every downstream `blowK({ kind: 'arrow' })` inside `dealDamage` honors the shot's poise weight.
+ * @template T
+ * @param {number|null} k
+ * @param {() => T} fn
+ * @returns {T}
+ */
+export function withArrowKOverride(k, fn) {
+  const prev = _scopedArrowKOverride;
+  _scopedArrowKOverride = Number.isFinite(k) && k > 0 ? k : null;
+  try {
+    return fn();
+  } finally {
+    _scopedArrowKOverride = prev;
+  }
+}
+
+export function blowK({ kind = 'melee', weapon = null, claws = false, round = false, peer = false, arrowKOverride = null } = {}) {
   if (kind === 'spell') return round ? 0 : TELL.K_SPELL;
   if (peer) return TELL.K_PEER;
-  if (kind === 'arrow') return TELL.K_ARROW;
+  if (kind === 'arrow') {
+    const effK = Number.isFinite(arrowKOverride) && arrowKOverride > 0 ? arrowKOverride : _scopedArrowKOverride;
+    return Number.isFinite(effK) && effK > 0 ? effK : TELL.K_ARROW;
+  }
   if (kind !== 'melee') return 0;
   if (!weapon) return claws ? TELL.K_CLAWS : TELL.K_HANDS;
   const skill = Number.isInteger(weapon.templateIndex) ? weaponSkillUsed(weapon.templateIndex) : null;

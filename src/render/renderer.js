@@ -28,9 +28,15 @@ import { frameTarget, setFrameTarget } from './renderTarget.js';   // RW1: the v
 import { CLIP_SENTINEL } from '../world/terrain/terrainSurface.js';   // FAR-CLIP1: the byte the terrain's clip variant discards - the TileMap format's module, already in this file's closure (waterCorners.js)
 /** AUDIT TECH-FX: the screen offset before any is set - one, frozen (Renderer `screenOffset`). */
 const NO_SCREEN_OFFSET = Object.freeze([0, 0]);
-let _nightVisionReader = null;
-/** Zero-import hook for night vision ambient lift when sunScale is low. */
-export function setNightVisionReader(fn) { _nightVisionReader = typeof fn === 'function' ? fn : null; }
+/** @type {Map<string, () => number>} */
+const _nightVisionSources = new Map();
+/** Zero-import multi-source night vision registry (Khajiit, Night Eye, Druid forms). */
+export function registerNightVisionSource(key, fn) {
+  if (typeof fn === 'function') _nightVisionSources.set(String(key), fn);
+  else _nightVisionSources.delete(String(key));
+}
+/** Backward-compat shim for single-source callers. */
+export function setNightVisionReader(fn) { registerNightVisionSource('default', fn); }
 /** OW-HITCH: how many layers of a ground tile array go up between two of uploadTileArraySteps' yields (8 of 256 texels: 2 MB). */
 export const TILE_LAYERS_A_STEP = 8;
 
@@ -3033,9 +3039,13 @@ export class Renderer {
 
   _nvAmb(src, scratch = this._decA) {
     let base = src;
-    if (_nightVisionReader && this._sunScale < 0.15 && src) {
-      const raw = _nightVisionReader();
-      if (Number.isFinite(raw) && raw > 0) {
+    if (_nightVisionSources.size > 0 && this._sunScale < 0.15 && src) {
+      let raw = 0;
+      for (const fn of _nightVisionSources.values()) {
+        const v = fn();
+        if (Number.isFinite(v) && v > raw) raw = v;
+      }
+      if (raw > 0) {
         const r = Number.isFinite(src[0]) ? src[0] : 0;
         const g = Number.isFinite(src[1]) ? src[1] : 0;
         const b = Number.isFinite(src[2]) ? src[2] : 0;

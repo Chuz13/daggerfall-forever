@@ -92,6 +92,7 @@ import { FOOTSTEP_VOLUME } from '../systems/footsteps.js';   // AUDIT 58: Player
 import { flashPlayerDamage } from '../ui/damageFlash.js';   // AUDIT 24 (wave 39): ShowPlayerDamage
 import { SOUND } from '../systems/soundClips.js';
 import { surfacePlayer, hurtPlayer, duelSpare, staffFly, staffNoclip, levitateWarded, freeFlight } from '../characters/playerEntity.js';   // DUEL1: the duel's floor, for its damage over time   // AUDIT-SEATS G5: a siege's ward on Levitate   // AUDIT-SEATS G4: a spectator's flight
+import { isDruidFlying, isDruidFeatherGrace } from '../systems/ways/druidForms.js';
 import { dragonAloft } from '../player/dragonRide.js';   // DRAGON5: the tamed dragon's flight, one home
 import { standardSpellsByIndex } from '../systems/spell/standardSpells.js';   // G4: the two magic registries, one home; DEX4a: a mod's SpellRecords.json merged, as RebuildClassicSpellsDict merges it
 import { readMagicDef } from '../formats/magicDef.js';
@@ -1339,14 +1340,28 @@ export function wireDoorSpells(actions, entity, say) {
  *  Before this, all four flags were written only inside the dungeon
  *  branch and never cleared: leaving a dungeon while levitating left
  *  the motor in its no-gravity branch forever. */
+let _druidFlyingCheck = null;
+/** WAYS-W3: Cycle-free registration for Druid Giant Bat flight (`isDruidFlying`). */
+export function registerDruidFlyingCheck(fn) {
+  _druidFlyingCheck = typeof fn === 'function' ? fn : null;
+}
+
+let _druidFeatherGraceCheck = null;
+/** WAYS-W3: Cycle-free registration for Druid 4.0s Feather-Fall grace (`isDruidFeatherGrace`). */
+export function registerDruidFeatherGraceCheck(fn) {
+  _druidFeatherGraceCheck = typeof fn === 'function' ? fn : null;
+}
+
 export function applyMotorEffectFlags(player, entity, { waterSurfaceY = null, swimming = false } = {}) {
   player.waterSurfaceY = waterSurfaceY;
   // DW-D: Iliac Puddle No More's forge rides this ONE write - LevitateMotor.IsSwimming's setter arms CancelMovement
   // on every change, so a clear here and a forge after it would cancel the swimmer's every step (XL-1's bug again)
   player.swimming = !!swimming;
-  player.levitating = hasActiveEffect(entity, 'levitate') && !levitateWarded() || staffFly() || staffNoclip() || freeFlight() || dragonAloft();   // DRAGON5: a tamed dragon aloft   // STAFF1: /fly, /noclip   // AUDIT-SEATS G5: a siege's ward holds the effect (`&&` first: the staff's /fly is never warded)   // AUDIT-SEATS G4: a battle's spectator flies
+  const druidFlying = _druidFlyingCheck ? Boolean(_druidFlyingCheck(entity)) : isDruidFlying(entity);
+  const druidFeather = _druidFeatherGraceCheck ? Boolean(_druidFeatherGraceCheck(entity)) : isDruidFeatherGrace(entity);
+  player.levitating = (hasActiveEffect(entity, 'levitate') || druidFlying) && !levitateWarded() || staffFly() || staffNoclip() || freeFlight() || dragonAloft();   // DRAGON5: a tamed dragon aloft   // STAFF1: /fly, /noclip   // AUDIT-SEATS G5: a siege's ward holds the effect (`&&` first: the staff's /fly is never warded)   // AUDIT-SEATS G4: a battle's spectator flies
   player.waterWalking = isEntityWaterWalking(entity);   // CSA-I: either effect that raises IsWaterWalking
-  player.slowFalling = hasActiveEffect(entity, 'slowfall');
+  player.slowFalling = hasActiveEffect(entity, 'slowfall') || druidFeather;
 }
 
 /** AcrobatMotor.AdjustFallStart (:231-237), called by
@@ -1978,7 +1993,7 @@ export function subscribeFoePools(ticker, pools, sinksFor) {
  * @param {number} gameMinutes the classic clock
  * @param {object} [activity]  { movingLessThanHalfSpeed }
  */
-export function sensesContext(entity, gameMinutes, { movingLessThanHalfSpeed = true, candidates = null, playerEntity = null, insideDungeonCastle = false, playerHeight = CAPSULE_HEIGHT, playerCrouching = false, wildUnaware = null } = {}) {
+export function sensesContext(entity, gameMinutes, { movingLessThanHalfSpeed = true, candidates = null, playerEntity = null, insideDungeonCastle = false, playerHeight = CAPSULE_HEIGHT, playerCrouching = false, wildUnaware = null, windV = null, playerTorchLit = false, ambient = null, inDungeon = false } = {}) {
   entity.stealthCheckBox = entity.stealthCheckBox ?? { minute: -1 };
   return {
     gameMinutes: Math.floor(gameMinutes),
@@ -2029,6 +2044,10 @@ export function sensesContext(entity, gameMinutes, { movingLessThanHalfSpeed = t
     // leave the player off such a foe's candidate list (the target machine's own noTargetMode, CAMP-REST's switch)
     // until it has. Absent: no traveller, no gate - every other host and every headless caller as before.
     wildUnaware,
+    windV,
+    playerTorchLit,
+    ambient,
+    inDungeon,
     playerEntity: playerEntity ?? entity,
   };
 }
@@ -2737,7 +2756,11 @@ export function createRestDeps(entity, opts = {}) {
       // left them short
       else if (!b && _roughHours > 0 && _rules && sleepStage(entity.survival?.sleepDebt ?? 0) !== 'rested') { say(REST_TEXT_SURVIVAL.sleptPoorly); _roughHours = 0; }
       entity.restKind = b ? _place : null;
-      entity.restAsks = b ? restCost(_kind, _rules).encounters : null;   // SURV-TIERS: the resting encounter roll's asks a minute - Hard's rough night two, every Casual or Off night one
+      const _rp = b && typeof place === 'function' ? place() : null;
+      const _restCostOpts = _rp && (_rp.sacredGrove != null || Number.isFinite(_rp.px) || _rp.pos)
+        ? { px: _rp.px, py: _rp.py, pos: _rp.pos, nowMin: Math.floor(ownMinutes()), sacredGrove: _rp.sacredGrove }
+        : null;
+      entity.restAsks = b ? restCost(_kind, _rules, _restCostOpts).encounters : null;   // SURV-TIERS + WAYS-W2/W3: rest encounter cost (0.5 Camp Watch/Bivouac, 0.25 Sacred Grove)
       // PARTY-REST4b: an override is good for exactly one session - the moment THIS session's resting flag drops,
       // forget it, so a later real rest (this same entity choosing to actually rest for themselves) never
       // silently inherits a stale kind broadcast by whoever they last mirrored.

@@ -889,6 +889,7 @@ function heldItemLists(snap) {
   for (const guard of arrayOf(snap?.interior?.guards)) out.push(...listsOf(guard?.items));
   for (const r of arrayOf(snap?.modData?.[REVENANT_VENDOR]?.list)) out.push(...listsOf(r?.took));
   for (const c of arrayOf(snap?.modData?.['dff.parley']?.companions)) out.push(...listsOf(c?.items));
+  for (const b of arrayOf(snap?.modData?.['dff.ways']?.wildBond?.beasts)) out.push(...listsOf(b?.items));
   for (const q of arrayOf(snap?.quest?.machine?.quests)) {
     for (const res of arrayOf(q?.resources)) {
       if (res?.resourceSpecific?.item) out.push([res.resourceSpecific.item]);

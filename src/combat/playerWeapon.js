@@ -119,8 +119,14 @@ export const INTERIM_WEAPON = Object.freeze({
 import { CLICK_ATTACK_DIRECTIONS, machineCut } from '../characters/weaponStates.js'; // TECH-CANCEL: a technique cuts the swing
 export { CLICK_ATTACK_DIRECTIONS };
 
-export function playerMeleeCanHit(dist, inView, losClear) {
-  return dist <= WEAPON_REACH && inView && losClear;
+let _meleeReachMod = null;
+/** Registers a dynamic melee reach override (e.g. Druid Wild Form reach). Returns metres or null. */
+export function registerPlayerMeleeReachMod(fn) {
+  _meleeReachMod = typeof fn === 'function' ? fn : null;
+}
+
+export function playerMeleeCanHit(dist, inView, losClear, reach = WEAPON_REACH) {
+  return dist <= reach && inView && losClear;
 }
 
 // ── THE LEFT HAND (WeaponManager.cs, verbatim) ───────────────────────
@@ -1280,15 +1286,18 @@ export class PlayerWeapon {
       results.push({ foe, damage });
       this.onAttackResult?.({ foe, damage }); // WW1: OnAttackDamageCalculated's one consumer, the weapon widget's recoil
     };
+    const reach = _meleeReachMod
+      ? Math.max(WEAPON_REACH, Number(_meleeReachMod(playerCombat)) || WEAPON_REACH)
+      : WEAPON_REACH;
     for (const foe of foes) {
       if (foe.dead || !foe.entity) continue;
       const sight = canSee(foe);
       const { dist, inView, losClear } = sight;
-      if (!(techOn(foe) ? blowReaches(tb, foe, sight) : playerMeleeCanHit(dist, inView, losClear))) continue;
+      if (!(techOn(foe) ? blowReaches(tb, foe, sight) : playerMeleeCanHit(dist, inView, losClear, reach))) continue;
       // AUDIT TECH1: the fallback below stands in for DFU's look ray (the first collider it meets) - a technique's
       // all-round reach never widens it, so an ally or a foe at peace is struck only where a plain swing would strike it
       if (friendlyProtected(foe, protection === undefined ? {} : { protection })) {
-        if (!techOn(foe) || playerMeleeCanHit(dist, inView, losClear)) protectedInReach.push({ foe, dist });
+        if (!techOn(foe) || playerMeleeCanHit(dist, inView, losClear, reach)) protectedInReach.push({ foe, dist });
         continue;
       }
       if (tb?.single && techOn(foe)) {

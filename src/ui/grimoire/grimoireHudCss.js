@@ -32,7 +32,7 @@ ${G} .hud-arrows {
   color: ${T.cream} !important;
 }
 ${G} .hud-clocktime,
-${G} .hud-arrowtext {
+${G} .hud-arrows:not([data-kind="custom"]) .hud-arrowtext {
   color: ${T.cream} !important;
   text-shadow: ${WOOD_SHADOW} !important;
   font-size: 13px !important;

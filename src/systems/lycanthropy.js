@@ -365,6 +365,13 @@ export const morphHeals = (entry, nowMinutes = 0) => nowMinutes - (entry.lastMor
  * heal to the LIMITED max either way - BAL6: once a day (morphHeals) -
  * and the cast stamp. Answers { ok } or { refused } with the classic line.
  */
+/** WAYS-W3: Cycle-free pre-transform hooks (e.g. full-moon Lycanthropy silently reverts Druid Wild Form first). */
+const _beforeTransformHooks = new Map();
+export function registerBeforeLycanTransformHook(key, fn) {
+  if (typeof fn === 'function') _beforeTransformHooks.set(String(key), fn);
+  else _beforeTransformHooks.delete(String(key));
+}
+
 export function morphSelf(
   entity,
   { force = false, nowMinutes = 0, refreshHead = null, say = null, rolls = Math.random } = {},
@@ -376,6 +383,13 @@ export function morphSelf(
     if (!canCast && !force) {
       say?.(ONCE_PER_DAY);
       return { ok: false, refused: ONCE_PER_DAY };
+    }
+    for (const fn of _beforeTransformHooks.values()) {
+      try {
+        fn(entity, { force });
+      } catch {
+        /* ignore hook errors */
+      }
     }
     entry.isTransformed = true;
     // WERE-WRAPS (2026-10-30): Hand Wraps stay on the claws

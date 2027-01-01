@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Οι καταιγίδες ξεσπούν γρήγορ�
 merchant.wayfaring.rumor4,Το εμπόριο ανθεί ανάμεσα στις μεγάλες πόλεις — καλό ατσάλι και αλχημικά βότανα πιάνουν καλό νόμισμα.
 merchant.wayfaring.noCoin,Ο έμπορος δεν έχει αρκετά νομίσματα για όλα αυτά τα αγαθά.
 frontier.door.barredTag,Αμπαρωμένη
+settings.sec.ways,Δρόμοι του Τάμριελ
+menu.dep.needWays,Απαιτεί «Δρόμοι του Τάμριελ»
+menu.dep.needWayRanger,Απαιτεί «Δρόμος του Ιχνηλάτη»
+menu.dep.needWayDruid,Απαιτεί «Δρόμος του Δρυΐδη»
+features.dffWays.title,Δρόμοι του Τάμριελ
+features.dffWays.note,"Ενεργοποιεί ζωντανά καλέσματα σε όλες τις 71 περιοχές του Τάμριελ: ανακαλύψτε, ορκιστείτε και κατακτήστε Δρόμους με πράξεις και συνέργειες στο Παύση > Ανάπτυξη > Δρόμοι. Ασφαλές να αλλάξει ανά πάσα στιγμή."
+features.dffWaysOathLimit.title,Όριο ενεργών Δρόμων
+features.dffWaysOathLimit.note,"Επιλέξτε πόσοι Δρόμοι μένουν ενεργοί ταυτόχρονα: Χωρίς όριο (όλοι), Διπλός όρκος (2) ή Μονός όρκος (1). Η μείωση θέτει τους επιπλέον σε αδράνεια χωρίς απώλεια προόδου."
+features.dffWaysOathLimit.unbound,Χωρίς όριο
+features.dffWaysOathLimit.dual,Διπλός όρκος (2)
+features.dffWaysOathLimit.single,Μονός όρκος (1)
+features.dffWaysDiscovery.title,Ανακάλυψη Δρόμων
+features.dffWaysDiscovery.note,"Οργανική αποκαλύπτει Δρόμους μέσα από πράξεις, σημάδια του κόσμου και πραγματείες. Ανοιχτή ξεκλειδώνει όλους τους ενεργούς Δρόμους από το επίπεδο 1 στο Παύση > Ανάπτυξη > Δρόμοι."
+features.dffWaysDiscovery.organic,Οργανική
+features.dffWaysDiscovery.open,Ανοιχτή
+features.dffWaysTenets.title,Αρχές & Αρμονία
+features.dffWaysTenets.note,"Παρακολουθεί την αρμονία με τις αρχές κάθε ορκισμένου Δρόμου: Εναρμονισμένος δίνει επιπλέον πράξεις, ενώ Δυσαρμονία εξασθενεί τελετές μέχρι επανόρθωση. Κλειστό απενεργοποιεί την Αρμονία."
+features.dffWaysTenets.gentle,Ήπιο
+features.dffWaysTenets.strict,Αυστηρό
+features.dffWaysOverworldTracking.title,Υπερκόσμος: ίχνη & ομίχλη
+features.dffWaysOverworldTracking.note,"Αντικαθιστά τα μακρινά εικονίδια εχθρών με φρέσκα ίχνη, καπνό φωτιάς και τίμια ορατότητα. Εμβυθιστικό κρύβει και τα ίχνη· Κλασικά εικονίδια επαναφέρει όλα τα εικονίδια."
+features.dffWaysOverworldTracking.tracks,Ίχνη & ομίχλη
+features.dffWaysOverworldTracking.immersive,Εμβυθιστικό
+features.dffWaysOverworldTracking.classic,Κλασικά εικονίδια
+features.dffWays3dTracks.title,3D ίχνη στον κόσμο
+features.dffWays3dTracks.note,"Προβάλλει πατημασιές ζώων, αποτυπώματα μποτών, ίχνη αίματος και σημάδια μονοπατιού στο έδαφος και τα μπουντρούμια. Διακριτικά μειώνει την πυκνότητα· Κλειστό κρύβει τα 3D ίχνη."
+features.dffWays3dTracks.on,Ενεργό
+features.dffWays3dTracks.subtle,Διακριτικά
+features.dffWayRanger.title,Δρόμος του Ιχνηλάτη
+features.dffWayRanger.note,"Ενεργοποιεί το κάλεσμα του Ιχνηλάτη: ειδικά βέλη, Σημάδι Θηράματος, τέχνη υπαίθρου, αποφυγή ενεδρών και δώρα κυνηγού."
+features.dffWayRangerBow.title,Ρυθμός τόξου Ιχνηλάτη
+features.dffWayRangerBow.note,"Προσθέτει χρυσό παράθυρο τεντώματος για τόξα με καλύτερη ακρίβεια, ταχύτερα βέλη και τακτικές βολές. Διακριτικός απαλύνει τα μπόνους· Κλειστό κρατά τον κλασικό ρυθμό."
+features.dffWayRangerBow.full,Πλήρης
+features.dffWayRangerBow.subtle,Διακριτικός
+features.dffWayRangerTraps.title,Παγίδες & βρόχοι Ιχνηλάτη
+features.dffWayRangerTraps.note,"Επιτρέπει την κατασκευή και τοποθέτηση επαναχρησιμοποιήσιμων παγίδων αρκούδας, αγκάθινων τριβόλων, δοχείων πίσσας, δολωμάτων και παγερόσπορων βρόχων."
+features.dffWayDruid.title,Δρόμος του Δρυΐδη
+features.dffWayDruid.note,"Ενεργοποιεί το κάλεσμα του Δρυΐδη: άγριες μορφές σε τρίτο πρόσωπο, βοτανικά καταπλάσματα, συντρόφους ζώα και προστασία αλσών στο Τάμριελ."
+features.dffWayDruidShapeshift.title,Άγριες μορφές Δρυΐδη
+features.dffWayDruidShapeshift.note,"Επιτρέπει μεταμόρφωση σε Δασολύκο, Μεγάλη Αρκούδα, Γιγάντια Νυχτερίδα και Αγκαθωτό Σπρίγκαν σε τρίτο πρόσωπο με πλήρεις κινήσεις πλασμάτων."
+features.dffWayDruidWildbond.title,Ζώα-σύντροφοι Άγριου Δεσμού
+features.dffWayDruidWildbond.note,"Επιτρέπει δέσιμο με πιστά άγρια θηρία που ταξιδεύουν δίπλα σας, φυλούν την κατασκήνωση και μεταφέρουν ελαφριά σακίδια."
+features.dffWayDruidHerbalism.title,Βοτανολογία Δρυΐδη
+features.dffWayDruidHerbalism.note,"Ενεργοποιεί βοτανική όραση, ήπια συγκομιδή και παρασκευή ζωντανών καταπλασμάτων, δολωμάτων, αφεψημάτων εστίας και σπόρων άλσους."
+features.dffWayDruidNatureEvents.title,Γεγονότα άμυνας φύσης
+features.dffWayDruidNatureEvents.note,"Προσθέτει μολυσμένα άλση, καταυλισμούς λαθροκυνηγών, καταραμένα άλφα θηρία και διαμάχες ιερών δασών σε όλες τις 71 περιοχές."
+growth.rail.ways,Δρόμοι
+growth.rail.waysSub,Καλέσματα του Τάμριελ
+ways.ui.title,Δρόμοι του Τάμριελ
+ways.ui.masterOff,Οι Δρόμοι του Τάμριελ είναι απενεργοποιημένοι. Η πρόοδός σας φυλάσσεται ασφαλής μέχρι να τους ενεργοποιήσετε ξανά από Ρυθμίσεις › DFF › Δρόμοι του Τάμριελ.
+ways.ui.oathSummaryUnbound,Ενεργοί όρκοι: {count} (Χωρίς όριο)
+ways.ui.oathSummaryLimited,Ενεργοί όρκοι: {count} / {max}
+ways.ui.noActiveOaths,Δεν έχουν δοθεί όρκοι ακόμα
+ways.ui.activeSynergy,Ενεργή συνέργεια
+ways.ui.synergyNone,Καμία
+ways.ui.synergyNeedTwo,Ορκιστείτε 2 ενεργούς Δρόμους
+ways.ui.sheetEpithet,Επίθετο χαρακτήρα
+ways.ui.epithetNone,Κανένα
+ways.ui.statusActive,Ενεργός · Β-{roman}
+ways.ui.statusDormantLimit,Αδρανής (όριο) · Β-{roman}
+ways.ui.statusDormant,Αδρανής · Β-{roman}
+ways.ui.statusDiscovered,Ανακαλύφθηκε
+ways.ui.statusRumor,Φήμη
+ways.ui.statusDisabled,Απενεργοποιημένος
+ways.ui.comingSoon,Στα επερχόμενα χρονικά
+ways.ui.comingSoonDesc,"Ψίθυροι αυτού του καλέσματος ταξιδεύουν στους δρόμους του Τάμριελ, μα οι τελετές, τα εργαλεία και οι δοκιμασίες του δεν έχουν ξεδιπλωθεί ακόμη."
+ways.ui.btnSwear,Δώσε όρκο
+ways.ui.btnReaffirm,Επαναβεβαίωσε όρκο
+ways.ui.btnMakePrimary,Ορισμός κύριου
+ways.ui.btnRelease,Τελετή απαλλαγής
+ways.ui.oathBlocked,Αυτός ο όρκος δεν μπορεί να δοθεί τώρα.
+ways.ui.releaseAsk,Απαλλαγή από τον όρκο στο {way};
+ways.ui.releaseNote,"Ο βαθμός, οι πράξεις και τα δώρα σας παραμένουν σε ασφαλή αδράνεια για μελλοντική επιστροφή."
+ways.ui.rumorHint,"Ανακαλύψτε αυτό το κάλεσμα με πράξεις στο πεδίο, σημάδια του κόσμου ή πραγματείες στο Τάμριελ."
+ways.ui.disabledHint,Αυτός ο Δρόμος είναι κλειστός στις Ρυθμίσεις › DFF › Δρόμοι του Τάμριελ.
+ways.ui.rankLadder,Βαθμοί I – V
+ways.ui.rankGateInit,Επ. {lv}
+ways.ui.rankGate,{deeds} πράξεις · Επ. {lv} / Δεξ. {sk}
+ways.ui.deedsTitle,Πράξεις & πρόοδος
+ways.ui.maxRankReached,Κυριαρχία βαθμού V ({deeds} πράξεις)
+ways.ui.deedProgress,{deeds} / {next} πράξεις ({pct}%)
+ways.ui.bucketCraft,Τέχνη & εξάσκηση
+ways.ui.dailyCraft,Σήμερα: {day} / {cap}
+ways.ui.bucketField,Πράξεις πεδίου
+ways.ui.bucketFieldNote,Άξιοι εχθροί & πράξεις πεδίου
+ways.ui.bucketMilestone,Ορόσημα κόσμου
+ways.ui.bucketMilestoneNote,"Χωρίς όριο · Άλση, επικηρύξεις, εστίες"
+ways.ui.tenetsTitle,Αρχές & Αρμονία
+ways.ui.harmonyAttuned,Εναρμονισμένος
+ways.ui.harmonyBalanced,Ισορροπημένος
+ways.ui.harmonyDiscordant,Δυσαρμονία
+ways.ui.boonsTitle,Δώρα ανά βαθμό
+ways.rest.reflect,Στοχαστείτε στους Δρόμους σας
+ways.hud.meta,Δρόμος του Τάμριελ
+ways.hud.quarry,Σημαδεμένο θήραμα
+ways.hud.traps,Οπλισμένες παγίδες
+ways.overworld.hintTitle,Ίχνη & ομίχλη
+ways.overworld.hintBody,Οι μακρινές εχθρικές ομάδες δεν αποκαλύπτονται πλέον από μακριά. Ακολουθήστε φρέσκα ίχνη και καπνό φωτιάς στην άγρια φύση ή επαναφέρετε Κλασικά εικονίδια στις Ρυθμίσεις › DFF › Δρόμοι του Τάμριελ.
+ways.overworld.hintDismiss,Κατανοητό
+ways.overworld.trackLabel,Φρέσκα ίχνη
+ways.overworld.dangerTrackLabel,Φρέσκα ίχνη κοντά
+ways.overworld.smokeLabel,Καπνός μακρινής φωτιάς
+ways.log.discovered,Ανακαλύψατε το {way}. Ανοίξτε Παύση › Ανάπτυξη › Δρόμοι για να μελετήσετε τις αρχές του.
+ways.log.sworn,Ορκιστήκατε στον {way}.
+ways.log.released,Τελέσατε την Τελετή απαλλαγής για το {way}. Η πρόοδός σας μένει αδρανής.
+ways.log.rankUp,Οι πράξεις σας ανέβασαν στον βαθμό {rank} στο {way}.
+ways.log.limitDormant,Το όριο όρκων μειώθηκε: το {way} περνά σε αδράνεια με όλη την πρόοδο διατηρημένη.
+ways.log.limitRestored,Το όριο όρκων αυξήθηκε: το {way} αφυπνίστηκε ξανά.
+ways.primer.druid.title,Ψίθυροι του Γουίρντ
+ways.primer.ranger.title,Αλμανάκ του Ιχνηλάτη
+ways.primer.corsair.title,Επιστολές της Παλίρροιας του Ιλιάκ
+ways.primer.artificer.title,Κατάστιχο του Τεχνουργού
+ways.primer.vigilant.title,Χρονικά της Αργυρής Φρουράς
+ways.primer.ansei.title,Αποσπάσματα από το Βιβλίο των Κύκλων
+ways.ui.oathLimitReached,Το όριο ενεργών όρκων έχει συμπληρωθεί. Απαλλαγείτε από έναν ενεργό Δρόμο ή αυξήστε το όριο στις Ρυθμίσεις.
+ways.druid.name,Δρόμος του Δρυΐδη
+ways.druid.short,Δρυΐδης
+ways.druid.desc,"Μεταμόρφωση, άγρια βοτανολογία, συνδεδεμένα θηρία και φροντίδα των ζωντανών αλσών του Τάμριελ."
+ways.druid.rank.1,Βλαστός
+ways.druid.rank.2,Περιπατητής των Αλσών
+ways.druid.rank.3,Φροντιστής του Γουίρντ
+ways.druid.rank.4,Φύλακας του Εγκάρδιου Ξύλου
+ways.druid.rank.5,Αρχιδρυΐδης
+ways.druid.tenet.1,"+ Αρμονία: εξάγνισε φυσικά γεγονότα, φύτεψε Ιερά Άλση, μάζεψε βότανα και επικοινώνησε με ιερά ή τον καιρό."
+ways.druid.tenet.2,+ Αρμονία: εξημέρωσε και φρόντισε άγρια θηρία.
+ways.druid.tenet.3,− Αρμονία: σκότωσε ειρηνευμένα θηρία.
+ways.druid.boon.r1a.name,Βήμα της αγέλης
+ways.druid.boon.r1a.desc,"−6% κόπωση, +5 Τρέξιμο."
+ways.druid.boon.r1b.name,Ήπια συγκομιδή
+ways.druid.boon.r1b.desc,"+15% προστασία υγρασίας, +1 βότανο."
+ways.druid.boon.r2a.name,Δέρμα σιδηρόφλοιου
+ways.druid.boon.r2a.desc,−4% εισερχόμενη ζημιά (όριο 20%).
+ways.druid.boon.r2b.name,Φωνή της φωλιάς
+ways.druid.boon.r2b.desc,"+15 εμπιστοσύνη θηρίου, +10% ίαση Ουρλιαχτού."
+ways.druid.boon.r3a.name,Σεληνόδοντο
+ways.druid.boon.r3a.desc,+5% ζημιά νυχιών/άοπλος (όριο 45%).
+ways.druid.boon.r3b.name,Χυμός ανανέωσης
+ways.druid.boon.r3b.desc,"+20% ίαση Καταπλάσματος, −4% κόπωση."
+ways.druid.boon.r4a.name,Φύλακας των αγκαθιών
+ways.druid.boon.r4a.desc,"−3% ζημιά, +10% αντίσταση μαγείας."
+ways.druid.boon.r4b.name,Όραση νυχτοφτερου
+ways.druid.boon.r4b.desc,"−15% ζημιά πτώσης, +0.06 νυχτερινή όραση."
+ways.druid.boon.r5a.name,Αρχέγονη κορυφή
+ways.druid.boon.r5a.desc,+6% ζημιά όπλου/νυχιών (όριο 45%).
+ways.druid.boon.r5b.name,Πρεσβύτερος του Γουίρντ
+ways.druid.boon.r5b.desc,"+8° κρύο/ζέστη, +15% αντίσταση δηλητηρίου."
+ways.ranger.name,Δρόμος του Ιχνηλάτη
+ways.ranger.short,Ιχνηλάτης
+ways.ranger.desc,"Μαεστρία σε ειδικά βέλη, ρυθμό τόξου, παγίδες πεδίου, ιχνηλασία και τέχνη επιβίωσης."
+ways.ranger.rank.1,Πρόσκοπος
+ways.ranger.rank.2,Ανιχνευτής
+ways.ranger.rank.3,Καταδιώκτης
+ways.ranger.rank.4,Φύλακας της Ερημιάς
+ways.ranger.rank.5,Αρχικυνηγός
+ways.ranger.tenet.1,+ Αρμονία: εντόπισε και σκότωσε σημαδεμένο θήραμα· απέφυγε ή πλευροκόπησε ενέδρες στον δρόμο.
+ways.ranger.tenet.2,+ Αρμονία: παγίδευσε εχθρούς σε παγίδες πεδίου και δέσου με άγρια θηρία.
+ways.ranger.tenet.3,− Αρμονία: σκότωσε ειρηνευμένα θηρία.
+ways.ranger.boon.r1a.name,Μακρινή όραση
+ways.ranger.boon.r1a.desc,"+120 μ ίχνη, +40 μ αποκάλυψη, +5 Τοξοβολία."
+ways.ranger.boon.r1b.name,Απαλό πέλμα
+ways.ranger.boon.r1b.desc,"−6% κόπωση, +5 Απόκρυψη."
+ways.ranger.boon.r2a.name,Τέχνη του βελοποιού
+ways.ranger.boon.r2a.desc,+4% ζημιά τόξου (όριο 45%).
+ways.ranger.boon.r2b.name,Χέρια παγιδευτή
+ways.ranger.boon.r2b.desc,"−25% χρόνος παγίδας, +15% ισχύς."
+ways.ranger.boon.r3a.name,Συγκέντρωση κυνηγού
+ways.ranger.boon.r3a.desc,"+10 ευστοχία, +10% ενέδρα σε θήραμα (2.25×)."
+ways.ranger.boon.r3b.name,Τέχνη καταυλισμού
+ways.ranger.boon.r3b.desc,"+8° κρύο, +15% προστασία υγρασίας."
+ways.ranger.boon.r4a.name,Βήμα ακροβολιστή
+ways.ranger.boon.r4a.desc,−4% εισερχόμενη ζημιά (όριο 20%).
+ways.ranger.boon.r4b.name,Αναγνώστης ανέμων
+ways.ranger.boon.r4b.desc,"+4° κρύο, +8% αποφυγή συγκρούσεων."
+ways.ranger.boon.r5a.name,Καρδιοθήρας
+ways.ranger.boon.r5a.desc,+6% ζημιά τόξου (όριο 45%).
+ways.ranger.boon.r5b.name,Άρχοντας του Μονοπατιού
+ways.ranger.boon.r5b.desc,"−6% κόπωση, +5 Απόκρυψη, +80 μ ίχνη."
+ways.corsair.name,Δρόμος του Κουρσάρου
+ways.corsair.short,Κουρσάρος
+ways.corsair.desc,"Ρυθμός σπάθης και πιστολιού, ναυτικά πόδια, χάρτες ακτών και τολμηρά κουρσάρικα έγγραφα."
+ways.corsair.rank.1,Ναύτης
+ways.corsair.rank.2,Πειρατής
+ways.corsair.rank.3,Κουρσάρος
+ways.corsair.rank.4,Πλοίαρχος της Παλίρροιας
+ways.corsair.rank.5,Άρχοντας των Θαλασσών
+ways.corsair.tenet.1,Αντίκρυσε θύελλα και εχθρική λεπίδα κατά πρόσωπο· μην παραδίδεις το κατάστρωμα.
+ways.corsair.tenet.2,Τίμα το ορκισμένο πλήρωμα και κράτα το πλοίο αξιόπλοο.
+ways.corsair.tenet.3,Αναζήτησε αχαρτογράφητα νερά και θησαυρούς πέρα από τον Κόλπο.
+ways.artificer.name,Δρόμος του Τεχνουργού
+ways.artificer.short,Τεχνουργός
+ways.artificer.desc,"Ακονόπετρες πεδίου, ρουνικές εγκοπές, φορτία Ντουέμερ, ανακύκλωση και αριστοτεχνική συντήρηση."
+ways.artificer.rank.1,Μαστροχαλαστής
+ways.artificer.rank.2,Μηχανουργός
+ways.artificer.rank.3,Ρουνοχαλκιάς
+ways.artificer.rank.4,Τονικός Σοφός
+ways.artificer.rank.5,Μέγας Τεχνουργός
+ways.artificer.tenet.1,"Κράτα λεπίδα, πανοπλία και εργαλείο σε πιστή συντήρηση."
+ways.artificer.tenet.2,Αποκάλυψε χαμένους μηχανισμούς Ντουέμερ και σπάνια κειμήλια.
+ways.artificer.tenet.3,Μη σπαταλάς μέταλλο· μετέτρεψε τα παλιοσίδερα σε δύναμη.
+ways.vigilant.name,Δρόμος του Άγρυπνου
+ways.vigilant.short,Άγρυπνος
+ways.vigilant.desc,"Αργυρά έλαια, φωτεινές προστασίες, γνώση τεράτων και άμυνα οικισμών από Ντέντρα και απέθαντους."
+ways.vigilant.rank.1,Σκοπός
+ways.vigilant.rank.2,Φανοφόρος
+ways.vigilant.rank.3,Ιεροεξεταστής
+ways.vigilant.rank.4,Αργυρός Ιππότης
+ways.vigilant.rank.5,Μέγας Άγρυπνος
+ways.vigilant.tenet.1,Στάσου ανάμεσα στους κατοίκους και τις ορδές εισβολέων.
+ways.vigilant.tenet.2,"Κυνήγα ανήσυχους απέθαντους, Ντέντρα και αρπακτικούς τρόμους."
+ways.vigilant.tenet.3,Χάρισε στους πεσόντες γαλήνια ανάπαυση και υπερασπίσου τον θνητό νόμο.
+ways.ansei.name,Δρόμος του Ανσέι
+ways.ansei.short,Ανσέι
+ways.ansei.desc,"Η γιοκουντανή πειθαρχία των Ξιφοψαλτών: πνευματική λεπίδα, αποκρούσεις ήρεμου νερού και ρευστό βήμα ερήμου."
+ways.ansei.rank.1,Μύστης του Κύκλου
+ways.ansei.rank.2,Μαθητής της Λεπίδας
+ways.ansei.rank.3,Μονομάχος της Ερήμου
+ways.ansei.rank.4,Ψάλτης του Ατσαλιού
+ways.ansei.rank.5,Ανσέι Πρώτου Βαθμού
+ways.ansei.tenet.1,"Αντίκρυσε άξιους αντιπάλους με τίμιο ατσάλι, ποτέ δειλία."
+ways.ansei.tenet.2,Ακόνιζε σώμα και πνεύμα καθημερινά με στοχασμό και στάση.
+ways.ansei.tenet.3,Κράτα τη μνήμη της Γιοκούντα με ήρεμη αξιοπρέπεια σε κάθε γη.
+ways.synergy.wyrd_warden.name,Φύλακας του Γουίρντ
+ways.synergy.wyrd_warden.epithet,Φύλακας του Γουίρντ
+ways.synergy.wyrd_warden.desc,Ενώνει τη βοτανολογία Δρυΐδη και την ιχνηλασία Ιχνηλάτη: βαθύτερος δεσμός με θηρία και πλουσιότερη συγκομιδή.
+ways.synergy.corsair_scout.name,Κουρσάρος-Ανιχνευτής
+ways.synergy.corsair_scout.epithet,Κουρσάρος-Ανιχνευτής
+ways.synergy.corsair_scout.desc,Συνδυάζει παράκτια ναυσιπλοΐα με άγρια ιχνηλασία για ταχύτατες αψιμαχίες σε στεριά και ακτή.
+ways.synergy.sapper.name,Σκαπανέας
+ways.synergy.sapper.epithet,Σκαπανέας Πεδίου
+ways.synergy.sapper.desc,Ταιριάζει ακριβείς παγίδες και ειδικά βέλη με ρουνική μηχανική και αντοχή σε βαρύ φορτίο.
+ways.synergy.witch_hunter.name,Κυνηγός Μαγισσών
+ways.synergy.witch_hunter.epithet,Κυνηγός Μαγισσών
+ways.synergy.witch_hunter.desc,Συνδυάζει ασημένια βέλη και καταδίωξη θηράματος με αμείλικτη γνώση κατά σκοτεινών εχθρών.
+ways.synergy.dawn_warden.name,Φύλακας της Αυγής
+ways.synergy.dawn_warden.epithet,Φύλακας της Αυγής
+ways.synergy.dawn_warden.desc,Εξαγνίζει ζωντανά άλση και προστατεύει θνητούς οικισμούς με ηλιακή αντοχή.
+ways.synergy.desert_strider.name,Περιπατητής της Ερήμου
+ways.synergy.desert_strider.epithet,Περιπατητής της Ερήμου
+ways.synergy.desert_strider.desc,Ενώνει το γιοκουντανό βήμα με ακούραστη ανίχνευση σε αμμόλοφους και άγρια σύνορα.
+ways.synergy.dawn_singer.name,Ψάλτης της Αυγής
+ways.synergy.dawn_singer.epithet,Ψάλτης της Αυγής
+ways.synergy.dawn_singer.desc,Συγχωνεύει την τέχνη του Ξιφοψάλτη με τη φωτεινή σκοπιά του Άγρυπνου ή την τολμηρή λεπίδα του Κουρσάρου.
+ways.synergy.resonance.name,Απήχηση Διπλού Καλέσματος
+ways.synergy.resonance.epithet,Οδοιπόρος Δύο Δρόμων
+ways.synergy.resonance.desc,"Οποιοιδήποτε δύο ενεργοί Δρόμοι εναρμονίζονται, δίνοντας +5% ταχύτερη πρόοδο πράξεων και διπλό επίθετο."
+input.action.cycleArrow,Εναλλαγή τύπου βέλους
+ways.arrow.standard,Βέλος
+ways.arrow.broadhead,Κυνηγετικό βέλος
+ways.arrow.silverBodkin,Ασημένιο διατρητικό βέλος
+ways.arrow.venomBarbed,Δηλητηριώδες αγκαθωτό βέλος
+ways.arrow.pitchFire,Πισσόφλογο βέλος
+ways.arrow.hoarfrost,Βέλος παγετού
+ways.arrow.aetherFlare,Αιθερικό φωτοβόλο βέλος
+ways.arrow.tag.std,ΚΝ
+ways.arrow.tag.brd,ΚΥΝ
+ways.arrow.tag.slv,ΑΣΜ
+ways.arrow.tag.vnm,ΔΗΛ
+ways.arrow.tag.fir,ΦΩΤ
+ways.arrow.tag.frs,ΠΑΓ
+ways.arrow.tag.flr,ΦΛΓ
+ways.arrow.cycled,Η φαρέτρα ρυθμίστηκε σε {name} ({count}).
+ways.arrow.fallback,Τέλειωσαν τα {name}· τραβάς κοινά βέλη.
+ways.arrow.noneCarried,Δεν υπάρχουν άλλοι τύποι βελών στον σάκο σου.
+ways.arrow.campfireRelit,Το πισσόφλογο βέλος σου ξανανάβει τη σβηστή φωτιά.
+ways.arrow.flareLit,"Η αιθερική φωτοβολίδα λάμπει έντονα, τραβώντας βλέμματα."
+ways.fletch.batch5,Κατασκευή x5
+ways.bow.sweetSpot,Ακριβές τέντωμα!
+ways.bow.overHoldCancel,Τα χέρια σου λυγίζουν· η χορδή χαλαρώνει.
+ways.bow.pinningShot,Η βολή επιβραδύνει τον στόχο {target}!
+ways.bow.interruptShot,Η βολή τραντάζει τον στόχο {target} στη μέση του χτυπήματος!
+ways.bow.ambushShot,Βολή ενέδρας! ({mult}x)
+ways.trap.ironJaw,Σιδερένια δαγκάνα
+ways.trap.briarCaltrops,Αγκαθωτοί τρίβολοι
+ways.trap.pitchFirepot,Πυροδοχείο πίσσας
+ways.trap.huntersLure,Δόλωμα κυνηγού
+ways.trap.frostVenomSnare,Παγίδα πάγου και δηλητηρίου
+ways.trap.arming,Όπλιση: {name}...
+ways.trap.tossing,Ρίψη: {name}...
+ways.trap.placed,Τοποθετήθηκε: {name}.
+ways.trap.reclaimed,Ανακτήθηκε: {name}.
+ways.trap.reclaimHint,[E] Ανάκτηση: {name}
+ways.trap.capReached,Έχεις ήδη {cap} παγίδες· η παλαιότερη εκτονώνεται ακίνδυνα.
+ways.trap.busy,Δεν μπορείς να στήσεις παγίδα τώρα.
+ways.trap.winded,Είσαι πολύ λαχανιασμένος για να στήσεις παγίδα.
+ways.trap.cancelled,Η τοποθέτηση της παγίδας διακόπηκε.
+ways.trap.triggered,Η παγίδα {name} κλείνει πάνω στον στόχο {target}!
+ways.trap.detonated,Το βέλος σου πυροδοτεί την παγίδα {name}!
+ways.trap.lureActive,Η μυρωδιά και ο ήχος του δολώματος ελκύουν κοντινούς εχθρούς.
+ways.trap.coopDisabled,Οι παγίδες πεδίου δεν είναι διαθέσιμες στο διαδικτυακό παιχνίδι.
+ways.hud.trapsChip,Παγίδες
+ways.bushcraft.fieldDress,Εκδορά θηράματος
+ways.bushcraft.fieldDressDone,Επεξεργασία ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Δεν έμεινε τίποτα χρήσιμο για εκδορά.
+ways.bushcraft.bivouacSet,Στήθηκε πρόχειρος καταυλισμός — ξεκουράστηκες ήσυχα στην άγρια φύση.
+ways.bushcraft.bivouacGuarded,Ο δεμένος σύντροφός σου κρατά σκοπιά στον καταυλισμό.
+ways.ranger.blaze.name,Σημάδεμα μονοπατιού
+ways.ranger.blaze.automapNote,Σημάδι μονοπατιού
+ways.ranger.blaze.marked,Χαράζεις ένα σημάδι με κιμωλία στο δάπεδο και στον χάρτη σου.
+ways.track.wildTrail,Φρέσκο ίχνος
+ways.track.campTrail,Ίχνη περιπολίας
+ways.track.woundedPrey,Τραυματισμένο θήραμα
+ways.track.whisperBlood,Φρέσκες κόκκινες σταγόνες σημαδεύουν τραυματισμένο ίχνος μπροστά.
+ways.track.whisperPaw,Βαθιά αποτυπώματα πατουσών στο χώμα — θηρευτές πέρασαν πρόσφατα.
+ways.track.whisperClaw,Αιχμηρές γρατσουνιές νυχιών χαράζουν το έδαφος μπροστά.
+ways.track.whisperHoof,Βαριά ίχνη οπλών διασχίζουν το μονοπάτι.
+ways.track.whisperDrag,"Αργά, βαριά αυλάκια συρσίματος σημαδεύουν το χώμα."
+ways.track.whisperBoot,Φρέσκα ίχνη από μπότες οδηγούν μπροστά — ληστές ή ανιχνευτές κοντά.
+ways.track.quarryLocked,Θήραμα σημειωμένο: {name}.
+ways.track.listenHeard,Βήματα ακούγονται πίσω από την πόρτα ({count}).
+ways.track.coldDraft,Ένα απαλό ψυχρό ρεύμα ψιθυρίζει από την πέτρα δίπλα.
+ways.track.intelTopicLabel,Ανταλλαγή αναφορών δρόμου
+ways.track.intelQuestion,Τι νέα έφεραν ανιχνευτές και ταξιδιώτες από τους δρόμους;
+ways.track.intelHudGranted,Αποκτήθηκαν πληροφορίες δρόμου από τοπικούς ανιχνευτές (24ω).
+ways.track.intelAlreadyDone,Έχεις ήδη ανταλλάξει σημειώσεις δρόμου σε αυτή την επαρχία σήμερα. Επίστρεψε μετά την αυγή.
+ways.track.intelReplyHotspot,Ανταλλάσσεις σημάδια δρόμου και προειδοποιήσεις και μαθαίνεις για φρέσκα ίχνη κοντά στο {place}.
+ways.track.intelReplyTavern,"Συγκρίνεις σημάδια και φήμες με τους θαμώνες, εξασφαλίζοντας ασφαλέστερο πέρασμα σήμερα."
+ways.track.intelReplyTraveler,"Συγκρίνεις σημάδια δρόμου με τον ταξιδιώτη στην εστία, χαράζοντας ασφαλέστερα μονοπάτια για αύριο."
+ways.track.travelerIntelOpt,[Σημειώσεις δρόμου] Σύγκριση σημαδιών και ιχνών
+ways.druid.form.wolf,Λύκος του δάσους
+ways.druid.form.bear,Μεγάλη αρκούδα
+ways.druid.form.bat,Γιγάντια νυχτερίδα
+ways.druid.form.spriggan,Αγκαθωτός σπρίγκαν
+ways.druid.shift.enter,Τα οστά σου υποκύπτουν στην άγρια φύση — παίρνεις τη μορφή: {form}.
+ways.druid.shift.revert,Η άγρια μορφή υποχωρεί και στέκεσαι ξανά σε θνητό σώμα.
+ways.druid.shift.lockedRank,Ο Δρόμος του Δρυΐδη δεν είναι ακόμη αρκετά βαθύς για τη μορφή: {form}.
+ways.druid.shift.lockedLycan,Το αίμα του Χίρσιν κυριαρχεί· καμία δρυιδική μορφή δεν απαντά όσο σε ορίζει το θηρίο.
+ways.druid.shift.lockedOnline,Άγριες μορφές δεν μπορούν να υφανθούν ενώ βαδίζεις δίπλα σε άλλους ταξιδιώτες.
+ways.druid.shift.lockedDisabled,Η δρυιδική μεταμόρφωση είναι απενεργοποιημένη στις ρυθμίσεις σου.
+ways.druid.shift.noCast,Μόνο ο Αγκαθωτός σπρίγκαν μπορεί να υφαίνει ξόρκια σε άγρια μορφή.
+ways.druid.shift.noSpyglass,Τα μάτια ενός θηρίου δεν μπορούν να κοιτάξουν μέσα από διόπτρα.
+ways.druid.bat.featherGrace,Ένα ρεύμα δασικού ανέμου μαλακώνει την κάθοδό σου.
+ways.druid.bat.winded,Τα φτερά σου κουράζονται και χάνουν άνωση — βρες ένα στήριγμα!
+ways.druid.bat.warded,Ένας απόκρυφος φραγμός πιέζει τα φτερά σου προς τα κάτω.
+ways.druid.ability.howl.name,Ουρλιαχτό αγέλης
+ways.druid.ability.howl.cast,"Το ουρλιαχτό σου κυλά στην ερημιά, καλώντας συγγενείς και οσφραινόμενο {count} ζωντανές παρουσίες."
+ways.druid.ability.roar.name,Βρυχηθμός αρκούδας
+ways.druid.ability.roar.cast,Ένας βροντερός βρυχηθμός τραντάζει το έδαφος μπροστά σου.
+ways.druid.ability.sonar.name,Ηχοεντοπισμός
+ways.druid.ability.sonar.cast,Μια οξεία κραυγή αντηχεί πίσω από {count} σιλουέτες στο σκοτάδι.
+ways.druid.ability.cooldown,Το {ability} χρειάζεται {secs} δ πριν μπορέσει να κληθεί ξανά.
+ways.druid.ability.needForm,Πάρε μια άγρια μορφή πριν καλέσεις τη φωνή της.
+ways.druid.commune.name,Κοινωνία με τη γη
+ways.druid.commune.start,"Γονατίζεις και αφουγκράζεσαι ρίζα, άνεμο και πέτρα..."
+ways.druid.commune.combat,Δεν μπορείς να κοινωνήσεις με τη γη με τραβηγμένες λεπίδες.
+ways.druid.commune.cooldown,Η γη μίλησε πρόσφατα· περίμενε πριν κοινωνήσεις ξανά.
+ways.druid.commune.result,Η γη απαντά: {summary}
+ways.druid.weather.name,Αρμονία καιρού
+ways.druid.weather.cast,Προσφέρεις μια σιωπηλή προσευχή στην Κίναρεθ· οι ουρανοί αρχίζουν να ημερεύουν.
+ways.druid.weather.cooldown,Οι ουρανοί μπορούν να παρακληθούν μόνο μία φορά την ημέρα.
+ways.druid.weather.lockedRank,Η Αρμονία καιρού ανοίγει στον βαθμό Φύλακας του Γουίρντ.
+ways.druid.town.warn,Οι κάτοικοι οπισθοχωρούν από την άγρια μορφή σου — γύρνα σε ανθρώπινη πριν επέμβει η φρουρά.
+ways.druid.town.guard,Η φρουρά της πόλης κινείται για να διώξει το άγριο θηρίο από τους δρόμους!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Χάρη ανέμου
+ways.druid.hud.tideSkin,Δέρμα παλίρροιας
+ways.druid.lich.taintConsecrate,Το μίασμα του απέθαντου απωθεί το ζωντανό άλσος· κρύψε τη φύση σου ή καθάρισε πρώτα το μίασμα.
+ways.wildbond.defaultName,Άγριος σύντροφος
+ways.wildbond.stance.wait,Μείνε
+ways.wildbond.stance.defensive,Φύλαξε
+ways.wildbond.stance.aggressive,Κυνήγα
+ways.wildbond.stance.follow,Κοντά
+ways.wildbond.trust.kin,Συγγενής
+ways.wildbond.trust.loyal,Πιστός
+ways.wildbond.trust.wary,Σταθερός
+ways.wildbond.trust.skittish,Δειλός
+ways.wildbond.needWay,Ορκίσου στον Δρόμο του Δρυΐδη ή του Ιχνηλάτη για να πλέξεις Άγριο Δεσμό.
+ways.wildbond.notBeast,Μόνο αδάμαστα θηρία της φύσης μπορούν να απαντήσουν σε Άγριο Δεσμό.
+ways.wildbond.needSprigganRank,Μόνο ένας Φύλακας Καρδιόξυλου του Δρυΐδη μπορεί να δεθεί με σπρίγκαν.
+ways.wildbond.capFull,Ο Άγριος Δεσμός σου είναι ήδη πλήρης ({cur}/{max}).
+ways.wildbond.tooFierce,Αυτό το θηρίο είναι ακόμη πολύ άγριο για να υπακούσει στο κάλεσμά σου.
+ways.wildbond.needCalmOrLure,Ηρέμησε το θηρίο ή πρόσφερε Δόλωμα Άγριας Καρδιάς πριν πλέξεις δεσμό.
+ways.wildbond.bonded,Ο/Η {name} απαντά στο κάλεσμά σου και βαδίζει στο πλάι σου.
+ways.wildbond.packFull,Ο/Η {name} δεν μπορεί να μεταφέρει πάνω από {max} αντικείμενα.
+ways.wildbond.epithetEarned,Βαθιά εμπιστοσύνη ανθίζει — ο σύντροφός σου είναι πλέον γνωστός ως {name}.
+ways.wildbond.petted,Ο/Η {name} γέρνει ζεστά στο χέρι σου.
+ways.wildbond.needPoultice,Δεν έχεις Ζωντανό Κατάπλασμα για να φροντίσεις τον σύντροφό σου.
+ways.wildbond.fed,Ο/Η {name} δέχεται το Ζωντανό Κατάπλασμα — δύναμη και εμπιστοσύνη αποκαταστάθηκαν.
+ways.wildbond.epithetLocked,Χτίσε βαθύτερη εμπιστοσύνη με {name} πριν διαλέξεις προσωνύμιο.
+ways.wildbond.renamed,Ο σύντροφός σου είναι πλέον γνωστός ως {name}.
+ways.wildbond.whistle.name,Σφυρίχτρα θηρίων
+ways.wildbond.whistle.none,"Το σφύριγμά σου ταξιδεύει στην ερημιά, μα κανένα δεμένο θηρίο δεν απαντά."
+ways.wildbond.whistle.called,Ένα κοφτό σφύριγμα φέρνει τους άγριους συντρόφους σου πίσω κοντά σου.
+ways.wildbond.rescuedItems,Ο Άγριος Δεσμός σίγησε: {count} αντικείμενο/α επιστράφηκαν στον σάκο σου.
+ways.wildbond.tameTitle,Άγριος Δεσμός: {name}
+ways.wildbond.tamePrompt,Το πλάσμα σε κοιτά σταθερά. Να απλώσεις Άγριο Δεσμό;
+ways.wildbond.opt.bond,Δέσε ως άγριο σύντροφο
+ways.wildbond.statusLine,Υγ.: {hp}/{maxHp}  ·  Εμπιστοσύνη: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Χάιδεψε και επαίνεσε
+ways.wildbond.opt.feed,Φρόντισε με Ζωντανό Κατάπλασμα
+ways.wildbond.opt.pack,Άνοιξε σάκο ({cur}/{max})
+ways.wildbond.opt.stance,Αλλαγή στάσης ({stance})
+ways.wildbond.stanceSet,Στάση για {name}: {stance}.
+ways.wildbond.opt.epithet,Επιλογή προσωνυμίου
+ways.wildbond.opt.dismiss,Ελευθέρωσε στη φύση
+ways.wildbond.dismissedItems,Ο/Η {name} επιστρέφει στη φύση. {count} αντικείμενο/α επιστράφηκαν στον σάκο σου.
+ways.wildbond.dismissed,Ο/Η {name} επιστρέφει στη φύση εν ειρήνη.
+ways.wildbond.recovered,Ο/Η {name} συνήλθε και τρέχει ξανά δίπλα σου.
+ways.wildbond.townWait,Ο/Η {name} περιμένει υπομονετικά έξω από τα τείχη της πόλης.
+ways.wildbond.knockedOut,Ο/Η {name} αποσύρεται να γιάνει τις πληγές του και θα επιστρέψει μόλις αναρρώσει.
+ways.wildbond.levelUp,Ο/Η {name} γίνεται αγριότερος (Επ.{lvl})!
+ways.wildbond.roster.head,Σύντροφοι Άγριου Δεσμού ({used} από {cap})
+ways.wildbond.roster.trust,Εμπιστοσύνη {n}% ({tier})
+ways.wildbond.epithet.1,Σκιότριχος
+ways.wildbond.epithet.2,Αγκαθόδοντος
+ways.wildbond.epithet.3,Ανεμοδρόμος
+ways.wildbond.epithet.4,Άλσοφύλακας
+ways.wildbond.epithet.5,Σταχτόδοντος
+ways.wildbond.epithet.6,Φεγγαροκυνηγός
+ways.wildcraft.disabled,Η δρυιδική βοτανοτεχνία είναι απενεργοποιημένη.
+ways.wildcraft.needRank,Βάθυνε τον Δρόμο του Δρυΐδη για να ετοιμάσεις {name}.
+ways.wildcraft.needHerbs,Μάζεψε περισσότερα βότανα ({family}) για να ετοιμάσεις {name}.
+ways.wildcraft.crafted,Ετοιμάστηκαν: {count}× {name}.
+ways.wildcraft.grove.combat,Δεν μπορείς να φυτέψεις Ιερό Άλσος με τραβηγμένες λεπίδες.
+ways.wildcraft.grove.wildOnly,Ο Σπόρος Ιερού Άλσους ριζώνει μόνο σε ανοιχτό άγριο χώμα.
+ways.wildcraft.grove.water,Ο σπόρος δεν μπορεί να ριζώσει πάνω σε νερό.
+ways.wildcraft.grove.occupied,Πελεκητή πέτρα και φυλάκια πνίγουν το χώμα εδώ· βρες ανέγγιχτη άγρια γη.
+ways.wildcraft.poulticeUsed,Το Ζωντανό Κατάπλασμα κλείνει πληγές και απαλύνει την κόπωση του δρόμου.
+ways.wildcraft.grovePlanted,"Σμαραγδένιοι βλαστοί υψώνουν Ζωντανό Ιερό, προστατεύοντας το έδαφος για {days} ημέρα/ες."
+ways.wildcraft.hearthbloomUsed,"Η ζεστασιά του Αφεψήματος Εστίας απλώνεται, ηρεμώντας ανάσα και μέλη."
+ways.wildcraft.wyrdPitchUsed,Ρητίνη και άγριο δηλητήριο καλύπτουν τα χτυπήματά σου για 90 δευτερόλεπτα.
+ways.wildcraft.lureReady,Κράτα το Δόλωμα Άγριας Καρδιάς κοντά σε άγριο θηρίο ή συνδύασέ το με Δόλωμα Κυνηγού.
+ways.wildcraft.forage.doneToday,"Έχεις ήδη μαζέψει σήμερα ό,τι φύτρωνε ελεύθερα εδώ."
+ways.wildcraft.forage.found,Μαζεύεις {count} άγρια βότανα από τη χαμηλή βλάστηση.
+ways.wildcraft.livingPoultice,Ζωντανό Κατάπλασμα
+ways.wildcraft.livingPoultice.desc,"Αποκαθιστά 35% Υγεία σε 25 δ, καθαρίζει αιμορραγία και δυσκαμψία ή θεραπεύει δεμένο θηρίο."
+ways.wildcraft.wildheartLure,Δόλωμα Άγριας Καρδιάς
+ways.wildcraft.wildheartLure.desc,Ελκύει και ημερεύει άγρια θηρία (+15 Εμπιστοσύνη στον δεσμό) και ενισχύει τα Δολώματα Κυνηγού.
+ways.wildcraft.sacredGroveSeed,Σπόρος Ιερού Άλσους
+ways.wildcraft.sacredGroveSeed.desc,Εκτός μάχης φυτεύει Ζωντανό Ιερό σημειωμένο στον χάρτη που προστατεύει την ανάπαυση (-75% ενέδρες).
+ways.wildcraft.hearthbloomSteep,Αφέψημα Εστίας
+ways.wildcraft.hearthbloomSteep.desc,Θερμαντικό αφέψημα που σταθεροποιεί την αντοχή και ανακουφίζει από κρύο ή κόπωση.
+ways.wildcraft.wyrdPitchResin,Πίσσα Γουίρντ & Δηλητηριώδης Ρητίνη
+ways.wildcraft.wyrdPitchResin.desc,"Καλύπτει νύχια για 90 δ, παρατείνει δηλητήρια όπλων (+20%) και δίνει 1,5× ειδικά βέλη και παγίδες Ιχνηλάτη."
+ways.wildcraft.hud.meta,Βοτανοτεχνία
+ways.wildcraft.wyrdPitchActive,Πίσσα Γουίρντ ενεργή ({secs} δ)
+ways.wildcraft.poulticeActive,Ζωντανό Κατάπλασμα θεραπεύει ({secs} δ)
+ways.wildcraft.groveMapLabel,Ιερό Άλσος
+ways.wildcraft.family.leaf,Οποιοδήποτε φύλλο ή άνθος
+ways.wildcraft.family.berry,Οποιοδήποτε μούρο ή καρπός
+ways.wildcraft.family.root,"Οποιαδήποτε ρίζα, φλοιός ή βρύο"
+ways.wildcraft.family.rare,Οποιοδήποτε άγριο μανιτάρι ή σπάνιο βότανο
+ways.druid.notice.title,Ψίθυρος της Ερημιάς
+ways.druid.notice.activeBody,Ξυλοκόποι και προσκυνητές της Κίναρεθ μιλούν για αναταραχή στη γειτονική φύση: {event}. Ακολούθησε τον πράσινο άνεμο για να γιάνεις τη γη.
+ways.druid.notice.ambientBody,Ιερείς της Κίναρεθ σημειώνουν ανήσυχα θηρία και μαραμένες ρίζες στις άγριες άκρες της επαρχίας. Περπάτησε στην ερημιά στο κάλεσμα της φύσης.
+ways.druid.nature.resolved,Η ισορροπία επιστρέφει στο {site}· η φύση ανασαίνει πιο ελεύθερα.
+ways.druid.nature.groveKeepers,Φύλακες του άλσους
+ways.druid.nature.blightCult,Σπορείς σήψης
+ways.druid.nature.blightedGrove.c1,1. Διώξε τους [{f2}] και καθάρισε τον βεβηλωμένο βωμό
+ways.druid.nature.blightedGrove.c2,2. Καθάρισε τις ρίζες ειρηνικά με τελετή σπρίγκαν ή Σπόρο Ιερού Άλσους (Αποκατάσταση / Αλλοίωση)
+ways.druid.nature.blightedGrove.c3,3. Άφησε το άλσος στη μοίρα του
+ways.druid.nature.cagedBeast,Φυλακισμένο θηρίο
+ways.druid.nature.poachers,Λαθροθήρες
+ways.druid.nature.poacherCamp.c1,1. Σπάσε την παγίδα και διώξε τους [{f2}] (μπόνους Άγριου Δεσμού)
+ways.druid.nature.poacherCamp.c2,2. Εκφόβισε τους κυνηγούς ως Μεγάλη αρκούδα ή με ψυχρό κύρος (Γνώση δρόμου)
+ways.druid.nature.poacherCamp.c3,3. Εξαγόρασε την ελευθερία του θηρίου (150 χρυσά)
+ways.druid.nature.poacherCamp.c4,4. Προσπέρασε χωρίς να αναμιχθείς
+ways.druid.nature.wilds,Ερημιά
+ways.druid.nature.cursedAlpha,Βασανισμένος αρχηγός
+ways.druid.nature.cursedBeast.c1,1. Δάμασε προσεκτικά το θηρίο (εκεχειρία 5 δ κάτω από 35% Υγεία για κάθαρση)
+ways.druid.nature.cursedBeast.c2,2. Καταπράυνε την κατάρα από μακριά (Αποκατάσταση / Αλλοίωση)
+ways.druid.nature.cursedBeast.c3,3. Πέρασε μακριά από το θηρίο
+ways.druid.nature.loggers,Συνεργείο ξυλοκόπων
+ways.druid.nature.encroachment.c1,1. Χάραξε Σύνορο Ισορροπίας ανάμεσα σε χωριό και άλσος (Εθιμοτυπία / Σπρίγκαν / Σπόρος Ιερού Άλσους)
+ways.druid.nature.encroachment.c2,2. Διώξε τους [{f2}] από το ιερό δάσος
+ways.druid.nature.encroachment.c3,3. Άφησε ξυλοκόπους και δάσος να λύσουν τη διαμάχη τους
+ways.druid.nature.ceasefire,Ο βασανισμένος αρχηγός κλονίζεται — οι σύμμαχοι κρατιούνται 5 δευτερόλεπτα για να λύσεις την κατάρα!
+ways.druid.nature.blightedGrove.c4,2. Συντάξου με τους [{f2}] για να συλλέξετε τον μολυσμένο χυμό
+ways.druid.nature.poacherCamp.c2atk,2. Βοήθησε τους [{f2}] να κρατήσουν το θήραμα για μερίδιο από τα δέρματα
+ways.druid.nature.cursedBeast.c4,2. Σκότωσε αμέσως το βασανισμένο θηρίο και πάρε τη γούνα του
+ways.druid.nature.encroachment.c4,2. Συντάξου με τους [{f2}] για να κόψετε ξυλεία για το χωριό
+ways.wildcraft.ui.satchel,Σάκος Άγριας Βοτανολογίας
+ways.wildcraft.ui.forage,Συλλογή άγριας χλωρίδας
+ways.wildcraft.ui.prepare,Παρασκευή
+ways.trap.disabled,Οι παγίδες του δασοφύλακα είναι απενεργοποιημένες.
+ways.trap.blocked,Δεν μπορείτε να στήσετε παγίδα τώρα.
+ways.druid.form.noCast,Δεν μπορείτε να κάνετε ξόρκια σε θηριώδη μορφή.
+ways.fletch.title,Πεδινή κατασκευή βελών
+ways.arrow.selectStandard,Επιλογή απλών βελών
+ways.holdup.trailSensePrompt,Φρέσκα ίχνη και χαμηλόφωνοι ψίθυροι μπροστά προδίδουν ενέδρα στον δρόμο.
+ways.holdup.trailSenseSlip,[Αίσθηση ίχνους] Κάνε μεγάλο κύκλο και πέρασε απαρατήρητος
+ways.holdup.trailSenseFlank,[Ιχνηλάτης] Πλεύρισε κόντρα στον άνεμο τον αρχηγό τους απαρατήρητος
+ways.holdup.trailSenseWalkIn,Προχώρησε ανοιχτά και αντιμετώπισέ τους
+ways.holdup.trailSenseEvaded,"Παρακάμπτεις τη ράχη αθόρυβα, αφήνοντας τους ληστές να περιμένουν σε άδειο δρόμο."
+ways.holdup.trailSenseFlanked,"Γλιστράς απαρατήρητος στο ψηλό πλευρό, με τον αρχηγό τους ακριβώς στο στόχαστρο."
+ways.travel.turnTablesOpt,[Ιχνηλάτης] Ανέτρεψε την ενέδρα — πλεύρισέ τους απαρατήρητος
+ways.travel.turnTablesDone,Κυκλώνεις αθόρυβα το πλευρό τους όσο οι επιδρομείς κοιτούν τον δρόμο· ο αρχηγός τους σημαδεύτηκε ως θήραμα.
+ways.druid.nature.seedSpent,Φυτεύτηκε 1× Σπόρος Ιερού Άλσους
+ways.druid.cursedBeast.title,Γονατισμένος {name}
+ways.druid.cursedBeast.prompt,"Το βασανισμένο άλφα γονατίζει, τρέμοντας από σκοτεινή σήψη. Δράσε γρήγορα πριν επιστρέψει η τρέλα."
+ways.druid.cursedBeast.optCleansePoultice,Εξάγνισε και ελευθέρωσε (καταναλώνει 1× Ζωντανό Κατάπλασμα)
+ways.druid.cursedBeast.optCleanseSpriggan,Εξάγνισε και ελευθέρωσε (Τελετή Ακανθωτού Σπρίγκαν)
+ways.druid.cursedBeast.optCleanseRoll,Εξάγνισε και ελευθέρωσε (Αποκατάσταση / Αλλοίωση)
+ways.druid.cursedBeast.optBond,Σύνδεσε ως Άγριο Σύντροφο (Άγριος Δεσμός)
+ways.druid.cursedBeast.optLeave,Άφησε εν ειρήνη
+ways.druid.cursedBeast.cleanseFail,Η σήψη αντιστέκεται στην τελετή σου· το θηρίο ορμά ξανά στη μάχη!
+ways.druid.cursedBeast.cleansedPoultice,"Το Ζωντανό Κατάπλασμα τραβά έξω τη σήψη. Ελεύθερο πια, το {name} χάνεται στην άγρια φύση αφήνοντας {herb}."
+ways.druid.cursedBeast.cleansed,"Η κατάρα σπάει σε σμαραγδένιο φως. Ελεύθερο πια, το {name} χάνεται στην άγρια φύση αφήνοντας {herb}."
+ways.wildcraft.lureCalmed,Το Δόλωμα Άγριας Καρδιάς ηρεμεί {count} άγριο/α θηρίο/α κοντά· πλησίασε για να πλέξεις Άγριο Δεσμό.
+ways.wildbond.opt.rename,Μετονομασία
+ways.wildbond.opt.saveName,Αποθήκευση
+ways.ui.harmonyExplain,+30 Εναρμόνιση: +10% πράξεις Οδού · −30 Δυσαρμονία: παθητικά μπόνους Οδού στο μισό.
+ways.dialogue.epithetGreet,"Καλώς όρισες, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Επικίνδυνη ζώνη
+ways.overworld.windLabel,Άνεμος: {dir}
+ways.overworld.windCalm,Άνεμος: άπνοια
+ways.ui.unlocksTitle,Ξεκλείδωμα ανά βαθμό
+ways.ui.howToUseTitle,Χρήση ικανοτήτων
+ways.druid.tenet.4,"− Αρμονία: συμμάχησε με λαθροκυνηγούς ή τη σήψη, ή σήμανε συναγερμό στην πόλη σε ζωική μορφή."
+ways.ranger.tenet.4,− Αρμονία: τραυμάτισε πολίτες με παγίδες ή συμμάχησε με επιδρομείς εναντίον υπερασπιστών και οδοιπόρων.
+ways.druid.unlock.r1,"Μορφή Δασικού Λύκου (+30% ταχύτητα, Νυχτερινή όραση), Ουρλιαχτό Αγέλης, Επαφή με τη γη, Άγριος δεσμός (1 θηρίο), Κατάπλασμα & Δόλωμα Άγριας Καρδιάς."
+ways.druid.unlock.r2,"Μορφή Μεγάλης Αρκούδας (+35% ζωή, Βρυχηθμός Αρκούδας), Ήπια συγκομιδή (+1 βότανο), Σπόρος Ιερού Άλσους & Αφέψημα Εστιακού Άνθους."
+ways.druid.unlock.r3,"Μορφή Γιγάντιας Νυχτερίδας (πτήση, Εναέριο σόναρ, 4 δ. Ελαφριά πτώση), Αρμονία Καιρού, Ρητίνη Πίσσας."
+ways.druid.unlock.r4,"Μορφή Ακανθωτού Σπρίγκαν (-25% μάνα, +20% ταχύτητα ξορκιών, Ειρήνη Θηρίων), Παλιρροϊκό δέρμα (υποβρύχια αναπνοή, +60% κολύμπι· R-III Αργκόνιαν), 2ος άγριος σύντροφος."
+ways.druid.unlock.r5,Αρχέγονη Εξέλιξη (κορυφαία στατιστικά μορφών & νύχια βαθμίδας Ντέντρα· +20% άοπλη μάχη/νύχια).
+ways.ranger.unlock.r1,"Βέλη: Πλατιάς αιχμής, Ασημένια, Δηλητηριώδη & Αιθέρα; Σιδερένια παγίδα, Αγκαθωτές αιχμές, Δόλωμα κυνηγού; Άγριος δεσμός (1 θηρίο); Ίχνη 660 μ.; Κάλυψη ανέμου (-15%)."
+ways.ranger.unlock.r2,Βέλη πίσσας-φωτιάς & πάγου; Δοχείο φωτιάς & Παγίδα πάγου-δηλητηρίου; Καθηλωτικό βέλος; Καταυλισμός ανιχνευτή; Μυστικά ρεύματος αέρα; Ίχνη 720 μ.
+ways.ranger.unlock.r3,Ασημένια βέλη → Μίθριλ; Θήραμα +10% διάτρηση πανοπλίας & Πλαγιοκόπηση; Κάλυψη ανέμου (-22%); Ίχνη 780 μ.
+ways.ranger.unlock.r4,Μέγιστες παγίδες 4 → 5; Ίχνη 840 μ.
+ways.ranger.unlock.r5,Ασημένια βέλη → Ντέντρα; Θήραμα +20 ευστοχία & +35% ενέδρα; Κάλυψη ανέμου (-30%); Ίχνη 900 μ.
+ways.druid.howto.1,"Οι Άγριες Μορφές, Ουρλιαχτό/Βρυχηθμός/Σόναρ, Επαφή, Αρμονία Καιρού και Σφυρίχτρα Θηρίων εμφανίζονται αυτόματα στο Βιβλίο Ξορκιών — σύρετέ τα στη γραμμή 1–0."
+ways.druid.howto.2,Εκτελέστε μια Άγρια Μορφή μία φορά για μεταμόρφωση (3ο πρόσωπο)· εκτελέστε την ίδια ξανά για επιστροφή.
+ways.druid.howto.3,"Μαζέψτε βότανα και φτιάξτε ιάματα στο σακίδιο πεδίου παρακάτω, έπειτα χρησιμοποιήστε τα από τα Αντικείμενα ή τη γρήγορη γραμμή."
+ways.ranger.howto.1,"Επιλέξτε ειδικά βέλη από Αντικείμενα → Χρήση, γρήγορη γραμμή, πλήκτρο CycleArrow (Ρυθμίσεις › Χειρισμός) ή κλικ στον μετρητή HUD."
+ways.ranger.howto.2,Τοποθετήστε παγίδες από Αντικείμενα → Χρήση ή γρήγορη γραμμή· πατήστε E σε σιδερένια παγίδα για ανάκτηση ή τοξεύστε δοχεία/βρόχους.
+ways.ranger.howto.3,Πατήστε E ή Info σε 3D ίχνη για κλείδωμα Θηράματος· Σήμανση Μονοπατιού και Σφυρίχτρα Θηρίων εμφανίζονται αυτόματα στο Βιβλίο Ξορκιών.
+ways.ui.quickActionsTitle,Γρήγορες ενέργειες
+ways.ui.hotbarSlotted,{ability} τοποθετήθηκε στη θέση {slot}.
+ways.ui.actRevertForm,Επαναφορά μορφής
+ways.ui.actCycleArrow,Βέλος: {name}
+ways.ui.actLockQuarry,Σήμανση θηράματος
+ways.ui.actBlazeTrail,Σημάδι μονοπατιού
+ways.ui.actWhistle,Σφυρίχτρα θηρίου
+ways.ui.actWorldOnly,Διαθέσιμο στο παιχνίδι.
+ways.prey.boardTitle,Άπιαστο θήραμα: {name}
+ways.prey.boardBody,Ντόπιοι κυνηγοί εντόπισαν το {name} προς {dir} στην περιοχή {region}. Εντοπίστε και καταβάλετε το θηρίο για {gold} χρυσό και φήμη.
+ways.prey.boardFrom,Ντόπιοι ιχνηλάτες
+ways.prey.accepted,Άπιαστο θήραμα σημειώθηκε: {name} ({dir}).
+ways.prey.spotted,Φρέσκα ίχνη μπροστά — το {name} παραμονεύει κοντά!
+ways.prey.slain,Άπιαστο θήραμα καταβλήθηκε: {name}! Κερδίσατε {gold} χρυσό και {deeds} ορόσημα έργων.
+ways.druid.holdup.optBearRoar,[Μορφή αρκούδας] Βρυχηθείτε στους ληστές — εκφοβίστε τους
+ways.druid.holdup.bearTriumph,Ο βροντερός βρυχηθμός σας σπάει το θάρρος τους — ρίχνουν {gold} χρυσό και χάνονται στους θάμνους!
+ways.druid.holdup.bearFled,Ο αρχέγονος βρυχηθμός σας τραντάζει τον δρόμο· οι ληστές χλωμιάζουν και διασκορπίζονται χωρίς μάχη.
+ways.druid.holdup.bearFail,Οι απελπισμένοι ληστές αντέχουν τον βρυχηθμό σας και ορμούν με γυμνές λεπίδες!
+ways.rumor.topicLabel,Φήμες της ερημιάς
+ways.rumor.question,Μίλησαν οι ταξιδιώτες για παράξενα ίχνη ή αναταραχή σε τούτα τα μέρη;
+ways.rumor.replyHotspot,Ένας έμπειρος ανιχνευτής ψιθυρίζει: «Σκιές μαζεύονται κοντά στο {place} στην {region}. Σημείωσα το μονοπάτι».
+ways.rumor.replyNature,Οι βοτανολόγοι ψιθυρίζουν πως η φύση ταράζεται κοντά στο {site} στην {region}.
+ways.rumor.replyPrey,Οι κυνηγοί δίπλα στη φωτιά μιλούν χαμηλόφωνα για το {prey} που παραμονεύει στην {region}.
+ways.rumor.replyFallback,"Παλιοί οδοιπόροι μοιράζονται μυστικά περάσματα στην {region}, κάνοντας τον δρόμο σας πιο εύκολο."
+ways.rumor.alreadyHeard,Έχετε ήδη ακούσει φήμες σε αυτή την επαρχία σήμερα. Επιστρέψτε μετά την αυγή.
+ways.rumor.hudReward,Αποκτήθηκε γνώση της ερημιάς (+10 έργα Δρόμου).
+ways.track.class.boot,Ίχνη μπότας
+ways.track.class.paw,Ίχνη θηρίων
+ways.track.class.claw,Ίχνη νυχιών
+ways.track.class.hoof,Ίχνη οπλών
+ways.track.class.drag,Ίχνη συρσίματος
+ways.track.size.lone,ένα
+ways.track.size.few,λίγοι
+ways.track.size.many,πολλοί
+ways.track.owWho,Ίχνη: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Καπνός φωτιάς ({cls})
+ways.track.campWho,Καταυλισμός: {name}
+ways.track.campWhoSize,Καταυλισμός: {name} ({count})
+ways.track.whisperWho,Φρέσκα ίχνη από {name} φαίνονται μπροστά.
+ways.track.whisperWhoSize,Φρέσκα ίχνη από {name} ({count}) οδηγούν μπροστά.
+ways.wildcraft.forageOutdoorsOnly,Πρέπει να βρίσκεστε σε στεγνό έδαφος σε εξωτερικό χώρο.
+ways.druid.ability.spriggan.name,Αίσθηση Φύσης
+ways.spell.innateDesc,Έμφυτη ικανότητα των Δρόμων του Τάμριελ (0 μάνα). Σύρετε στη γραμμή ή χρησιμοποιήστε.
+ways.spell.cannotDelete,Οι έμφυτες ικανότητες Δρόμου δεν διαγράφονται.
+ways.trap.craftJaw,Παγίδα (20 χ.)
+ways.trap.craftCaltrops,Αιχμές (20 χ.)
+ways.trap.craftLure,Δόλωμα (20 χ.)
+ways.trap.craftFirepot,Δοχείο φωτιάς (35 χ.)
+ways.trap.craftSnare,Παγίδα πάγου (35 χ.)
+ways.trap.crafted,Κατασκευάστηκαν {count}× {name} ({cost} χ. μέρη).
+ways.trap.needGold,Χρειάζονται {cost} χρυσός για μέρη παγίδας.
+ways.trap.needRank,Απαιτεί Δρόμο Κυνηγού βαθμού {r}+.
+ways.arrow.venomApplied,Το δηλητηριώδες βέλος δηλητηριάζει τον στόχο.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Η Αρμονία Καιρού εκτελείται μόνο υπό ανοιχτό ουρανό.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Φωνή Άγριας Μορφής
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Καταυλισμός ανιχνευτή: χωρίς δυσκαμψία, -50% ενέδρα."
+ways.spell.badge,Ικανότητα Δρόμου
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Θήραμα επισημάνθηκε: {name} (120s) — εντοπισμός στην πυξίδα με μπόνους μάχης.
+ways.quarry.noneNearby,Δεν υπάρχει εχθρός ή ίχνος σε ακτίνα 45μ.
+ways.ui.actLockQuarryTip,Επισημαίνει τον πλησιέστερο εχθρό ή ίχνος (45μ) ως θήραμα για 120s.
+ways.ui.reflectRequired,"Ξεκουραστείτε σε καταυλισμό, ιερό, σπίτι ή πανδοχείο (Αναστοχασμός Δρόμων) για αλλαγή όρκων."
+ways.ui.reflectActive,"Σε αναστοχασμό — μπορείτε να αλλάξετε όρκους, συνέργειες και επίθετο."
+ways.rest.sacredGrove,"Το καταφύγιο του Ιερού Άλσους είναι ενεργό: ζεστασιά καταυλισμού, -75% κίνδυνος ενέδρας και ξεκλειδωμένος Αναλογισμός των Δρόμων σου."
+ways.druid.nature.spawned,Η άγρια φύση μπροστά είναι ανήσυχη: {site}.
+ways.druid.nature.cursedSlain,"Το {site} έπεσε στη μάχη· η άγρια φύση ησύχασε, μα η μόλυνση δεν καθαρίστηκε."
+ways.druid.nature.failedHeader,ΤΟ ΓΕΓΟΝΟΣ ΑΠΕΤΥΧΕ: {name}
+ways.druid.nature.consequencesHeading,Συνέπειες:
+ways.druid.nature.poacherBeastSaved,Το σωσμένο θηρίο είναι ελεύθερο — πλησιάστε για να συνάψετε Άγριο Δεσμό.
+ways.druid.nature.poacherBeastLost,Το αιχμάλωτο θηρίο χάθηκε πριν εκδιωχθούν οι λαθροκυνηγοί.
+ways.druid.nature.sidedAgainst,Πήρατε το μέρος των [{foe}] ενάντια στην άγρια φύση.
+ways.druid.nature.abandoned,Εγκαταλείψατε το ξέφωτο πριν αποκατασταθεί η ισορροπία.
+ways.druid.nature.leftAlone,Αφήσατε το ξέφωτο ανενόχλητο.
+ways.druid.nature.deedsGain,+{n} πράξεις δρυΐδη
+ways.druid.nature.harmonyChange,{delta} αρμονία δρυΐδη
+ways.druid.nature.kynarethRep,{delta} φήμη Κύναρεθ
+ways.druid.nature.noDeeds,Δεν κερδήθηκαν πράξεις-ορόσημα δρυΐδη
+ways.druid.nature.blightUnpurged,Η μόλυνση παρέμεινε ακάθαρτη

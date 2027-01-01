@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Stürme ziehen rasch von der Küste herauf. Sucht am b
 merchant.wayfaring.rumor4,Zwischen den großen Städten blüht der Handel — feiner Stahl und alchemistische Kräuter bringen gute Münze.
 merchant.wayfaring.noCoin,Der Händler hat nicht genug Münzen für all diese Waren.
 frontier.door.barredTag,Verriegelt
+settings.sec.ways,Pfade Tamriels
+menu.dep.needWays,Erfordert Pfade Tamriels
+menu.dep.needWayRanger,Erfordert Pfad des Waldläufers
+menu.dep.needWayDruid,Erfordert Pfad des Druiden
+features.dffWays.title,Pfade Tamriels
+features.dffWays.note,"Aktiviert lebendige Berufungen in allen 71 Regionen Tamriels: Entdecke, schwöre und meistere Pfade durch Taten und Synergien unter Pause > Wachstum > Pfade. Jederzeit sicher umschaltbar."
+features.dffWaysOathLimit.title,Limit aktiver Pfade
+features.dffWaysOathLimit.note,"Wähle, wie viele Pfade gleichzeitig aktiv sein dürfen: Ungebunden (alle), Doppeleid (2) oder Einzeleid (1). Beim Senken ruhen überzählige Pfade ohne Fortschrittsverlust."
+features.dffWaysOathLimit.unbound,Ungebunden
+features.dffWaysOathLimit.dual,Doppeleid (2)
+features.dffWaysOathLimit.single,Einzeleid (1)
+features.dffWaysDiscovery.title,Pfad-Entdeckung
+features.dffWaysDiscovery.note,"Organisch deckt Pfade durch Taten, Weltzeichen und Lehrschriften auf. Offen schaltet alle aktivierten Pfade ab Stufe 1 in Pause > Wachstum > Pfade frei."
+features.dffWaysDiscovery.organic,Organisch
+features.dffWaysDiscovery.open,Offen
+features.dffWaysTenets.title,Gebote & Einklang
+features.dffWaysTenets.note,"Verfolgt den Einklang mit den Geboten deiner Pfade: Im Einklang gewährt Bonus-Taten, Missklang dämpft Riten bis zur Wiedergutmachung. Aus deaktiviert Verschiebungen."
+features.dffWaysTenets.gentle,Sanft
+features.dffWaysTenets.strict,Streng
+features.dffWaysOverworldTracking.title,Oberwelt: Spuren & Nebel
+features.dffWaysOverworldTracking.note,"Ersetzt ferne Feindsymbole in der Oberwelt durch frische Spuren, Lagerfeuerrauch und ehrliche Sichtweite. Immersiv verbirgt auch Spuren; Klassische Symbole stellt alle Symbole wieder her."
+features.dffWaysOverworldTracking.tracks,Spuren & Nebel
+features.dffWaysOverworldTracking.immersive,Immersiv
+features.dffWaysOverworldTracking.classic,Klassische Symbole
+features.dffWays3dTracks.title,3D-Weltspuren
+features.dffWays3dTracks.note,"Zeigt Tierspuren, Stiefelabdrücke, Blutspuren und Wegzeichen auf Gelände und Verliesböden. Dezent verringert die Dichte; Aus verbirgt 3D-Spuren."
+features.dffWays3dTracks.on,Ein
+features.dffWays3dTracks.subtle,Dezent
+features.dffWayRanger.title,Pfad des Waldläufers
+features.dffWayRanger.note,"Aktiviert die Waldläufer-Berufung: Spezialpfeile, Beutemarkierung, Wildniskunde, Hinterhalt-Umgehung und Jägergaben."
+features.dffWayRangerBow.title,Bogenkadenz des Waldläufers
+features.dffWayRangerBow.note,"Fügt ein goldenes Spannfenster für Bögen mit höherer Präzision, schnelleren Pfeilen und taktischen Schüssen hinzu. Dezent mildert Boni; Aus nutzt klassisches Timing."
+features.dffWayRangerBow.full,Voll
+features.dffWayRangerBow.subtle,Dezent
+features.dffWayRangerTraps.title,Fallen & Schlingen des Waldläufers
+features.dffWayRangerTraps.note,"Ermöglicht das Herstellen und Auslegen von Bärenfallen, Dornen-Krähenfüßen, Pechfeuertöpfen, Lockmitteln und Frostsporen-Schlingen."
+features.dffWayDruid.title,Pfad des Druiden
+features.dffWayDruid.note,"Aktiviert die Druiden-Berufung: Tiergestalten in der Verfolgerperspektive, Wildkraut-Umschläge, Tiergefährten und Hainpflege in ganz Tamriel."
+features.dffWayDruidShapeshift.title,Tiergestalten des Druiden
+features.dffWayDruidShapeshift.note,"Ermöglicht die Verwandlung in Waldwolf, Großbär, Riesenfledermaus und Dornenspriggan in der Verfolgerperspektive mit vollen Kreaturenanimationen."
+features.dffWayDruidWildbond.title,Wildbund-Tiergefährten
+features.dffWayDruidWildbond.note,"Ermöglicht die Bindung treuer Wildtiere, die neben dir reisen, dein Lager bewachen und leichte Satteltaschen tragen."
+features.dffWayDruidHerbalism.title,Wildkräuterkunde des Druiden
+features.dffWayDruidHerbalism.note,"Aktiviert Pflanzensinn, behutsames Sammeln und Feldherstellung von Lebensumschlägen, Wildherz-Lockmitteln, Herdaufgüssen und Hainsamen."
+features.dffWayDruidNatureEvents.title,Naturverteidigungs-Ereignisse
+features.dffWayDruidNatureEvents.note,"Fügt verderbte Haine, Wildererlager, verfluchte Alphabestien und Konflikte um heilige Wälder in allen 71 Regionen hinzu."
+growth.rail.ways,Pfade
+growth.rail.waysSub,Berufungen Tamriels
+ways.ui.title,Pfade Tamriels
+ways.ui.masterOff,"Pfade Tamriels ist derzeit ausgeschaltet. Dein geschworener Fortschritt ruht sicher, bis du ihn unter Einstellungen › DFF › Pfade Tamriels wieder aktivierst."
+ways.ui.oathSummaryUnbound,Aktive Eide: {count} (Ungebunden)
+ways.ui.oathSummaryLimited,Aktive Eide: {count} / {max}
+ways.ui.noActiveOaths,Noch keine Eide geschworen
+ways.ui.activeSynergy,Aktive Synergie
+ways.ui.synergyNone,Keine
+ways.ui.synergyNeedTwo,Schwöre 2 aktive Pfade
+ways.ui.sheetEpithet,Beiname
+ways.ui.epithetNone,Keiner
+ways.ui.statusActive,Aktiv · R-{roman}
+ways.ui.statusDormantLimit,Ruhend (Limit) · R-{roman}
+ways.ui.statusDormant,Ruhend · R-{roman}
+ways.ui.statusDiscovered,Entdeckt
+ways.ui.statusRumor,Gerücht
+ways.ui.statusDisabled,Deaktiviert
+ways.ui.comingSoon,In künftigen Chroniken
+ways.ui.comingSoonDesc,"Gerüchte über diese Berufung ziehen über Tamriels Straßen, doch ihre Riten, Werkzeuge und Prüfungen entfalten sich erst noch."
+ways.ui.btnSwear,Eid schwören
+ways.ui.btnReaffirm,Eid erneuern
+ways.ui.btnMakePrimary,Als Hauptpfad setzen
+ways.ui.btnRelease,Ritus der Lösung
+ways.ui.oathBlocked,Dieser Eid kann derzeit nicht geschworen werden.
+ways.ui.releaseAsk,Deinen Eid auf {way} lösen?
+ways.ui.releaseNote,"Dein Rang, deine Taten und Gaben ruhen sicher und können später erneuert werden."
+ways.ui.rumorHint,"Entdecke diese Berufung durch Feldtaten, Weltzeichen oder Lehrschriften in ganz Tamriel."
+ways.ui.disabledHint,Dieser Pfad ist unter Einstellungen › DFF › Pfade Tamriels deaktiviert.
+ways.ui.rankLadder,Ränge I – V
+ways.ui.rankGateInit,St. {lv}
+ways.ui.rankGate,{deeds} Taten · St. {lv} / Fert. {sk}
+ways.ui.deedsTitle,Taten & Fortschritt
+ways.ui.maxRankReached,Meisterschaft Rang V ({deeds} Taten)
+ways.ui.deedProgress,{deeds} / {next} Taten ({pct}%)
+ways.ui.bucketCraft,Handwerk & Übung
+ways.ui.dailyCraft,Heute: {day} / {cap}
+ways.ui.bucketField,Feldtaten
+ways.ui.bucketFieldNote,Würdige Gegner & Taten im Feld
+ways.ui.bucketMilestone,Welt-Meilensteine
+ways.ui.bucketMilestoneNote,"Unbegrenzt · Haine, Kopfgelder, Brennpunkte"
+ways.ui.tenetsTitle,Gebote & Einklang
+ways.ui.harmonyAttuned,Im Einklang
+ways.ui.harmonyBalanced,Ausgeglichen
+ways.ui.harmonyDiscordant,Missklang
+ways.ui.boonsTitle,Gaben nach Rang
+ways.rest.reflect,Über deine Pfade sinnen
+ways.hud.meta,Pfad Tamriels
+ways.hud.quarry,Beute markiert
+ways.hud.traps,Scharfe Fallen
+ways.overworld.hintTitle,Spuren & Nebel
+ways.overworld.hintBody,Ferne Feindgruppen zeigen sich nicht mehr aus der Ferne. Folge frischen Spuren und Lagerfeuerrauch in der Wildnis oder wechsle unter Einstellungen › DFF › Pfade Tamriels zu Klassische Symbole.
+ways.overworld.hintDismiss,Verstanden
+ways.overworld.trackLabel,Frische Spuren
+ways.overworld.dangerTrackLabel,Frische Spuren nahebei
+ways.overworld.smokeLabel,Ferner Lagerfeuerrauch
+ways.log.discovered,"Du hast {way} entdeckt. Öffne Pause › Wachstum › Pfade, um die Gebote zu studieren."
+ways.log.sworn,Du hast den Eid auf {way} geschworen.
+ways.log.released,Du hast den Ritus der Lösung für {way} vollzogen. Dein Fortschritt ruht sicher.
+ways.log.rankUp,Deine Taten haben dich auf Rang {rank} in {way} erhoben.
+ways.log.limitDormant,Eidlimit gesenkt: {way} ruht nun bei vollständig erhaltenem Fortschritt.
+ways.log.limitRestored,Eidlimit erhöht: {way} ist wieder erwacht.
+ways.primer.druid.title,Flüstern des Wyrd
+ways.primer.ranger.title,Almanach des Fährtenlesers
+ways.primer.corsair.title,Briefe der Iliac-Gezeiten
+ways.primer.artificer.title,Buch des Kunsthandwerkers
+ways.primer.vigilant.title,Chroniken der Silbernen Wacht
+ways.primer.ansei.title,Auszüge aus dem Buch der Kreise
+ways.ui.oathLimitReached,Dein aktives Eidlimit ist erreicht. Löse einen aktiven Pfad oder erhöhe das Limit in den Einstellungen.
+ways.druid.name,Pfad des Druiden
+ways.druid.short,Druide
+ways.druid.desc,"Gestaltwandlung, Wildkräuterkunde, verbundene Tiere und Schutz der lebenden Haine Tamriels."
+ways.druid.rank.1,Setzling
+ways.druid.rank.2,Hainwandler
+ways.druid.rank.3,Wyrdhüter
+ways.druid.rank.4,Kernholzwächter
+ways.druid.rank.5,Erzdruide
+ways.druid.tenet.1,"+ Harmonie: Reinige Naturereignisse, pflanze Heilige Haine, sammle Kräuter und sprich mit Schreinen oder dem Wetter."
+ways.druid.tenet.2,+ Harmonie: Zähme und pflege wilde Tiere.
+ways.druid.tenet.3,− Harmonie: Töte besänftigte Tiere.
+ways.druid.boon.r1a.name,Rudelschritt
+ways.druid.boon.r1a.desc,"−6 % Ausdauerverbrauch, +5 Laufen."
+ways.druid.boon.r1b.name,Sanfte Ernte
+ways.druid.boon.r1b.desc,"+15 % Nässeschutz, +1 Bonus-Kraut."
+ways.druid.boon.r2a.name,Eisenrindenhaut
+ways.druid.boon.r2a.desc,−4 % erlittener Schaden (Limit 20 %).
+ways.druid.boon.r2b.name,Stimme des Baus
+ways.druid.boon.r2b.desc,"+15 Tiervertrauen, +10 % Rudelgeheul-Heilung."
+ways.druid.boon.r3a.name,Mondlichtfang
+ways.druid.boon.r3a.desc,+5 % Klauen-/Waffenlos-Schaden (Limit 45 %).
+ways.druid.boon.r3b.name,Saft der Erneuerung
+ways.druid.boon.r3b.desc,"+20 % Umschlag-Heilung, −4 % Ausdauerverbrauch."
+ways.druid.boon.r4a.name,Dornenwächter
+ways.druid.boon.r4a.desc,"−3 % Schaden, +10 % Magieresistenz."
+ways.druid.boon.r4b.name,Nachtschwingenblick
+ways.druid.boon.r4b.desc,"−15 % Fallschaden, +0.06 Nachtsicht."
+ways.druid.boon.r5a.name,Urgewalt-Gipfel
+ways.druid.boon.r5a.desc,+6 % Waffen-/Klauenschaden (Limit 45 %).
+ways.druid.boon.r5b.name,Ältester des Wyrd
+ways.druid.boon.r5b.desc,"+8° Kälte/Hitze, +15 % Giftresistenz."
+ways.ranger.name,Pfad des Waldläufers
+ways.ranger.short,Waldläufer
+ways.ranger.desc,"Meisterschaft über Spezialpfeile, Bogenkadenz, Feldfallen, Fährtenlesen und Wildniskunde."
+ways.ranger.rank.1,Vorreiter
+ways.ranger.rank.2,Pfadfinder
+ways.ranger.rank.3,Pirschjäger
+ways.ranger.rank.4,Wächter der Wildnis
+ways.ranger.rank.5,Meisterjäger
+ways.ranger.tenet.1,+ Harmonie: Verfolge und erlege markierte Beute; weiche Wegelagerer-Hinterhalten aus oder flankiere sie.
+ways.ranger.tenet.2,+ Harmonie: Fange Feinde in Feldfallen und knüpfe Bande mit wilden Tieren.
+ways.ranger.tenet.3,− Harmonie: Töte besänftigte Tiere.
+ways.ranger.boon.r1a.name,Weitsicht
+ways.ranger.boon.r1a.desc,"+120 m Spuren, +40 m Aufdeckung, +5 Bogenschießen."
+ways.ranger.boon.r1b.name,Leise Sohle
+ways.ranger.boon.r1b.desc,"−6 % Ausdauerverbrauch, +5 Schleichen."
+ways.ranger.boon.r2a.name,Pfeilmacher-Kunst
+ways.ranger.boon.r2a.desc,+4 % Bogenschaden (Limit 45 %).
+ways.ranger.boon.r2b.name,Fallensteller-Hände
+ways.ranger.boon.r2b.desc,"−25 % Fallenzeit, +15 % Fallenstärke."
+ways.ranger.boon.r3a.name,Jägerfokus
+ways.ranger.boon.r3a.desc,"+10 Treffer, +10 % Hinterhalt auf Beute (2.25×)."
+ways.ranger.boon.r3b.name,Lagerkunst
+ways.ranger.boon.r3b.desc,"+8° Kälte, +15 % Nässeschutz."
+ways.ranger.boon.r4a.name,Plänklerschritt
+ways.ranger.boon.r4a.desc,−4 % erlittener Schaden (Limit 20 %).
+ways.ranger.boon.r4b.name,Windleser
+ways.ranger.boon.r4b.desc,"+4° Kälte, +8 % Begegnung ausweichen."
+ways.ranger.boon.r5a.name,Herzsucher
+ways.ranger.boon.r5a.desc,+6 % Bogenschaden (Limit 45 %).
+ways.ranger.boon.r5b.name,Herr der Fährte
+ways.ranger.boon.r5b.desc,"−6 % Ausdauerverbrauch, +5 Schleichen, +80 m Spuren."
+ways.corsair.name,Pfad des Korsaren
+ways.corsair.short,Korsar
+ways.corsair.desc,"Entermesser- und Pistolentempo, Seebeine, Küstenkarten und kühne Kaperbriefe an jeder Küste."
+ways.corsair.rank.1,Matrose
+ways.corsair.rank.2,Freibeuter
+ways.corsair.rank.3,Kaperfahrer
+ways.corsair.rank.4,Gezeitenkapitän
+ways.corsair.rank.5,Seefürst
+ways.corsair.tenet.1,Begegne Sturm und gegnerischer Klinge offen; gib niemals das Deck preis.
+ways.corsair.tenet.2,Ehre deine geschworene Crew und halte dein Schiff seetüchtig.
+ways.corsair.tenet.3,Suche unkartierte Gewässer und Schätze jenseits der Bucht.
+ways.artificer.name,Pfad des Kunsthandwerkers
+ways.artificer.short,Kunsthandwerker
+ways.artificer.desc,"Feldwetzsteine, Runenkerben, Dwemer-Ladungen, Bergung und meisterhafte Pflege."
+ways.artificer.rank.1,Tüftler
+ways.artificer.rank.2,Mechaniker
+ways.artificer.rank.3,Runenschmied
+ways.artificer.rank.4,Tonaler Gelehrter
+ways.artificer.rank.5,Großkunsthandwerker
+ways.artificer.tenet.1,"Halte Klinge, Platte und Werkzeug stets getreu instand."
+ways.artificer.tenet.2,Entdecke vergessene Dwemer-Mechanismen und seltene Relikte.
+ways.artificer.tenet.3,Verschwende kein Bergungsgut; mache Schrott zu Stärke.
+ways.vigilant.name,Pfad des Wachsamen
+ways.vigilant.short,Wachsamer
+ways.vigilant.desc,"Silberöle, strahlende Schutzzeichen, Bannkunde und Verteidigung sterblicher Orte gegen Daedra und Untote."
+ways.vigilant.rank.1,Wachmann
+ways.vigilant.rank.2,Laternenträger
+ways.vigilant.rank.3,Inquisitor
+ways.vigilant.rank.4,Silberritter
+ways.vigilant.rank.5,Großwachsamer
+ways.vigilant.tenet.1,Stelle dich zwischen die Bürger und einfallende Horden.
+ways.vigilant.tenet.2,"Jage rastlose Untote, Daedra und raubgierige Schrecken."
+ways.vigilant.tenet.3,Gewähre Gefallenen Frieden und wahre das sterbliche Gesetz.
+ways.ansei.name,Pfad des Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"Die yokudanische Schwertsänger-Schule: Geistklinge, Stillwasser-Parieren und fließende Wüstenschritte."
+ways.ansei.rank.1,Novize des Kreises
+ways.ansei.rank.2,Klingenschüler
+ways.ansei.rank.3,Wüstenduellant
+ways.ansei.rank.4,Sänger des Stahls
+ways.ansei.rank.5,Ansei Ersten Ranges
+ways.ansei.tenet.1,"Begegne würdigen Gegnern mit ehrlichem Stahl, niemals Feigheit."
+ways.ansei.tenet.2,Schärfe Körper und Geist täglich durch Meditation und Haltung.
+ways.ansei.tenet.3,Trage die Erinnerung an Yokuda mit stiller Würde durch alle Lande.
+ways.synergy.wyrd_warden.name,Wyrdwächter
+ways.synergy.wyrd_warden.epithet,Wyrdwächter
+ways.synergy.wyrd_warden.desc,"Vereint Druiden-Kräuterkunst und Waldläufer-Fährte: tiefere Tierbindung, reichere Ernte und scharfer Wildnissinn."
+ways.synergy.corsair_scout.name,Korsaren-Späher
+ways.synergy.corsair_scout.epithet,Korsaren-Späher
+ways.synergy.corsair_scout.desc,Verbindet Küstennavigation mit Fährtenlesen für schnelle Gefechte an Land und Ufer.
+ways.synergy.sapper.name,Sappeur
+ways.synergy.sapper.epithet,Feldsappeur
+ways.synergy.sapper.desc,Paart präzise Fallen und Spezialpfeile mit Runentechnik und hoher Tragkraft.
+ways.synergy.witch_hunter.name,Hexenjäger
+ways.synergy.witch_hunter.epithet,Hexenjäger
+ways.synergy.witch_hunter.desc,Verbindet versilberte Pfeilspitzen und Beutejagd mit unerbittlicher Bannkunde.
+ways.synergy.dawn_warden.name,Morgenwächter
+ways.synergy.dawn_warden.epithet,Morgenwächter
+ways.synergy.dawn_warden.desc,Weiht lebende Haine und schützt sterbliche Siedlungen mit sonniger Widerstandskraft.
+ways.synergy.desert_strider.name,Wüstenschreiter
+ways.synergy.desert_strider.epithet,Wüstenschreiter
+ways.synergy.desert_strider.desc,Vereint yokudanische Beinarbeit mit unermüdlicher Erkundung über Dünen und raue Grenzen.
+ways.synergy.dawn_singer.name,Morgensänger
+ways.synergy.dawn_singer.epithet,Morgensänger
+ways.synergy.dawn_singer.desc,Verschmilzt die Schwertsänger-Disziplin mit der strahlenden Wacht oder der kühnen Klinge des Korsaren.
+ways.synergy.resonance.name,Zweiklang der Berufungen
+ways.synergy.resonance.epithet,Wandler zweier Pfade
+ways.synergy.resonance.desc,Beliebige zwei aktive Pfade harmonieren und gewähren +5 % schnelleren Tatenfortschritt sowie einen Doppelbeinamen.
+input.action.cycleArrow,Pfeilart wechseln
+ways.arrow.standard,Pfeil
+ways.arrow.broadhead,Breitkopfpfeil
+ways.arrow.silverBodkin,Silber-Bodkinpfeil
+ways.arrow.venomBarbed,Gift-Widerhakenpfeil
+ways.arrow.pitchFire,Pech-Feuerpfeil
+ways.arrow.hoarfrost,Raureifpfeil
+ways.arrow.aetherFlare,Äther-Leuchtpfeil
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,BRT
+ways.arrow.tag.slv,SLB
+ways.arrow.tag.vnm,GFT
+ways.arrow.tag.fir,FEU
+ways.arrow.tag.frs,FRS
+ways.arrow.tag.flr,LEU
+ways.arrow.cycled,Köcher auf {name} gestellt ({count}).
+ways.arrow.fallback,Letzter {name} verbraucht; wechsle auf gewöhnliche Pfeile.
+ways.arrow.noneCarried,Keine anderen Pfeilarten im Gepäck.
+ways.arrow.campfireRelit,Dein Pech-Feuerpfeil entfacht das kalte Lagerfeuer neu.
+ways.arrow.flareLit,Die Äther-Fackel brennt hell und lockt neugierige Blicke an.
+ways.fletch.batch5,Befiedern x5
+ways.bow.sweetSpot,Meisterzug!
+ways.bow.overHoldCancel,Deine Arme ermüden; die Sehne erschlafft.
+ways.bow.pinningShot,Sehnentrenner verlangsamt {target}!
+ways.bow.interruptShot,Der Schuss bringt {target} mitten im Hieb ins Taumeln!
+ways.bow.ambushShot,Hinterhaltschuss! ({mult}x)
+ways.trap.ironJaw,Eisenkiefer-Falle
+ways.trap.briarCaltrops,Dornen-Krähenfüße
+ways.trap.pitchFirepot,Pech-Feuertopf
+ways.trap.huntersLure,Jägerköder
+ways.trap.frostVenomSnare,Frost-Giftschlinge
+ways.trap.arming,Lege {name} aus...
+ways.trap.tossing,Werfe {name}...
+ways.trap.placed,{name} scharfgemacht.
+ways.trap.reclaimed,{name} geborgen.
+ways.trap.reclaimHint,[E] {name} bergen
+ways.trap.capReached,Du hast bereits {cap} Fallen gestellt; die älteste löst harmlos aus.
+ways.trap.busy,Falle kann gerade nicht aufgestellt werden.
+ways.trap.winded,"Zu erschöpft, um eine Falle aufzustellen."
+ways.trap.cancelled,Fallenaufbau unterbrochen.
+ways.trap.triggered,{name} schnappt bei {target} zu!
+ways.trap.detonated,Dein Pfeil bringt {name} zur Explosion!
+ways.trap.lureActive,Duft und Klang des Köders locken nahe Feinde an.
+ways.trap.coopDisabled,Feldfallen sind im Onlinespiel nicht verfügbar.
+ways.hud.trapsChip,Fallen
+ways.bushcraft.fieldDress,Ausweiden
+ways.bushcraft.fieldDressDone,{target} ausgeweidet: {loot}.
+ways.bushcraft.fieldDressNothing,Nichts Brauchbares mehr zu verwerten.
+ways.bushcraft.bivouacSet,Späherbiwak errichtet — trotz der Wildnis erholsam geruht.
+ways.bushcraft.bivouacGuarded,Dein gebundener Gefährte hält Wache am Biwak.
+ways.ranger.blaze.name,Pfad markieren
+ways.ranger.blaze.automapNote,Pfadzeichen
+ways.ranger.blaze.marked,Du zeichnest eine Kreidemarkierung auf den Boden und vermerkst sie auf der Karte.
+ways.track.wildTrail,Frische Fährte
+ways.track.campTrail,Streifzug-Spuren
+ways.track.woundedPrey,Verwundete Beute
+ways.track.whisperBlood,Frische rote Tropfen zeichnen eine Blutspur voraus.
+ways.track.whisperPaw,Tiefe Pfotenabdrücke im Boden — Raubtiere zogen vor Kurzem vorbei.
+ways.track.whisperClaw,Scharfe Klauenspuren furchen den Grund voraus.
+ways.track.whisperHoof,Schwere Hufabdrücke kreuzen den Pfad.
+ways.track.whisperDrag,"Langsame, tiefe Schleifspuren zeichnen den Boden."
+ways.track.whisperBoot,Frische Stiefelabdrücke führen weiter — Banditen oder Späher in der Nähe.
+ways.track.quarryLocked,Beute markiert: {name}.
+ways.track.listenHeard,Hinter der Tür regen sich Schritte ({count}).
+ways.track.coldDraft,"Ein leiser, kalter Luftzug weht aus dem Gestein nahebei."
+ways.track.intelTopicLabel,Fährtenberichte tauschen
+ways.track.intelQuestion,Welche Kunde brachten Späher und Reisende von den Straßen?
+ways.track.intelHudGranted,Straßenkunde durch lokale Fährtenberichte erlangt (24 Std.).
+ways.track.intelAlreadyDone,Du hast heute in dieser Provinz bereits Fährtennotizen getauscht. Komm nach Sonnenaufgang wieder.
+ways.track.intelReplyHotspot,Du tauschst Wegzeichen und Warnungen aus und erfährst von frischen Spuren nahe {place}.
+ways.track.intelReplyTavern,Du vergleichst Fährtenzeichen und Gerüchte mit den Stammgästen für sichereres Reisen heute.
+ways.track.intelReplyTraveler,Du vergleichst Wegzeichen mit dem Reisenden am Herd und planst sicherere Pfade für morgen.
+ways.track.travelerIntelOpt,[Fährtennotizen] Wegzeichen und Spuren vergleichen
+ways.druid.form.wolf,Waldläufer-Wolf
+ways.druid.form.bear,Großer Bär
+ways.druid.form.bat,Riesenfledermaus
+ways.druid.form.spriggan,Dornen-Zweigling
+ways.druid.shift.enter,Deine Knochen fügen sich der Wildnis — du nimmst die Gestalt an: {form}.
+ways.druid.shift.revert,Die wilde Gestalt verebbt und du stehst wieder in sterblicher Form.
+ways.druid.shift.lockedRank,Der Pfad des Druiden reicht noch nicht tief genug für die Gestalt: {form}.
+ways.druid.shift.lockedLycan,"Hircines Blut herrscht; keine druidische Gestalt antwortet, solange die Bestie dich lenkt."
+ways.druid.shift.lockedOnline,"Wilde Gestalten lassen sich nicht weben, solange du an der Seite anderer Reisender gehst."
+ways.druid.shift.lockedDisabled,Druidischer Gestaltwandel ist in deinen Einstellungen derzeit deaktiviert.
+ways.druid.shift.noCast,Nur der Dornen-Zweigling darf in wilder Gestalt Zauber wirken.
+ways.druid.shift.noSpyglass,Bestienaugen können nicht durch ein Fernrohr blicken.
+ways.druid.bat.featherGrace,Ein Hauch Waldwind dämpft deinen Fall.
+ways.druid.bat.winded,Deine Flügel ermüden und verlieren Auftrieb — suche einen Rastplatz!
+ways.druid.bat.warded,Ein arkaner Bann drückt deine Flügel hinab.
+ways.druid.ability.howl.name,Rudelheulen
+ways.druid.ability.howl.cast,"Dein Heulen hallt durch die Wildnis, ruft Gefährten und wittert {count} lebende Wesen."
+ways.druid.ability.roar.name,Bärengebrüll
+ways.druid.ability.roar.cast,Ein donnerndes Gebrüll lässt den Boden vor dir erbeben.
+ways.druid.ability.sonar.name,Echoortung
+ways.druid.ability.sonar.cast,Ein scharfer Ruf hallt von {count} Gestalten im Dunkeln zurück.
+ways.druid.ability.cooldown,"{ability} braucht noch {secs} s, bis es erneut gerufen werden kann."
+ways.druid.ability.needForm,"Nimm eine wilde Gestalt an, ehe du ihre Stimme rufst."
+ways.druid.commune.name,Zwiesprache mit dem Land
+ways.druid.commune.start,"Du kniest nieder und lauschst Wurzel, Wind und Stein..."
+ways.druid.commune.combat,Mit gezogenen Klingen kannst du keine Zwiesprache mit dem Land halten.
+ways.druid.commune.cooldown,Das Land hat erst kürzlich gesprochen; warte vor einer neuen Zwiesprache.
+ways.druid.commune.result,Das Land antwortet: {summary}
+ways.druid.weather.name,Wetterharmonie
+ways.druid.weather.cast,Du sprichst ein stilles Gebet zu Kynareth; der Himmel beginnt sich zu beruhigen.
+ways.druid.weather.cooldown,Die Himmel lassen sich nur einmal am Tag anflehen.
+ways.druid.weather.lockedRank,Wetterharmonie öffnet sich auf dem Rang Wyrd-Hüter.
+ways.druid.town.warn,"Städter weichen vor deiner wilden Gestalt zurück — verwandle dich zurück, bevor die Wache eingreift."
+ways.druid.town.guard,"Die Stadtwache rückt aus, um die wilde Bestie aus den Straßen zu treiben!"
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Windesgnade
+ways.druid.hud.tideSkin,Gezeitenhaut
+ways.druid.lich.taintConsecrate,Der Makel des Untods schreckt vor dem lebenden Hain zurück; verbirg deine Natur oder reinige den Makel zuerst.
+ways.wildbond.defaultName,Wilder Gefährte
+ways.wildbond.stance.wait,Bleiben
+ways.wildbond.stance.defensive,Bewachen
+ways.wildbond.stance.aggressive,Jagen
+ways.wildbond.stance.follow,Bei Fuß
+ways.wildbond.trust.kin,Seelenverwandt
+ways.wildbond.trust.loyal,Treu
+ways.wildbond.trust.wary,Gelassen
+ways.wildbond.trust.skittish,Scheu
+ways.wildbond.needWay,"Schwöre den Pfad des Druiden oder des Waldläufers, um ein Wildband zu knüpfen."
+ways.wildbond.notBeast,Nur ungezähmte Tiere der Wildnis können ein Wildband erwidern.
+ways.wildbond.needSprigganRank,Nur ein Kernholz-Hüter des Druidenpfads kann sich mit einem Zweigling verbinden.
+ways.wildbond.capFull,Dein Wildband ist bereits voll ({cur}/{max}).
+ways.wildbond.tooFierce,"Diese Bestie ist noch zu wild, um deinem Ruf zu folgen."
+ways.wildbond.needCalmOrLure,"Beruhige das Tier oder biete einen Wildherz-Köder an, bevor du ein Band knüpfst."
+ways.wildbond.bonded,{name} folgt deinem Ruf und geht an deiner Seite.
+ways.wildbond.packFull,{name} kann nicht mehr als {max} Gegenstände tragen.
+ways.wildbond.epithetEarned,Tiefes Vertrauen erblüht — dein Gefährte trägt nun den Namen {name}.
+ways.wildbond.petted,{name} schmiegt sich warm an deine Hand.
+ways.wildbond.needPoultice,"Du hast keinen Lebenden Umschlag, um deinen Gefährten zu versorgen."
+ways.wildbond.fed,{name} nimmt den Lebenden Umschlag an — Kraft und Vertrauen kehren zurück.
+ways.wildbond.epithetLocked,"Baue tieferes Vertrauen zu {name} auf, ehe du einen Beinamen wählst."
+ways.wildbond.renamed,Dein Gefährte trägt nun den Namen {name}.
+ways.wildbond.whistle.name,Bestienpfeife
+ways.wildbond.whistle.none,"Dein Pfiff trägt in die Wildnis, doch kein gebundenes Tier antwortet."
+ways.wildbond.whistle.called,Ein scharfer Pfiff ruft deine wilden Gefährten zurück bei Fuß.
+ways.wildbond.rescuedItems,Wildband verstummt: {count} getragene Gegenstände wurden in dein Gepäck zurückgelegt.
+ways.wildbond.tameTitle,Wildband: {name}
+ways.wildbond.tamePrompt,Das Wesen mustert dich ruhig. Ein Wildband knüpfen?
+ways.wildbond.opt.bond,Als wilden Gefährten binden
+ways.wildbond.statusLine,LP: {hp}/{maxHp}  ·  Vertrauen: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Streicheln & loben
+ways.wildbond.opt.feed,Mit Lebendem Umschlag pflegen
+ways.wildbond.opt.pack,Packtasche öffnen ({cur}/{max})
+ways.wildbond.opt.stance,Haltung wechseln ({stance})
+ways.wildbond.stanceSet,Haltung von {name}: {stance}.
+ways.wildbond.opt.epithet,Beinamen wählen
+ways.wildbond.opt.dismiss,In die Wildnis entlassen
+ways.wildbond.dismissedItems,{name} kehrt in die Wildnis zurück. {count} Gegenstände wurden in dein Gepäck zurückgelegt.
+ways.wildbond.dismissed,{name} kehrt in Frieden in die Wildnis zurück.
+ways.wildbond.recovered,{name} hat sich erholt und trottet wieder an deine Seite.
+ways.wildbond.townWait,{name} wartet geduldig außerhalb der Stadtmauern.
+ways.wildbond.knockedOut,"{name} zieht sich zurück, um seine Wunden zu lecken, und kehrt genesen zurück."
+ways.wildbond.levelUp,{name} wird wilder (St. {lvl})!
+ways.wildbond.roster.head,Wildband-Gefährten ({used} von {cap})
+ways.wildbond.roster.trust,Vertrauen {n}% ({tier})
+ways.wildbond.epithet.1,Schattenpelz
+ways.wildbond.epithet.2,Dornenkiefer
+ways.wildbond.epithet.3,Windläufer
+ways.wildbond.epithet.4,Hainwacht
+ways.wildbond.epithet.5,Aschenfang
+ways.wildbond.epithet.6,Mondpirscher
+ways.wildcraft.disabled,Druidische Wildkunst ist derzeit deaktiviert.
+ways.wildcraft.needRank,"Vertiefe den Pfad des Druiden, um {name} zuzubereiten."
+ways.wildcraft.needHerbs,"Sammle mehr Kräuter ({family}), um {name} zuzubereiten."
+ways.wildcraft.crafted,{count}× {name} zubereitet.
+ways.wildcraft.grove.combat,Mit gezogenen Klingen kannst du keinen Heiligen Hain pflanzen.
+ways.wildcraft.grove.wildOnly,Ein Samen des Heiligen Hains schlägt nur in offener wilder Erde Wurzeln.
+ways.wildcraft.grove.water,Der Samen kann auf Wasser nicht wurzeln.
+ways.wildcraft.grove.occupied,Behauener Stein und Wachposten ersticken hier den Boden; suche unberührte Wildnis.
+ways.wildcraft.poulticeUsed,Der Lebende Umschlag schließt Wunden und lindert Reisemüdigkeit.
+ways.wildcraft.grovePlanted,Smaragdtriebe erheben sich zu einem Lebenden Heiligtum und schützen diesen Grund für {days} Tag(e).
+ways.wildcraft.hearthbloomUsed,Wärme breitet sich vom Herdblüten-Sud aus und beruhigt Atem und Glieder.
+ways.wildcraft.wyrdPitchUsed,Harz und wildes Gift benetzen deine Schläge 90 Sekunden lang.
+ways.wildcraft.lureReady,Halte den Wildherz-Köder nahe einer wilden Bestie oder verbinde ihn mit einem Jägerköder.
+ways.wildcraft.forage.doneToday,"Du hast heute bereits gesammelt, was hier frei wächst."
+ways.wildcraft.forage.found,Du sammelst {count} wilde Kräuter aus dem Unterholz.
+ways.wildcraft.livingPoultice,Lebender Umschlag
+ways.wildcraft.livingPoultice.desc,"Stellt über 25 s 35 % Gesundheit wieder her, heilt Blutung und Steifheit oder versorgt ein gebundenes Tier."
+ways.wildcraft.wildheartLure,Wildherz-Köder
+ways.wildcraft.wildheartLure.desc,Lockt und beruhigt wilde Tiere (+15 Vertrauen beim Binden) und verstärkt Jägerköder.
+ways.wildcraft.sacredGroveSeed,Samen des Heiligen Hains
+ways.wildcraft.sacredGroveSeed.desc,"Pflanzt außerhalb des Kampfes ein Lebendes Heiligtum auf der Karte, das die Rast schützt (-75 % Hinterhalte)."
+ways.wildcraft.hearthbloomSteep,Herdblüten-Sud
+ways.wildcraft.hearthbloomSteep.desc,"Wärmender Aufguss, der die Ausdauerregeneration stärkt und Kälte oder Müdigkeit lindert."
+ways.wildcraft.wyrdPitchResin,Wyrd-Pech & Giftharz
+ways.wildcraft.wyrdPitchResin.desc,"Benetzt Klauen 90 s lang, verlängert Waffengifte (+20 %) und liefert 1,5× besondere Waldläufer-Pfeile und Schlingen."
+ways.wildcraft.hud.meta,Wildkunst
+ways.wildcraft.wyrdPitchActive,Wyrd-Pech aktiv ({secs} s)
+ways.wildcraft.poulticeActive,Lebender Umschlag heilt ({secs} s)
+ways.wildcraft.groveMapLabel,Heiliger Hain
+ways.wildcraft.family.leaf,Beliebiges Blatt oder Blüte
+ways.wildcraft.family.berry,Beliebige Beere oder Frucht
+ways.wildcraft.family.root,"Beliebige Wurzel, Rinde oder Moos"
+ways.wildcraft.family.rare,Beliebiger Wildpilz oder seltenes Kraut
+ways.druid.notice.title,Flüstern der Wildnis
+ways.druid.notice.activeBody,"Holzfäller und Kynareth-Pilger berichten von einer Störung in der nahen Wildnis: {event}. Folge dem grünen Wind, um das Land zu heilen."
+ways.druid.notice.ambientBody,Priester der Kynareth bemerken unruhige Tiere und verdorbene Wurzeln am ungezähmten Rand dieser Provinz. Geh in die Wildnis und folge dem Ruf der Natur.
+ways.druid.nature.resolved,Gleichgewicht kehrt nach {site} zurück; die Wildnis atmet auf.
+ways.druid.nature.groveKeepers,Hainhüter
+ways.druid.nature.blightCult,Fäulnissäer
+ways.druid.nature.blightedGrove.c1,1. Vertreibe [{f2}] und reinige den befleckten Altar
+ways.druid.nature.blightedGrove.c2,2. Läutere die Wurzeln friedlich mit Zweigling-Ritus oder Samen des Heiligen Hains (Wiederherstellung / Veränderung)
+ways.druid.nature.blightedGrove.c3,3. Überlasse das Gehölz seinem Schicksal
+ways.druid.nature.cagedBeast,Gefangene Bestie
+ways.druid.nature.poachers,Wilderer
+ways.druid.nature.poacherCamp.c1,1. Zerbrich die Schlinge und vertreibe [{f2}] (Wildband-Bonus)
+ways.druid.nature.poacherCamp.c2,2. Schüchtere die Fänger in Gestalt des Großen Bären oder mit kalter Autorität ein (Gassenwissen)
+ways.druid.nature.poacherCamp.c3,3. Kaufe die Freiheit des Tieres (150 Gold)
+ways.druid.nature.poacherCamp.c4,"4. Gehe vorbei, ohne einzugreifen"
+ways.druid.nature.wilds,Wildnis
+ways.druid.nature.cursedAlpha,Gequälter Leitwolf
+ways.druid.nature.cursedBeast.c1,1. Bezwinge das Tier behutsam (5 s Waffenruhe unter 35 % LP zum Reinigen)
+ways.druid.nature.cursedBeast.c2,2. Besänftige den Fluch aus der Ferne (Wiederherstellung / Veränderung)
+ways.druid.nature.cursedBeast.c3,3. Meide die Bestie weiträumig
+ways.druid.nature.loggers,Holzfällertrupp
+ways.druid.nature.encroachment.c1,1. Ziehe eine Grenze des Gleichgewichts zwischen Dorf und Hain (Etikette / Zweigling / Samen des Heiligen Hains)
+ways.druid.nature.encroachment.c2,2. Vertreibe [{f2}] aus dem heiligen Forst
+ways.druid.nature.encroachment.c3,3. Lass Holzfäller und Wald ihren Streit selbst austragen
+ways.druid.nature.ceasefire,"Das gequälte Leittier wankt — Verbündete halten 5 Sekunden inne, damit du den Fluch lösen kannst!"
+ways.druid.nature.blightedGrove.c4,"2. Stelle dich auf die Seite von [{f2}], um den verderbten Saft zu ernten"
+ways.druid.nature.poacherCamp.c2atk,"2. Hilf [{f2}], ihre Beute für einen Anteil der Felle zu sichern"
+ways.druid.nature.cursedBeast.c4,2. Erlege das gequälte Tier direkt und beanspruche sein Fell
+ways.druid.nature.encroachment.c4,"2. Stelle dich auf die Seite von [{f2}], um Holz für das Dorf zu schlagen"
+ways.wildcraft.ui.satchel,Feldtasche der Wildkräuterkunde
+ways.wildcraft.ui.forage,Wilde Flora sammeln
+ways.wildcraft.ui.prepare,Zubereiten
+ways.trap.disabled,Waldläufer-Fallen sind derzeit deaktiviert.
+ways.trap.blocked,Falle kann jetzt nicht scharfgemacht werden.
+ways.druid.form.noCast,In Tiergestalt könnt Ihr keine Zauber wirken.
+ways.fletch.title,Feld-Pfeilmacherei
+ways.arrow.selectStandard,Standardpfeile wählen
+ways.holdup.trailSensePrompt,Frische Spuren und gedämpftes Flüstern voraus verraten einen Hinterhalt am Wegesrand.
+ways.holdup.trailSenseSlip,[Fährtensinn] Weit ausholen und ungesehen vorbeischleichen
+ways.holdup.trailSenseFlank,[Pirschjäger] Gegen den Wind ungesehen in die Flanke ihres Anführers ziehen
+ways.holdup.trailSenseWalkIn,Offen vortreten und sich ihnen stellen
+ways.holdup.trailSenseEvaded,Ihr umgeht den Höhenzug lautlos und lasst die Wegelagerer an einer leeren Straße warten.
+ways.holdup.trailSenseFlanked,Ihr gleitet unbemerkt in die erhöhte Flanke; ihr Anführer steht klar in eurem Visier.
+ways.travel.turnTablesOpt,[Pirschjäger] Den Spieß umdrehen — ungesehen in ihre Flanke ziehen
+ways.travel.turnTablesDone,"Ihr schleicht lautlos in die Flanke, während die Räuber die Straße bewachen; ihr Anführer ist als Beute markiert."
+ways.druid.nature.seedSpent,1× Samen des Heiligen Hains gepflanzt
+ways.druid.cursedBeast.title,Kniender {name}
+ways.druid.cursedBeast.prompt,"Das gepeinigte Leittier kniet nieder und erzittert unter dunkler Fäulnis. Handelt rasch, ehe der Wahnsinn zurückkehrt."
+ways.druid.cursedBeast.optCleansePoultice,Läutern & befreien (verbraucht 1× Lebender Umschlag)
+ways.druid.cursedBeast.optCleanseSpriggan,Läutern & befreien (Ritus des Dornenspriggans)
+ways.druid.cursedBeast.optCleanseRoll,Läutern & befreien (Wiederherstellung / Veränderung)
+ways.druid.cursedBeast.optBond,Als wilden Gefährten binden (Wildband)
+ways.druid.cursedBeast.optLeave,In Frieden ziehen lassen
+ways.druid.cursedBeast.cleanseFail,Die Fäulnis widersetzt sich eurem Ritus; die Bestie stürzt sich erneut ins Gefecht!
+ways.druid.cursedBeast.cleansedPoultice,"Der Lebende Umschlag zieht die Fäulnis heraus. Endlich frei, eilt {name} in die Wildnis und hinterlässt {herb}."
+ways.druid.cursedBeast.cleansed,"Der Fluch bricht in smaragdenem Licht. Endlich frei, eilt {name} in die Wildnis und hinterlässt {herb}."
+ways.wildcraft.lureCalmed,"Der Wildherz-Köder beruhigt {count} wilde Bestie(n) in der Nähe; tretet heran, um ein Wildband zu knüpfen."
+ways.wildbond.opt.rename,Umbenennen
+ways.wildbond.opt.saveName,Speichern
+ways.ui.harmonyExplain,+30 Im Einklang: +10 % Wegtaten · −30 Zwietracht: passive Wegboni halbiert.
+ways.dialogue.epithetGreet,"Seid gegrüßt, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Gefahrenzone
+ways.overworld.windLabel,Wind: {dir}
+ways.overworld.windCalm,Wind: still
+ways.ui.unlocksTitle,Nach Rang freigeschaltet
+ways.ui.howToUseTitle,Fähigkeiten nutzen
+ways.druid.tenet.4,− Harmonie: Schließe dich Wilderern oder Fäulnis an oder löse in Tiergestalt Stadtalarm aus.
+ways.ranger.tenet.4,− Harmonie: Verletzt Bürger mit Fallen oder schließe dich Plünderern gegen Verteidiger und Reisende an.
+ways.druid.unlock.r1,"Waldwolf-Gestalt (+30% Tempo, Nachtsicht), Rudelgeheul, Einklang mit dem Land, Wildband (1 Tier), Umschlag und Wildherz-Köder."
+ways.druid.unlock.r2,"Großbär-Gestalt (+35% Leben, Bärengebrüll), Sanfte Ernte (+1 Kraut), Saat des Heiligen Hains und Herdblüten-Aufguss."
+ways.druid.unlock.r3,"Riesenfledermaus-Gestalt (Flug, Luftsonar, 4 s Federfall), Wetterharmonie, Wyrd-Pechharz."
+ways.druid.unlock.r4,"Dornenspriggan-Gestalt (-25% Mana, +20% Zaubertempo, Tierfrieden), Gezeitenhaut (Wasseratmung, +60% Schwimmen; R-III Argonier), 2. Wildtier-Gefährte."
+ways.druid.unlock.r5,Urtümliche Entwicklung (Spitzenwerte in Tiergestalt & Daedra-Klauen; +20% waffenlos/Klauen).
+ways.ranger.unlock.r1,"Pfeile: Breitkopf, Silber-Ahle (Silber), Gift & Äther-Fackel; Eisenfalle, Dornen-Krähenfüße, Jägerköder; Wildband (1 Tier); Spuren 660 m; Windschatten-Schleichen (-15%)."
+ways.ranger.unlock.r2,Pechfeuer- & Raureif-Pfeile; Pech-Feuertopf & Frostgift-Schlinge; Festnagelnder Schuss; Späher-Biwak; Zugluft-Geheimnisse; Spuren 720 m.
+ways.ranger.unlock.r3,Silber-Ahle → Mithril; Beute +10% Rüstungsdurchschlag & Flankenangriff; Windschatten (-22%); Spuren 780 m.
+ways.ranger.unlock.r4,Max. gelegte Fallen 4 → 5; Spuren 840 m.
+ways.ranger.unlock.r5,Silber-Ahle → Daedrisch; Beute +20 Treffer & +35% Hinterhalt; Windschatten (-30%); Spuren 900 m.
+ways.druid.howto.1,"Tiergestalten, Geheul/Gebrüll/Sonar, Einklang, Wetterharmonie und Tierpfeife erscheinen automatisch in eurem Zauberbuch — zieht sie auf die Schnellleiste 1–0."
+ways.druid.howto.2,"Wirkt eine Tiergestalt einmal zur Verwandlung (3. Person); wirkt dieselbe Gestalt erneut, um in eure sterbliche Form zurückzukehren."
+ways.druid.howto.3,"Sammelt Kräuter und fertigt Heilmittel im Wildbeutel unten, dann nutzt sie aus dem Inventar oder der Schnellleiste."
+ways.ranger.howto.1,"Spezialpfeile über Inventar → Nutzen, Schnellleiste, CycleArrow-Taste (Einstellungen › Steuerung) oder Klick auf den HUD-Pfeilzähler wählen; Vorräte im Pfeilbau fertigen."
+ways.ranger.howto.2,Fallen über Inventar → Nutzen oder Schnellleiste auslegen; E auf einer ausgelösten Eisenfalle zum Bergen drücken oder Feuertöpfe/Schlingen abschießen.
+ways.ranger.howto.3,"E oder Info auf 3D-Spuren drücken, um Beute zu markieren; Pfad markieren und Tierpfeife erscheinen automatisch im Zauberbuch."
+ways.ui.quickActionsTitle,Schnellaktionen
+ways.ui.hotbarSlotted,{ability} auf Leistenplatz {slot} gelegt.
+ways.ui.actRevertForm,Gestalt ablegen
+ways.ui.actCycleArrow,Pfeil: {name}
+ways.ui.actLockQuarry,Beute markieren
+ways.ui.actBlazeTrail,Pfad markieren
+ways.ui.actWhistle,Bestienpfiff
+ways.ui.actWorldOnly,Im laufenden Spiel verfügbar.
+ways.prey.boardTitle,Flüchtige Beute: {name}
+ways.prey.boardBody,Örtliche Jäger sichteten {name} in Richtung {dir} in {region}. Spürt die Bestie auf und erlegt sie für {gold} Gold und Jägerruhm.
+ways.prey.boardFrom,Örtliche Fährtenleser
+ways.prey.accepted,Flüchtige Beute markiert: {name} im {dir}.
+ways.prey.spotted,Frische Spuren voraus — {name} schleicht in der Nähe!
+ways.prey.slain,Flüchtige Beute erlegt: {name}! Erhalten: {gold} Gold und {deeds} Meilensteintaten.
+ways.druid.holdup.optBearRoar,[Bärengestalt] Die Banditen anbrüllen — sie einschüchtern
+ways.druid.holdup.bearTriumph,Euer donnerndes Bärengebrüll bricht ihren Mut — sie lassen {gold} Gold fallen und fliehen ins Gebüsch!
+ways.druid.holdup.bearFled,Euer urtümliches Gebrüll erschüttert die Straße; die Banditen erbleichen und zerstreuen sich kampflos.
+ways.druid.holdup.bearFail,Die verzweifelten Räuber trotzen eurem Gebrüll und stürzen mit gezogenen Klingen vor!
+ways.rumor.topicLabel,Gerüchte aus der Wildnis
+ways.rumor.question,Haben Reisende von seltsamen Spuren oder Unruhe in diesen Landen berichtet?
+ways.rumor.replyHotspot,Ein erfahrener Späher flüstert: „Schatten sammeln sich nahe {place} in {region}. Ich habe den Pfad markiert.“
+ways.rumor.replyNature,"Kräuterkundige raunen, dass die Wildnis nahe {site} in {region} unruhig ist."
+ways.rumor.replyPrey,"Jäger am Herd sprechen gedämpft von {prey}, der durch die Wildnis von {region} streift."
+ways.rumor.replyFallback,Erfahrene Wanderer teilen leise Kunde über verborgene Pässe in {region} und erleichtern euren Weg.
+ways.rumor.alreadyHeard,Ihr habt in dieser Provinz heute bereits Gerüchte gesammelt. Kehrt nach Sonnenaufgang zurück.
+ways.rumor.hudReward,Einsicht in die Wildnis erlangt (+10 Weg-Taten).
+ways.track.class.boot,Stiefelspuren
+ways.track.class.paw,Tierspuren
+ways.track.class.claw,Krallenspuren
+ways.track.class.hoof,Hufspuren
+ways.track.class.drag,Schleifspuren
+ways.track.size.lone,einzeln
+ways.track.size.few,wenige
+ways.track.size.many,viele
+ways.track.owWho,Spuren: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Lagerfeuerrauch ({cls})
+ways.track.campWho,Lager: {name}
+ways.track.campWhoSize,Lager: {name} ({count})
+ways.track.whisperWho,Frische Spuren von {name} zeichnen sich vorn ab.
+ways.track.whisperWhoSize,Frische Spuren von {name} ({count}) führen weiter.
+ways.wildcraft.forageOutdoorsOnly,Sammeln ist nur draußen auf trockenem Boden möglich.
+ways.druid.ability.spriggan.name,Natursinn
+ways.spell.innateDesc,Angeborene Fähigkeit der Wege Tamriels (0 Mana). Auf Schnellleiste ziehen oder direkt wirken.
+ways.spell.cannotDelete,Angeborene Weg-Fähigkeiten können nicht gelöscht werden.
+ways.trap.craftJaw,Eisenfalle (20g)
+ways.trap.craftCaltrops,Krähenfüße (20g)
+ways.trap.craftLure,Köder (20g)
+ways.trap.craftFirepot,Feuertopf (35g)
+ways.trap.craftSnare,Frostschlinge (35g)
+ways.trap.crafted,{count}× {name} gefertigt ({cost}g Teile).
+ways.trap.needGold,{cost} Gold für Fallenteile benötigt.
+ways.trap.needRank,Benötigt Weg des Waldläufers Rang {r}+.
+ways.arrow.venomApplied,Giftpfeil vergiftet das Ziel.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Wetterharmonie kann nur unter freiem Himmel gewirkt werden.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Stimme der Wildgestalt
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Späherbiwak aktiv: keine Steifheit, -50 % Hinterhalt."
+ways.spell.badge,Weg-Fähigkeit
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Beute markiert: {name} (120s) — Kompassverfolgung und Kampfboni.
+ways.quarry.noneNearby,Kein Feind oder frische Spur im Umkreis von 45m.
+ways.ui.actLockQuarryTip,Markiert den nächsten Feind oder die nächste Spur (45m) für 120s als Beute.
+ways.ui.reflectRequired,"Raste an einem Lager, Hain, Schrein, Eigenheim oder Gasthauszimmer (Über Wege nachsinnen), um Eide zu ändern."
+ways.ui.reflectActive,"Besinnung aktiv — Eide, Synergien und Beiname können geändert werden."
+ways.rest.sacredGrove,"Heiliger-Hain-Zuflucht aktiv: Lagerwärme, -75 % Hinterhaltsrisiko und »Über deine Wege nachsinnen« freigeschaltet."
+ways.druid.nature.spawned,Die Wildnis voraus ist aufgewühlt: {site}.
+ways.druid.nature.cursedSlain,"{site} fiel im Kampf; die Wildnis verstummt, doch die Verderbnis wurde nicht gereinigt."
+ways.druid.nature.failedHeader,EREIGNIS FEHLGESCHLAGEN: {name}
+ways.druid.nature.consequencesHeading,Konsequenzen:
+ways.druid.nature.poacherBeastSaved,Das gerettete Tier ist frei — nähere dich ihm für ein Wildband.
+ways.druid.nature.poacherBeastLost,"Das gefangene Tier starb, bevor die Wilderer vertrieben wurden."
+ways.druid.nature.sidedAgainst,Du hast dich auf die Seite von [{foe}] gegen die Wildnis gestellt.
+ways.druid.nature.abandoned,"Du hast die Lichtung verlassen, bevor das Gleichgewicht wiederhergestellt war."
+ways.druid.nature.leftAlone,Du hast die Lichtung unberührt gelassen.
+ways.druid.nature.deedsGain,+{n} Druidische Taten
+ways.druid.nature.harmonyChange,{delta} Druidenharmonie
+ways.druid.nature.kynarethRep,{delta} Kynareth-Ruf
+ways.druid.nature.noDeeds,Keine druidischen Meilenstein-Taten erhalten
+ways.druid.nature.blightUnpurged,Die Verderbnis blieb ungereinigt

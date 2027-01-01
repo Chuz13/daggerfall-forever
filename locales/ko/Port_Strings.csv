@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,해안에서 폭풍이 순식간에 몰려온다오. �
 merchant.wayfaring.rumor4,대도시 사이의 교역이 활발하오. 질 좋은 강철과 연금술 약초는 꽤 좋은 값을 받는다오.
 merchant.wayfaring.noCoin,상인에게 그 물건을 모두 살 만큼의 금화가 부족하다.
 frontier.door.barredTag,빗장 걸림
+settings.sec.ways,탐리엘의 길
+menu.dep.needWays,탐리엘의 길 필요
+menu.dep.needWayRanger,순찰자의 길 필요
+menu.dep.needWayDruid,드루이드의 길 필요
+features.dffWays.title,탐리엘의 길
+features.dffWays.note,탐리엘 71개 전역에 살아 있는 소명을 활성화합니다. 일시정지 > 성장 > 길에서 행적과 시너지로 길을 발견하고 서약하며 숙련하세요. 언제든 안전하게 전환할 수 있습니다.
+features.dffWaysOathLimit.title,활성 길 서약 제한
+features.dffWaysOathLimit.note,"동시에 활성화할 길의 수를 정합니다: 무제한(전체), 이중 서약(2), 단일 서약(1). 제한을 낮춰도 초과된 길은 진행 손실 없이 휴면합니다."
+features.dffWaysOathLimit.unbound,무제한
+features.dffWaysOathLimit.dual,이중 서약 (2)
+features.dffWaysOathLimit.single,단일 서약 (1)
+features.dffWaysDiscovery.title,길 발견 방식
+features.dffWaysDiscovery.note,"자연 발견은 행적, 세계의 징후, 안내서를 통해 길을 밝힙니다. 개방은 레벨 1부터 일시정지 > 성장 > 길에서 활성화된 모든 길을 엽니다."
+features.dffWaysDiscovery.organic,자연 발견
+features.dffWaysDiscovery.open,개방
+features.dffWaysTenets.title,신조와 조화
+features.dffWaysTenets.note,"서약한 길의 신조와의 공명을 추적합니다. 조화로움은 추가 행적을 주고, 불화는 속죄할 때까지 의식을 약화시킵니다. 끄면 조화 변동이 중단됩니다."
+features.dffWaysTenets.gentle,완만함
+features.dffWaysTenets.strict,엄격함
+features.dffWaysOverworldTracking.title,오버월드: 흔적과 안개
+features.dffWaysOverworldTracking.note,"오버월드의 먼 적 아이콘을 신선한 발자국, 모닥불 연기, 정직한 시야 감지로 바꿉니다. 몰입은 흔적도 숨기며, 클래식 아이콘은 모든 아이콘을 복원합니다."
+features.dffWaysOverworldTracking.tracks,흔적과 안개
+features.dffWaysOverworldTracking.immersive,몰입
+features.dffWaysOverworldTracking.classic,클래식 아이콘
+features.dffWays3dTracks.title,3D 월드 흔적
+features.dffWays3dTracks.note,"지형과 던전 바닥에 짐승 발자국, 장화 자국, 핏자국, 길 표시를 투영합니다. 은은함은 밀도를 줄이며, 끄기는 3D 흔적을 숨깁니다."
+features.dffWays3dTracks.on,켜기
+features.dffWays3dTracks.subtle,은은함
+features.dffWayRanger.title,순찰자의 길
+features.dffWayRanger.note,"순찰자 소명을 활성화합니다: 특수 화살, 사냥감 표식 추적, 야생 생존술, 매복 회피, 사냥꾼의 은총."
+features.dffWayRangerBow.title,순찰자 활 리듬
+features.dffWayRangerBow.note,"활 당김에 황금 구간을 더해 명중률과 화살 속도를 높이고 전술 사격을 지원합니다. 은은함은 보너스를 완화하며, 끄기는 기본 타이밍을 씁니다."
+features.dffWayRangerBow.full,전체
+features.dffWayRangerBow.subtle,은은함
+features.dffWayRangerTraps.title,순찰자 덫과 올무
+features.dffWayRangerTraps.note,"재사용 가능한 곰 덫, 가시 마름쇠, 역청 화염 단지, 사냥 미끼, 서리 포자 올무를 제작하고 설치할 수 있습니다."
+features.dffWayDruid.title,드루이드의 길
+features.dffWayDruid.note,"드루이드 소명을 활성화합니다: 3인칭 야수 변신, 야생 약초 찜질, 동물 동료, 탐리엘 전역의 숲 수호."
+features.dffWayDruidShapeshift.title,드루이드 야수 변신
+features.dffWayDruidShapeshift.note,"3인칭 시점에서 숲 늑대, 큰 곰, 거대 박쥐, 가시 스프리건으로 변신해 완전한 생명체 애니메이션으로 활동합니다."
+features.dffWayDruidWildbond.title,야생 결속 동물 동료
+features.dffWayDruidWildbond.note,곁에서 함께 여행하고 휴식 중 야영지를 지키며 가벼운 안장가방을 메는 충성스러운 야수와 결속합니다.
+features.dffWayDruidHerbalism.title,드루이드 야생 약초학
+features.dffWayDruidHerbalism.note,"식물 감지, 조심스러운 채집, 그리고 생약 찜질·미끼·화로 차·숲 씨앗의 현장 조제를 활성화합니다."
+features.dffWayDruidNatureEvents.title,드루이드 자연 수호 사건
+features.dffWayDruidNatureEvents.note,"71개 전 지역에 오염된 숲 정화, 밀렵꾼 야영지, 저주받은 우두머리 야수, 성스러운 숲 분쟁을 추가합니다."
+growth.rail.ways,길
+growth.rail.waysSub,탐리엘의 소명
+ways.ui.title,탐리엘의 길
+ways.ui.masterOff,탐리엘의 길이 현재 꺼져 있습니다. 설정 › DFF › 탐리엘의 길에서 다시 켤 때까지 서약 진행도가 안전하게 보관됩니다.
+ways.ui.oathSummaryUnbound,활성 서약: {count} (무제한)
+ways.ui.oathSummaryLimited,활성 서약: {count} / {max}
+ways.ui.noActiveOaths,아직 서약한 길이 없습니다
+ways.ui.activeSynergy,활성 시너지
+ways.ui.synergyNone,없음
+ways.ui.synergyNeedTwo,활성 길 2개 서약 필요
+ways.ui.sheetEpithet,캐릭터 칭호
+ways.ui.epithetNone,없음
+ways.ui.statusActive,활성 · {roman}단계
+ways.ui.statusDormantLimit,휴면(제한) · {roman}단계
+ways.ui.statusDormant,휴면 · {roman}단계
+ways.ui.statusDiscovered,발견됨
+ways.ui.statusRumor,소문
+ways.ui.statusDisabled,비활성
+ways.ui.comingSoon,다가올 연대기에서
+ways.ui.comingSoonDesc,"이 소명에 대한 속삭임이 탐리엘의 길목에 퍼지고 있으나, 그 의식과 도구와 시련은 아직 온전히 펼쳐지지 않았습니다."
+ways.ui.btnSwear,서약하기
+ways.ui.btnReaffirm,서약 재확정
+ways.ui.btnMakePrimary,주 길로 지정
+ways.ui.btnRelease,해제의 의식
+ways.ui.oathBlocked,지금은 이 서약을 맺을 수 없습니다.
+ways.ui.releaseAsk,{way} 서약을 해제하시겠습니까?
+ways.ui.releaseNote,"단계, 행적, 은총은 안전하게 휴면 상태로 보존되며 나중에 다시 서약할 수 있습니다."
+ways.ui.rumorHint,"현장 행적, 세계의 징후, 또는 탐리엘 각지의 안내서를 통해 이 소명을 밝혀내세요."
+ways.ui.disabledHint,이 길은 설정 › DFF › 탐리엘의 길에서 꺼져 있습니다.
+ways.ui.rankLadder,단계 I – V
+ways.ui.rankGateInit,Lv.{lv}
+ways.ui.rankGate,행적 {deeds} · Lv.{lv} / 기술 {sk}
+ways.ui.deedsTitle,행적 및 진행도
+ways.ui.maxRankReached,V단계 숙달 (행적 {deeds})
+ways.ui.deedProgress,행적 {deeds} / {next} ({pct}%)
+ways.ui.bucketCraft,제작 및 수련
+ways.ui.dailyCraft,오늘: {day} / {cap}
+ways.ui.bucketField,현장 행적
+ways.ui.bucketFieldNote,적절한 적과 현장 활동
+ways.ui.bucketMilestone,세계 이정표
+ways.ui.bucketMilestoneNote,"상한 없음 · 숲, 현상금, 분쟁지"
+ways.ui.tenetsTitle,신조와 조화
+ways.ui.harmonyAttuned,조화로움
+ways.ui.harmonyBalanced,균형
+ways.ui.harmonyDiscordant,불화
+ways.ui.boonsTitle,단계별 은총
+ways.rest.reflect,자신의 길을 성찰하기
+ways.hud.meta,탐리엘의 길
+ways.hud.quarry,사냥감 표식
+ways.hud.traps,설치된 덫
+ways.overworld.hintTitle,흔적과 안개
+ways.overworld.hintBody,먼 적대 무리는 더 이상 멀리서 드러나지 않습니다. 황야의 신선한 발자국과 모닥불 연기를 쫓거나 설정 › DFF › 탐리엘의 길에서 클래식 아이콘으로 되돌리세요.
+ways.overworld.hintDismiss,확인
+ways.overworld.trackLabel,신선한 흔적
+ways.overworld.dangerTrackLabel,가까운 신선한 흔적
+ways.overworld.smokeLabel,먼 모닥불 연기
+ways.log.discovered,{way}을(를) 발견했습니다. 일시정지 › 성장 › 길에서 신조를 살펴보세요.
+ways.log.sworn,{way}에 서약했습니다.
+ways.log.released,{way}의 해제의 의식을 마쳤습니다. 진행도는 휴면 상태로 보존됩니다.
+ways.log.rankUp,행적을 쌓아 {way} {rank}단계에 올랐습니다.
+ways.log.limitDormant,서약 제한 감소: {way}이(가) 모든 진행도를 보존한 채 휴면합니다.
+ways.log.limitRestored,서약 제한 증가: {way}이(가) 다시 깨어났습니다.
+ways.primer.druid.title,위르드의 속삭임
+ways.primer.ranger.title,추적자의 연감
+ways.primer.corsair.title,일리아크 조류의 서신
+ways.primer.artificer.title,장인의 비망록
+ways.primer.vigilant.title,은빛 파수대의 연대기
+ways.primer.ansei.title,고리의 서 발췌록
+ways.ui.oathLimitReached,활성 서약 한도가 가득 찼습니다. 활성 길 하나를 해제하거나 설정에서 한도를 높이세요.
+ways.druid.name,드루이드의 길
+ways.druid.short,드루이드
+ways.druid.desc,"야수 변신, 야생 약초학, 결속된 야수, 그리고 탐리엘의 살아 있는 숲 수호."
+ways.druid.rank.1,새싹
+ways.druid.rank.2,숲길 방랑자
+ways.druid.rank.3,위르드 지킴이
+ways.druid.rank.4,심재 수호자
+ways.druid.rank.5,대드루이드
+ways.druid.tenet.1,+ 조화: 자연 사건을 정화하고 신성한 숲을 심으며 약초를 채집하고 성소나 날씨와 교감합니다.
+ways.druid.tenet.2,+ 조화: 야생 짐승을 길들이고 돌봅니다.
+ways.druid.tenet.3,− 조화: 진정된 짐승을 죽입니다.
+ways.druid.boon.r1a.name,무리의 발걸음
+ways.druid.boon.r1a.desc,"피로 소모 −6%, 달리기 +5."
+ways.druid.boon.r1b.name,조심스러운 채집
+ways.druid.boon.r1b.desc,"방수 보호 +15%, 채집 약초 +1."
+ways.druid.boon.r2a.name,무쇠껍질 가죽
+ways.druid.boon.r2a.desc,받는 피해 −4% (도 한도 20%).
+ways.druid.boon.r2b.name,굴의 목소리
+ways.druid.boon.r2b.desc,"야수 신뢰 +15, 울부짖음 치유 +10%."
+ways.druid.boon.r3a.name,달빛 송곳니
+ways.druid.boon.r3a.desc,맨손/발톱 피해 +5% (도 한도 45%).
+ways.druid.boon.r3b.name,재생의 수액
+ways.druid.boon.r3b.desc,"습포 치유 +20%, 피로 소모 −4%."
+ways.druid.boon.r4a.name,가시 수호자
+ways.druid.boon.r4a.desc,"받는 피해 −3%, 마법 저항 +10%."
+ways.druid.boon.r4b.name,밤날개 시야
+ways.druid.boon.r4b.desc,"낙하 피해 −15%, 야간 시야 +0.06."
+ways.druid.boon.r5a.name,원초의 정점
+ways.druid.boon.r5a.desc,무기/발톱 피해 +6% (도 한도 45%).
+ways.druid.boon.r5b.name,위르드의 장로
+ways.druid.boon.r5b.desc,"냉기/열 저항 +8°, 독 저항 +15%."
+ways.ranger.name,순찰자의 길
+ways.ranger.short,순찰자
+ways.ranger.desc,"특수 화살, 활 리듬, 현장 덫, 사냥감 추적, 그리고 야생 생존술의 숙련."
+ways.ranger.rank.1,선봉 정찰병
+ways.ranger.rank.2,길잡이
+ways.ranger.rank.3,추적자
+ways.ranger.rank.4,황야의 감시자
+ways.ranger.rank.5,사냥 명인
+ways.ranger.tenet.1,+ 조화: 표시한 사냥감을 추적해 처치하고 도로 매복을 피하거나 측면을 기습합니다.
+ways.ranger.tenet.2,+ 조화: 야전 덫으로 적을 잡고 야생 짐승과 유대를 맺습니다.
+ways.ranger.tenet.3,− 조화: 진정된 짐승을 죽입니다.
+ways.ranger.boon.r1a.name,천리안
+ways.ranger.boon.r1a.desc,"흔적 +120 m, 탐지 +40 m, 궁술 +5."
+ways.ranger.boon.r1b.name,부드러운 발바닥
+ways.ranger.boon.r1b.desc,"피로 소모 −6%, 은신 +5."
+ways.ranger.boon.r2a.name,화살장의 솜씨
+ways.ranger.boon.r2a.desc,활 피해 +4% (도 한도 45%).
+ways.ranger.boon.r2b.name,덫 사냥꾼의 손
+ways.ranger.boon.r2b.desc,"덫 설치 −25%, 덫 위력 +15%."
+ways.ranger.boon.r3a.name,사냥꾼의 집중
+ways.ranger.boon.r3a.desc,"표적 사냥감 명중 +10, 기습 +10% (2.25×)."
+ways.ranger.boon.r3b.name,야영술
+ways.ranger.boon.r3b.desc,"냉기 저항 +8°, 방수 보호 +15%."
+ways.ranger.boon.r4a.name,척후의 보법
+ways.ranger.boon.r4a.desc,받는 피해 −4% (도 한도 20%).
+ways.ranger.boon.r4b.name,바람 독해자
+ways.ranger.boon.r4b.desc,"냉기 저항 +4°, 조우 회피 +8%."
+ways.ranger.boon.r5a.name,심장 추적자
+ways.ranger.boon.r5a.desc,활 피해 +6% (도 한도 45%).
+ways.ranger.boon.r5b.name,오솔길의 군주
+ways.ranger.boon.r5b.desc,"피로 소모 −6%, 은신 +5, 흔적 +80 m."
+ways.corsair.name,해적의 길
+ways.corsair.short,해적
+ways.corsair.desc,"커틀러스와 권총의 리듬, 선원의 균형감, 연안 해도, 그리고 대담한 사략 면허."
+ways.corsair.rank.1,갑판원
+ways.corsair.rank.2,자유 해적
+ways.corsair.rank.3,사략선원
+ways.corsair.rank.4,조류의 선장
+ways.corsair.rank.5,바다의 군주
+ways.corsair.tenet.1,폭풍과 적의 칼날을 정면으로 맞이하라. 갑판을 내주지 마라.
+ways.corsair.tenet.2,서약한 선원을 존중하고 배를 항상 항해 가능하게 유지하라.
+ways.corsair.tenet.3,만 너머 미지의 바다와 보물을 찾아 나서라.
+ways.artificer.name,장인의 길
+ways.artificer.short,장인
+ways.artificer.desc,"현장 숫돌, 룬 각인, 드웨머 충전, 장비 해체, 그리고 명장의 정비술."
+ways.artificer.rank.1,땜장이
+ways.artificer.rank.2,톱니공
+ways.artificer.rank.3,룬 대장장이
+ways.artificer.rank.4,음조 학자
+ways.artificer.rank.5,대장인
+ways.artificer.tenet.1,칼날과 갑옷과 도구를 늘 성실히 손질하라.
+ways.artificer.tenet.2,잊힌 드웨머 장치와 희귀 유물을 발굴하라.
+ways.artificer.tenet.3,고철을 낭비하지 말고 조각을 힘으로 바꾸라.
+ways.vigilant.name,파수꾼의 길
+ways.vigilant.short,파수꾼
+ways.vigilant.desc,"은빛 기름, 광휘의 보호막, 괴물 지식, 그리고 데이드라와 언데드로부터 정착지 수호."
+ways.vigilant.rank.1,보초
+ways.vigilant.rank.2,등불지기
+ways.vigilant.rank.3,심문관
+ways.vigilant.rank.4,은빛 기사
+ways.vigilant.rank.5,대파수꾼
+ways.vigilant.tenet.1,마을 주민과 침략하는 무리 사이에 서라.
+ways.vigilant.tenet.2,"안식 없는 언데드와 데이드라, 포식성 공포를 사냥하라."
+ways.vigilant.tenet.3,쓰러진 자에게 평온한 안식을 주고 필멸의 법을 지켜라.
+ways.ansei.name,안세이의 길
+ways.ansei.short,안세이
+ways.ansei.desc,"요쿠다 검가수의 수련: 영혼검 집중, 고요한 물의 쳐내기, 그리고 흐르는 사막 보법."
+ways.ansei.rank.1,고리의 입문자
+ways.ansei.rank.2,칼날 수련생
+ways.ansei.rank.3,사막 결투가
+ways.ansei.rank.4,강철의 노래꾼
+ways.ansei.rank.5,제1위 안세이
+ways.ansei.tenet.1,걸맞은 호적수는 비겁함이 아닌 정직한 강철로 대하라.
+ways.ansei.tenet.2,매일 명상과 자세로 몸과 정신을 갈고닦아라.
+ways.ansei.tenet.3,요쿠다의 기억을 조용한 품격으로 온 땅에 전하라.
+ways.synergy.wyrd_warden.name,위르드 수호자
+ways.synergy.wyrd_warden.epithet,위르드 수호자
+ways.synergy.wyrd_warden.desc,드루이드의 약초학과 순찰자의 추적술을 결합하여 야수 유대와 채집 수확을 강화합니다.
+ways.synergy.corsair_scout.name,해적 정찰자
+ways.synergy.corsair_scout.epithet,해적 정찰자
+ways.synergy.corsair_scout.desc,연안 항해술과 야생 추적을 결합해 육지와 해안에서 민첩한 교전을 펼칩니다.
+ways.synergy.sapper.name,공병
+ways.synergy.sapper.epithet,야전 공병
+ways.synergy.sapper.desc,정밀한 덫과 특수 화살을 룬 공학 및 중량 지구력과 결합합니다.
+ways.synergy.witch_hunter.name,마녀사냥꾼
+ways.synergy.witch_hunter.epithet,마녀사냥꾼
+ways.synergy.witch_hunter.desc,은 화살촉과 사냥감 추적을 어둠의 적에 맞서는 집요한 지식과 결합합니다.
+ways.synergy.dawn_warden.name,여명 수호자
+ways.synergy.dawn_warden.epithet,여명 수호자
+ways.synergy.dawn_warden.desc,살아 있는 숲을 성화하고 태양빛 강인함으로 필멸의 정착지를 보호합니다.
+ways.synergy.desert_strider.name,사막 방랑자
+ways.synergy.desert_strider.epithet,사막 방랑자
+ways.synergy.desert_strider.desc,요쿠다 보법과 지칠 줄 모르는 정찰을 결합해 모래언덕과 험지를 누빕니다.
+ways.synergy.dawn_singer.name,여명 가수
+ways.synergy.dawn_singer.epithet,여명 가수
+ways.synergy.dawn_singer.desc,검가수의 수련을 파수꾼의 광휘로운 경계 또는 해적의 대담한 칼날과 융합합니다.
+ways.synergy.resonance.name,이중 소명의 공명
+ways.synergy.resonance.epithet,두 길을 걷는 자
+ways.synergy.resonance.desc,임의의 두 활성 길이 공명하여 행적 진행 속도가 +5% 빨라지고 이중 칭호를 얻습니다.
+input.action.cycleArrow,화살 종류 전환
+ways.arrow.standard,화살
+ways.arrow.broadhead,사냥용 광촉 화살
+ways.arrow.silverBodkin,은제 갑옷관통 화살
+ways.arrow.venomBarbed,독가시 화살
+ways.arrow.pitchFire,송진 불화살
+ways.arrow.hoarfrost,서리 화살
+ways.arrow.aetherFlare,에테르 신호 화살
+ways.arrow.tag.std,기본
+ways.arrow.tag.brd,사냥
+ways.arrow.tag.slv,은관
+ways.arrow.tag.vnm,독화
+ways.arrow.tag.fir,화염
+ways.arrow.tag.frs,서리
+ways.arrow.tag.flr,신호
+ways.arrow.cycled,화살통을 {name}({count})로 맞췄습니다.
+ways.arrow.fallback,마지막 {name}을(를) 소진해 일반 화살을 꺼냅니다.
+ways.arrow.noneCarried,가방에 다른 종류의 화살이 없습니다.
+ways.arrow.campfireRelit,송진 불화살이 꺼진 모닥불에 다시 불을 붙입니다.
+ways.arrow.flareLit,에테르 신호탄이 밝게 타올라 주위의 시선을 끕니다.
+ways.fletch.batch5,5묶음 제작
+ways.bow.sweetSpot,완벽한 당김!
+ways.bow.overHoldCancel,팔 힘이 빠져 활시위가 느슨해집니다.
+ways.bow.pinningShot,다리 겨냥 사격이 {target}의 발을 묶습니다!
+ways.bow.interruptShot,화살이 휘두르던 {target}을(를) 비틀거리게 합니다!
+ways.bow.ambushShot,매복 사격! ({mult}x)
+ways.trap.ironJaw,철제 덫
+ways.trap.briarCaltrops,가시 마름쇠
+ways.trap.pitchFirepot,송진 화염 단지
+ways.trap.huntersLure,사냥꾼의 미끼
+ways.trap.frostVenomSnare,서리-독 올가미
+ways.trap.arming,{name} 설치 중...
+ways.trap.tossing,{name} 투척 중...
+ways.trap.placed,{name} 설치 완료.
+ways.trap.reclaimed,{name} 회수 완료.
+ways.trap.reclaimHint,[E] {name} 회수
+ways.trap.capReached,이미 {cap}개의 덫을 설치했습니다. 가장 오래된 덫이 해 없이 풀립니다.
+ways.trap.busy,지금은 덫을 설치할 수 없습니다.
+ways.trap.winded,숨이 차서 덫을 설치할 수 없습니다.
+ways.trap.cancelled,덫 설치가 중단되었습니다.
+ways.trap.triggered,{name}이(가) {target}에게 발동했습니다!
+ways.trap.detonated,화살이 {name}을(를) 기폭했습니다!
+ways.trap.lureActive,미끼의 향기와 방울 소리가 근처의 적을 끌어들입니다.
+ways.trap.coopDisabled,온라인 플레이 중에는 야전 덫을 사용할 수 없습니다.
+ways.hud.trapsChip,덫
+ways.bushcraft.fieldDress,현장 손질
+ways.bushcraft.fieldDressDone,{target} 손질 완료: {loot}.
+ways.bushcraft.fieldDressNothing,더 이상 챙길 만한 부위가 남아 있지 않습니다.
+ways.bushcraft.bivouacSet,정찰병 노숙지를 꾸렸습니다 — 황야 속에서도 편안히 쉬었습니다.
+ways.bushcraft.bivouacGuarded,유대 동료가 노숙지를 지킵니다.
+ways.ranger.blaze.name,길표식 남기기
+ways.ranger.blaze.automapNote,길표식
+ways.ranger.blaze.marked,바닥에 분필 표식을 긋고 지도에 기록합니다.
+ways.track.wildTrail,신선한 흔적
+ways.track.campTrail,채집 흔적
+ways.track.woundedPrey,부상당한 사냥감
+ways.track.whisperBlood,신선한 핏방울이 앞쪽의 부상당한 흔적을 가리킵니다.
+ways.track.whisperPaw,땅에 깊이 찍힌 발자국 — 포식자가 얼마 전 지나갔습니다.
+ways.track.whisperClaw,날카로운 발톱 자국이 앞쪽 땅을 긁고 지나갔습니다.
+ways.track.whisperHoof,무거운 발굽 자국이 오솔길을 가로지릅니다.
+ways.track.whisperDrag,느리고 무거운 끌림 자국이 흙바닥을 갈아 놓았습니다.
+ways.track.whisperBoot,신선한 장화 발자국이 이어집니다 — 산적이나 정찰병이 근처에 있습니다.
+ways.track.quarryLocked,사냥감 표식: {name}.
+ways.track.listenHeard,문 너머에서 발소리가 들립니다({count}).
+ways.track.coldDraft,가까운 돌벽 틈에서 희미한 찬바람이 속삭입니다.
+ways.track.intelTopicLabel,길목 추적 정보 교환
+ways.track.intelQuestion,정찰병들과 여행객들이 길에서 어떤 소식을 전해 왔소?
+ways.track.intelHudGranted,지역 추적 보고로 도로 정보를 얻었습니다(24시간).
+ways.track.intelAlreadyDone,오늘 이 지방에서는 이미 추적 기록을 교환했습니다. 해가 뜬 뒤에 다시 오십시오.
+ways.track.intelReplyHotspot,길표식과 경고를 주고받으며 {place} 근처의 새로운 흔적을 알아냅니다.
+ways.track.intelReplyTavern,단골들과 길표식과 소문을 견주어 오늘 더 안전한 행로를 확보합니다.
+ways.track.intelReplyTraveler,화덕 가의 여행객과 도로 표식을 비교해 내일 더 안전한 길을 그려 냅니다.
+ways.track.travelerIntelOpt,[추적 기록] 도로 표식과 흔적 비교
+ways.druid.form.wolf,숲 늑대
+ways.druid.form.bear,큰 곰
+ways.druid.form.bat,거대 박쥐
+ways.druid.form.spriggan,가시 스프리건
+ways.druid.shift.enter,뼈가 야생에 순응하며 당신은 {form}의 형상을 취합니다.
+ways.druid.shift.revert,야생의 형상이 물러나고 다시 필멸의 모습으로 돌아옵니다.
+ways.druid.shift.lockedRank,드루이드의 길이 아직 충분히 깊지 않아 {form}의 형상을 취할 수 없습니다.
+ways.druid.shift.lockedLycan,허씬의 피가 지배하고 있습니다. 야수가 당신을 다스리는 동안 드루이드 형상은 응답하지 않습니다.
+ways.druid.shift.lockedOnline,다른 여행자와 나란히 걸을 때는 야생 형상을 엮을 수 없습니다.
+ways.druid.shift.lockedDisabled,드루이드 변신이 현재 설정에서 비활성화되어 있습니다.
+ways.druid.shift.noCast,야생 형상에서 주문을 엮을 수 있는 것은 가시 스프리건뿐입니다.
+ways.druid.shift.noSpyglass,짐승의 눈으로는 망원경을 들여다볼 수 없습니다.
+ways.druid.bat.featherGrace,숲바람의 기류가 하강을 부드럽게 받아 줍니다.
+ways.druid.bat.winded,날개가 지쳐 양력을 잃었습니다 — 내려앉을 곳을 찾으세요!
+ways.druid.bat.warded,비전의 결계가 당신의 날개를 아래로 짓누릅니다.
+ways.druid.ability.howl.name,무리의 울부짖음
+ways.druid.ability.howl.cast,울부짖음이 황야를 가로질러 동족에게 답하고 살아 있는 존재 {count}의 냄새를 맡습니다.
+ways.druid.ability.roar.name,곰의 포효
+ways.druid.ability.roar.cast,우레 같은 포효가 앞쪽 대지를 뒤흔듭니다.
+ways.druid.ability.sonar.name,반향 정위
+ways.druid.ability.sonar.cast,날카로운 외침이 어둠 속 {count}개의 형상에서 메아리쳐 돌아옵니다.
+ways.druid.ability.cooldown,{ability}은(는) 다시 부르기까지 {secs}초가 필요합니다.
+ways.druid.ability.needForm,목소리를 부르기 전에 먼저 야생 형상을 취하세요.
+ways.druid.commune.name,대지와의 교감
+ways.druid.commune.start,무릎을 꿇고 뿌리와 바람과 돌의 소리에 귀를 기울입니다...
+ways.druid.commune.combat,칼날을 뽑은 상태에서는 대지와 교감할 수 없습니다.
+ways.druid.commune.cooldown,대지가 최근에 응답했습니다. 다시 교감하기 전에 잠시 기다리세요.
+ways.druid.commune.result,대지가 답합니다: {summary}
+ways.druid.weather.name,날씨의 조화
+ways.druid.weather.cast,키나레스께 고요한 기도를 올리자 하늘이 누그러지기 시작합니다.
+ways.druid.weather.cooldown,하늘에는 하루에 한 번만 간구할 수 있습니다.
+ways.druid.weather.lockedRank,날씨의 조화는 위어드 돌보미 단계에서 열립니다.
+ways.druid.town.warn,마을 사람들이 야생 형상에 뒷걸음질합니다 — 경비병이 개입하기 전에 본래 모습으로 돌아가세요.
+ways.druid.town.guard,도시 경비대가 야생 짐승을 거리에서 몰아내려 움직입니다!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,바람의 은총
+ways.druid.hud.tideSkin,조수의 피부
+ways.druid.lich.taintConsecrate,언데드의 오염이 살아 있는 숲을 밀어냅니다. 본성을 가리거나 먼저 오염을 정화하세요.
+ways.wildbond.defaultName,야생 동료
+ways.wildbond.stance.wait,대기
+ways.wildbond.stance.defensive,경계
+ways.wildbond.stance.aggressive,사냥
+ways.wildbond.stance.follow,따르기
+ways.wildbond.trust.kin,혈연
+ways.wildbond.trust.loyal,충성
+ways.wildbond.trust.wary,차분
+ways.wildbond.trust.skittish,겁많음
+ways.wildbond.needWay,야생의 결속을 맺으려면 드루이드의 길 또는 레인저의 길에 맹세하세요.
+ways.wildbond.notBeast,야생의 길들지 않은 짐승만이 야생의 결속에 응답할 수 있습니다.
+ways.wildbond.needSprigganRank,드루이드의 길의 심재 수호자만이 스프리건과 결속할 수 있습니다.
+ways.wildbond.capFull,야생의 결속이 이미 가득 찼습니다 ({cur}/{max}).
+ways.wildbond.tooFierce,이 짐승은 아직 너무 사나워 부름에 응하지 않습니다.
+ways.wildbond.needCalmOrLure,결속을 맺기 전에 짐승을 진정시키거나 야심의 미끼를 건네세요.
+ways.wildbond.bonded,{name}이(가) 부름에 응답해 당신 곁을 걷습니다.
+ways.wildbond.packFull,{name}은(는) 물품을 {max}개 넘게 지닐 수 없습니다.
+ways.wildbond.epithetEarned,깊은 신뢰가 피어납니다 — 이제 동료는 {name}(으)로 불립니다.
+ways.wildbond.petted,{name}이(가) 따뜻하게 당신 손에 기댑니다.
+ways.wildbond.needPoultice,동료를 돌볼 살아 있는 습포가 없습니다.
+ways.wildbond.fed,{name}이(가) 살아 있는 습포를 받아 체력과 신뢰가 회복되었습니다.
+ways.wildbond.epithetLocked,별칭을 고르기 전에 {name}과(와) 더 깊은 신뢰를 쌓으세요.
+ways.wildbond.renamed,이제 동료는 {name}(으)로 불립니다.
+ways.wildbond.whistle.name,짐승 호루라기
+ways.wildbond.whistle.none,휘파람이 황야로 퍼졌지만 결속된 짐승이 응답하지 않습니다.
+ways.wildbond.whistle.called,날카로운 휘파람이 야생 동료들을 다시 곁으로 불러 모읍니다.
+ways.wildbond.rescuedItems,야생의 결속이 잦아들었습니다: 지니고 있던 물품 {count}개가 배낭으로 돌아왔습니다.
+ways.wildbond.tameTitle,야생의 결속: {name}
+ways.wildbond.tamePrompt,생물이 차분히 당신을 바라봅니다. 야생의 결속을 맺을까요?
+ways.wildbond.opt.bond,야생 동료로 결속
+ways.wildbond.statusLine,체력: {hp}/{maxHp}  ·  신뢰: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,쓰다듬고 칭찬하기
+ways.wildbond.opt.feed,살아 있는 습포로 돌보기
+ways.wildbond.opt.pack,짐꾸러미 열기 ({cur}/{max})
+ways.wildbond.opt.stance,태세 전환 ({stance})
+ways.wildbond.stanceSet,{name} 태세: {stance}.
+ways.wildbond.opt.epithet,별칭 고르기
+ways.wildbond.opt.dismiss,야생으로 돌려보내기
+ways.wildbond.dismissedItems,{name}이(가) 야생으로 돌아갑니다. 물품 {count}개가 배낭으로 돌아왔습니다.
+ways.wildbond.dismissed,{name}이(가) 평온히 야생으로 돌아갑니다.
+ways.wildbond.recovered,{name}이(가) 회복하여 다시 당신 곁으로 달려옵니다.
+ways.wildbond.townWait,{name}이(가) 성벽 밖에서 묵묵히 기다립니다.
+ways.wildbond.knockedOut,{name}이(가) 상처를 돌보러 물러났으며 회복되면 돌아옵니다.
+ways.wildbond.levelUp,{name}이(가) 한층 사나워집니다 (Lv.{lvl})!
+ways.wildbond.roster.head,야생의 결속 동료 ({used} / {cap})
+ways.wildbond.roster.trust,신뢰 {n}% ({tier})
+ways.wildbond.epithet.1,그림자털
+ways.wildbond.epithet.2,가시턱
+ways.wildbond.epithet.3,바람질주
+ways.wildbond.epithet.4,숲지기
+ways.wildbond.epithet.5,잿빛송곳니
+ways.wildbond.epithet.6,달추적자
+ways.wildcraft.disabled,드루이드 야생 약초술이 현재 비활성화되어 있습니다.
+ways.wildcraft.needRank,{name}을(를) 준비하려면 드루이드의 길을 더 깊게 닦으세요.
+ways.wildcraft.needHerbs,{name}을(를) 준비하려면 약초({family})를 더 모으세요.
+ways.wildcraft.crafted,{name} {count}개를 준비했습니다.
+ways.wildcraft.grove.combat,칼날을 뽑은 상태에서는 신성한 숲을 심을 수 없습니다.
+ways.wildcraft.grove.wildOnly,신성한 숲의 씨앗은 탁 트인 야생 토양에서만 뿌리를 내립니다.
+ways.wildcraft.grove.water,씨앗은 물 위에서 뿌리를 내릴 수 없습니다.
+ways.wildcraft.grove.occupied,다듬은 돌과 초소가 이곳 흙을 짓누르고 있습니다. 손대지 않은 야생 땅을 찾으세요.
+ways.wildcraft.poulticeUsed,살아 있는 습포가 상처를 아물게 하고 여독을 풀어 줍니다.
+ways.wildcraft.grovePlanted,비취빛 새싹이 살아 있는 성소를 일으켜 {days}일 동안 이 땅을 보호합니다.
+ways.wildcraft.hearthbloomUsed,화롯불꽃 달임차의 온기가 퍼져 호흡과 사지를 안정시킵니다.
+ways.wildcraft.wyrdPitchUsed,수지와 야생 독이 90초 동안 당신의 타격을 감쌉니다.
+ways.wildcraft.lureReady,야심의 미끼를 야생 짐승 가까이에서 쓰거나 사냥꾼의 미끼와 함께 사용하세요.
+ways.wildcraft.forage.doneToday,오늘 이곳에서 자연 자란 풀은 이미 모두 채집했습니다.
+ways.wildcraft.forage.found,덤불에서 야생 약초 {count}개를 채집했습니다.
+ways.wildcraft.livingPoultice,살아 있는 습포
+ways.wildcraft.livingPoultice.desc,25초에 걸쳐 체력을 35% 회복하고 출혈과 경직을 없애거나 결속된 짐승을 치유합니다.
+ways.wildcraft.wildheartLure,야심의 미끼
+ways.wildcraft.wildheartLure.desc,야생 짐승을 끌어들이고 진정시키며(결속 시 신뢰 +15) 사냥꾼의 미끼를 강화합니다.
+ways.wildcraft.sacredGroveSeed,신성한 숲의 씨앗
+ways.wildcraft.sacredGroveSeed.desc,비전투 시 지도에 표시되는 살아 있는 성소를 심어 휴식을 보호합니다(기습 -75%).
+ways.wildcraft.hearthbloomSteep,화롯불꽃 달임차
+ways.wildcraft.hearthbloomSteep.desc,지구력 회복을 안정시키고 추위와 피로를 덜어 주는 따뜻한 달임차입니다.
+ways.wildcraft.wyrdPitchResin,위어드 송진과 독수지
+ways.wildcraft.wyrdPitchResin.desc,"90초 동안 발톱을 코팅하고 무기 독 지속시간을 늘리며(+20%), 레인저 특수 화살과 덫 생산량을 1.5배로 높입니다."
+ways.wildcraft.hud.meta,야생 약초술
+ways.wildcraft.wyrdPitchActive,위어드 송진 활성 ({secs}초)
+ways.wildcraft.poulticeActive,살아 있는 습포 회복 중 ({secs}초)
+ways.wildcraft.groveMapLabel,신성한 숲
+ways.wildcraft.family.leaf,아무 잎이나 꽃
+ways.wildcraft.family.berry,아무 열매나 과실
+ways.wildcraft.family.root,"아무 뿌리, 나무껍질 또는 이끼"
+ways.wildcraft.family.rare,아무 야생 버섯 또는 희귀 약초
+ways.druid.notice.title,야생의 속삭임
+ways.druid.notice.activeBody,나무꾼들과 키나레스 순례자들이 인근 야생의 이상 징후를 전합니다: {event}. 푸른 바람을 따라 대지를 치유하세요.
+ways.druid.notice.ambientBody,키나레스 사제들은 이 지방의 거친 변두리에서 불안한 짐승들과 썩어 가는 뿌리를 목격하고 있습니다. 자연의 부름에 따라 야생으로 걸음을 옮기세요.
+ways.druid.nature.resolved,{site}에 균형이 돌아옵니다. 야생이 한결 편안히 숨 쉽니다.
+ways.druid.nature.groveKeepers,숲의 수호자
+ways.druid.nature.blightCult,역병 파종자
+ways.druid.nature.blightedGrove.c1,1. [{f2}]을(를) 몰아내고 오염된 제단을 정화한다
+ways.druid.nature.blightedGrove.c2,2. 스프리건 의식이나 신성한 숲의 씨앗으로 평화롭게 뿌리를 정화한다 (회복 / 변화)
+ways.druid.nature.blightedGrove.c3,3. 숲을 운명에 맡긴다
+ways.druid.nature.cagedBeast,우리에 갇힌 짐승
+ways.druid.nature.poachers,밀렵꾼
+ways.druid.nature.poacherCamp.c1,1. 올무를 부수고 [{f2}]을(를) 쫓아낸다 (야생의 결속 보너스)
+ways.druid.nature.poacherCamp.c2,2. 큰 곰의 형상이나 냉철한 위엄으로 밀렵꾼을 위협한다 (거리 지혜)
+ways.druid.nature.poacherCamp.c3,3. 짐승의 자유를 사들인다 (150골드)
+ways.druid.nature.poacherCamp.c4,4. 간섭하지 않고 지나친다
+ways.druid.nature.wilds,야생
+ways.druid.nature.cursedAlpha,고통받는 우두머리
+ways.druid.nature.cursedBeast.c1,1. 짐승을 신중히 제압한다 (정화를 위해 체력 35% 미만 시 5초 휴전)
+ways.druid.nature.cursedBeast.c2,2. 멀리서 저주를 달랜다 (회복 / 변화)
+ways.druid.nature.cursedBeast.c3,3. 짐승을 크게 돌아 피해 간다
+ways.druid.nature.loggers,벌목단
+ways.druid.nature.encroachment.c1,1. 마을과 숲 사이에 균형의 경계를 세운다 (예절 / 스프리건 / 신성한 숲의 씨앗)
+ways.druid.nature.encroachment.c2,2. [{f2}]을(를) 신성한 숲 밖으로 몰아낸다
+ways.druid.nature.encroachment.c3,3. 나무꾼과 숲이 스스로 다툼을 해결하도록 둔다
+ways.druid.nature.ceasefire,고통받는 우두머리가 비틀거립니다 — 저주를 정화할 수 있도록 동료들이 5초 동안 공격을 멈춥니다!
+ways.druid.nature.blightedGrove.c4,2. 오염된 수액을 채취하려 [{f2}] 편에 선다
+ways.druid.nature.poacherCamp.c2atk,2. 가죽 몫을 대가로 [{f2}]의 사냥감 확보를 돕는다
+ways.druid.nature.cursedBeast.c4,2. 고통받는 짐승을 곧바로 사냥해 가죽을 챙긴다
+ways.druid.nature.encroachment.c4,2. 마을 목재를 베어 내기 위해 [{f2}] 편에 선다
+ways.wildcraft.ui.satchel,야생 약초 휴대 주머니
+ways.wildcraft.ui.forage,야생 식물 채집
+ways.wildcraft.ui.prepare,조제
+ways.trap.disabled,레인저 덫이 현재 비활성화되어 있습니다.
+ways.trap.blocked,지금은 덫을 설치할 수 없습니다.
+ways.druid.form.noCast,야수 형상에서는 마법을 시전할 수 없습니다.
+ways.fletch.title,야외 화살 제작
+ways.arrow.selectStandard,일반 화살 선택
+ways.holdup.trailSensePrompt,앞쪽의 선명한 발자국과 낮은 속삭임이 길목에 숨은 매복을 드러냅니다.
+ways.holdup.trailSenseSlip,[흔적 감각] 크게 우회해 들키지 않고 지나간다
+ways.holdup.trailSenseFlank,[추적자] 바람을 거슬러 돌아 두목의 측면을 몰래 노린다
+ways.holdup.trailSenseWalkIn,당당히 앞으로 나서 맞선다
+ways.holdup.trailSenseEvaded,능선을 소리 없이 우회해 노상강도들을 텅 빈 길에 남겨 두었습니다.
+ways.holdup.trailSenseFlanked,들키지 않고 높은 측면으로 미끄러져 들어가 두목을 정확히 조준했습니다.
+ways.travel.turnTablesOpt,[추적자] 전세 역전 — 몰래 측면으로 우회한다
+ways.travel.turnTablesDone,약탈자들이 길을 살피는 사이 소리 없이 측면으로 돌아갔습니다. 두목이 사냥감으로 지정되었습니다.
+ways.druid.nature.seedSpent,신성한 숲의 씨앗 1개를 심었습니다
+ways.druid.cursedBeast.title,무릎 꿇은 {name}
+ways.druid.cursedBeast.prompt,고통받는 우두머리 야수가 어두운 역병에 떨며 무릎 꿇었습니다. 광기가 돌아오기 전에 서두르십시오.
+ways.druid.cursedBeast.optCleansePoultice,정화하고 풀어주기 (살아있는 찜질약 1개 소모)
+ways.druid.cursedBeast.optCleanseSpriggan,정화하고 풀어주기 (가시 스프리건 의식)
+ways.druid.cursedBeast.optCleanseRoll,정화하고 풀어주기 (회복 / 변화)
+ways.druid.cursedBeast.optBond,야생 동료로 결속 (야생의 유대)
+ways.druid.cursedBeast.optLeave,평화롭게 떠나기
+ways.druid.cursedBeast.cleanseFail,역병이 의식에 반발하며 야수가 다시 싸움에 뛰어듭니다!
+ways.druid.cursedBeast.cleansedPoultice,살아있는 찜질약이 역병을 뽑아냈습니다. 마침내 풀려난 {name}은(는) {herb}을(를) 남기고 야생으로 달려갑니다.
+ways.druid.cursedBeast.cleansed,에메랄드빛 속에서 저주가 깨어졌습니다. 마침내 풀려난 {name}은(는) {herb}을(를) 남기고 야생으로 달려갑니다.
+ways.wildcraft.lureCalmed,야생심장 미끼가 주변 야수 {count}마리를 진정시켰습니다. 다가가 야생의 유대를 맺으십시오.
+ways.wildbond.opt.rename,이름 변경
+ways.wildbond.opt.saveName,저장
+ways.ui.harmonyExplain,+30 조화: 길 업적 +10% · −30 불화: 길 지속 보너스 절반 감소.
+ways.dialogue.epithetGreet,"반갑습니다, {epithet}. {greeting}"
+hotspots.hud.dangerZone,위험 지대
+ways.overworld.windLabel,바람: {dir}
+ways.overworld.windCalm,바람: 고요함
+ways.ui.unlocksTitle,등급별 해금
+ways.ui.howToUseTitle,능력 사용법
+ways.druid.tenet.4,− 조화: 밀렵꾼이나 역병 편에 서거나 야수 형상으로 도시 경보를 울립니다.
+ways.ranger.tenet.4,− 조화: 덫으로 시민을 다치게 하거나 수비자와 여행자에 맞서 약탈자 편에 섭니다.
+ways.druid.unlock.r1,"숲늑대 형상 (속도 +30%, 야간 시야), 무리 울음, 대지와의 교감, 야생의 결속 (1마리), 습포 & 야심 미끼."
+ways.druid.unlock.r2,"큰곰 형상 (체력 +35%, 곰 포효), 부드러운 채집 (약초 +1), 신성한 숲의 씨앗 & 화덕꽃 달임약."
+ways.druid.unlock.r3,"거대 박쥐 형상 (비행, 공중 음파탐지, 4초 깃털 낙하), 날씨 조화, 위어드 송진."
+ways.druid.unlock.r4,"가시 스프리건 형상 (마나 -25%, 시전 속도 +20%, 야수 평화), 조수 피부 (수중 호흡, 수영 +60%; 아르고니안 R-III), 두 번째 야생 동료."
+ways.druid.unlock.r5,원초적 진화 (형상 최대 능력치 & 데이드릭 등급 발톱; 맨손/발톱 +20%).
+ways.ranger.unlock.r1,"화살: 브로드헤드, 은촉(은), 독, 에테르 조명탄; 쇠덫, 가시 마름쇠, 사냥꾼 미끼; 야생의 결속(1마리); 흔적 660 m; 바람 아래 은신(-15%)."
+ways.ranger.unlock.r2,송진 불화살 & 서리 화살; 불단지 & 냉기 독 올가미; 고정 사격; 정찰 야영; 찬바람 비밀 통로; 흔적 720 m.
+ways.ranger.unlock.r3,은촉 → 미스릴; 사냥감 방어 관통 +10% & 측면 기습; 바람 아래(-22%); 흔적 780 m.
+ways.ranger.unlock.r4,최대 설치 덫 4 → 5; 흔적 840 m.
+ways.ranger.unlock.r5,은촉 → 데이드릭; 사냥감 명중 +20 & 기습 +35%; 바람 아래(-30%); 흔적 900 m.
+ways.druid.howto.1,"야생 형상, 울음/포효/음파탐지, 교감, 날씨 조화, 야수 호루라기는 주문서에 자동으로 추가됩니다 — 단축바 1–0에 끌어놓으세요."
+ways.druid.howto.2,"야생 형상 주문을 한 번 시전해 변신하고(3인칭), 같은 형상을 다시 시전해 본모습으로 돌아옵니다."
+ways.druid.howto.3,아래 채집 주머니에서 약초를 모아 치료약을 제작한 뒤 소지품이나 단축바에서 사용하세요.
+ways.ranger.howto.1,"특수 화살은 소지품 → 사용, 단축바, CycleArrow 키(설정 › 조작), 또는 HUD 화살 표시 클릭으로 선택하세요."
+ways.ranger.howto.2,덫은 소지품 → 사용이나 단축바로 설치하세요; 작동한 쇠덫은 E 키로 회수하고 불단지/올가미는 쏴서 기폭할 수 있습니다.
+ways.ranger.howto.3,3D 흔적에서 E 또는 Info를 눌러 사냥감을 지정하세요; 길 표시와 야수 호루라기는 주문서에 자동 추가됩니다.
+ways.ui.quickActionsTitle,빠른 행동
+ways.ui.hotbarSlotted,{ability}이(가) {slot}번 슬롯에 배치되었습니다.
+ways.ui.actRevertForm,원래 모습
+ways.ui.actCycleArrow,화살: {name}
+ways.ui.actLockQuarry,사냥감 지정
+ways.ui.actBlazeTrail,길 표시
+ways.ui.actWhistle,야수 호루라기
+ways.ui.actWorldOnly,플레이 중 사용 가능.
+ways.prey.boardTitle,희귀한 사냥감: {name}
+ways.prey.boardBody,지역 사냥꾼들이 {region}의 {dir} 쪽에서 {name}을(를) 목격했습니다. 추적해 처치하면 {gold} 골드와 사냥꾼 명성을 얻습니다.
+ways.prey.boardFrom,지역 추적자들
+ways.prey.accepted,희귀 사냥감 표시됨: {name} ({dir}).
+ways.prey.spotted,전방에 신선한 흔적 — {name}이(가) 근처를 배회 중입니다!
+ways.prey.slain,희귀 사냥감 처치: {name}! {gold} 골드와 주요 업적 {deeds} 획득.
+ways.druid.holdup.optBearRoar,[곰 형상] 산적들에게 포효하여 위협하기
+ways.druid.holdup.bearTriumph,천둥 같은 곰의 포효에 산적들이 겁에 질려 {gold} 골드를 떨어뜨리고 수풀로 도망칩니다!
+ways.druid.holdup.bearFled,원초적인 포효가 길을 뒤흔듭니다. 산적들은 창백해져 싸움도 없이 흩어집니다.
+ways.druid.holdup.bearFail,절박한 산적들이 포효를 견디고 칼을 뽑아 달려듭니다!
+ways.rumor.topicLabel,야생의 소문
+ways.rumor.question,여행자들이 이 땅의 기이한 흔적이나 불안에 대해 이야기하던가요?
+ways.rumor.replyHotspot,"노련한 정찰병이 속삭입니다: ""{region}의 {place} 근처에 그림자가 모이고 있습니다. 길을 표시해 두었습니다."""
+ways.rumor.replyNature,약초꾼들은 {region}의 {site} 근처에서 야생이 술렁인다고 수군거립니다.
+ways.rumor.replyPrey,화롯가의 사냥꾼들이 {region}의 야생을 배회하는 {prey}에 대해 낮게 이야기합니다.
+ways.rumor.replyFallback,경험 많은 나그네들이 {region}의 숨은 길에 관한 지혜를 나누어 길을 한결 수월하게 합니다.
+ways.rumor.alreadyHeard,오늘 이 지역에서 이미 야생의 소문을 들었습니다. 해가 뜬 뒤 다시 오십시오.
+ways.rumor.hudReward,지역 야생 정보를 얻었습니다 (길 업적 +10).
+ways.track.class.boot,장화 자국
+ways.track.class.paw,야수 발자국
+ways.track.class.claw,발톱 자국
+ways.track.class.hoof,발굽 자국
+ways.track.class.drag,끌린 흔적
+ways.track.size.lone,단독
+ways.track.size.few,소수
+ways.track.size.many,다수
+ways.track.owWho,흔적: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,모닥불 연기 ({cls})
+ways.track.campWho,야영지: {name}
+ways.track.campWhoSize,야영지: {name} ({count})
+ways.track.whisperWho,전방에 {name}의 신선한 흔적이 있습니다.
+ways.track.whisperWhoSize,전방으로 {name} ({count})의 신선한 흔적이 이어집니다.
+ways.wildcraft.forageOutdoorsOnly,채집하려면 야외의 마른 땅에 있어야 합니다.
+ways.druid.ability.spriggan.name,자연 감각
+ways.spell.innateDesc,탐리엘의 길 고유 능력 (마나 0). 단축바에 올려두거나 바로 시전하세요.
+ways.spell.cannotDelete,고유 길 능력은 삭제할 수 없습니다.
+ways.trap.craftJaw,쇠덫 (20g)
+ways.trap.craftCaltrops,마름쇠 (20g)
+ways.trap.craftLure,미끼 (20g)
+ways.trap.craftFirepot,불단지 (35g)
+ways.trap.craftSnare,냉기 올가미 (35g)
+ways.trap.crafted,{name} {count}개 제작 (부품 {cost}g).
+ways.trap.needGold,덫 부품에 {cost} 골드가 필요합니다.
+ways.trap.needRank,레인저의 길 {r}등급 이상이 필요합니다.
+ways.arrow.venomApplied,독 화살이 대상을 중독시킵니다.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,날씨 조화는 야외에서만 시전할 수 있습니다.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,야생 형상의 목소리
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"정찰병 야영 활성: 결림 없음, 매복 확률 -50%."
+ways.spell.badge,길의 능력
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,사냥감 지정: {name} (120초) — 나침반 추적 및 전투 보너스.
+ways.quarry.noneNearby,45m 내에 적이나 신선한 흔적이 없습니다.
+ways.ui.actLockQuarryTip,45m 내 가장 가까운 적이나 흔적을 120초 동안 사냥감으로 지정합니다.
+ways.ui.reflectRequired,"서약, 시너지, 칭호는 야영지·성소·자택·여관 휴식(길 되돌아보기)에서만 변경할 수 있습니다."
+ways.ui.reflectActive,"성찰 중 — 서약, 시너지, 칭호를 변경할 수 있습니다."
+ways.rest.sacredGrove,"신성한 숲 성역 활성화: 야영 온기, 매복 위험 -75%, 길 성찰하기 해금됨."
+ways.druid.nature.spawned,앞쪽 야생이 소란스럽습니다: {site}.
+ways.druid.nature.cursedSlain,{site}이(가) 전투에서 쓰러졌습니다. 야생은 조용해졌지만 역병은 정화되지 않았습니다.
+ways.druid.nature.failedHeader,이벤트 실패: {name}
+ways.druid.nature.consequencesHeading,결과:
+ways.druid.nature.poacherBeastSaved,구출된 야수가 자유로워졌습니다 — 다가가서 야생의 유대를 맺으세요.
+ways.druid.nature.poacherBeastLost,밀렵꾼을 몰아내기 전에 갇혀 있던 야수가 쓰러졌습니다.
+ways.druid.nature.sidedAgainst,당신은 야생이 아닌 [{foe}] 편에 섰습니다.
+ways.druid.nature.abandoned,균형을 되찾기 전에 공터를 떠났습니다.
+ways.druid.nature.leftAlone,공터를 건드리지 않고 떠났습니다.
+ways.druid.nature.deedsGain,드루이드 공적 +{n}
+ways.druid.nature.harmonyChange,드루이드 조화 {delta}
+ways.druid.nature.kynarethRep,키나레스 평판 {delta}
+ways.druid.nature.noDeeds,드루이드 이정표 공적을 얻지 못했습니다
+ways.druid.nature.blightUnpurged,역병이 정화되지 않은 채 남았습니다

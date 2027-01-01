@@ -89,6 +89,32 @@ import { coverDistance } from '../../ai/cover.js';   // TACT1: billboards are co
 import { groundHit } from '../../player/groundRay.js';   // AUDIT GROUND-BOLT C1: the clear shot meets the terrain, as the shot does
 import { tacticsStep, tacticsNow, breakWindup } from '../../ai/tactics.js';   // TACT2: the tactics brain; TELL1: its clock, for the stagger's end
 
+/** Cycle-free hook registered by `rangerTracking.js` (`rangerFoeSightMult`) for Windward & Shadow-Stalking. */
+var _foeSightMultProvider;
+export function registerFoeSightMultProvider(fn) {
+  _foeSightMultProvider = typeof fn === 'function' ? fn : undefined;
+}
+
+/** Cycle-free hook registered by `waysHost.js` / `druidForms.js` (`isPeacefulToBeasts`) for Thorn Spriggan beast peace. */
+var _beastPeaceCheck;
+export function registerBeastPeaceCheck(fn) {
+  _beastPeaceCheck = typeof fn === 'function' ? fn : undefined;
+}
+
+const ORDINARY_WILD_BEAST_IDS = new Set([
+  MOBILE_TYPES.Rat,
+  MOBILE_TYPES.GrizzlyBear,
+  MOBILE_TYPES.SabertoothTiger,
+  MOBILE_TYPES.Spider,
+  MOBILE_TYPES.Slaughterfish,
+  MOBILE_TYPES.GiantBat,
+  MOBILE_TYPES.GiantScorpion,
+  MOBILE_TYPES.Spriggan,
+  MOBILE_TYPES.Dreugh,
+  MOBILE_TYPES.Lamia,
+  MOBILE_TYPES.Harpy,
+]);
+
 // C15 knockback (EnemyMotor.KnockbackMovement): classic units through
 // the speed ratio. Stored speed clamps at 40; motion caps at 25; the
 // hurt anim rides speed > 5; decay is 5 per CLASSIC UPDATE.
@@ -535,6 +561,9 @@ export class EnemyAI {
     this.hasMagickaToCast = hasMagickaToCast ?? (() => false);
     this.flies = behaviour === 'Flying' || behaviour === 'Spectral';   // CanFly, verbatim
     this.swims = behaviour === 'Aquatic';
+    this.mobileId = mobileId;
+    this._provokedByPlayer = false;
+    this._rangerSightMult = 1.0;
     // Flyers, LEVITATORS and the slaughterfish aim for the target FACE
     // (PredictedTargetPos + targetHeight/2 above the center = feet +
     // height); other swimmers aim at the center (no ground flatten).
@@ -588,6 +617,11 @@ export class EnemyAI {
     this.overreachUntil = 0;   // TELL4: a missed telegraphed blow's punish window ends here, on the brain's clock (ai/tactics.js)
     this.overreached = false;  // per-step: overreached - CanAct false as staggered, its swing's follow-through standing (no Hurt)
     this.roarUntil = 0;        // RVN4: a last stand's roar holds it here, on the brain's clock, the Enhanced AI switch off (on, its ring's wind-up holds it)
+    this.rootUntil = 0;        // WAYS-W2: trap root (#785 Iron Jaw) on tacticsNow() clock - stops motion, allows facing/melee in reach
+    this.rooted = false;
+    this.slowUntil = 0;        // WAYS-W2: movement slow (Pinning Shot, Hoarfrost, Caltrops, Frost-Venom) on tacticsNow() clock
+    this.slowMult = 1;
+    this._investigate = null;  // WAYS-W2: { pos, until, pace } non-lethal investigation point (#775 Flare / #788 Lure)
     this._dist = Infinity;
     // P13 stealth state (EnemySenses fields)
     this.hasEncounteredPlayer = false;
@@ -703,6 +737,21 @@ export class EnemyAI {
     // a foe either. Never seen, never heard, never stealth-detected, and the blind pursuit given up at once (no
     // giveUpTimer to spend, so no TakeAction); a seer sees no more of them than anyone does
     if (senses?.playerUnseen && this.targetIsLocalPlayer) { this.inSight = false; this.detected = false; this.giveUpTimer = 0; return; }
+    // WAYS-W3: Thorn Spriggan peaceful passage among ordinary non-boss wild beasts unless already provoked/hurt
+    if (
+      this.targetIsLocalPlayer &&
+      !this._provokedByPlayer &&
+      !this.ignoreBeastPeace &&
+      !this.hasEncounteredPlayer &&
+      this.giveUpTimer <= 0 &&
+      ORDINARY_WILD_BEAST_IDS.has(this.mobileId) &&
+      _beastPeaceCheck?.(senses?.playerEntity ?? null)
+    ) {
+      this._druidPacified = true;
+      this.inSight = false;
+      this.detected = false;
+      return;
+    }
     // C-slice: EnemySenses clears actionDoor at every CanSeeTarget
     // (:879) and records the ray's blocking door; the host resolves
     // the key against its action registry for OpenDoors.
@@ -722,7 +771,23 @@ export class EnemyAI {
     // WORLD3 left unpatched, so the ray to a PEER was aimed at the LOCAL player's live capsule (0.9 crouched) planted
     // on the peer's feet, while _dist beside it already measured the peer's own.
     const _targetHeight = this._targetHeight();
-    this.inSight = canSeeTarget(this.collider, this.feet, this.yaw, this.height, playerFeet, _targetHeight, _blocker, this._dist, this.sightRadius);   // CAMP-SIGHT: undefined = SIGHT_RADIUS   // the sight-radius gate (:881) reads distanceToTarget
+    // WAYS-W2 (#6a): Windward (outdoors upwind) & Shadow-Stalking (dark unlit crouch) foe sight reduction
+    const _rawSightMult = (senses && this.targetIsLocalPlayer && _foeSightMultProvider)
+      ? Number(_foeSightMultProvider({
+          windV: senses.windV ?? null,
+          playerPos: playerFeet,
+          foePos: this.feet,
+          crouching: Boolean(senses.playerCrouching),
+          torchLit: Boolean(senses.playerTorchLit),
+          ambient: senses.ambient,
+          inDungeon: Boolean(senses.inDungeon),
+        }))
+      : 1.0;
+    const _sightMult = Number.isFinite(_rawSightMult) && _rawSightMult > 0 ? _rawSightMult : 1.0;
+    this._rangerSightMult = _sightMult;
+    const _baseSight = Number.isFinite(this.sightRadius) && this.sightRadius > 0 ? this.sightRadius : SIGHT_RADIUS;
+    const _effSight = _sightMult < 1 ? _baseSight * _sightMult : this.sightRadius;
+    this.inSight = canSeeTarget(this.collider, this.feet, this.yaw, this.height, playerFeet, _targetHeight, _blocker, this._dist, _effSight);   // CAMP-SIGHT: undefined = SIGHT_RADIUS   // the sight-radius gate (:881) reads distanceToTarget
     this.doorKey = _blocker.key;
     // AUDIT 24 (the re-read): DFU's NON-HOSTILE MODE is a TARGET drop,
     // not an action skip. EnemySenses.Update:321-327 nulls `target`
@@ -851,6 +916,7 @@ export class EnemyAI {
    * GetDestination carries the difference.
    */
   makeHostileToPlayer(ticks = GIVE_UP_TICKS, attackerFeet = null) {
+    this._provokedByPlayer = true;
     this.giveUpTimer = ticks;
     if (!attackerFeet) return;
     const at = [attackerFeet[0], attackerFeet[1], attackerFeet[2]];
@@ -880,7 +946,10 @@ export class EnemyAI {
       }
       this.giveUpTimer = ticks;
     }
-    if (attacker?.isPlayer) this.isHostile = true;
+    if (attacker?.isPlayer) {
+      this.isHostile = true;
+      this._provokedByPlayer = true;
+    }
   }
 
   /** EnemySenses.StealthCheck, verbatim: a NON-HOSTILE enemy inside a
@@ -936,7 +1005,10 @@ export class EnemyAI {
       ? (this._targetCandidate.stealthOf?.()
         ?? (typeof this._targetCandidate.entity?.skills === 'number' ? this._targetCandidate.entity.skills : 0))
       : (senses.playerStealth ?? 0);
-    const chance = stealthChance(this._dist, liveStealth);
+    const effStealthDist = !foeTarget && this._rangerSightMult > 0 && this._rangerSightMult < 1
+      ? this._dist / this._rangerSightMult
+      : this._dist;
+    const chance = stealthChance(effStealthDist, liveStealth);
     const rolls = senses.rolls ?? Math.random;
     return !dice100(chance, rolls());   // Dice100.FailedRoll(stealthChance) -> detected on a FAILED stealth roll
   }
@@ -1737,6 +1809,22 @@ export class EnemyAI {
     this.justEncountered = false;
   }
 
+  /**
+   * WAYS-W2: Lures an unalerted foe to walk toward `point` at `pace` for `durationS` while `_senses()`
+   * keeps running normally (cancels immediately when the foe sees or detects a target).
+   */
+  investigate(point, { durationS = 6, pace = 0.65 } = {}) {
+    if (!point || typeof point.length !== 'number' || point.length < 3) return false;
+    if (!Number.isFinite(point[0]) || !Number.isFinite(point[1]) || !Number.isFinite(point[2])) return false;
+    if (this.inSight || this.detected) return false;
+    this._investigate = {
+      pos: [point[0], point[1], point[2]],
+      until: this._clock + Math.max(0.5, Number(durationS) || 6),
+      pace: Math.max(0.2, Math.min(1.0, Number(pace) || 0.65)),
+    };
+    return true;
+  }
+
   /** CREW-COMPANIONS: whether a companion turns to its leader this step. He fights a foe within the leash of his
    *  LEADER that he can pursue; otherwise he keeps to the leader. AUDIT CC-B3/B4: once drawn past the leash he is
    *  RETURNING - every target dropped, the secondary one too (a struck companion's attacker was pinned back on the next
@@ -1969,6 +2057,8 @@ export class EnemyAI {
     // asked (the sprite stands at its swing's follow-through). `locked` carries both wherever the stagger's lock reads.
     const overreached = this.overreachUntil > 0 && tacticsNow() < this.overreachUntil;
     this.overreached = overreached;
+    const rooted = this.rootUntil > 0 && tacticsNow() < this.rootUntil;
+    this.rooted = rooted;
     const locked = staggered || overreached || (this.roarUntil > 0 && tacticsNow() < this.roarUntil);   // RVN4: a roar's hold
     // AUDIT 26 F010: CanAct, EXPOSED. HandleParalysis and
     // KnockbackMovement clear it (:255, :317) and the attack/cast
@@ -2100,7 +2190,26 @@ export class EnemyAI {
     // transform starts; the port's `moving` is a LATCH the classic
     // tick sets, and a latch left standing would walk the Seducer on
     // for up to a classic tick after DFU's has stopped dead.
-    if (paralyzed || paused || locked || !(this.isHostile || foeTarget)) this.moving = false;
+    if (paralyzed || paused || locked || rooted || !(this.isHostile || foeTarget)) this.moving = false;
+    // WAYS-W2: non-lethal investigation walk (#775 Flare / #788 Lure) while unalerted; _senses() already ran above!
+    let investigating = false;
+    if (this._investigate) {
+      if (this.inSight || this.detected || paralyzed || locked || rooted || this._clock >= this._investigate.until) {
+        this._investigate = null;
+      } else if (!paused) {
+        const ip = this._investigate.pos;
+        const idx = ip[0] - this.feet[0], idz = ip[2] - this.feet[2];
+        const idist = Math.hypot(idx, idz);
+        if (idist <= 1.2) {
+          this.moving = false;
+          this._investigate = null;
+        } else {
+          this.yaw = Math.atan2(idx, idz);
+          this.moving = true;
+          investigating = true;
+        }
+      }
+    }
     // CREW-COMPANIONS: a companion (the host's `follow`) with no foe to fight - or one chased too far from its
     // leader - keeps to the leader instead: the pursuit's own turn-then-walk, aimed at the leader's feet.
     this._following = follows;
@@ -2212,7 +2321,7 @@ export class EnemyAI {
     // under a parked foe leaves it frozen mid-air until it next
     // pursues - accepted: foes never ride movers (pre-C11 statics
     // did not either).
-    this._walkStep(dt, this._following ? this._followPace : 1);   // COMPANION-TRAIL: a follower fallen back hurries
+    this._walkStep(dt, investigating ? (this._investigate?.pace ?? 0.65) : (this._following ? this._followPace : 1));   // COMPANION-TRAIL & WAYS-W2 investigate
   }
 
   /** The grounded walker's step - _step's tail (the comment above its call), and a frightened foe's run (_fleeStep):
@@ -2241,7 +2350,16 @@ export class EnemyAI {
         if (this._tacDir) { this._tacDir = null; this._tacBlocked = true; this.moving = false; }   // TACT2: a wall or a drop behind it: it stands its ground (AUDIT TACT A1: and the brain hears of it; TACT5: for the rest of the classic tick too - never walked on the way it faces, into a detour)
         else this._detourIfDue(dir2d);
       } else {
-        const sp = this.speed * (this._tacDir ? this._tacSpeed : 1) * pace;   // TACT2: the brain's step at its share of a walk; ARENA-FIX 8: a walk to a mark at its pace (1 everywhere else - AUDIT PRE-MERGE 1003 D1: the walk's step's own, so none outlives the walk)
+        let slowFactor = 1;
+        if (this.slowUntil > 0) {
+          if (tacticsNow() < this.slowUntil) {
+            slowFactor = Math.max(0.25, Math.min(1, this.slowMult || 1));
+          } else {
+            this.slowUntil = 0;
+            this.slowMult = 1;
+          }
+        }
+        const sp = this.speed * (this._tacDir ? this._tacSpeed : 1) * pace * slowFactor;   // TACT2 & WAYS-W2 slow
         dxm = dir2d[0] * sp * dt;
         dzm = dir2d[2] * sp * dt;
       }
@@ -2303,6 +2421,7 @@ export class EnemyAI {
   resumeLive() {
     this.target = null; this.secondaryTarget = null; this.targetSenses = null;
     this.lastKnownTargetPos = null; this.oldLastKnownTargetPos = null; this.predictedTargetPos = null; this._predictedTargetPosWithoutLead = null;
+    this.rootUntil = 0; this.rooted = false; this.slowUntil = 0; this.slowMult = 1; this._investigate = null;
     this.lastHadLOSTimer = 0; this.giveUpTimer = 0; this.classicTargetUpdateTimer = 0;
     this._standAfresh();
   }
@@ -2347,7 +2466,7 @@ export class EnemyAI {
    *  move once. */
   offsetOrigin(offset) {
     const moved = new Set();
-    for (const p of [this.feet, this.destination, this.detourDestination, this.lastKnownTargetPos, this.oldLastKnownTargetPos, this.predictedTargetPos, this._predictedTargetPosWithoutLead, this.fleeFrom]) {   // WERE-FRIGHT: the point a run is from
+    for (const p of [this.feet, this.destination, this.detourDestination, this.lastKnownTargetPos, this.oldLastKnownTargetPos, this.predictedTargetPos, this._predictedTargetPosWithoutLead, this.fleeFrom, this._investigate?.pos]) {   // WERE-FRIGHT & WAYS-W2 investigate
       if (!p || moved.has(p)) continue;
       moved.add(p);
       p[0] += offset[0]; p[1] += offset[1]; p[2] += offset[2];

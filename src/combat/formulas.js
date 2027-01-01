@@ -492,7 +492,8 @@ export function calculateSuccessfulHit(attacker, target, chanceToHitMod, struckB
  *  MODIFIERS, as the weapon path reads them at its tail (weaponAttackDamage, below) - a player's fists, never the beast's
  *  claws (BAL6 balanced the curse on its own claws and their metal). `info` is the host's word, the weapon path's own. */
 export function handToHandAttackDamage(attacker, target, damageMod, isPlayer, rolls = Math.random, info = undefined) {
-  const h2h = skillValue(attacker, SKILLS.HandToHand);
+  const druidClaw = info?.druidClaw;
+  const h2h = druidClaw?.active ? druidClaw.skill : skillValue(attacker, SKILLS.HandToHand);
   const min = handToHandMinDamage(h2h);
   const max = handToHandMaxDamage(h2h);
   let damage = min + Math.floor(rolls() * (max + 1 - min));  // Range(min, max+1)
@@ -506,8 +507,15 @@ export function handToHandAttackDamage(attacker, target, damageMod, isPlayer, ro
   // BAL6-GAUNTLETS (combat/clawMetal.js): A DEPARTURE - the beast's claws add its gauntlets' metal where the weapon
   // path's material modifier stands, after Strength and before the enemy-type term
   if (isPlayer) damage += clawMetalDamage(attacker);
+  if (druidClaw?.active && druidClaw.enchantBonus > 0) damage += druidClaw.enchantBonus;
   damage += bonusOrPenaltyByEnemyType(attacker, target);
   if (isPlayer && !attacker.isInBeastForm) damage = weaponBlowMods(null, damage, attacker, target, info);   // BAL10: the fists' blow modifiers - the Firmament's fist stars, the sets, the loot, the paths
+  if (druidClaw?.active && damage > 0) {
+    const dm = Number.isFinite(druidClaw.dmgMult) ? druidClaw.dmgMult : 1;
+    const fm = Number.isFinite(druidClaw.flankingMult) ? druidClaw.flankingMult : 1;
+    const mult = dm * fm;
+    if (Number.isFinite(mult) && mult > 0 && mult !== 1) damage = Math.max(1, Math.round(damage * mult));
+  }
   return damage;
 }
 
@@ -677,7 +685,7 @@ export function damageEquipment(attacker, target, damage, weapon, struckBodyPart
   }
 }
 
-export function calculateAttackDamage(attacker, target, { weapon = null, wraps: wrapsIn = null, damageMod = 0, toHitMod = 0, backstabChance = 0, weaponAnimTime = 0, rolls = Math.random, dfRand = rand, onMonsterHit = null, onInflictPoison = null, say = null, enchantCtx = null, playerReflexes = null, unaware = false, blowInfo = null, blowShare = null, blowWeight = 1, parried = false } = {}) {
+export function calculateAttackDamage(attacker, target, { weapon = null, wraps: wrapsIn = null, damageMod = 0, toHitMod = 0, backstabChance = 0, weaponAnimTime = 0, rolls = Math.random, dfRand = rand, onMonsterHit = null, onInflictPoison = null, say = null, enchantCtx = null, playerReflexes = null, unaware = false, blowInfo = null, blowShare = null, blowWeight = 1, parried = false, arrowTemplate = null, cadence = null, crouching = false } = {}) {
   if (!attacker || !target) return 0;
   // HAND-WRAPS (bible/05-Combat/Hand-Wraps.md): the Hand Wraps' blow is the fists' - either core, the report and the
   // listeners see no weapon. What the wraps carry rides beside it: their lines (`wraps`, to the blow modifiers and the
@@ -784,11 +792,23 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
     if (Number.isFinite(conjMod.hitBonus)) toHitMod += conjMod.hitBonus;
     if (Number.isFinite(conjMod.dmgBonus)) damageMod += conjMod.dmgBonus;
   }
+  const rangerBow = _rangerBowCombatHook
+    ? _rangerBowCombatHook(attacker, target, weapon, { arrowTemplate, cadence, unaware, crouching })
+    : null;
+  if (rangerBow?.active && Number.isFinite(rangerBow.toHitBonus)) {
+    toHitMod += rangerBow.toHitBonus;
+  }
+  const druidClaw = (!weapon && attacker?.isPlayer && _druidCombatHook)
+    ? _druidCombatHook(attacker, target, { unaware, crouching, arrowTemplate })
+    : null;
+  if (druidClaw?.active && Number.isFinite(druidClaw.toHitBonus)) {
+    toHitMod += druidClaw.toHitBonus;
+  }
   const core = _overrides.get('calculateAttackDamage');
   // WIDGET-RECOIL (FIELD BUGS 2026-10-03, SlipperyPeasant: "I think the recoil module isnt working either"): a core
   // that rolls its own part hands it back (`onStruck`) - PCAAO's, on by default, rolled one the tail never saw, so the
   // struck hook said -1 on every blow and the Shield Widget's "Attack On Shield" Recoil (its default) never fired
-  const overridden = core ? core(attacker, target, { weapon, wraps, damageMod, toHitMod, backstabChance, weaponAnimTime, rolls, dfRand, onMonsterHit: parried ? null : onMonsterHit, onInflictPoison: parried ? null : onInflictPoison, say, playerReflexes, notes, onStruck: (part) => (struckPart = part), unaware, blowShare, parried, bypassMaterialImmunity: Boolean(weapon?.apotheosisGodWeapon || conjMod?.bypassMaterialImmunity) }) : undefined;
+  const overridden = core ? core(attacker, target, { weapon, wraps, damageMod, toHitMod, backstabChance, weaponAnimTime, rolls, dfRand, onMonsterHit: parried ? null : onMonsterHit, onInflictPoison: parried ? null : onInflictPoison, say, playerReflexes, notes, onStruck: (part) => (struckPart = part), unaware, blowShare, parried, bypassMaterialImmunity: Boolean(weapon?.apotheosisGodWeapon || conjMod?.bypassMaterialImmunity), rangerBow, druidClaw }) : undefined;
   let damage = 0;
   // TWO-HANDS (AUDIT, bible/05-Combat/Two-Hands.md): THE BLOW'S SHARE - the off hand's (handsLaw.js offHandDamage), a
   // function of the rolled damage - laid where the blow is rolled, before anything reads it: in the stock core ahead of
@@ -799,7 +819,8 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   if (overridden !== undefined) {
     damage = notes.shared ? overridden : shared(overridden);
   } else {
-  if (weapon && !weapon.apotheosisGodWeapon && !conjMod?.bypassMaterialImmunity && (target.minMetalToHit ?? -1) > weapon.material) {
+  const effWeaponMat = weapon ? Math.max(weapon.material ?? 0, rangerBow?.materialOverride ?? -1) : (druidClaw?.active ? druidClaw.material : -1);
+  if ((weapon || druidClaw?.active) && !weapon?.apotheosisGodWeapon && !conjMod?.bypassMaterialImmunity && (target.minMetalToHit ?? -1) > effWeaponMat) {
     // L-slice (AUDIT 23 combat-16): FormulaHelper.cs:576-583 - a
     // too-low weapon material returns 0, and when the attacker is
     // the PLAYER the HUD says so (`materialIneffective`,
@@ -815,7 +836,7 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   // skill or HandToHand), + player mods. Enemies read the same value
   // for every skill (flat, SetEnemyCareer verbatim).
   const attackSkill = weapon ? (weaponSkillUsed(weapon.templateIndex) ?? SKILLS.HandToHand) : SKILLS.HandToHand;
-  const baseSkillVal = skillValue(attacker, attackSkill);
+  const baseSkillVal = druidClaw?.active ? druidClaw.skill : skillValue(attacker, attackSkill);
   notes.diag.toHitParts.baseSkill = baseSkillVal;
   let chanceToHitMod = baseSkillVal + toHitMod;
   let damageModifiers = damageMod;
@@ -843,11 +864,15 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   // branch only, verbatim (audit F3).
   // RR1: `if (TryGetOverride("CalculateWeaponToHit", out del)) return del(weapon);` (FormulaHelper.cs:1140-1146) - Roleplay & Realism's weaponMaterials registers x3
   if (weapon) {
-    const wepMatHit = _overrides.get('calculateWeaponToHit')?.(weapon) ?? (getEffectiveWeaponMaterialModifier(weapon.material) * 10);
+    const matForHit = rangerBow?.materialOverride != null ? Math.max(weapon.material ?? 0, rangerBow.materialOverride) : weapon.material;
+    const wepMatHit = _overrides.get('calculateWeaponToHit')?.(weapon) ?? (getEffectiveWeaponMaterialModifier(matForHit) * 10);
     chanceToHitMod += wepMatHit;
+    if (rangerBow?.armorPiercePct > 0) {
+      chanceToHitMod += Math.round(rangerBow.armorPiercePct * 20);
+    }
     notes.diag.toHitParts.weaponMatToHit = wepMatHit;
   }
-  if (weapon) chanceToHitMod = adjustWeaponHitChanceMod(attacker, target, chanceToHitMod, weaponAnimTime, weapon);   // AUDIT PCO1: the stock's mod hook, right after CalculateWeaponToHit
+  if (weapon && !rangerBow?.cancelRRHoldPenalty) chanceToHitMod = adjustWeaponHitChanceMod(attacker, target, chanceToHitMod, weaponAnimTime, weapon);   // AUDIT PCO1: the stock's mod hook, right after CalculateWeaponToHit
   const struck = calculateStruckBodyPart(rolls());
   struckPart = struck;   // SW1: carried out to the tail's hook, which sits past this block
   if (!weapon) {
@@ -899,7 +924,7 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
       else if (!anySpanRoll && !notes.hit && notes.diag) notes.diag.reflexEvaded = true;
     } else if (calculateSuccessfulHit(attacker, target, chanceToHitMod, struck, rolls, notes)) {
       notes.hit = true;
-      damage = handToHandAttackDamage(attacker, target, damageModifiers, !!attacker.isPlayer, rolls, { unaware: !!unaware, wraps });   // BAL10: the host's word for the fists' blow modifiers too; HAND-WRAPS: and the wraps' lines
+      damage = handToHandAttackDamage(attacker, target, damageModifiers, !!attacker.isPlayer, rolls, { unaware: !!unaware, wraps, druidClaw });   // BAL10 / WAYS-W3: fists + Druid Primal Resonance claws
       // INSIDE the hit, exactly as :627 - see the note below
       const before = damage;
       damage = backstabDamage(damage, backstabChance, rolls, say, attacker);
@@ -908,7 +933,10 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   } else {
     if (calculateSuccessfulHit(attacker, target, chanceToHitMod, struck, rolls, notes)) {
       notes.hit = true;
-      damage = weaponAttackDamage(attacker, target, damageModifiers, weapon, rolls, weaponAnimTime, { unaware: !!unaware });   // SET2: the host's word the foe had not noticed me, for the blow's port modifiers
+      damage = weaponAttackDamage(attacker, target, damageModifiers, weapon, rolls, rangerBow?.cancelRRHoldPenalty ? 0 : weaponAnimTime, { unaware: !!unaware });   // SET2: the host's word the foe had not noticed me, for the blow's port modifiers
+      if (rangerBow?.active && Number.isFinite(rangerBow.dmgMult) && rangerBow.dmgMult !== 1 && damage > 0) {
+        damage = Math.max(1, Math.round(damage * rangerBow.dmgMult));
+      }
       const before = damage;
       damage = backstabDamage(damage, backstabChance, rolls, say, attacker);   // :688
       if (before > 0 && damage >= before * 3) notes.backstab = true;
@@ -947,11 +975,30 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   // the clamped value, whatever the hit rolled.
   if (!parried) damageEquipment(attacker, target, damage, weapon, struck, { rolls, say });
   }   // PCO1: the stock core ends here; the tail is the callers' law
+  // WAYS-W2: Ranger Bow Ambush post-core branch (<= 2.25x cap, outside BLOW_TOPS.ways = 45, dual-core parity)
+  if (rangerBow?.active && rangerBow.ambushMult > 1 && damage > 0) {
+    damage = Math.max(1, Math.round(damage * rangerBow.ambushMult));
+    notes.ambush = true;
+  }
+  // WAYS-W3: Druid Wild Form incoming vulnerability (Bat +50% arrow/fire, Spriggan +25% fire — dual-core parity)
+  if (druidClaw?.active) {
+    notes.druidForm = druidClaw.formId;
+    notes.druidBleed = druidClaw.bleedChance;
+    notes.druidPoiseMult = druidClaw.poiseMult;
+  }
+  if (target?.isPlayer && _druidIncomingHook && damage > 0) {
+    const isArrow = Boolean(arrowTemplate != null || weapon?.templateIndex === 129 || weapon?.templateIndex === 130);
+    const isFire = Boolean(blowInfo?.element === 'fire' || blowInfo?.fire);
+    const inc = _druidIncomingHook(target, { attacker, weapon, arrowTemplate, isArrow, isFire });
+    if (inc && Number.isFinite(inc.dmgMult) && inc.dmgMult !== 1) {
+      damage = Math.max(1, Math.round(damage * inc.dmgMult));
+    }
+  }
   // Necromancy MINION_PROFILES: target vulnerabilities/resistances & attacker on-hit effects (runs after both stock and PCAAO cores)
   const tgtProfile = target?.profile ?? target?.entity?.profile;
   if (tgtProfile) {
     if (tgtProfile.ethereal) {
-      const wepMat = weapon?.material ?? -1;
+      const wepMat = weapon ? (weapon.material ?? -1) : (druidClaw?.active ? druidClaw.material : -1);
       const isMagicalOrSilver = isEnchantedItem(weapon) || wepMat >= 2 || Boolean(conjMod?.bypassMaterialImmunity);
       if (!isMagicalOrSilver) {
         if (attacker.isPlayer) say?.(materialIneffectiveText());
@@ -1148,8 +1195,11 @@ export function calculateAttackDamage(attacker, target, { weapon = null, wraps: 
   // core's crits, materials and armour, which PCAAO's apply after the blow modifiers), so a power that shares the blow
   // (Ruhn's Cleave) shares what landed, never the number before the struck foe's own armour took its part
   if (attacker.isPlayer && !attacker.peer && !target.isPlayer && damage > 0) {
-    const info = { backstab: notes.backstab, blow: whole, wraps };   // HAND-WRAPS: the wraps of a fist's blow, for their lines   // RVN1: and whether it was a backstab (the fight's ledger, systems/feudLedger.js); AUDIT 2: whether it counts whole for a per-blow charge
-    for (const fn of _playerStrikeListeners.values()) { try { fn(attacker, target, damage, weapon, info); } catch { /* a set is not the blow's problem */ } }
+    const info = { backstab: notes.backstab, blow: whole, wraps, arrowTemplate, skipWeaponPoison: Boolean(rangerBow?.arrowMods?.skipWeaponPoison) };   // HAND-WRAPS: the wraps of a fist's blow, for their lines   // RVN1: and whether it was a backstab (the fight's ledger, systems/feudLedger.js); AUDIT 2: whether it counts whole for a per-blow charge
+    for (const [lname, fn] of _playerStrikeListeners.entries()) {
+      if (lname === 'alchemyPoison' && info.skipWeaponPoison) continue;
+      try { fn(attacker, target, damage, weapon, info); } catch { /* a set is not the blow's problem */ }
+    }
   }
   return report(damage);
 }
@@ -1158,6 +1208,24 @@ let _conjurationCombatHook = null;
 /** Register Conjuration's combat modifier hook (Bound Weapon Overcharge & Planar Volley). */
 export function registerConjurationCombatHook(fn) {
   _conjurationCombatHook = typeof fn === 'function' ? fn : null;
+}
+
+let _rangerBowCombatHook = null;
+/** Register Ways W2 Ranger Bow/Arrow dual-core combat modifier hook (`rangerBow.js`). */
+export function registerRangerBowCombatHook(fn) {
+  _rangerBowCombatHook = typeof fn === 'function' ? fn : null;
+}
+
+let _druidCombatHook = null;
+/** Register Ways W3 Druid Primal Resonance claw combat hook (`druidForms.js`). */
+export function registerDruidCombatHook(fn) {
+  _druidCombatHook = typeof fn === 'function' ? fn : null;
+}
+
+let _druidIncomingHook = null;
+/** Register Ways W3 Druid incoming damage vulnerability hook (`druidForms.js`). */
+export function registerDruidIncomingHook(fn) {
+  _druidIncomingHook = typeof fn === 'function' ? fn : null;
 }
 
 let _playerAttackHook = null;

@@ -1576,6 +1576,9 @@ export function createMiniDungeonsHost(deps) {
         label,
         ...(site.cleared ? { sub: t('miniDungeons.clearedTag', 'Cleared') } : {}),
         kind: site.cleared ? 'lair' : 'place dungeon',
+        ...(!site.discovered && !site.cleared && site.hostile && (bp?.kind === 'overworld' || bp?.kind === 'sea_island')
+          ? { hostileUndiscoveredCamp: true }
+          : {}),
       });
     }
     return out;

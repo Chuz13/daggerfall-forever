@@ -43,6 +43,9 @@ import { addItem, goldStack } from '../inventory.js';
 import { makePotion, potionRecipeKey, POTION_RECIPES } from '../potions.js';
 import { setLightSource } from '../lightSource.js';
 import { isBagItem } from '../../net/bagLaw.js';
+import { activeDruidFormId } from '../ways/druidForms.js';
+import { waysMasterOn, wayFeatureOn } from '../ways/waysStore.js';
+import { wayRank } from '../ways/waysCore.js';
 import { isAnyLich } from '../necromancy/lichdomStatus.js';
 import { isAscendedGod } from '../apotheosis/apotheosisLive.js';
 import { checkCampFootprintSlope, snapPropToGround } from './campInjector.js';
@@ -98,6 +101,8 @@ export const HOLDUP_OUTCOME = Object.freeze({
   KIN_PARTED: 'KIN_PARTED',
   KINGPIN_TRIBUTE: 'KINGPIN_TRIBUTE',
   KIN_BETRAYED_FIGHT: 'KIN_BETRAYED_FIGHT',
+  TRAIL_SENSE_EVADED: 'TRAIL_SENSE_EVADED',
+  TRAIL_SENSE_FLANK: 'TRAIL_SENSE_FLANK',
 });
 
 const BANDIT_LEADER_NAMES = Object.freeze([
@@ -1332,5 +1337,154 @@ export function planBanditAmbushRing({
     subordinates: subPlacements,
     cratesSpot: makePropSpot(-1, 2.2),
     lanternSpot: makePropSpot(1, 1.8),
+  };
+}
+
+/**
+ * WAYS W2: *Trail-Sense* (Way of the Ranger Rank II+) pre-ring ambush warning.
+ * Evaluated BEFORE the 360-degree holdup ring spawns around the player so a skilled
+ * Pathfinder can skirt the ridge, flank the highwaymen unalerted, or step onto the road.
+ *
+ * @param {{
+ *   playerEntity?: any,
+ *   rangerRank?: number,
+ *   inTown?: boolean,
+ *   isNight?: boolean,
+ *   rng?: () => number,
+ * }} [params]
+ */
+export function evaluateHoldupTrailSense({
+  playerEntity = null,
+  rangerRank = 0,
+  inTown = false,
+  isNight = false,
+  rng = Math.random,
+} = {}) {
+  const rank = Number.isFinite(rangerRank) ? Math.max(0, Math.min(5, rangerRank | 0)) : 0;
+  if (rank < 2) {
+    return { triggered: false, rank, chance: 0, options: [] };
+  }
+  const stealth = playerEntity ? readPlayerSkill(playerEntity, SKILLS.Stealth) : 0;
+  let chance = 0.50 + (rank - 2) * 0.12 + stealth * 0.0025;
+  if (inTown) chance -= 0.10;
+  if (isNight) chance += 0.05;
+  chance = clamp(chance, 0.35, 0.94);
+  const triggered = rng() < chance;
+  return {
+    triggered,
+    rank,
+    chance,
+    options: triggered
+      ? [
+          { id: 'slip_past', rankReq: 2 },
+          ...(rank >= 3 ? [{ id: 'flank_ambush', rankReq: 3 }] : []),
+          { id: 'confront', rankReq: 2 },
+        ]
+      : [],
+  };
+}
+
+/**
+ * WAYS W2: Resolves the player's pre-ring *Trail-Sense* ChoiceWindow selection.
+ * @param {{ choice: 'slip_past' | 'flank_ambush' | 'confront', rangerRank?: number }} params
+ */
+export function resolveHoldupTrailSense({ choice, rangerRank = 2 }) {
+  if (choice === 'slip_past') {
+    return makeResolution({
+      outcome: HOLDUP_OUTCOME.TRAIL_SENSE_EVADED,
+      startHostile: false,
+      releaseSite: true,
+    });
+  }
+  if (choice === 'flank_ambush' && rangerRank >= 3) {
+    return {
+      ...makeResolution({
+        outcome: HOLDUP_OUTCOME.TRAIL_SENSE_FLANK,
+        startHostile: false,
+        releaseSite: false,
+      }),
+      flankDistanceM: 31,
+      autoQuarryLeader: true,
+      spawnUnalerted: true,
+    };
+  }
+  return makeResolution({
+    outcome: HOLDUP_OUTCOME.FIGHT_FULL,
+    startHostile: false,
+    releaseSite: false,
+  });
+}
+
+/** Whether the player can use the Great Bear intimidation option in a bandit holdup. */
+export function canHoldupBearIntimidate(playerEntity) {
+  return Boolean(waysMasterOn() && wayFeatureOn('druid') && activeDruidFormId(playerEntity) === 'bear');
+}
+
+/**
+ * WAYS: Great Bear Form intimidation option in bandit holdups.
+ * Peaceful success awards +4 Druid Harmony and +8 Druid field deeds (applied by host).
+ * @param {{ playerEntity: any, leader?: any, regionIndex?: number, rng?: () => number }} params
+ */
+export function resolveHoldupBearForm({
+  playerEntity,
+  leader = null,
+  regionIndex = 0,
+  rng = Math.random,
+}) {
+  const leaderLevel = Math.max(1, Number(leader?.level ?? 1));
+  const rollRes = resolveLivingRoll({
+    formulaId: 'STREETWISE_LEVERAGE',
+    playerEntity,
+    skillId: SKILLS.HandToHand,
+    statName: 'strength',
+    difficulty: 48 + Math.min(14, Math.max(0, leaderLevel - 2)),
+    regionIndex,
+    contextBonus: 32 + wayRank('druid') * 4,
+    rng,
+  });
+
+  if (rollRes.degree === LIVING_ROLL_DEGREE.TRIUMPH) {
+    const droppedGold = 45 + leaderLevel * 15;
+    givePlayerGold(playerEntity, droppedGold);
+    syncPlayerRegionRep(playerEntity, regionIndex, 2);
+    return {
+      ...makeResolution({
+        outcome: HOLDUP_OUTCOME.INTIMIDATED_LOOT,
+        degree: rollRes.degree,
+        rollResult: rollRes,
+        goldDelta: droppedGold,
+        repDelta: 2,
+        releaseSite: true,
+      }),
+      bearIntimidated: true,
+      harmonyDelta: 4,
+      deedsDelta: 8,
+    };
+  }
+
+  if (rollRes.degree === LIVING_ROLL_DEGREE.SUCCESS || rollRes.degree === LIVING_ROLL_DEGREE.PARTIAL) {
+    return {
+      ...makeResolution({
+        outcome: HOLDUP_OUTCOME.INTIMIDATED_FLED,
+        degree: rollRes.degree,
+        rollResult: rollRes,
+        releaseSite: true,
+      }),
+      bearIntimidated: true,
+      harmonyDelta: 4,
+      deedsDelta: 8,
+    };
+  }
+
+  return {
+    ...makeResolution({
+      outcome: HOLDUP_OUTCOME.FIGHT_FULL,
+      degree: rollRes.degree,
+      rollResult: rollRes,
+      startHostile: true,
+    }),
+    bearIntimidated: false,
+    harmonyDelta: 0,
+    deedsDelta: 0,
   };
 }

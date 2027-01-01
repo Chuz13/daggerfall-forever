@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Kıyıdan fırtınalar hızla kopup geliyor. Karanlık
 merchant.wayfaring.rumor4,Büyük şehirler arasında ticaret canlı — kaliteli çelik ve simya otları iyi akçe ediyor.
 merchant.wayfaring.noCoin,Tüccarın tüm bu mallar için yeterli sikkesi yok.
 frontier.door.barredTag,Sürgülü
+settings.sec.ways,Tamriel Yolları
+menu.dep.needWays,Tamriel Yolları gerektirir
+menu.dep.needWayRanger,Korucu Yolu gerektirir
+menu.dep.needWayDruid,Druid Yolu gerektirir
+features.dffWays.title,Tamriel Yolları
+features.dffWays.note,"Tamriel’in 71 bölgesinde canlı meslek yollarını açar: Duraklat > Gelişim > Yollar ekranında eylemler ve sinerjilerle Yolları keşfet, yemin et ve ustalaş. İstediğin zaman güvenle değiştirilebilir."
+features.dffWaysOathLimit.title,Aktif Yol Yemini Sınırı
+features.dffWaysOathLimit.note,"Aynı anda kaç Yolun aktif kalacağını seç: Sınırsız (tümü), Çift Yemin (2) veya Tek Yemin (1). Sınırı düşürmek fazla Yolları ilerleme kaybı olmadan uykuya alır."
+features.dffWaysOathLimit.unbound,Sınırsız
+features.dffWaysOathLimit.dual,Çift Yemin (2)
+features.dffWaysOathLimit.single,Tek Yemin (1)
+features.dffWaysDiscovery.title,Yol Keşfi
+features.dffWaysDiscovery.note,"Doğal: eylemler, dünya işaretleri ve risalelerle Yolları ortaya çıkarır. Açık: 1. seviyeden itibaren etkin tüm Yolları Duraklat > Gelişim > Yollar içinde açar."
+features.dffWaysDiscovery.organic,Doğal
+features.dffWaysDiscovery.open,Açık
+features.dffWaysTenets.title,İlkeler ve Uyum
+features.dffWaysTenets.note,"Yemin edilen Yolların ilkeleriyle rol uyumunu izler: Uyumlu ek eylem verir, Uyumsuz ise telafi edene kadar ayinleri zayıflatır. Kapalı Uyum değişimlerini durdurur."
+features.dffWaysTenets.gentle,Yumuşak
+features.dffWaysTenets.strict,Katı
+features.dffWaysOverworldTracking.title,Üst Dünya: İzler ve Sis
+features.dffWaysOverworldTracking.note,"Üst dünya görünümündeki uzak düşman simgelerini taze izler, kamp ateşi dumanı ve gerçek görüş hattıyla değiştirir. Sürükleyici izleri de gizler; Klasik Simgeler tümünü geri getirir."
+features.dffWaysOverworldTracking.tracks,İzler ve Sis
+features.dffWaysOverworldTracking.immersive,Sürükleyici
+features.dffWaysOverworldTracking.classic,Klasik Simgeler
+features.dffWays3dTracks.title,3B Dünya İzleri
+features.dffWays3dTracks.note,"Araziye ve zindan zeminlerine hayvan izleri, çizme izleri, kan yolları ve patika işaretleri yansıtır. Hafif yoğunluğu azaltır; Kapalı 3B izleri gizler."
+features.dffWays3dTracks.on,Açık
+features.dffWays3dTracks.subtle,Hafif
+features.dffWayRanger.title,Korucu Yolu
+features.dffWayRanger.note,"Korucu çağrısını açar: özel oklar, Av İşareti takibi, yaban becerileri, pusudan kaçınma ve avcı lütufları."
+features.dffWayRangerBow.title,Korucu Yay Ritmi
+features.dffWayRangerBow.note,"Yaylara daha yüksek isabet, daha hızlı ok ve taktik atışlar veren altın çekiş penceresi ekler. Hafif bonusları yumuşatır; Kapalı standart zamanlamayı kullanır."
+features.dffWayRangerBow.full,Tam
+features.dffWayRangerBow.subtle,Hafif
+features.dffWayRangerTraps.title,Korucu Tuzakları ve Kapanları
+features.dffWayRangerTraps.note,"Yeniden kullanılabilir ayı kapanları, dikenli çiviler, zift ateşi çömlekleri, av yemleri ve ayaz-spor tuzakları üretip kurmayı sağlar."
+features.dffWayDruid.title,Druid Yolu
+features.dffWayDruid.note,"Druid çağrısını açar: üçüncü şahıs vahşi suretler, yabani lapalar, hayvan yoldaşlar ve Tamriel genelinde koru bekçiliği."
+features.dffWayDruidShapeshift.title,Druid Vahşi Suretleri
+features.dffWayDruidShapeshift.note,"Tam yaratık animasyonlarıyla üçüncü şahıs görüşte Orman Kurdu, Büyük Ayı, Dev Yarasa ve Dikenli Spriggan suretlerine bürünmeyi sağlar."
+features.dffWayDruidWildbond.title,Vahşi Bağ Hayvan Yoldaşları
+features.dffWayDruidWildbond.note,"Seninle yolculuk eden, dinlenirken kampını koruyan ve hafif heybe taşıyan sadık vahşi hayvanlarla bağ kurmayı sağlar."
+features.dffWayDruidHerbalism.title,Druid Yaban Bitkiciliği
+features.dffWayDruidHerbalism.note,"Botanik görüşü, nazik hasadı ve canlı lapa, yem, ocak çayı ile koru tohumu üretimini açar."
+features.dffWayDruidNatureEvents.title,Druid Doğa Savunma Olayları
+features.dffWayDruidNatureEvents.note,"Tüm 71 bölgede arındırılacak bozulmuş korular, kaçak avcı kampları, lanetli alfa canavarlar ve kutsal orman anlaşmazlıkları ekler."
+growth.rail.ways,Yollar
+growth.rail.waysSub,Tamriel Çağrıları
+ways.ui.title,Tamriel Yolları
+ways.ui.masterOff,"Tamriel Yolları şu anda kapalı. Yeminli ilerlemen, Ayarlar › DFF › Tamriel Yolları altından yeniden açana kadar güvenle saklanır."
+ways.ui.oathSummaryUnbound,Aktif Yeminler: {count} (Sınırsız)
+ways.ui.oathSummaryLimited,Aktif Yeminler: {count} / {max}
+ways.ui.noActiveOaths,Henüz yemin edilmedi
+ways.ui.activeSynergy,Aktif Sinerji
+ways.ui.synergyNone,Yok
+ways.ui.synergyNeedTwo,2 aktif Yola yemin et
+ways.ui.sheetEpithet,Karakter Unvanı
+ways.ui.epithetNone,Yok
+ways.ui.statusActive,Aktif · D-{roman}
+ways.ui.statusDormantLimit,Uykuda (Sınır) · D-{roman}
+ways.ui.statusDormant,Uykuda · D-{roman}
+ways.ui.statusDiscovered,Keşfedildi
+ways.ui.statusRumor,Söylenti
+ways.ui.statusDisabled,Devre Dışı
+ways.ui.comingSoon,Gelecek kroniklerde
+ways.ui.comingSoonDesc,"Bu çağrının fısıltıları Tamriel yollarında dolaşıyor, ancak ayinleri, araçları ve sınavları henüz tam olarak açılmadı."
+ways.ui.btnSwear,Yemin Et
+ways.ui.btnReaffirm,Yemini Yenile
+ways.ui.btnMakePrimary,Birincil Yap
+ways.ui.btnRelease,Azat Ayini
+ways.ui.oathBlocked,Bu yemin şu anda edilemez.
+ways.ui.releaseAsk,{way} yeminin çözülsün mü?
+ways.ui.releaseNote,"Derecen, eylemlerin ve lütufların güvenle uykuda kalır ve sonra yenilenebilir."
+ways.ui.rumorHint,"Bu çağrıyı saha eylemleri, dünya işaretleri veya Tamriel’de bulunan risalelerle ortaya çıkar."
+ways.ui.disabledHint,Bu Yol Ayarlar › DFF › Tamriel Yolları altında kapalı.
+ways.ui.rankLadder,Dereceler I – V
+ways.ui.rankGateInit,Sv.{lv}
+ways.ui.rankGate,{deeds} eylem · Sv.{lv} / Yet. {sk}
+ways.ui.deedsTitle,Eylemler ve İlerleme
+ways.ui.maxRankReached,Derece V Ustalığı ({deeds} eylem)
+ways.ui.deedProgress,{deeds} / {next} eylem ({pct}%)
+ways.ui.bucketCraft,Zanaat ve Pratik
+ways.ui.dailyCraft,Bugün: {day} / {cap}
+ways.ui.bucketField,Saha Eylemleri
+ways.ui.bucketFieldNote,Layık düşmanlar ve saha işleri
+ways.ui.bucketMilestone,Dünya Dönüm Noktaları
+ways.ui.bucketMilestoneNote,"Sınırsız · Korular, ödüller, odaklar"
+ways.ui.tenetsTitle,İlkeler ve Uyum
+ways.ui.harmonyAttuned,Uyumlu
+ways.ui.harmonyBalanced,Dengeli
+ways.ui.harmonyDiscordant,Uyumsuz
+ways.ui.boonsTitle,Dereceye Göre Lütuflar
+ways.rest.reflect,Yolların Üzerine Düşün
+ways.hud.meta,Tamriel Yolu
+ways.hud.quarry,Av İşaretlendi
+ways.hud.traps,Kurulu Tuzaklar
+ways.overworld.hintTitle,İzler ve Sis
+ways.overworld.hintBody,Uzak düşman grupları artık uzaktan görünmüyor. Yabanda taze izleri ve kamp ateşi dumanını izle ya da Ayarlar › DFF › Tamriel Yolları içinden Klasik Simgelere dön.
+ways.overworld.hintDismiss,Anlaşıldı
+ways.overworld.trackLabel,Taze İzler
+ways.overworld.dangerTrackLabel,Yakında Taze İzler
+ways.overworld.smokeLabel,Uzak Kamp Ateşi Dumanı
+ways.log.discovered,{way} keşfedildi. İlkelerini incelemek için Duraklat › Gelişim › Yollar ekranını aç.
+ways.log.sworn,{way} yeminini ettin.
+ways.log.released,{way} için Azat Ayini uyguladın. İlerlemen uykuda saklanıyor.
+ways.log.rankUp,Eylemlerin seni {way} içinde {rank}. dereceye yükseltti.
+ways.log.limitDormant,Yemin sınırı düşürüldü: {way} tüm ilerlemesi korunarak uykuya geçti.
+ways.log.limitRestored,Yemin sınırı artırıldı: {way} yeniden uyandı.
+ways.primer.druid.title,Wyrd Fısıltıları
+ways.primer.ranger.title,İz Sürücünün Almanağı
+ways.primer.corsair.title,Iliac Gelgiti Mektupları
+ways.primer.artificer.title,Zanaatkarın Defteri
+ways.primer.vigilant.title,Gümüş Nöbet Kronikleri
+ways.primer.ansei.title,Çemberler Kitabından Seçmeler
+ways.ui.oathLimitReached,Aktif yemin sınırın dolu. Bir aktif Yolu bırak veya Ayarlardan sınırı yükselt.
+ways.druid.name,Druid Yolu
+ways.druid.short,Druid
+ways.druid.desc,"Biçim değiştirme, yaban bitkiciliği, bağlı hayvanlar ve Tamriel’in canlı korularının bekçiliği."
+ways.druid.rank.1,Fidan
+ways.druid.rank.2,Koru Gezgini
+ways.druid.rank.3,Wyrd Bakıcısı
+ways.druid.rank.4,Öz Odun Koruyucusu
+ways.druid.rank.5,Başdruid
+ways.druid.tenet.1,"+ Uyum: doğa olaylarını arındır, Kutsal Korular dik, ot topla ve tapınaklarla ya da havayla uyumlan."
+ways.druid.tenet.2,+ Uyum: vahşi hayvanları evcilleştir ve onlara bak.
+ways.druid.tenet.3,− Uyum: sakinleştirilmiş hayvanları öldür.
+ways.druid.boon.r1a.name,Sürü Adımı
+ways.druid.boon.r1a.desc,"−%6 yorgunluk, +5 Koşma."
+ways.druid.boon.r1b.name,Nazik Hasat
+ways.druid.boon.r1b.desc,"+%15 kuru koruma, +1 ot."
+ways.druid.boon.r2a.name,Demirkabuk Deri
+ways.druid.boon.r2a.desc,−%4 alınan hasar (sınır %20).
+ways.druid.boon.r2b.name,İnin Sesi
+ways.druid.boon.r2b.desc,"+15 hayvan güveni, +%10 Uluma iyileşme."
+ways.druid.boon.r3a.name,Ay Işığı Dişi
+ways.druid.boon.r3a.desc,+%5 pençe/silahsız hasar (sınır %45).
+ways.druid.boon.r3b.name,Yenilenme Özsuyu
+ways.druid.boon.r3b.desc,"+%20 Lapa iyileşme, −%4 yorgunluk."
+ways.druid.boon.r4a.name,Diken Muhafızı
+ways.druid.boon.r4a.desc,"−%3 hasar, +%10 büyü direnci."
+ways.druid.boon.r4b.name,Gecekanat Görüşü
+ways.druid.boon.r4b.desc,"−%15 düşme hasarı, +0.06 gece görüşü."
+ways.druid.boon.r5a.name,İlkel Zirve
+ways.druid.boon.r5a.desc,+%6 silah/pençe hasarı (sınır %45).
+ways.druid.boon.r5b.name,Wyrd’in Kadimi
+ways.druid.boon.r5b.desc,"+8° soğuk/sıcak, +%15 zehir direnci."
+ways.ranger.name,Korucu Yolu
+ways.ranger.short,Korucu
+ways.ranger.desc,"Özel oklar, yay ritmi, saha tuzakları, av takibi ve yaban hayatta kalma ustalığı."
+ways.ranger.rank.1,Öncü
+ways.ranger.rank.2,İz Sürücü
+ways.ranger.rank.3,Pusu Avcısı
+ways.ranger.rank.4,Yaban Muhafızı
+ways.ranger.rank.5,Usta Avcı
+ways.ranger.tenet.1,+ Uyum: işaretli avı takip edip alt et; yol pusularından kaçın veya yandan çevir.
+ways.ranger.tenet.2,+ Uyum: düşmanları saha tuzaklarına yakala ve vahşi hayvanlarla bağ kur.
+ways.ranger.tenet.3,− Uyum: sakinleştirilmiş hayvanları öldür.
+ways.ranger.boon.r1a.name,Uzak Görüş
+ways.ranger.boon.r1a.desc,"+120 m iz, +40 m tespit, +5 Okçuluk."
+ways.ranger.boon.r1b.name,Yumuşak Taban
+ways.ranger.boon.r1b.desc,"−%6 yorgunluk, +5 Gizlilik."
+ways.ranger.boon.r2a.name,Okçu Zanaatı
+ways.ranger.boon.r2a.desc,+%4 yay hasarı (sınır %45).
+ways.ranger.boon.r2b.name,Tuzakçı Elleri
+ways.ranger.boon.r2b.desc,"−%25 tuzak süresi, +%15 tuzak gücü."
+ways.ranger.boon.r3a.name,Avcı Odağı
+ways.ranger.boon.r3a.desc,"+10 isabet, +%10 av pususu (2.25×)."
+ways.ranger.boon.r3b.name,Kamp Ustalığı
+ways.ranger.boon.r3b.desc,"+8° soğuk, +%15 kuru koruma."
+ways.ranger.boon.r4a.name,Çarpışma Adımı
+ways.ranger.boon.r4a.desc,−%4 alınan hasar (sınır %20).
+ways.ranger.boon.r4b.name,Rüzgâr Okuyucu
+ways.ranger.boon.r4b.desc,"+4° soğuk, +%8 karşılaşma kaçınma."
+ways.ranger.boon.r5a.name,Yürek Avcısı
+ways.ranger.boon.r5a.desc,+%6 yay hasarı (sınır %45).
+ways.ranger.boon.r5b.name,Patikanın Efendisi
+ways.ranger.boon.r5b.desc,"−%6 yorgunluk, +5 Gizlilik, +80 m iz."
+ways.corsair.name,Korsan Yolu
+ways.corsair.short,Korsan
+ways.corsair.desc,"Pala ve tabanca temposu, denizci dengesi, kıyı haritaları ve cesur korsanlık beratları."
+ways.corsair.rank.1,Tayfa
+ways.corsair.rank.2,Başıbozuk Denizci
+ways.corsair.rank.3,Korsan
+ways.corsair.rank.4,Gelgit Kaptanı
+ways.corsair.rank.5,Deniz Lordu
+ways.corsair.tenet.1,Fırtınayı ve rakip kılıcı göğüsle; güverteyi asla teslim etme.
+ways.corsair.tenet.2,Yeminli mürettebata saygı duy ve gemini denize elverişli tut.
+ways.corsair.tenet.3,Körfezin ötesinde keşfedilmemiş sular ve hazineler ara.
+ways.artificer.name,Zanaatkâr Yolu
+ways.artificer.short,Zanaatkâr
+ways.artificer.desc,"Saha bileme taşları, rün çentikleri, Dwemer yükleri, ganimet sökümü ve ustaca bakım."
+ways.artificer.rank.1,Tamirci
+ways.artificer.rank.2,Çark Ustası
+ways.artificer.rank.3,Rün Demircisi
+ways.artificer.rank.4,Tonal Bilgin
+ways.artificer.rank.5,Büyük Zanaatkâr
+ways.artificer.tenet.1,"Kılıcı, zırhı ve aletleri daima bakımlı tut."
+ways.artificer.tenet.2,Kayıp Dwemer düzeneklerini ve nadir yadigârları ortaya çıkar.
+ways.artificer.tenet.3,Hiçbir parçayı ziyan etme; hurdayı güce dönüştür.
+ways.vigilant.name,Nöbetçi Yolu
+ways.vigilant.short,Nöbetçi
+ways.vigilant.desc,"Gümüşlü yağlar, ışıltılı kalkanlar, canavar bilgisi ve yerleşimleri Daedra ile ölümsüzlerden koruma."
+ways.vigilant.rank.1,Bekçi
+ways.vigilant.rank.2,Fener Taşıyıcı
+ways.vigilant.rank.3,Engizitör
+ways.vigilant.rank.4,Gümüş Şövalye
+ways.vigilant.rank.5,Büyük Nöbetçi
+ways.vigilant.tenet.1,Kasabalılar ile saldıran sürüler arasında dur.
+ways.vigilant.tenet.2,"Huzursuz ölümsüzleri, Daedraları ve yırtıcı dehşetleri avla."
+ways.vigilant.tenet.3,Düşenlere huzurlu istirahat ver ve ölümlü yasayı koru.
+ways.ansei.name,Ansei Yolu
+ways.ansei.short,Ansei
+ways.ansei.desc,"Yokuda Kılıç-Ozanı disiplini: ruh kılıcı odağı, durgun su savuşturmaları ve akıcı çöl adımları."
+ways.ansei.rank.1,Çember Müriti
+ways.ansei.rank.2,Kılıç Öğrencisi
+ways.ansei.rank.3,Çöl Düellocusu
+ways.ansei.rank.4,Çelik Ozanı
+ways.ansei.rank.5,Birinci Derece Ansei
+ways.ansei.tenet.1,"Layık rakiplerle dürüst çelikle karşılaş, asla korkaklıkla değil."
+ways.ansei.tenet.2,Her gün tefekkür ve duruşla bedenini ve ruhunu bile.
+ways.ansei.tenet.3,Yokuda’nın hatırasını tüm diyarlarda vakur bir onurla taşı.
+ways.synergy.wyrd_warden.name,Wyrd Muhafızı
+ways.synergy.wyrd_warden.epithet,Wyrd Muhafızı
+ways.synergy.wyrd_warden.desc,Druid bitkiciliği ile Korucu izciliğini birleştirir: daha derin hayvan bağı ve daha zengin hasat.
+ways.synergy.corsair_scout.name,Korsan-İzci
+ways.synergy.corsair_scout.epithet,Korsan-İzci
+ways.synergy.corsair_scout.desc,Kıyı denizciliği ile yaban izciliğini karada ve kıyıda hızlı çatışmalar için harmanlar.
+ways.synergy.sapper.name,İstihkâmcı
+ways.synergy.sapper.epithet,Saha İstihkâmcısı
+ways.synergy.sapper.desc,Hassas tuzaklar ve özel okları rün mühendisliği ve ağır yük dayanıklılığı ile eşleştirir.
+ways.synergy.witch_hunter.name,Cadı Avcısı
+ways.synergy.witch_hunter.epithet,Cadı Avcısı
+ways.synergy.witch_hunter.desc,Gümüş ok uçları ve av takibini karanlık düşmanlara karşı amansız bilgiyle birleştirir.
+ways.synergy.dawn_warden.name,Şafak Muhafızı
+ways.synergy.dawn_warden.epithet,Şafak Muhafızı
+ways.synergy.dawn_warden.desc,Canlı koruları kutsar ve ölümlü yerleşimleri güneş ışığı direnciyle korur.
+ways.synergy.desert_strider.name,Çöl Gezgini
+ways.synergy.desert_strider.epithet,Çöl Gezgini
+ways.synergy.desert_strider.desc,Yokuda adım tekniğini kurak kumullar ve çetin sınırlarda yorulmaz keşifle birleştirir.
+ways.synergy.dawn_singer.name,Şafak Ozanı
+ways.synergy.dawn_singer.epithet,Şafak Ozanı
+ways.synergy.dawn_singer.desc,Kılıç-Ozanı disiplinini Nöbetçinin ışıklı nöbeti veya Korsanın cesur kılıcıyla kaynaştırır.
+ways.synergy.resonance.name,Çifte Çağrı Uyumu
+ways.synergy.resonance.epithet,İki Yolun Yolcusu
+ways.synergy.resonance.desc,Herhangi iki aktif Yol uyum sağlayarak +%5 daha hızlı eylem ilerlemesi ve çifte unvan verir.
+input.action.cycleArrow,Ok türünü değiştir
+ways.arrow.standard,Ok
+ways.arrow.broadhead,Avcı Geniş Uçlu Oku
+ways.arrow.silverBodkin,Gümüş Zırh Delici Ok
+ways.arrow.venomBarbed,Zehirli Çengelli Ok
+ways.arrow.pitchFire,Zift Ateş Oku
+ways.arrow.hoarfrost,Kırağı Oku
+ways.arrow.aetherFlare,Eter İşaret Oku
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,AVC
+ways.arrow.tag.slv,GMŞ
+ways.arrow.tag.vnm,ZHR
+ways.arrow.tag.fir,ATE
+ways.arrow.tag.frs,KIR
+ways.arrow.tag.flr,İŞR
+ways.arrow.cycled,Sadak {name} ({count}) olarak ayarlandı.
+ways.arrow.fallback,Son {name} tükendi; sıradan oklara geçildi.
+ways.arrow.noneCarried,Çantanda başka ok türü yok.
+ways.arrow.campfireRelit,Zift ateş okun sönmüş kamp ateşini yeniden tutuşturur.
+ways.arrow.flareLit,Eter işareti parlak yanar ve meraklı gözleri çeker.
+ways.fletch.batch5,Yelekle x5
+ways.bow.sweetSpot,Tam germe!
+ways.bow.overHoldCancel,Kolların yoruluyor; yay kirişi gevşiyor.
+ways.bow.pinningShot,Bacak atışı {target} hedefini yavaşlatır!
+ways.bow.interruptShot,Atış {target} hedefini savurma ortasında sarsar!
+ways.bow.ambushShot,Pusu atışı! ({mult}x)
+ways.trap.ironJaw,Demir Çene Kapanı
+ways.trap.briarCaltrops,Dikenli Ayak Kapanı
+ways.trap.pitchFirepot,Zift Ateş Çömleği
+ways.trap.huntersLure,Avcı Yemi
+ways.trap.frostVenomSnare,Ayaz-Zehir Kapanı
+ways.trap.arming,{name} kuruluyor...
+ways.trap.tossing,{name} fırlatılıyor...
+ways.trap.placed,{name} kuruldu.
+ways.trap.reclaimed,{name} geri alındı.
+ways.trap.reclaimHint,[E] {name} topla
+ways.trap.capReached,Zaten {cap} kapanın kurulu; en eskisi zararsızca boşalır.
+ways.trap.busy,Şu an kapan kurulamaz.
+ways.trap.winded,Kapan kurmak için fazla nefes nefesesin.
+ways.trap.cancelled,Kapan kurma kesintiye uğradı.
+ways.trap.triggered,"{name}, {target} üzerine kapandı!"
+ways.trap.detonated,Okun {name} kapanını patlattı!
+ways.trap.lureActive,Yemin kokusu ve tınısı yakındaki düşmanları çeker.
+ways.trap.coopDisabled,Saha kapanları çevrimiçi oyunda kullanılamaz.
+ways.hud.trapsChip,Kapanlar
+ways.bushcraft.fieldDress,Avı Yüz
+ways.bushcraft.fieldDressDone,{target} işlendi: {loot}.
+ways.bushcraft.fieldDressNothing,Alınabilecek yararlı bir şey kalmadı.
+ways.bushcraft.bivouacSet,İzci konaklaması kuruldu — yaban ortasında rahatça dinlendin.
+ways.bushcraft.bivouacGuarded,Bağlı yoldaşın konaklama yerinde nöbet tutuyor.
+ways.ranger.blaze.name,Yol İşaretle
+ways.ranger.blaze.automapNote,Yol İşareti
+ways.ranger.blaze.marked,Zemine tebeşirle bir iz işareti çizip haritana işlersin.
+ways.track.wildTrail,Taze iz
+ways.track.campTrail,Toplama izleri
+ways.track.woundedPrey,Yaralı av
+ways.track.whisperBlood,Taze kızıl damlalar ileride yaralı bir izi gösteriyor.
+ways.track.whisperPaw,Toprağa işlenmiş derin pati izleri — yırtıcılar az önce geçmiş.
+ways.track.whisperClaw,Keskin pençe izleri ileride toprağı çiziyor.
+ways.track.whisperHoof,Ağır toynak izleri patikayı kesiyor.
+ways.track.whisperDrag,Yavaş ve ağır sürüklenme olukları toprağı yarmış.
+ways.track.whisperBoot,Taze çizme izleri ileri uzanıyor — yakında haydutlar ya da gözcüler var.
+ways.track.quarryLocked,Av işaretlendi: {name}.
+ways.track.listenHeard,Kapının ardında ayak sesleri kıpırdanıyor ({count}).
+ways.track.coldDraft,"Yakındaki taştan hafif, soğuk bir hava akımı fısıldıyor."
+ways.track.intelTopicLabel,İz Raporlarını Paylaş
+ways.track.intelQuestion,Gözcüler ve yolcular yollardan ne haberler getirdi?
+ways.track.intelHudGranted,Yerel iz raporlarından Yol Bilgisi kazanıldı (24sa).
+ways.track.intelAlreadyDone,Bugün bu eyalette iz notlarını zaten paylaştın. Gün doğumundan sonra dön.
+ways.track.intelReplyHotspot,Yol işaretlerini ve uyarılarını paylaşıp {place} yakınındaki taze izleri öğreniyorsun.
+ways.track.intelReplyTavern,Müdavimlerle iz işaretlerini ve söylentileri karşılaştırıp bugün daha güvenli bir yol sağlıyorsun.
+ways.track.intelReplyTraveler,Ocak başındaki yolcuyla yol işaretlerini karşılaştırıp yarın için daha güvenli patikalar çiziyorsun.
+ways.track.travelerIntelOpt,[İz Notları] Yol işaretlerini ve izleri karşılaştır
+ways.druid.form.wolf,Orman Kurdu
+ways.druid.form.bear,Büyük Ayı
+ways.druid.form.bat,Dev Yarasa
+ways.druid.form.spriggan,Diken Sprigganı
+ways.druid.shift.enter,Kemiklerin yabana boyun eğiyor — şu biçimi alıyorsun: {form}.
+ways.druid.shift.revert,Yaban biçimi çekiliyor ve yeniden ölümlü bedenine dönüyorsun.
+ways.druid.shift.lockedRank,Druid Yolu henüz şu biçimi alacak kadar derin değil: {form}.
+ways.druid.shift.lockedLycan,Hircine’in kanı hüküm sürüyor; canavar seni yönetirken hiçbir druid biçimi yanıt vermez.
+ways.druid.shift.lockedOnline,Başka yolcularla yan yana yürürken yaban biçimleri dokunamaz.
+ways.druid.shift.lockedDisabled,Druid şekil değiştirme ayarlarında şu an kapalı.
+ways.druid.shift.noCast,Yaban biçiminde yalnızca Diken Sprigganı büyü dokuyabilir.
+ways.druid.shift.noSpyglass,Bir canavarın gözleri dürbünden bakamaz.
+ways.druid.bat.featherGrace,Bir orman rüzgârı inişini yumuşatır.
+ways.druid.bat.winded,Kanatların yoruluyor ve yükselme gücünü yitiriyor — konacak bir yer ara!
+ways.druid.bat.warded,Gizemli bir koruma kanatlarını aşağı bastırıyor.
+ways.druid.ability.howl.name,Sürü Uluması
+ways.druid.ability.howl.cast,Uluman yabanı aşarak soydaşlarına seslenir ve {count} canlı varlığın kokusunu alır.
+ways.druid.ability.roar.name,Ayı Kükremesi
+ways.druid.ability.roar.cast,Gök gürültüsü gibi bir kükreme önündeki toprağı sarsar.
+ways.druid.ability.sonar.name,Yankı Konumlama
+ways.druid.ability.sonar.cast,Keskin bir çığlık karanlıktaki {count} gölgeden yankılanarak döner.
+ways.druid.ability.cooldown,{ability} yeniden çağrılmadan önce {secs} sn gerektirir.
+ways.druid.ability.needForm,Sesini çağırmadan önce bir yaban biçimine bürün.
+ways.druid.commune.name,Toprakla Bütünleşme
+ways.druid.commune.start,"Diz çöküp köke, rüzgâra ve taşa kulak veriyorsun..."
+ways.druid.commune.combat,Kılıçlar çekiliyken toprakla bütünleşemezsin.
+ways.druid.commune.cooldown,Toprak yakın zamanda konuştu; yeniden bütünleşmeden önce bekle.
+ways.druid.commune.result,Toprak yanıtlıyor: {summary}
+ways.druid.weather.name,Hava Uyumu
+ways.druid.weather.cast,Kynareth’e sessiz bir dua sunuyorsun; gökyüzü yumuşamaya başlıyor.
+ways.druid.weather.cooldown,Göklere günde yalnızca bir kez yakarılabilir.
+ways.druid.weather.lockedRank,"Hava Uyumu, Wyrd Bakıcısı mertebesinde açılır."
+ways.druid.town.warn,Kasabalılar yaban biçiminden irkiliyor — muhafızlar karışmadan insan haline dön.
+ways.druid.town.guard,Şehir muhafızları yaban canavarını sokaklardan sürmek için harekete geçiyor!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Rüzgâr Lütfu
+ways.druid.hud.tideSkin,Gelgit Derisi
+ways.druid.lich.taintConsecrate,Ölümsüzlüğün lekesi canlı koruyu iter; doğanı gizle ya da önce lekeyi arındır.
+ways.wildbond.defaultName,Yaban Yoldaş
+ways.wildbond.stance.wait,Bekle
+ways.wildbond.stance.defensive,Koru
+ways.wildbond.stance.aggressive,Avlan
+ways.wildbond.stance.follow,Yanımda
+ways.wildbond.trust.kin,Candostu
+ways.wildbond.trust.loyal,Sadık
+ways.wildbond.trust.wary,Sakin
+ways.wildbond.trust.skittish,Ürkek
+ways.wildbond.needWay,Yaban Bağı kurmak için Druid Yolu’na veya Korucu Yolu’na ant iç.
+ways.wildbond.notBeast,Yalnızca yabanın evcilleşmemiş yaratıkları Yaban Bağı’na yanıt verir.
+ways.wildbond.needSprigganRank,Yalnızca Druid Yolu’nun Özodun Bekçisi bir spriggan ile bağ kurabilir.
+ways.wildbond.capFull,Yaban Bağın zaten dolu ({cur}/{max}).
+ways.wildbond.tooFierce,Bu yaratık çağrına kulak vermek için henüz fazla vahşi.
+ways.wildbond.needCalmOrLure,Bağ kurmadan önce yaratığı sakinleştir ya da bir Yabanyürek Yemi sun.
+ways.wildbond.bonded,{name} çağrına yanıt veriyor ve yanında yürüyor.
+ways.wildbond.packFull,{name} en fazla {max} eşya taşıyabilir.
+ways.wildbond.epithetEarned,Derin bir güven filizleniyor — yoldaşın artık {name} olarak anılıyor.
+ways.wildbond.petted,{name} sıcakça eline yaslanıyor.
+ways.wildbond.needPoultice,Yoldaşına bakmak için hiç Canlı Lapan yok.
+ways.wildbond.fed,{name} Canlı Lapa’yı alıyor; gücü ve güveni tazeleniyor.
+ways.wildbond.epithetLocked,Bir unvan seçmeden önce {name} ile daha derin güven kur.
+ways.wildbond.renamed,Yoldaşın artık {name} olarak anılıyor.
+ways.wildbond.whistle.name,Yaratık Düdüğü
+ways.wildbond.whistle.none,Islığın yabana yayılıyor ama bağlı hiçbir yaratık yanıt vermiyor.
+ways.wildbond.whistle.called,Keskin bir ıslık yaban yoldaşlarını yeniden yanına çağırıyor.
+ways.wildbond.rescuedItems,Yaban Bağı sustu: taşınan {count} eşya çantana geri döndü.
+ways.wildbond.tameTitle,Yaban Bağı: {name}
+ways.wildbond.tamePrompt,Yaratık seni sakinçe izliyor. Bir Yaban Bağı kurulsun mu?
+ways.wildbond.opt.bond,Yaban Yoldaş olarak bağla
+ways.wildbond.statusLine,Can: {hp}/{maxHp}  ·  Güven: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Okşa ve öv
+ways.wildbond.opt.feed,Canlı Lapa ile iyileştir
+ways.wildbond.opt.pack,Heybeyi aç ({cur}/{max})
+ways.wildbond.opt.stance,Duruş değiştir ({stance})
+ways.wildbond.stanceSet,{name} duruşu: {stance}.
+ways.wildbond.opt.epithet,Unvan seç
+ways.wildbond.opt.dismiss,Yabana sal
+ways.wildbond.dismissedItems,{name} yabana dönüyor. {count} eşya çantana geri döndü.
+ways.wildbond.dismissed,{name} huzur içinde yabana dönüyor.
+ways.wildbond.recovered,{name} toparlandı ve yeniden yanına koşuyor.
+ways.wildbond.townWait,{name} şehir surlarının dışında sabırla bekliyor.
+ways.wildbond.knockedOut,{name} yaralarını sarmak için geri çekiliyor ve iyileşince dönecek.
+ways.wildbond.levelUp,{name} daha da vahşileşiyor (Sv.{lvl})!
+ways.wildbond.roster.head,Yaban Bağı Yoldaşları ({used} / {cap})
+ways.wildbond.roster.trust,Güven {n}% ({tier})
+ways.wildbond.epithet.1,Gölgekürk
+ways.wildbond.epithet.2,Dikençene
+ways.wildbond.epithet.3,Rüzgârkoşan
+ways.wildbond.epithet.4,Korubekçisi
+ways.wildbond.epithet.5,Külazı
+ways.wildbond.epithet.6,Ayavcısı
+ways.wildcraft.disabled,Druid Yaban Otçuluğu şu an kapalı.
+ways.wildcraft.needRank,{name} hazırlamak için Druid Yolu’nu derinleştir.
+ways.wildcraft.needHerbs,{name} hazırlamak için daha fazla ot ({family}) topla.
+ways.wildcraft.crafted,Hazırlandı: {count}× {name}.
+ways.wildcraft.grove.combat,Kılıçlar çekiliyken Kutsal Koru dikemezsin.
+ways.wildcraft.grove.wildOnly,Kutsal Koru Tohumu yalnızca açık yaban toprağında kök salar.
+ways.wildcraft.grove.water,Tohum su üzerinde kök salamaz.
+ways.wildcraft.grove.occupied,Yontulmuş taş ve karakollar buradaki toprağı boğuyor; dokunulmamış yaban toprağı bul.
+ways.wildcraft.poulticeUsed,Canlı Lapa yaraları kapatır ve yol yorgunluğunu dindirir.
+ways.wildcraft.grovePlanted,Zümrüt filizler {days} gün boyunca bu toprağı koruyan Canlı bir Sığınak yükseltir.
+ways.wildcraft.hearthbloomUsed,Ocakçiçeği Deminin sıcaklığı yayılarak nefesi ve uzuvları dengeler.
+ways.wildcraft.wyrdPitchUsed,Reçine ve yaban zehri 90 saniye boyunca darbelerini kaplar.
+ways.wildcraft.lureReady,Yabanyürek Yemini yaban bir yaratığın yakınında tut ya da Avcı Yemi ile eşleştir.
+ways.wildcraft.forage.doneToday,Burada bugün kendiliğinden yetişen her şeyi zaten topladın.
+ways.wildcraft.forage.found,Çalılıklardan {count} yaban otu topluyorsun.
+ways.wildcraft.livingPoultice,Canlı Lapa
+ways.wildcraft.livingPoultice.desc,"25 sn içinde %35 Can yeniler, kanamayı ve tutulmayı giderir ya da bağlı bir yaratığı iyileştirir."
+ways.wildcraft.wildheartLure,Yabanyürek Yemi
+ways.wildcraft.wildheartLure.desc,Yaban yaratıkları çeker ve yatıştırır (bağ kurarken +15 Güven) ve Avcı Yemlerini güçlendirir.
+ways.wildcraft.sacredGroveSeed,Kutsal Koru Tohumu
+ways.wildcraft.sacredGroveSeed.desc,"Çatışma dışında haritada işaretli, dinlenmeyi koruyan Canlı bir Sığınak diker (-%75 pusu)."
+ways.wildcraft.hearthbloomSteep,Ocakçiçeği Demi
+ways.wildcraft.hearthbloomSteep.desc,Dayanıklılık yenilenmesini dengeleyen ve soğuk ile yorgunluğu hafifleten ısıtıcı dem.
+ways.wildcraft.wyrdPitchResin,Wyrd Zifti ve Zehir Reçinesi
+ways.wildcraft.wyrdPitchResin.desc,"Pençeleri 90 sn kaplar, silah zehirlerini uzatır (+%20) ve 1,5× özel Korucu oku ve tuzağı verir."
+ways.wildcraft.hud.meta,Yaban Otçuluğu
+ways.wildcraft.wyrdPitchActive,Wyrd Zifti etkin ({secs} sn)
+ways.wildcraft.poulticeActive,Canlı Lapa can yeniliyor ({secs} sn)
+ways.wildcraft.groveMapLabel,Kutsal Koru
+ways.wildcraft.family.leaf,Herhangi bir yaprak veya çiçek
+ways.wildcraft.family.berry,Herhangi bir böğürtlen veya meyve
+ways.wildcraft.family.root,"Herhangi bir kök, kabuk veya yosun"
+ways.wildcraft.family.rare,Herhangi bir yaban mantarı veya nadir ot
+ways.druid.notice.title,Yabanın Fısıltısı
+ways.druid.notice.activeBody,Oduncular ve Kynareth hacıları yakın yabanda bir huzursuzluktan söz ediyor: {event}. Toprağı iyileştirmek için yeşil rüzgârı izle.
+ways.druid.notice.ambientBody,Kynareth rahipleri bu eyaletin vahşi sınırlarında huzursuz hayvanlar ve çürümüş kökler bildiriyor. Doğanın çağrısına uymak için açık yabana yürü.
+ways.druid.nature.resolved,{site} yeniden dengeye kavuşuyor; yaban daha rahat nefes alıyor.
+ways.druid.nature.groveKeepers,Koru Bekçileri
+ways.druid.nature.blightCult,Çürüme Ekimcileri
+ways.druid.nature.blightedGrove.c1,1. [{f2}] güçlerini kov ve kirlenmiş sunağı arındır
+ways.druid.nature.blightedGrove.c2,2. Kökleri spriggan ayini veya Kutsal Koru Tohumu ile barışçıl biçimde arındır (İyileştirme / Değişim)
+ways.druid.nature.blightedGrove.c3,3. Koruyu kendi kaderine bırak
+ways.druid.nature.cagedBeast,Kafesteki Yaratık
+ways.druid.nature.poachers,Kaçak Avcılar
+ways.druid.nature.poacherCamp.c1,1. Tuzağı kır ve [{f2}] güçlerini kov (Yaban Bağı bonusu)
+ways.druid.nature.poacherCamp.c2,2. Büyük Ayı biçiminde ya da soğuk otoriteyle tuzakçıları sindir (Sokak Bilgisi)
+ways.druid.nature.poacherCamp.c3,3. Yaratığın özgürlüğünü satın al (150 altın)
+ways.druid.nature.poacherCamp.c4,4. Karışmadan yanından geç
+ways.druid.nature.wilds,Yaban
+ways.druid.nature.cursedAlpha,Azap Çeken Alfa
+ways.druid.nature.cursedBeast.c1,1. Yaratığı dikkatle yatıştır (arındırmak için %35 Can altında 5 sn ateşkes)
+ways.druid.nature.cursedBeast.c2,2. Laneti uzaktan dindir (İyileştirme / Değişim)
+ways.druid.nature.cursedBeast.c3,3. Yaratıktan uzak dur
+ways.druid.nature.loggers,Oduncu Ekibi
+ways.druid.nature.encroachment.c1,1. Köy ile koru arasında bir Denge Sınırı çiz (Görgü / Spriggan / Kutsal Koru Tohumu)
+ways.druid.nature.encroachment.c2,2. [{f2}] ekibini kutsal ormandan çıkar
+ways.druid.nature.encroachment.c3,3. Oduncular ile ormanı kendi kavgasıyla baş başa bırak
+ways.druid.nature.ceasefire,Azap çeken alfa sendeliyor — laneti arındırman için müttefikler 5 saniye duruyor!
+ways.druid.nature.blightedGrove.c4,2. Çürümüş özsuyu toplamak için [{f2}] tarafında yer al
+ways.druid.nature.poacherCamp.c2atk,2. Kürklerden pay karşılığında [{f2}] ekibinin avı tutmasına yardım et
+ways.druid.nature.cursedBeast.c4,2. Azap çeken yaratığı doğrudan avla ve postunu al
+ways.druid.nature.encroachment.c4,2. Köy için kereste kesmek üzere [{f2}] tarafında yer al
+ways.wildcraft.ui.satchel,Yaban Otçuluğu Saha Çantası
+ways.wildcraft.ui.forage,Yabani Flora Topla
+ways.wildcraft.ui.prepare,Hazırla
+ways.trap.disabled,Korucu tuzakları şu anda devre dışı.
+ways.trap.blocked,Tuzak şu an kurulamaz.
+ways.druid.form.noCast,Canavar biçimindeyken büyü yapamazsın.
+ways.fletch.title,Saha Okçuluğu
+ways.arrow.selectStandard,Standart Okları Seç
+ways.holdup.trailSensePrompt,İlerideki taze izler ve kısık fısıltılar yol kenarında bekleyen bir pusuyu ele veriyor.
+ways.holdup.trailSenseSlip,[İz Sezgisi] Genişten dolan ve görünmeden sıyrıl
+ways.holdup.trailSenseFlank,[İzci] Rüzgârın tersinden dolanıp liderlerini görünmeden kuşat
+ways.holdup.trailSenseWalkIn,Açıkça öne çık ve onlarla yüzleş
+ways.holdup.trailSenseEvaded,Sırtı sessizce dolanarak haydutları boş bir yolda bekler hâlde bırakıyorsun.
+ways.holdup.trailSenseFlanked,Görünmeden yüksek yana süzülüyorsun; liderleri tam nişangâhında.
+ways.travel.turnTablesOpt,[İzci] Durumu tersine çevir — görünmeden yanlarına sark
+ways.travel.turnTablesDone,Akıncılar yolu gözetlerken sessizce yanlarına sarkıyorsun; liderleri avın olarak işaretlendi.
+ways.druid.nature.seedSpent,1× Kutsal Koru Tohumu ekildi
+ways.druid.cursedBeast.title,Diz Çökmüş {name}
+ways.druid.cursedBeast.prompt,Azap içindeki alfa karanlık bir afet altında titreyerek diz çöküyor. Cinnet dönmeden çabuk davran.
+ways.druid.cursedBeast.optCleansePoultice,Arındır ve Özgür Bırak (1× Canlı Lapa harcar)
+ways.druid.cursedBeast.optCleanseSpriggan,Arındır ve Özgür Bırak (Dikenli Spriggan Ayini)
+ways.druid.cursedBeast.optCleanseRoll,Arındır ve Özgür Bırak (Yenileme / Değişim)
+ways.druid.cursedBeast.optBond,Vahşi Yoldaş Olarak Bağla (Vahşi Bağ)
+ways.druid.cursedBeast.optLeave,Huzur İçinde Bırak
+ways.druid.cursedBeast.cleanseFail,Afet ayinine direniyor; canavar yeniden çarpışmaya atılıyor!
+ways.druid.cursedBeast.cleansedPoultice,"Canlı Lapa afeti çekip alıyor. Sonunda özgür kalan {name}, {herb} bırakarak yabanlara koşuyor."
+ways.druid.cursedBeast.cleansed,"Lanet zümrüt ışıkla kırılıyor. Sonunda özgür kalan {name}, {herb} bırakarak yabanlara koşuyor."
+ways.wildcraft.lureCalmed,Vahşi Yürek Yemi yakındaki {count} yaban hayvanını yatıştırıyor; Vahşi Bağ kurmak için yaklaş.
+ways.wildbond.opt.rename,Yeniden Adlandır
+ways.wildbond.opt.saveName,Kaydet
+ways.ui.harmonyExplain,+30 Uyumlu: +%10 Yol eylemi · −30 Uyumsuz: pasif Yol bonusları yarıya iner.
+ways.dialogue.epithetGreet,"Hoş geldin, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Tehlike bölgesi
+ways.overworld.windLabel,Rüzgâr: {dir}
+ways.overworld.windCalm,Rüzgâr: sakin
+ways.ui.unlocksTitle,Rütbeye göre açılanlar
+ways.ui.howToUseTitle,Yetenek kullanımı
+ways.druid.tenet.4,− Uyum: kaçak avcıların veya çürümenin yanında yer al ya da vahşi biçimde şehir alarmı tetikle.
+ways.ranger.tenet.4,− Uyum: tuzaklarla halkı yarala veya savunuculara ve yolculara karşı yağmacıları destekle.
+ways.druid.unlock.r1,"Orman Kurdu formu (+%30 hız, Gece Görüşü), Sürü Uluması, Toprakla Bütünleşme, Yaban Bağı (1 hayvan), Lapa ve Yaban Kalp Yemi."
+ways.druid.unlock.r2,"Büyük Ayı formu (+%35 can, Ayı Kükremesi), Nazik Hasat (+1 ot), Kutsal Koru Tohumu ve Ocak Çiçeği Demlemesi."
+ways.druid.unlock.r3,"Dev Yarasa formu (uçuş, Hava Sonarı, 4 sn Tüy Düşüşü), Hava Uyumu, Wyrd Zift Reçinesi."
+ways.druid.unlock.r4,"Dikenli Spriggan formu (-%25 mana, +%20 büyü hızı, Hayvan Barışı), Gelgit Derisi (su altında nefes, +%60 yüzme; R-III Argoniyen), 2. yaban dostu."
+ways.druid.unlock.r5,İlkel Evrim (doruk form istatistikleri ve Daedrik pençeler; +%20 silahsız/pençe).
+ways.ranger.unlock.r1,"Oklar: Geniş Uç, Gümüş (Gümüş), Zehir & Eter Fişeği; Demir Kapan, Dikenli Demir, Avcı Yemi; Yaban Bağı (1 hayvan); İz 660 m; Rüzgâr altı gizlenme (-%15)."
+ways.ranger.unlock.r2,Zift-Ateş & Kırağı okları; Zift Çömleği & Don-Zehir Kapanı; Sabitleyen Atış; Gözcü Kampı; Soğuk hava akımı sırları; İz 720 m.
+ways.ranger.unlock.r3,Gümüş → Mitril; Av +%10 zırh delme & Yandan Pusu; Rüzgâr altı (-%22); İz 780 m.
+ways.ranger.unlock.r4,En fazla kurulu tuzak 4 → 5; İz 840 m.
+ways.ranger.unlock.r5,Gümüş → Daedrik; Av +20 isabet & +%35 pusu; Rüzgâr altı (-%30); İz 900 m.
+ways.druid.howto.1,"Yaban Formları, Uluma/Kükreme/Sonar, Bütünleşme, Hava Uyumu ve Hayvan Düdüğü otomatik olarak Büyü Kitabında görünür — 1–0 kısayollarına sürükleyin."
+ways.druid.howto.2,Dönüşmek için bir Yaban Formu büyüsünü bir kez yapın (3. şahıs); ölümlü şekle dönmek için aynı formu tekrar yapın.
+ways.druid.howto.3,"Aşağıdaki saha çantasında ot toplayıp ilaç hazırlayın, ardından Envanter veya kısayol çubuğundan kullanın."
+ways.ranger.howto.1,"Özel okları Envanter → Kullan, kısayol çubuğu, CycleArrow tuşu (Ayarlar › Kontroller) veya HUD ok sayacına tıklayarak seçin."
+ways.ranger.howto.2,Tuzakları Envanter → Kullan veya kısayol çubuğuyla kurun; tetiklenen demir kapanı geri almak için E’ye basın veya çömlek/kapanları vurun.
+ways.ranger.howto.3,Avı kilitlemek için 3D izlerde E veya Bilgi’ye basın; İz İşaretle ve Hayvan Düdüğü otomatik olarak Büyü Kitabında görünür.
+ways.ui.quickActionsTitle,Hızlı eylemler
+ways.ui.hotbarSlotted,"{ability}, {slot} numaralı yuvaya eklendi."
+ways.ui.actRevertForm,Biçimi geri al
+ways.ui.actCycleArrow,Ok: {name}
+ways.ui.actLockQuarry,Avı işaretle
+ways.ui.actBlazeTrail,İz bırak
+ways.ui.actWhistle,Canavar düdüğü
+ways.ui.actWorldOnly,Oyunda kullanılabilir.
+ways.prey.boardTitle,Ele geçirilemez av: {name}
+ways.prey.boardBody,Yerel avcılar {region} bölgesinde {dir} yönünde {name} gördü. Canavarı iz sürerek avlayıp {gold} altın ve ün kazan.
+ways.prey.boardFrom,Yerel iz sürücüler
+ways.prey.accepted,Nadir av işaretlendi: {name} ({dir}).
+ways.prey.spotted,İleride taze izler — {name} yakında dolanıyor!
+ways.prey.slain,Nadir av alt edildi: {name}! {gold} altın ve {deeds} dönüm noktası başarısı kazanıldı.
+ways.druid.holdup.optBearRoar,[Ayı Formu] Haydutlara kükre — onları korkut
+ways.druid.holdup.bearTriumph,Gök gürleten ayı kükremen cesaretlerini kırıyor — {gold} altını bırakıp çalılara kaçıyorlar!
+ways.druid.holdup.bearFled,İlkel kükremen yolu sarsıyor; haydutlar sararıp savaşmadan dağılıyor.
+ways.druid.holdup.bearFail,Çaresiz haydutlar kükremene direnip kılıçlarını çekerek saldırıyor!
+ways.rumor.topicLabel,Yaban söylentileri
+ways.rumor.question,Yolcular bu topraklarda garip izlerden ya da huzursuzluktan söz etti mi?
+ways.rumor.replyHotspot,"Deneyimli bir gözcü fısıldar: ""{region} içindeki {place} yakınlarında gölgeler toplanıyor. İzi işaretledim."""
+ways.rumor.replyNature,"Şifacılar, {region} içindeki {site} çevresinde doğanın huzursuz olduğunu fısıldıyor."
+ways.rumor.replyPrey,Ocak başındaki avcılar {region} yabanında dolaşan {prey} hakkında alçak sesle konuşuyor.
+ways.rumor.replyFallback,Tecrübeli yolcular {region} içindeki gizli geçitleri paylaşarak yolunu kolaylaştırıyor.
+ways.rumor.alreadyHeard,Bugün bu eyalette zaten söylenti topladın. Gün doğumundan sonra dön.
+ways.rumor.hudReward,Yerel yaban bilgisi kazanıldı (+10 Yol başarısı).
+ways.track.class.boot,Çizme İzleri
+ways.track.class.paw,Hayvan İzleri
+ways.track.class.claw,Pençe İzleri
+ways.track.class.hoof,Toynak İzleri
+ways.track.class.drag,Sürüklenme İzleri
+ways.track.size.lone,tek
+ways.track.size.few,az
+ways.track.size.many,çok
+ways.track.owWho,İzler: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Kamp Dumanı ({cls})
+ways.track.campWho,Kamp: {name}
+ways.track.campWhoSize,Kamp: {name} ({count})
+ways.track.whisperWho,İleride taze {name} izleri görülüyor.
+ways.track.whisperWhoSize,İleriye doğru taze {name} ({count}) izleri uzanıyor.
+ways.wildcraft.forageOutdoorsOnly,Ot toplamak için dışarıda kuru toprakta olmalısınız.
+ways.druid.ability.spriggan.name,Doğa Sezgisi
+ways.spell.innateDesc,Tamriel Yolları doğuştan yeteneği (0 mana). Çubuğa sürükleyin veya doğrudan kullanın.
+ways.spell.cannotDelete,Doğuştan Yol yetenekleri silinemez.
+ways.trap.craftJaw,Kapan (20a)
+ways.trap.craftCaltrops,Dikenler (20a)
+ways.trap.craftLure,Yem (20a)
+ways.trap.craftFirepot,Ateş Çömleği (35a)
+ways.trap.craftSnare,Don Kapanı (35a)
+ways.trap.crafted,{count}× {name} üretildi ({cost}a parça).
+ways.trap.needGold,Tuzak parçaları için {cost} altın gerekli.
+ways.trap.needRank,Korucu Yolu seviye {r}+ gerekli.
+ways.arrow.venomApplied,Zehirli ok hedefi zehirler.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Hava Uyumu yalnızca açık gökyüzü altında yapılabilir.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Yaban Formu Sesi
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Gözcü bivakı: tutulma yok, -%50 pusu."
+ways.spell.badge,Yol Yeteneği
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,"Av kilitlendi: {name} (120sn) — pusulada izlenir, savaş bonusu verir."
+ways.quarry.noneNearby,45m içinde düşman veya taze iz yok.
+ways.ui.actLockQuarryTip,En yakın düşmanı veya izi (45m) 120sn boyunca av olarak işaretler.
+ways.ui.reflectRequired,"Yemin, sinerji ve unvan değiştirmek için kamp, tapınak, ev veya handa dinlenin (Yolların Üzerine Düşün)."
+ways.ui.reflectActive,"Tefekkür aktif — yemin, sinerji ve unvan değiştirebilirsiniz."
+ways.rest.sacredGrove,"Kutsal Koru sığınağı etkin: kamp sıcaklığı, -%75 pusu riski ve Yolların Üzerinde Düşün açıldı."
+ways.druid.nature.spawned,İlerideki vahşi doğa huzursuz: {site}.
+ways.druid.nature.cursedSlain,{site} savaşta düştü; vahşi doğa sessizleşti ama afet arındırılmadı.
+ways.druid.nature.failedHeader,OLAY BAŞARISIZ: {name}
+ways.druid.nature.consequencesHeading,Sonuçlar:
+ways.druid.nature.poacherBeastSaved,Kurtarılan canavar özgür — Vahşi Bağ kurmak için yaklaş.
+ways.druid.nature.poacherBeastLost,Tutsak canavar kaçak avcılar kovulmadan önce öldü.
+ways.druid.nature.sidedAgainst,Vahşi doğaya karşı [{foe}] tarafını tuttun.
+ways.druid.nature.abandoned,Denge yeniden sağlanmadan açıklığı terk ettin.
+ways.druid.nature.leftAlone,Açıklığı rahatsız etmeden bıraktın.
+ways.druid.nature.deedsGain,+{n} Druid Eylemi
+ways.druid.nature.harmonyChange,{delta} Druid Uyumu
+ways.druid.nature.kynarethRep,{delta} Kynareth İtibarı
+ways.druid.nature.noDeeds,Druid dönüm noktası eylemi kazanılmadı
+ways.druid.nature.blightUnpurged,Afet arındırılmadan kaldı

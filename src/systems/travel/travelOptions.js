@@ -261,10 +261,29 @@ export function locationTypeString(locationType, macroName = '') {
   }
 }
 
+/** WAYS W2: optional Ranger encounter-evasion bonus provider (+6..+30, cap 95%).
+ *  Registered by rangerTracking.js so travelOptions.js stays off the Ways boot graph.
+ *  Uses uninitialized hoisted `var` so circular import order never hits TDZ or resets an early registration. */
+var _avoidBonusHook;
+export const AVOID_ENCOUNTER_RANGER_CAP = 95;
+
+export function registerAvoidEncounterBonusHook(fn) {
+  _avoidBonusHook = typeof fn === 'function' ? fn : null;
+}
+
 /** :1199-1213, AttemptAvoidEncounter's roll, as a pure function so the
- *  pin can drive it: luck + live Stealth - 50, capped at the setting. */
-export function avoidEncounterChance(luck, stealth, maxAvoidChance) {
-  return Math.min(luck + stealth - AVOID_ENCOUNTER_OFFSET, maxAvoidChance);
+ *  pin can drive it: luck + live Stealth - 50, capped at the setting.
+ *  When Way of the Ranger is active (+6..+30), lifts the roll and caps at 95%. */
+export function avoidEncounterChance(luck, stealth, maxAvoidChance, rangerBonus = null) {
+  const base = luck + stealth - AVOID_ENCOUNTER_OFFSET;
+  const bonus = Number.isFinite(rangerBonus)
+    ? Math.max(0, Number(rangerBonus))
+    : Math.max(0, Number(_avoidBonusHook?.() ?? 0) || 0);
+  if (bonus > 0) {
+    const cap = Math.min(AVOID_ENCOUNTER_RANGER_CAP, Math.max(maxAvoidChance, Math.min(AVOID_ENCOUNTER_RANGER_CAP, maxAvoidChance + bonus)));
+    return Math.min(base + bonus, cap);
+  }
+  return Math.min(base, maxAvoidChance);
 }
 
 /** :587-605, SetLocationRects - the location's world rectangle and the

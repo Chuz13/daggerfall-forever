@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Furtunile vin repede dinspre coastă. Cel mai bine gă
 merchant.wayfaring.rumor4,Negoțul e vioi între marile orașe — oțelul bun și ierburile alchimice aduc bani frumoși.
 merchant.wayfaring.noCoin,Negustorul nu are destule monede pentru toate acele mărfuri.
 frontier.door.barredTag,Baricadată
+settings.sec.ways,Căile din Tamriel
+menu.dep.needWays,Necesită Căile din Tamriel
+menu.dep.needWayRanger,Necesită Calea Pădurarului
+menu.dep.needWayDruid,Necesită Calea Druidului
+features.dffWays.title,Căile din Tamriel
+features.dffWays.note,"Activează vocații vii în toate cele 71 de regiuni ale Tamrielului: descoperă, jură și stăpânește Căi prin fapte și sinergii în Pauză > Evoluție > Căi. Sigur de comutat oricând."
+features.dffWaysOathLimit.title,Limită de Căi active
+features.dffWaysOathLimit.note,"Alege câte Căi pot rămâne active simultan: Nelimitat (toate), Jurământ dublu (2) sau Jurământ unic (1). Scăderea limitei pune în repaus Căile excedentare fără pierderea progresului."
+features.dffWaysOathLimit.unbound,Nelimitat
+features.dffWaysOathLimit.dual,Jurământ dublu (2)
+features.dffWaysOathLimit.single,Jurământ unic (1)
+features.dffWaysDiscovery.title,Descoperirea Căilor
+features.dffWaysDiscovery.note,"Organic dezvăluie Căile prin fapte, semne ale lumii și tratate. Deschis deblochează toate Căile activate de la nivelul 1 în Pauză > Evoluție > Căi."
+features.dffWaysDiscovery.organic,Organic
+features.dffWaysDiscovery.open,Deschis
+features.dffWaysTenets.title,Precepte și Armonie
+features.dffWaysTenets.note,"Urmărește rezonanța cu preceptele fiecărei Căi jurate: În armonie oferă fapte bonus, iar Disonant estompează riturile până la îndreptare. Oprit dezactivează Armonia."
+features.dffWaysTenets.gentle,Blând
+features.dffWaysTenets.strict,Strict
+features.dffWaysOverworldTracking.title,Harta lumii: urme și ceață
+features.dffWaysOverworldTracking.note,"Înlocuiește pictogramele îndepărtate ale inamicilor cu urme proaspete, fum de foc și vizibilitate sinceră. Imersiv ascunde și urmele; Pictograme clasice readuce toate marcajele."
+features.dffWaysOverworldTracking.tracks,Urme și ceață
+features.dffWaysOverworldTracking.immersive,Imersiv
+features.dffWaysOverworldTracking.classic,Pictograme clasice
+features.dffWays3dTracks.title,Urme 3D în lume
+features.dffWays3dTracks.note,"Proiectează urme de animale, pași, dâre de sânge și semne de potecă pe teren și podelele temnițelor. Subtil reduce densitatea; Oprit ascunde urmele 3D."
+features.dffWays3dTracks.on,Pornit
+features.dffWays3dTracks.subtle,Subtil
+features.dffWayRanger.title,Calea Pădurarului
+features.dffWayRanger.note,"Activează vocația Pădurarului: săgeți speciale, Semnul Prăzii, meșteșug de sălbăticie, evitarea ambuscadelor și daruri de vânător."
+features.dffWayRangerBow.title,Cadența arcului Pădurarului
+features.dffWayRangerBow.note,"Adaugă o fereastră aurie de întindere cu precizie sporită, săgeți mai rapide și lovituri tactice. Subtil atenuează bonusurile; Oprit folosește ritmul standard."
+features.dffWayRangerBow.full,Completă
+features.dffWayRangerBow.subtle,Subtilă
+features.dffWayRangerTraps.title,Capcane și lațuri de Pădurar
+features.dffWayRangerTraps.note,"Permite făurirea și amplasarea de capcane de urs reutilizabile, colțari de spini, vase cu smoală arzândă, momeli de vânătoare și lațuri de brumă-spori."
+features.dffWayDruid.title,Calea Druidului
+features.dffWayDruid.note,"Activează vocația Druidului: forme sălbatice la persoana a treia, cataplasme silvestre, tovarăși animali și paza crângurilor din Tamriel."
+features.dffWayDruidShapeshift.title,Forme sălbatice ale Druidului
+features.dffWayDruidShapeshift.note,"Permite preschimbarea în Lup de Pădure, Urs Mare, Liliac Uriaș și Spriggan de Mărăcini la persoana a treia cu animații complete."
+features.dffWayDruidWildbond.title,Tovarăși ai Legăturii Sălbatice
+features.dffWayDruidWildbond.note,"Permite legarea de fiare credincioase care călătoresc alături de tine, păzesc tabăra la odihnă și poartă desagi ușori."
+features.dffWayDruidHerbalism.title,Ierborismul silvestru al Druidului
+features.dffWayDruidHerbalism.note,"Activează vederea botanică, culesul blând și prepararea pe teren a cataplasmelor vii, momelilor, infuziilor de vatră și semințelor de crâng."
+features.dffWayDruidNatureEvents.title,Evenimente de apărare a naturii
+features.dffWayDruidNatureEvents.note,"Adaugă crânguri corupte de curățat, tabere de braconieri, fiare alfa blestemate și dispute pentru păduri sacre în toate cele 71 de regiuni."
+growth.rail.ways,Căi
+growth.rail.waysSub,Vocațiile Tamrielului
+ways.ui.title,Căile din Tamriel
+ways.ui.masterOff,Căile din Tamriel sunt dezactivate acum. Progresul tău jurat rămâne păstrat în siguranță până le reactivezi din Setări › DFF › Căile din Tamriel.
+ways.ui.oathSummaryUnbound,Jurăminte active: {count} (Nelimitat)
+ways.ui.oathSummaryLimited,Jurăminte active: {count} / {max}
+ways.ui.noActiveOaths,Niciun jurământ depus încă
+ways.ui.activeSynergy,Sinergie activă
+ways.ui.synergyNone,Niciuna
+ways.ui.synergyNeedTwo,Jură 2 Căi active
+ways.ui.sheetEpithet,Epitetul personajului
+ways.ui.epithetNone,Niciunul
+ways.ui.statusActive,Activă · R-{roman}
+ways.ui.statusDormantLimit,Latentă (limită) · R-{roman}
+ways.ui.statusDormant,Latentă · R-{roman}
+ways.ui.statusDiscovered,Descoperită
+ways.ui.statusRumor,Zvon
+ways.ui.statusDisabled,Dezactivată
+ways.ui.comingSoon,În cronicile viitoare
+ways.ui.comingSoonDesc,"Șoapte despre această vocație străbat deja drumurile Tamrielului, dar riturile, uneltele și încercările ei încă se pregătesc."
+ways.ui.btnSwear,Depune jurământ
+ways.ui.btnReaffirm,Reafirmă jurământul
+ways.ui.btnMakePrimary,Fă principală
+ways.ui.btnRelease,Ritul dezlegării
+ways.ui.oathBlocked,Acest jurământ nu poate fi depus acum.
+ways.ui.releaseAsk,Dezlegi jurământul față de {way}?
+ways.ui.releaseNote,"Rangul, faptele și darurile tale rămân în repaus și pot fi reafirmate mai târziu."
+ways.ui.rumorHint,"Descoperă această vocație prin fapte de teren, semne ale lumii sau tratate găsite în Tamriel."
+ways.ui.disabledHint,Această Cale este oprită din Setări › DFF › Căile din Tamriel.
+ways.ui.rankLadder,Ranguri I – V
+ways.ui.rankGateInit,Niv. {lv}
+ways.ui.rankGate,{deeds} fapte · Niv. {lv} / Abil. {sk}
+ways.ui.deedsTitle,Fapte și progres
+ways.ui.maxRankReached,Măiestrie rang V ({deeds} fapte)
+ways.ui.deedProgress,{deeds} / {next} fapte ({pct}%)
+ways.ui.bucketCraft,Meșteșug și practică
+ways.ui.dailyCraft,Azi: {day} / {cap}
+ways.ui.bucketField,Fapte de teren
+ways.ui.bucketFieldNote,Inamici demni și fapte în sălbăticie
+ways.ui.bucketMilestone,Repere ale lumii
+ways.ui.bucketMilestoneNote,"Nelimitat · Crânguri, recompense, focare"
+ways.ui.tenetsTitle,Precepte și Armonie
+ways.ui.harmonyAttuned,În armonie
+ways.ui.harmonyBalanced,Echilibrată
+ways.ui.harmonyDiscordant,Disonantă
+ways.ui.boonsTitle,Daruri pe rang
+ways.rest.reflect,Cugetă asupra Căilor tale
+ways.hud.meta,Calea din Tamriel
+ways.hud.quarry,Pradă marcată
+ways.hud.traps,Capcane armate
+ways.overworld.hintTitle,Urme și ceață
+ways.overworld.hintBody,Cetele ostile îndepărtate nu se mai arată din depărtare. Urmărește urme proaspete și fum de tabără în sălbăticie sau revino la Pictograme clasice în Setări › DFF › Căile din Tamriel.
+ways.overworld.hintDismiss,Am înțeles
+ways.overworld.trackLabel,Urme proaspete
+ways.overworld.dangerTrackLabel,Urme proaspete aproape
+ways.overworld.smokeLabel,Fum de foc îndepărtat
+ways.log.discovered,Ai descoperit {way}. Deschide Pauză › Evoluție › Căi pentru a-i studia preceptele.
+ways.log.sworn,Ai depus jurământul pentru {way}.
+ways.log.released,Ai împlinit Ritul dezlegării pentru {way}. Progresul tău rămâne latent.
+ways.log.rankUp,Faptele tale te-au înălțat la rangul {rank} în {way}.
+ways.log.limitDormant,Limita jurămintelor a scăzut: {way} intră în repaus cu tot progresul păstrat.
+ways.log.limitRestored,Limita jurămintelor a crescut: {way} s-a trezit din nou.
+ways.primer.druid.title,Șoaptele Wyrdului
+ways.primer.ranger.title,Almanahul Călăuzei
+ways.primer.corsair.title,Scrisori ale Mareei Iliace
+ways.primer.artificer.title,Condica Meșteșugarului
+ways.primer.vigilant.title,Cronicile Străjii de Argint
+ways.primer.ansei.title,Extrase din Cartea Cercurilor
+ways.ui.oathLimitReached,Limita de jurăminte active este plină. Dezleagă o Cale activă sau mărește limita în Setări.
+ways.druid.name,Calea Druidului
+ways.druid.short,Druid
+ways.druid.desc,"Preschimbare, ierborism silvestru, fiare legate și ocrotirea crângurilor vii din Tamriel."
+ways.druid.rank.1,Vlăstar
+ways.druid.rank.2,Drumeț al Crângurilor
+ways.druid.rank.3,Îngrijitor al Wyrdului
+ways.druid.rank.4,Paznic al Miezului
+ways.druid.rank.5,Arhidruid
+ways.druid.tenet.1,"+ Armonie: purifică evenimente naturale, plantează Crânguri Sacre, culege ierburi și comunică cu altarele sau vremea."
+ways.druid.tenet.2,+ Armonie: îmblânzește și îngrijește fiare sălbatice.
+ways.druid.tenet.3,− Armonie: ucide fiare liniștite.
+ways.druid.boon.r1a.name,Pasul haitei
+ways.druid.boon.r1a.desc,"−6% oboseală, +5 Alergare."
+ways.druid.boon.r1b.name,Cules blând
+ways.druid.boon.r1b.desc,"+15% protecție umezeală, +1 plantă."
+ways.druid.boon.r2a.name,Piele de scoarță-fier
+ways.druid.boon.r2a.desc,−4% daune primite (limită 20%).
+ways.druid.boon.r2b.name,Glasul vizuinii
+ways.druid.boon.r2b.desc,"+15 încredere fiară, +10% vindecare Urlet."
+ways.druid.boon.r3a.name,Colț de lună
+ways.druid.boon.r3a.desc,+5% daune gheare/neînarmat (limită 45%).
+ways.druid.boon.r3b.name,Sevă reînnoitoare
+ways.druid.boon.r3b.desc,"+20% vindecare Cataplasmă, −4% oboseală."
+ways.druid.boon.r4a.name,Străjerul spinilor
+ways.druid.boon.r4a.desc,"−3% daune, +10% rezistență magică."
+ways.druid.boon.r4b.name,Vedere de aripă-noapte
+ways.druid.boon.r4b.desc,"−15% daune cădere, +0.06 vedere nocturnă."
+ways.druid.boon.r5a.name,Culme primordială
+ways.druid.boon.r5a.desc,+6% daune armă/gheare (limită 45%).
+ways.druid.boon.r5b.name,Bătrânul Wyrdului
+ways.druid.boon.r5b.desc,"+8° frig/căldură, +15% rezistență otravă."
+ways.ranger.name,Calea Pădurarului
+ways.ranger.short,Pădurar
+ways.ranger.desc,"Măiestria săgeților speciale, cadenței arcului, capcanelor de teren, urmăririi și sălbăticiei."
+ways.ranger.rank.1,Cercetaș
+ways.ranger.rank.2,Călăuză
+ways.ranger.rank.3,Urmăritor
+ways.ranger.rank.4,Străjer al Sălbăticiei
+ways.ranger.rank.5,Maestru Vânător
+ways.ranger.tenet.1,+ Armonie: urmărește și doboară prada marcată; evită sau flanchează ambuscadele rutiere.
+ways.ranger.tenet.2,+ Armonie: prinde inamici în capcane de câmp și leagă o prietenie cu fiare sălbatice.
+ways.ranger.tenet.3,− Armonie: ucide fiare liniștite.
+ways.ranger.boon.r1a.name,Vedere depărtată
+ways.ranger.boon.r1a.desc,"+120 m urme, +40 m descoperire, +5 Tir cu arcul."
+ways.ranger.boon.r1b.name,Talpă moale
+ways.ranger.boon.r1b.desc,"−6% oboseală, +5 Furișare."
+ways.ranger.boon.r2a.name,Meșteșugul săgetarului
+ways.ranger.boon.r2a.desc,+4% daune arc (limită 45%).
+ways.ranger.boon.r2b.name,Mâini de vânător
+ways.ranger.boon.r2b.desc,"−25% timp capcană, +15% putere."
+ways.ranger.boon.r3a.name,Concentrarea vânătorului
+ways.ranger.boon.r3a.desc,"+10 lovire, +10% ambuscadă pradă (2.25×)."
+ways.ranger.boon.r3b.name,Arta taberei
+ways.ranger.boon.r3b.desc,"+8° frig, +15% protecție umezeală."
+ways.ranger.boon.r4a.name,Pas de hărțuitor
+ways.ranger.boon.r4a.desc,−4% daune primite (limită 20%).
+ways.ranger.boon.r4b.name,Cititor de vânturi
+ways.ranger.boon.r4b.desc,"+4° frig, +8% evitare întâlniri."
+ways.ranger.boon.r5a.name,Căutător de inimi
+ways.ranger.boon.r5a.desc,+6% daune arc (limit 45%).
+ways.ranger.boon.r5b.name,Stăpân al Cărării
+ways.ranger.boon.r5b.desc,"−6% oboseală, +5 Furișare, +80 m urme."
+ways.corsair.name,Calea Corsarului
+ways.corsair.short,Corsar
+ways.corsair.desc,"Ritmul sabiei și pistolului, pas marinăresc, hărți de coastă și îndrăznețe scrisori de cursă."
+ways.corsair.rank.1,Marinar
+ways.corsair.rank.2,Flibustier
+ways.corsair.rank.3,Corsar
+ways.corsair.rank.4,Căpitan al Mareei
+ways.corsair.rank.5,Stăpân al Mărilor
+ways.corsair.tenet.1,Înfruntă furtuna și lama rivală pieptiș; nu ceda niciodată puntea.
+ways.corsair.tenet.2,Onorează un echipaj jurat și păstrează corabia pregătită de mare.
+ways.corsair.tenet.3,Caută ape necartografiate și comori dincolo de Golf.
+ways.artificer.name,Calea Meșteșugarului
+ways.artificer.short,Meșteșugar
+ways.artificer.desc,"Cute de câmp, crestături runice, încărcături dwemer, recuperare de piese și întreținere măiastră."
+ways.artificer.rank.1,Cârpaci
+ways.artificer.rank.2,Mecanic
+ways.artificer.rank.3,Fierar Runic
+ways.artificer.rank.4,Învățat Tonal
+ways.artificer.rank.5,Mare Meșteșugar
+ways.artificer.tenet.1,"Păstrează lama, armura și unealta în stare credincioasă."
+ways.artificer.tenet.2,Descoperă mecanisme dwemer pierdute și relicve rare.
+ways.artificer.tenet.3,Nu irosi niciun rest; preschimbă fiarele vechi în putere.
+ways.vigilant.name,Calea Străjerului
+ways.vigilant.short,Străjer
+ways.vigilant.desc,"Uleiuri argintate, scuturi radioase, știință contra monștrilor și apărarea așezărilor de Daedra și strigoi."
+ways.vigilant.rank.1,Paznic
+ways.vigilant.rank.2,Purtător de Felinar
+ways.vigilant.rank.3,Inchizitor
+ways.vigilant.rank.4,Cavaler de Argint
+ways.vigilant.rank.5,Mare Străjer
+ways.vigilant.tenet.1,Stai între orășeni și hoardele năvălitoare.
+ways.vigilant.tenet.2,"Vânează strigoi neliniștiți, Daedra și grozăvii prădătoare."
+ways.vigilant.tenet.3,Oferă celor căzuți odihnă pașnică și apără legea muritorilor.
+ways.ansei.name,Calea Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"Disciplina yokudană a Cântăreților Sabiei: lamă spirituală, parări de apă lină și pas fluid al deșertului."
+ways.ansei.rank.1,Inițiat al Cercului
+ways.ansei.rank.2,Ucenic al Lamei
+ways.ansei.rank.3,Duelist al Deșertului
+ways.ansei.rank.4,Cântăreț al Oțelului
+ways.ansei.rank.5,Ansei de Primul Rang
+ways.ansei.tenet.1,"Înfruntă rivali vrednici cu oțel cinstit, niciodată cu lașitate."
+ways.ansei.tenet.2,Ascute trupul și spiritul zilnic prin meditație și postură.
+ways.ansei.tenet.3,Poartă amintirea Yokudei cu demnitate tăcută prin toate ținuturile.
+ways.synergy.wyrd_warden.name,Străjer al Wyrdului
+ways.synergy.wyrd_warden.epithet,Străjer al Wyrdului
+ways.synergy.wyrd_warden.desc,Unește ierborismul Druidului cu meșteșugul Pădurarului: legătură mai strânsă cu fiarele și cules mai bogat.
+ways.synergy.corsair_scout.name,Corsar-Cercetaș
+ways.synergy.corsair_scout.epithet,Corsar-Cercetaș
+ways.synergy.corsair_scout.desc,Îmbină navigația de coastă cu urmărirea în sălbăticie pentru lupte iuți pe uscat și țărm.
+ways.synergy.sapper.name,Genist
+ways.synergy.sapper.epithet,Genist de Câmp
+ways.synergy.sapper.desc,Asociază capcane precise și săgeți speciale cu inginerie runică și rezistență la povară.
+ways.synergy.witch_hunter.name,Vânător de Vrăjitoare
+ways.synergy.witch_hunter.epithet,Vânător de Vrăjitoare
+ways.synergy.witch_hunter.desc,Combină vârfuri argintate și urmărirea prăzii cu știință neînduplecată împotriva dușmanilor întunecați.
+ways.synergy.dawn_warden.name,Străjer al Zorilor
+ways.synergy.dawn_warden.epithet,Străjer al Zorilor
+ways.synergy.dawn_warden.desc,Sfințește crânguri vii și ocrotește așezările muritoare cu tărie solară.
+ways.synergy.desert_strider.name,Drumeț al Deșertului
+ways.synergy.desert_strider.epithet,Drumeț al Deșertului
+ways.synergy.desert_strider.desc,Îmbină pasul yokudan cu cercetarea neobosită printre dune și hotare aspre.
+ways.synergy.dawn_singer.name,Cântăreț al Zorilor
+ways.synergy.dawn_singer.epithet,Cântăreț al Zorilor
+ways.synergy.dawn_singer.desc,Contopește disciplina Cântărețului Sabiei cu straja radioasă sau lama îndrăzneață a Corsarului.
+ways.synergy.resonance.name,Rezonanța Vocațiilor
+ways.synergy.resonance.epithet,Călător pe Două Căi
+ways.synergy.resonance.desc,"Oricare două Căi active intră în armonie, oferind +5% progres mai rapid al faptelor și un epitet dublu."
+input.action.cycleArrow,Schimbă tipul de săgeți
+ways.arrow.standard,Săgeată
+ways.arrow.broadhead,Săgeată de vânătoare
+ways.arrow.silverBodkin,Săgeată străpungătoare de argint
+ways.arrow.venomBarbed,Săgeată zimțată cu venin
+ways.arrow.pitchFire,Săgeată de smoală aprinsă
+ways.arrow.hoarfrost,Săgeată de brumă
+ways.arrow.aetherFlare,Săgeată semnal eteric
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,VÂN
+ways.arrow.tag.slv,ARG
+ways.arrow.tag.vnm,VNM
+ways.arrow.tag.fir,FOC
+ways.arrow.tag.frs,BRM
+ways.arrow.tag.flr,SMN
+ways.arrow.cycled,Tolba a fost setată pe {name} ({count}).
+ways.arrow.fallback,Ultima {name} s-a epuizat; scoți săgeți obișnuite.
+ways.arrow.noneCarried,Nu ai alte tipuri de săgeți în rucsac.
+ways.arrow.campfireRelit,Săgeata ta de smoală reaprinde focul de tabără stins.
+ways.arrow.flareLit,"Semnalul eteric arde puternic, atrăgând priviri curioase."
+ways.fletch.batch5,Făurește x5
+ways.bow.sweetSpot,Întindere precisă!
+ways.bow.overHoldCancel,Brațele îți slăbesc; coarda arcului se destinde.
+ways.bow.pinningShot,Lovitura la tendoane încetinește ținta {target}!
+ways.bow.interruptShot,Săgeata îl clatină pe {target} în mijlocul loviturii!
+ways.bow.ambushShot,Lovitură din ambuscadă! ({mult}x)
+ways.trap.ironJaw,Capcană cu fălci de fier
+ways.trap.briarCaltrops,Țepi de mărăcini
+ways.trap.pitchFirepot,Ulcior de smoală aprinsă
+ways.trap.huntersLure,Momeală de vânător
+ways.trap.frostVenomSnare,Laț de ger și venin
+ways.trap.arming,Armare {name}...
+ways.trap.tossing,Aruncare {name}...
+ways.trap.placed,{name} armată.
+ways.trap.reclaimed,Ai recuperat {name}.
+ways.trap.reclaimHint,[E] Recuperează {name}
+ways.trap.capReached,Ai deja {cap} capcane puse; cea mai veche declanșează inofensiv.
+ways.trap.busy,Nu poți pune o capcană acum.
+ways.trap.winded,Ești prea istovit ca să pui o capcană.
+ways.trap.cancelled,Plasarea capcanei a fost întreruptă.
+ways.trap.triggered,{name} se închide peste {target}!
+ways.trap.detonated,Săgeata ta detonează {name}!
+ways.trap.lureActive,Mirosul și clinchetul momelii atrag inamicii din apropiere.
+ways.trap.coopDisabled,Capcanele de teren nu sunt disponibile în jocul online.
+ways.hud.trapsChip,Capcane
+ways.bushcraft.fieldDress,Jupoaie prada
+ways.bushcraft.fieldDressDone,Pradă prelucrată ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Nu a mai rămas nimic util de prelucrat.
+ways.bushcraft.bivouacSet,Bivuac de cercetaș ridicat — te-ai odihnit bine în ciuda sălbăticiei.
+ways.bushcraft.bivouacGuarded,Companionul tău legat stă de strajă la bivuac.
+ways.ranger.blaze.name,Însemnează poteca
+ways.ranger.blaze.automapNote,Semn de potecă
+ways.ranger.blaze.marked,Trasezi un semn cu creta pe podea și îl notezi pe hartă.
+ways.track.wildTrail,Urmă proaspătă
+ways.track.campTrail,Urme de cercetare
+ways.track.woundedPrey,Pradă rănită
+ways.track.whisperBlood,Picături purpurii proaspete însemnează o urmă rănită înainte.
+ways.track.whisperPaw,Urme adânci de labe în pământ — prădătorii au trecut recent.
+ways.track.whisperClaw,Urme ascuțite de gheare brăzdează pământul înainte.
+ways.track.whisperHoof,Urme grele de copite taie poteca.
+ways.track.whisperDrag,Brazde lente și adânci de târâre zgârie țărâna.
+ways.track.whisperBoot,Urme proaspete de cizme duc înainte — tâlhari sau cercetași în apropiere.
+ways.track.quarryLocked,Pradă marcată: {name}.
+ways.track.listenHeard,Pași se aud dincolo de ușă ({count}).
+ways.track.coldDraft,Un curent rece și slab șoptește din piatra de alături.
+ways.track.intelTopicLabel,Schimbă vești despre poteci
+ways.track.intelQuestion,Ce vești au adus cercetașii și drumeții de pe drumuri?
+ways.track.intelHudGranted,Informații de drum obținute din rapoarte locale (24h).
+ways.track.intelAlreadyDone,Ai schimbat deja note despre poteci în această provincie azi. Revino după răsărit.
+ways.track.intelReplyHotspot,Schimbi semne și avertismente de drum și afli de urme recente lângă {place}.
+ways.track.intelReplyTavern,"Compari semne și zvonuri cu clienții locului, asigurând un drum mai sigur azi."
+ways.track.intelReplyTraveler,"Compari semne de drum cu drumețul de lângă vatră, croind poteci mai sigure pentru mâine."
+ways.track.travelerIntelOpt,[Note de potecă] Compară semne de drum și urme
+ways.druid.form.wolf,Lup de pădure
+ways.druid.form.bear,Mare urs
+ways.druid.form.bat,Liliac uriaș
+ways.druid.form.spriggan,Spriggan spinos
+ways.druid.shift.enter,Oasele tale se supun sălbăticiei — iei forma de {form}.
+ways.druid.shift.revert,Forma sălbatică se destramă și revii în trup muritor.
+ways.druid.shift.lockedRank,Calea Druidului nu este încă destul de adâncă pentru a lua forma de {form}.
+ways.druid.shift.lockedLycan,Sângele lui Hircine stăpânește; nicio formă druidicǎ nu răspunde cât timp fiara te conduce.
+ways.druid.shift.lockedOnline,Formele sălbatice nu pot fi țesute când mergi alături de alți călători.
+ways.druid.shift.lockedDisabled,Metamorfoza druidicǎ este dezactivată momentan în setările tale.
+ways.druid.shift.noCast,Doar Sprigganul spinos poate țese vrăji în formă sălbatică.
+ways.druid.shift.noSpyglass,Ochii unei fiare nu pot privi printr-o lunetă.
+ways.druid.bat.featherGrace,Un curent de vânt pădureț îți îmblânzește coborârea.
+ways.druid.bat.winded,Aripile tale obosesc și pierd portanța — caută un loc de sprijin!
+ways.druid.bat.warded,O barieră arcană îți apasă aripile în jos.
+ways.druid.ability.howl.name,Urletul haitei
+ways.druid.ability.howl.cast,"Urletul tău răsună peste pustiu, chemându-ți semenii și simțind {count} prezențe vii."
+ways.druid.ability.roar.name,Răget de urs
+ways.druid.ability.roar.cast,Un răget tunător zguduie pământul din fața ta.
+ways.druid.ability.sonar.name,Ecolocație
+ways.druid.ability.sonar.cast,Un țipăt ascuțit se întoarce ca ecou din {count} siluete în întuneric.
+ways.druid.ability.cooldown,{ability} necesită {secs} s înainte de a putea fi chemat din nou.
+ways.druid.ability.needForm,Ia o formă sălbatică înainte de a-i chema glasul.
+ways.druid.commune.name,Comuniune cu pământul
+ways.druid.commune.start,"Îngenunchezi și asculți rădăcina, vântul și piatra..."
+ways.druid.commune.combat,Nu poți intra în comuniune cu pământul cu lamele scoase.
+ways.druid.commune.cooldown,Pământul a vorbit de curând; așteaptă înainte de o nouă comuniune.
+ways.druid.commune.result,Pământul răspunde: {summary}
+ways.druid.weather.name,Armonia vremii
+ways.druid.weather.cast,Înalți o rugăciune tăcută către Kynareth; cerurile încep să se îmblânzească.
+ways.druid.weather.cooldown,Cerurile pot fi rugate o singură dată pe zi.
+ways.druid.weather.lockedRank,Armonia vremii se deschide la rangul Îngrijitor al Wyrdului.
+ways.druid.town.warn,Orășenii se trag înapoi din fața formei tale sălbatice — revino la forma umană înainte să intervină garda.
+ways.druid.town.guard,Garda orașului pornește să alunge fiara sălbatică de pe străzi!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Harul vântului
+ways.druid.hud.tideSkin,Pielea mareei
+ways.druid.lich.taintConsecrate,Pata nemorții respinge crângul viu; ascunde-ți firea sau curăță mai întâi pata.
+ways.wildbond.defaultName,Însoțitor sălbatic
+ways.wildbond.stance.wait,Stai
+ways.wildbond.stance.defensive,Păzește
+ways.wildbond.stance.aggressive,Vânează
+ways.wildbond.stance.follow,Lângă mine
+ways.wildbond.trust.kin,Înrudit
+ways.wildbond.trust.loyal,Loial
+ways.wildbond.trust.wary,Statornic
+ways.wildbond.trust.skittish,Sperios
+ways.wildbond.needWay,Jură Calea Druidului sau Calea Cercetașului pentru a lega o Legătură Sălbatică.
+ways.wildbond.notBeast,Doar fiarele neîmblânzite ale pustiului pot răspunde unei Legături Sălbatice.
+ways.wildbond.needSprigganRank,Doar un Păzitor al Inimii-Lemnului pe Calea Druidului se poate lega de un spriggan.
+ways.wildbond.capFull,Legătura ta Sălbatică este deja plină ({cur}/{max}).
+ways.wildbond.tooFierce,Această fiară este încă prea fioroasă pentru a-ți asculta chemarea.
+ways.wildbond.needCalmOrLure,Liniștește fiara sau oferă o Momeală Inimă-Sălbatică înainte de a lega legătura.
+ways.wildbond.bonded,{name} răspunde chemării tale și pășește alături de tine.
+ways.wildbond.packFull,{name} nu poate purta mai mult de {max} obiecte.
+ways.wildbond.epithetEarned,Încrederea adâncă înflorește — însoțitorul tău este cunoscut acum ca {name}.
+ways.wildbond.petted,{name} se sprijină cald de palma ta.
+ways.wildbond.needPoultice,Nu ai niciun Cataplasm Viu ca să îți îngrijești însoțitorul.
+ways.wildbond.fed,{name} primește Cataplasmul Viu — puterea și încrederea sunt refăcute.
+ways.wildbond.epithetLocked,Clădește o încredere mai adâncă cu {name} înainte de a alege un supranume.
+ways.wildbond.renamed,Însoțitorul tău este cunoscut acum ca {name}.
+ways.wildbond.whistle.name,Fluierul fiarelor
+ways.wildbond.whistle.none,"Fluieratul tău străbate sălbăticia, dar nicio fiară legată nu răspunde."
+ways.wildbond.whistle.called,Un fluierat ascuțit îți aduce însoțitorii sălbatici înapoi lângă tine.
+ways.wildbond.rescuedItems,Legătura Sălbatică s-a stins: {count} obiect(e) purtat(e) au fost returnate în rucsacul tău.
+ways.wildbond.tameTitle,Legătură Sălbatică: {name}
+ways.wildbond.tamePrompt,Făptura te privește liniștit. Întinzi o Legătură Sălbatică?
+ways.wildbond.opt.bond,Leagă drept însoțitor sălbatic
+ways.wildbond.statusLine,PV: {hp}/{maxHp}  ·  Încredere: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Mângâie și laudă
+ways.wildbond.opt.feed,Îngrijește cu Cataplasm Viu
+ways.wildbond.opt.pack,Deschide desaga ({cur}/{max})
+ways.wildbond.opt.stance,Schimbă atitudinea ({stance})
+ways.wildbond.stanceSet,Atitudinea lui {name}: {stance}.
+ways.wildbond.opt.epithet,Alege supranume
+ways.wildbond.opt.dismiss,Eliberează în sălbăticie
+ways.wildbond.dismissedItems,{name} se întoarce în sălbăticie. {count} obiect(e) au fost returnate în rucsacul tău.
+ways.wildbond.dismissed,{name} se întoarce în pace în sălbăticie.
+ways.wildbond.recovered,{name} și-a revenit și aleargă din nou lângă tine.
+ways.wildbond.townWait,{name} așteaptă răbdător în afara zidurilor orașului.
+ways.wildbond.knockedOut,{name} se retrage să-și lingă rănile și se va întoarce când se va întrema.
+ways.wildbond.levelUp,{name} devine mai fioros (niv. {lvl})!
+ways.wildbond.roster.head,Însoțitori ai Legăturii Sălbatice ({used} din {cap})
+ways.wildbond.roster.trust,Încredere {n}% ({tier})
+ways.wildbond.epithet.1,Blană-de-Umbră
+ways.wildbond.epithet.2,Colț-de-Spin
+ways.wildbond.epithet.3,Alergător-al-Vântului
+ways.wildbond.epithet.4,Păzitorul-Crângului
+ways.wildbond.epithet.5,Colț-de-Cenușă
+ways.wildbond.epithet.6,Urmăritor-de-Lună
+ways.wildcraft.disabled,Ierboristeria sălbatică druidicǎ este dezactivată momentan.
+ways.wildcraft.needRank,Adâncește Calea Druidului pentru a pregăti {name}.
+ways.wildcraft.needHerbs,Adună mai multe ierburi ({family}) pentru a pregăti {name}.
+ways.wildcraft.crafted,Pregătit: {count}× {name}.
+ways.wildcraft.grove.combat,Nu poți sădi un Crâng Sacru cu lamele scoase.
+ways.wildcraft.grove.wildOnly,O Sămânță de Crâng Sacru prinde rădăcini doar în pământ sălbatic deschis.
+ways.wildcraft.grove.water,Sămânța nu poate prinde rădăcini pe apă.
+ways.wildcraft.grove.occupied,Piatra cioplită și posturile sufocă pământul aici; caută pământ sălbatic neatins.
+ways.wildcraft.poulticeUsed,Cataplasmul Viu închide rănile și alină oboseala drumului.
+ways.wildcraft.grovePlanted,Lăstari de smarald ridică un Sanctuar Viu care ocrotește locul pentru {days} zi(le).
+ways.wildcraft.hearthbloomUsed,"Căldura Infuziei de Vatră se răspândește, liniștind respirația și mădularele."
+ways.wildcraft.wyrdPitchUsed,Rășina și veninul sălbatic îți acoperă loviturile timp de 90 de secunde.
+ways.wildcraft.lureReady,Ține Momeala Inimă-Sălbatică lângă o fiară sau îmbin-o cu o Momeală de Vânător.
+ways.wildcraft.forage.doneToday,Ai cules deja tot ce creștea liber aici astăzi.
+ways.wildcraft.forage.found,Aduni {count} ierburi sălbatice din subarboret.
+ways.wildcraft.livingPoultice,Cataplasm Viu
+ways.wildcraft.livingPoultice.desc,"Reface 35% Sănătate în 25 s, înlătură sângerarea și amorțeala sau vindecă o fiară legată."
+ways.wildcraft.wildheartLure,Momeală Inimă-Sălbatică
+ways.wildcraft.wildheartLure.desc,Atrage și liniștește fiarele sălbatice (+15 încredere la legare) și întărește Momelile de Vânător.
+ways.wildcraft.sacredGroveSeed,Sămânță de Crâng Sacru
+ways.wildcraft.sacredGroveSeed.desc,În afara luptei sădește un Sanctuar Viu marcat pe hartă ce ocrotește odihna (-75% ambuscade).
+ways.wildcraft.hearthbloomSteep,Infuzie de Vatră
+ways.wildcraft.hearthbloomSteep.desc,Infuzie încălzitoare care susține refacerea rezistenței și alină frigul ori oboseala.
+ways.wildcraft.wyrdPitchResin,Smoală de Wyrd și Rășină Veninoasă
+ways.wildcraft.wyrdPitchResin.desc,"Acoperă ghearele 90 s, prelungește otrăvurile pe arme (+20%) și oferă 1,5× săgeți speciale și lațuri de Cercetaș."
+ways.wildcraft.hud.meta,Meșteșug sălbatic
+ways.wildcraft.wyrdPitchActive,Smoală de Wyrd activă ({secs} s)
+ways.wildcraft.poulticeActive,Cataplasm Viu vindecă ({secs} s)
+ways.wildcraft.groveMapLabel,Crâng Sacru
+ways.wildcraft.family.leaf,Orice frunză sau floare
+ways.wildcraft.family.berry,Orice fruct de pădure sau poamă
+ways.wildcraft.family.root,"Orice rădăcină, scoarță sau mușchi"
+ways.wildcraft.family.rare,Orice ciupercă sălbatică sau iarbă rară
+ways.druid.notice.title,Șoapta Sălbăticiei
+ways.druid.notice.activeBody,Tăietorii de lemne și pelerinii lui Kynareth vorbesc despre o tulburare în sălbăticia din apropiere: {event}. Urmează vântul verde ca să vindeci ținutul.
+ways.druid.notice.ambientBody,Preoții lui Kynareth semnalează fiare neliniștite și rădăcini bolnave la marginile neîmblânzite ale provinciei. Pășește în sălbăticie la chemarea naturii.
+ways.druid.nature.resolved,Echilibrul revine în {site}; sălbăticia respiră mai ușor.
+ways.druid.nature.groveKeepers,Păzitorii crângului
+ways.druid.nature.blightCult,Semănătorii de molimă
+ways.druid.nature.blightedGrove.c1,1. Alungă [{f2}] și purifică altarul pângărit
+ways.druid.nature.blightedGrove.c2,2. Purifică rădăcinile pașnic prin rit spriggan sau Sămânță de Crâng Sacru (Restaurare / Alterare)
+ways.druid.nature.blightedGrove.c3,3. Lasă crângul în voia sorții
+ways.druid.nature.cagedBeast,Fiară în cușcă
+ways.druid.nature.poachers,Braconieri
+ways.druid.nature.poacherCamp.c1,1. Rupe lațul și alungă [{f2}] (bonus Legătură Sălbatică)
+ways.druid.nature.poacherCamp.c2,2. Intimidează braconierii în formă de Mare urs ori cu autoritate rece (Cunoașterea străzii)
+ways.druid.nature.poacherCamp.c3,3. Răscumpără libertatea fiarei (150 de aur)
+ways.druid.nature.poacherCamp.c4,4. Treci mai departe fără să te amesteci
+ways.druid.nature.wilds,Sălbăticia
+ways.druid.nature.cursedAlpha,Alfa chinuit
+ways.druid.nature.cursedBeast.c1,1. Supune fiara cu grijă (armistițiu de 5 s sub 35% PV pentru purificare)
+ways.druid.nature.cursedBeast.c2,2. Alină blestemul de la distanță (Restaurare / Alterare)
+ways.druid.nature.cursedBeast.c3,3. Ocolește fiara pe departe
+ways.druid.nature.loggers,Tăietori de lemne
+ways.druid.nature.encroachment.c1,1. Trasează o Graniță a Echilibrului între sat și crâng (Etichetă / Spriggan / Sămânță de Crâng Sacru)
+ways.druid.nature.encroachment.c2,2. Alungă [{f2}] din pădurea sacră
+ways.druid.nature.encroachment.c3,3. Lasă tăietorii și pădurea să-și rezolve singuri disputa
+ways.druid.nature.ceasefire,Alfa chinuit șovăie — aliații se opresc 5 secunde ca să poți ridica blestemul!
+ways.druid.nature.blightedGrove.c4,2. Treci de partea [{f2}] pentru a culege seva coruptă
+ways.druid.nature.poacherCamp.c2atk,2. Ajută [{f2}] să-și păstreze prada pentru o parte din blănuri
+ways.druid.nature.cursedBeast.c4,2. Vânează direct fiara chinuită și ia-i blana
+ways.druid.nature.encroachment.c4,2. Treci de partea [{f2}] ca să doborâți lemn pentru sat
+ways.wildcraft.ui.satchel,Traistă de câmp pentru ierburi sălbatice
+ways.wildcraft.ui.forage,Culege floră sălbatică
+ways.wildcraft.ui.prepare,Prepară
+ways.trap.disabled,Capcanele de cercetaș sunt dezactivate momentan.
+ways.trap.blocked,Nu poți arma capcana acum.
+ways.druid.form.noCast,Nu poți arunca vrăji în formă de fiară.
+ways.fletch.title,Făurire de săgeți pe teren
+ways.arrow.selectStandard,Alege săgeți obișnuite
+ways.holdup.trailSensePrompt,Urme proaspete și șoapte înăbușite în față trădează o ambuscadă care pândește la marginea drumului.
+ways.holdup.trailSenseSlip,[Simțul urmelor] Ocolește larg și strecoară-te nevăzut
+ways.holdup.trailSenseFlank,[Vânător tăcut] Ocolește împotriva vântului pentru a le flanca liderul nevăzut
+ways.holdup.trailSenseWalkIn,Pășește deschis înainte și înfruntă-i
+ways.holdup.trailSenseEvaded,"Ocolești creasta în liniște, lăsând tâlharii să pândească un drum pustiu."
+ways.holdup.trailSenseFlanked,"Te strecori nevăzut pe flancul înalt, cu liderul lor drept în bătaia armei."
+ways.travel.turnTablesOpt,[Vânător tăcut] Întoarce sorții — ocolește-i pe flanc nevăzut
+ways.travel.turnTablesDone,Te furișezi tăcut în flanc în timp ce jefuitorii pândesc drumul; liderul lor este însemnat drept prada ta.
+ways.druid.nature.seedSpent,Plantat 1× Sămânță de Crâng Sacru
+ways.druid.cursedBeast.title,{name} îngenuncheat
+ways.druid.cursedBeast.prompt,"Alfa chinuit îngenunchează, cutremurat de o molimă întunecată. Acționează iute înainte să revină nebunia."
+ways.druid.cursedBeast.optCleansePoultice,Purifică și eliberează (consumă 1× Cataplasmă vie)
+ways.druid.cursedBeast.optCleanseSpriggan,Purifică și eliberează (Ritul Sprigganului cu spini)
+ways.druid.cursedBeast.optCleanseRoll,Purifică și eliberează (Restaurare / Alterare)
+ways.druid.cursedBeast.optBond,Leagă ca tovarăș sălbatic (Legătură Sălbatică)
+ways.druid.cursedBeast.optLeave,Lasă în pace
+ways.druid.cursedBeast.cleanseFail,Molima se împotrivește ritului tău; fiara se aruncă din nou în luptă!
+ways.druid.cursedBeast.cleansedPoultice,"Cataplasma vie scoate molima. Eliberat în sfârșit, {name} se avântă în sălbăticie, lăsând {herb}."
+ways.druid.cursedBeast.cleansed,"Blestemul se frânge în lumină de smarald. Eliberat în sfârșit, {name} se avântă în sălbăticie, lăsând {herb}."
+ways.wildcraft.lureCalmed,Momeala Inimă-Sălbatică liniștește {count} fiară/fiare din apropiere; apropie-te pentru o Legătură Sălbatică.
+ways.wildbond.opt.rename,Redenumește
+ways.wildbond.opt.saveName,Salvează
+ways.ui.harmonyExplain,+30 Acordat: +10% fapte ale Căii · −30 Discordant: bonusurile pasive ale Căii înjumătățite.
+ways.dialogue.epithetGreet,"Bine te-am găsit, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Zonă periculoasă
+ways.overworld.windLabel,Vânt: {dir}
+ways.overworld.windCalm,Vânt: calm
+ways.ui.unlocksTitle,Deblocări pe rang
+ways.ui.howToUseTitle,Cum folosești abilitățile
+ways.druid.tenet.4,"− Armonie: ține partea braconierilor sau a molimei, ori declanșează alarma în oraș în formă sălbatică."
+ways.ranger.tenet.4,− Armonie: rănește orășeni cu capcane sau susține tâlharii împotriva apărătorilor și călătorilor.
+ways.druid.unlock.r1,"Formă de Lup de pădure (+30% viteză, Vedere nocturnă), Urletul haitei, Comuniune cu pământul, Legătură sălbatică (1 fiară), Cataplasmă și Momeală inimă-sălbatică."
+ways.druid.unlock.r2,"Formă de Urs mare (+35% viață, Răget de urs), Recoltă blândă (+1 plantă), Sămânță de dumbravă sacră și Infuzie de floarea vetrei."
+ways.druid.unlock.r3,"Formă de Liliac uriaș (zbor, Sonar aerian, 4 s Cădere lină), Armonia vremii, Rășină de smoală wyrd."
+ways.druid.unlock.r4,"Formă de Spriggan spinos (-25% mana, +20% viteză vrăji, Pace cu fiarele), Pielea mareelor (respirație sub apă, +60% înot; R-III Argonian), a 2-a fiară."
+ways.druid.unlock.r5,Evoluție primală (statistici de vârf și gheare de nivel daedric; +20% fără arme/gheare).
+ways.ranger.unlock.r1,"Săgeți: Vârf lat, Argint (Argint), Venin și Semnal eteric; Capcană de fier, Ghimpi, Momeală de vânător; Legătură sălbatică (1 fiară); Urme 660 m; Furișare pe sub vânt (-15%)."
+ways.ranger.unlock.r2,Săgeți de smoală și brumă; Vas cu foc și Laț ger-venin; Lovitură țintuitoare; Bivuac de cercetaș; Secrete de curent rece; Urme 720 m.
+ways.ranger.unlock.r3,Argint → Mithril; Pradă +10% străpungere armură și Ambuscadă laterală; Sub vânt (-22%); Urme 780 m.
+ways.ranger.unlock.r4,Max. capcane puse 4 → 5; Urme 840 m.
+ways.ranger.unlock.r5,Argint → Daedric; Pradă +20 precizie și +35% ambuscadă; Sub vânt (-30%); Urme 900 m.
+ways.druid.howto.1,"Formele sălbatice, Urlet/Răget/Sonar, Comuniune, Armonia vremii și Fluierul fiarelor apar automat în Cartea de vrăji — trage-le pe bara 1–0."
+ways.druid.howto.2,Lansează o Formă sălbatică o dată pentru a te transforma (pers. a 3-a); lansează aceeași formă din nou pentru a reveni.
+ways.druid.howto.3,"Adună plante și fă leacuri în desaga de câmp de mai jos, apoi folosește-le din Inventar sau bara rapidă."
+ways.ranger.howto.1,"Alege săgeți speciale prin Inventar → Folosește, bara rapidă, tasta CycleArrow (Setări › Controale) sau clic pe contorul HUD."
+ways.ranger.howto.2,Pune capcane prin Inventar → Folosește sau bara rapidă; apasă E pe o capcană de fier declanșată pentru a o recupera sau trage în vase/lațuri.
+ways.ranger.howto.3,Apasă E sau Info pe urmele 3D pentru a bloca Prada; Marcare potecă și Fluierul fiarelor apar automat în Cartea de vrăji.
+ways.ui.quickActionsTitle,Acțiuni rapide
+ways.ui.hotbarSlotted,{ability} plasat în slotul {slot}.
+ways.ui.actRevertForm,Revino la formă
+ways.ui.actCycleArrow,Săgeată: {name}
+ways.ui.actLockQuarry,Marchează prada
+ways.ui.actBlazeTrail,Marcaj pe drum
+ways.ui.actWhistle,Fluier de fiară
+ways.ui.actWorldOnly,Disponibil în joc.
+ways.prey.boardTitle,Pradă greu de prins: {name}
+ways.prey.boardBody,Vânătorii locali au zărit {name} spre {dir} în {region}. Urmărește și doboară fiara pentru {gold} aur și faimă.
+ways.prey.boardFrom,Căutători de urme locali
+ways.prey.accepted,Pradă rară marcată: {name} ({dir}).
+ways.prey.spotted,Urme proaspete în față — {name} pândește prin apropiere!
+ways.prey.slain,Pradă rară doborâtă: {name}! Ai primit {gold} aur și {deeds} fapte majore.
+ways.druid.holdup.optBearRoar,[Formă de urs] Răcnește la bandiți — intimidează-i
+ways.druid.holdup.bearTriumph,Răgetul tău tunător de urs le frânge curajul — lasă {gold} aur și fug în tufișuri!
+ways.druid.holdup.bearFled,Răgetul tău primal zguduie drumul; bandiții pălesc și se împrăștie fără luptă.
+ways.druid.holdup.bearFail,Tâlharii disperați înfruntă răgetul tău și se năpustesc cu săbiile scoase!
+ways.rumor.topicLabel,Zvonuri din sălbăticie
+ways.rumor.question,Au vorbit călătorii despre urme ciudate sau neliniște prin aceste locuri?
+ways.rumor.replyHotspot,Un iscoadă călit șoptește: „Umbre se adună lângă {place} în {region}. Am marcat poteca.”
+ways.rumor.replyNature,Vracii șoptesc că sălbăticia freamătă neliniștită lângă {site} în {region}.
+ways.rumor.replyPrey,"Vânătorii de lângă vatră vorbesc în șoaptă despre {prey}, care pândește în {region}."
+ways.rumor.replyFallback,"Călători încercați împărtășesc cărări ascunse prin {region}, ușurându-ți drumul."
+ways.rumor.alreadyHeard,Ai adunat deja zvonuri în această provincie astăzi. Revino după răsărit.
+ways.rumor.hudReward,Ai dobândit cunoștințe ale sălbăticiei (+10 fapte de Cale).
+ways.track.class.boot,Urme de cizme
+ways.track.class.paw,Urme de fiară
+ways.track.class.claw,Urme de gheare
+ways.track.class.hoof,Urme de copite
+ways.track.class.drag,Urme de târâre
+ways.track.size.lone,singur
+ways.track.size.few,câțiva
+ways.track.size.many,mulți
+ways.track.owWho,Urme: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Fum de tabără ({cls})
+ways.track.campWho,Tabără: {name}
+ways.track.campWhoSize,Tabără: {name} ({count})
+ways.track.whisperWho,Urme proaspete de {name} se văd în față.
+ways.track.whisperWhoSize,Urme proaspete de {name} ({count}) duc mai departe.
+ways.wildcraft.forageOutdoorsOnly,Trebuie să fii pe pământ uscat în aer liber pentru a culege.
+ways.druid.ability.spriggan.name,Simțul naturii
+ways.spell.innateDesc,Abilitate înnăscută a Căilor din Tamriel (0 mana). Trage pe bară sau folosește.
+ways.spell.cannotDelete,Abilitățile înnăscute de Cale nu pot fi șterse.
+ways.trap.craftJaw,Capcană (20a)
+ways.trap.craftCaltrops,Ghimpi (20a)
+ways.trap.craftLure,Momeală (20a)
+ways.trap.craftFirepot,Vas cu foc (35a)
+ways.trap.craftSnare,Laț ger (35a)
+ways.trap.crafted,Făurit: {count}× {name} ({cost}a piese).
+ways.trap.needGold,Ai nevoie de {cost} aur pentru piese.
+ways.trap.needRank,Necesită Calea Vânătorului rang {r}+.
+ways.arrow.venomApplied,Săgeata otrăvită otrăvește ținta.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Armonia vremii poate fi folosită doar sub cerul liber.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Glasul formei sălbatice
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Bivuacul cercetașului: fără rigiditate, -50% ambuscadă."
+ways.spell.badge,Abilitatea Căii
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Prada marcată: {name} (120s) — urmărită pe busolă cu bonusuri.
+ways.quarry.noneNearby,Niciun inamic sau urmă proaspătă la 45m.
+ways.ui.actLockQuarryTip,Marchează cel mai apropiat inamic sau urmă (45m) timp de 120s.
+ways.ui.reflectRequired,"Odihnește-te la tabără, altar, acasă sau han (Reflecție asupra Căilor) pentru a schimba jurămintele."
+ways.ui.reflectActive,"Reflecție activă — poți schimba jurămintele, sinergia și epitetul."
+ways.rest.sacredGrove,"Sanctuarul Crângului Sacru este activ: căldura taberei, -75% risc de ambuscadă și Reflecție asupra Căilor tale deblocată."
+ways.druid.nature.spawned,Sălbăticia este tulburată înainte: {site}.
+ways.druid.nature.cursedSlain,"{site} a căzut în luptă; sălbăticia s-a liniștit, dar molima nu a fost purificată."
+ways.druid.nature.failedHeader,EVENIMENT EȘUAT: {name}
+ways.druid.nature.consequencesHeading,Consecințe:
+ways.druid.nature.poacherBeastSaved,Fiara salvată este liberă — apropie-te pentru a forma o Legătură Sălbatică.
+ways.druid.nature.poacherBeastLost,Fiara captivă a pierit înainte ca braconierii să fie alungați.
+ways.druid.nature.sidedAgainst,Ai trecut de partea [{foe}] împotriva sălbăticiei.
+ways.druid.nature.abandoned,Ai părăsit poiana înainte ca echilibrul să fie restabilit.
+ways.druid.nature.leftAlone,Ai lăsat poiana netulburată.
+ways.druid.nature.deedsGain,+{n} fapte druidice
+ways.druid.nature.harmonyChange,{delta} armonie druidicǎ
+ways.druid.nature.kynarethRep,{delta} reputație la Kynareth
+ways.druid.nature.noDeeds,Nicio faptă importantă de druid câștigată
+ways.druid.nature.blightUnpurged,Molima a rămas nepurificată

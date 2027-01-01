@@ -168,6 +168,8 @@ import { createGateStand, NO_XA } from './gate/gateStand.js';   // WB3b/WB6b: th
 import { createWeaponRig, envAttack, sheetHolderOf } from '../combat/weapon/weaponRig.js';   // MW-MAP1: the held map's holder, off the interior arm
 import { fpArm } from '../combat/fpArm.js';   // MW-MOUNT: a displayed item's Morrowind picture, from the build that stands
 import { ArrowFlight, playerArrowHitFoe } from '../combat/arrowFlight.js';   // C13: visible interior arrows; AUDIT 39 (#64): and the shaft that LANDS
+import { activeAetherFlareLights } from '../systems/ways/rangerArrows.js';
+import { bowCadenceFovRad } from '../systems/ways/rangerBow.js';
 import { calculateAttackDamage, dice100 } from '../combat/formulas.js';   // AUDIT 39 (#64/#65): the interior arrow's damage, both ways   // ROAD-B: the two exterior-door bash rolls
 import { WEAPON_REACH, weaponPoseOf, applyWeaponPose as setWeaponPose } from '../combat/playerWeapon.js';   // ROAD-B: AttemptExteriorDoorBash rides the SWING's reach, not the click's; HARD2c: the sheath+hand pair, aliased because this host's own seam method carries the same name
 import { inflictPoison } from '../systems/poisons.js';   // AUDIT 39 (#64/#65): a poisoned shaft doses its mark
@@ -2066,7 +2068,7 @@ export function createWorldModes(host) {
     // body, every mode), this arm's own arrow lane, its fatigue door (its collapse law), the view turned on a foe
     technique: {
       motor: () => player,
-      fireArrow: (from, dir, o) => interiorArrows.fire(from, dir, { fromPlayer: true, weapon: o?.weapon ?? interiorWeapon.playerWeapon.weapon, muzzle: o?.sky ? { world: [...from] } : interiorWeapon.thunderlockMuzzle(fieldOfView()), technique: o?.technique ?? null, ...(o?.speedScale ? { speedScale: o.speedScale } : {}), ...(o?.summoned ? { summoned: true } : {}) }),   // STUCK-ARROWS: a conjured round's shaft is never given back
+      fireArrow: (from, dir, o) => interiorArrows.fire(from, dir, { fromPlayer: true, weapon: o?.weapon ?? interiorWeapon.playerWeapon.weapon, muzzle: o?.sky ? { world: [...from] } : interiorWeapon.thunderlockMuzzle(fieldOfView()), technique: o?.technique ?? null, ...(o?.arrowTemplate != null ? { arrowTemplate: o.arrowTemplate } : {}), ...(o?.speedScale ? { speedScale: o.speedScale } : {}), ...(o?.summoned ? { summoned: true } : {}) }),   // STUCK-ARROWS: a conjured round's shaft is never given back
       drainFatigue: (n) => drainInteriorFatigue(n),
       face: (p, from) => { if (!Array.isArray(p)) return; const o = Array.isArray(from) ? from : player.pos; cam.yaw = Math.atan2(p[0] - o[0], p[2] - o[2]); },   // AUDIT TECH1: from where the body lands
       fx: (recipe, at, o) => magic?.techniqueFx?.(recipe, at, o),   // TECH-FX: a technique's burst, in the world's cast engine's impact pass (an interior's is the world's)
@@ -2543,6 +2545,9 @@ export function createWorldModes(host) {
    *  the street's two pools are one for the exterior host. */
   const _interiorSenses = () => sensesContext(playerEntity, interiorTicker.ownMinutes, {
     movingLessThanHalfSpeed: player.movingLessThanHalfSpeed ?? true, playerHeight: player.height, playerCrouching: !!player.crouching,   // AUDIT 62 F23: playerHeight is the LIVE capsule (crouch 0.9, ride 2.6, swim), not the standing constant   // ROAD-H H1b: PlayerMotor.IsCrouching, the LATCHED state an enemy archer's dip reads (DaggerfallMissile.cs:584) - a swimming player is 0.9 tall too and takes none
+    inDungeon: false,
+    playerTorchLit: Boolean(playerEntity?.lightSource),
+    ambient: isNight(skyMinutes() % 1440) ? 0.25 : 0.65,
     candidates: () => interiorEnemyDatabase(),
     playerEntity,
   });
@@ -4730,7 +4735,8 @@ let _lastInteriorNecroAlertMs = 0;
       // after the session's first question opened on the follow-up
       // record. talkToNpc is TalkToNpc alone; this is the other member.
       npcSession?.startNewConversation();
-      townTalk.openTalkWindow(talk.greeting, { npcSeed: npcData.nameSeed, npcName: officeName(pn) ?? npcShownName(npcData), portrait: staticNpcPortrait(npcData), isStatic: true, npcGender: npcData?.gender ?? null });   // the DERIVED seed (StaticNPC.Data), as the engine's own reads are; ARENA-FIX 2: an office's name where one stands; L10N3e: else the plate shows TalkManager.NameNPC, the name as shown (DaggerfallTalkWindow.cs:390) - the partner's nameNPC above stays canonical
+      host.waysHost?.onAutoRevertEvent?.('friendly_talk');
+      townTalk.openTalkWindow(talk.greeting, { npcSeed: npcData.nameSeed, npcName: officeName(pn) ?? npcShownName(npcData), portrait: staticNpcPortrait(npcData), isStatic: true, isInnkeeper: interiorBuilding?.buildingType === BUILDING_TYPES.Tavern, npcGender: npcData?.gender ?? null });   // the DERIVED seed (StaticNPC.Data), as the engine's own reads are; ARENA-FIX 2: an office's name where one stands; L10N3e: else the plate shows TalkManager.NameNPC, the name as shown (DaggerfallTalkWindow.cs:390) - the partner's nameNPC above stays canonical
       return;
     }
     townTalk?.say?.(localizedText('youGetNoResponse', 'You get no response.'));
@@ -6099,12 +6105,14 @@ let _lastInteriorNecroAlertMs = 0;
       const pushed = !!keepUnder && mode !== 'interior';
       if (!pushed) interiorOverlay = null;
       npcSession?.startNewConversation();   // #108: the same OnPush reset - this door is a push too
+      host.waysHost?.onAutoRevertEvent?.('friendly_talk');
       townTalk.openTalkWindow(talk2.greeting, {
         npcSeed: npcData.nameSeed,
         npcName: npcShownName(npcData),   // L10N3e: the plate, as shown (DaggerfallTalkWindow.cs:390); displayName2 stays the partner's canonical nameNPC
         portrait: staticNpcPortrait(npcData),
         push: pushed,
         isStatic: true,
+        isInnkeeper: interiorBuilding?.buildingType === BUILDING_TYPES.Tavern,
         npcGender: npcData?.gender ?? null,
         onClosed: keepUnder && !pushed ? () => { if (!keepUnder.done) mountServiceWindow(keepUnder); } : null,
       });
@@ -8688,6 +8696,7 @@ let _lastInteriorNecroAlertMs = 0;
     exitTacticalPause({ relock: false });
     clearAllCorpses();
     resetTacticalConsume(); resetTacticalCast();
+    host.waysHost?.onModeTransition?.();
     const link = host.linkedBankCabin?.();
     if (!hit.sailingCabin && !restore && link && SHIP_INTERIOR_MAP_IDS[link.type] === questSceneCtx?.()?.mapId) return host.enterLinkedBankCabin?.() ?? false;
     // INSTANCES (bible/11-Multiplayer/Instances.md): THE ENTRY IS DECIDED, NEVER ASKED HERE - a player's door hands its
@@ -9257,7 +9266,11 @@ let _lastInteriorNecroAlertMs = 0;
     if (host.livingPersonsAct?.(eye, dir, _pick?.distance ?? Infinity)) return true;   // LW8: a resident in the room, nearer than the ladder's winner - the street's own talk ray (the host's townTalk.tryActivate)
     if (_pick && _pick === _boatPick) { host.csaActivate?.(_pick); return true; }   // CSA-D: RegisterCustomActivation's silent reach - no "too far" of the port's
     const key = _pick?.key ?? null;
-    if (key === null) { if (interact && !pressCast) host.profNeed?.(); return false; }   // VEIN-NEED (INDOOR-SKIN): a body that passed E on says what it needs
+    if (key === null) {
+      if (interact && !pressCast && host.waysHost?.tryReclaimOrExamine?.(eye, dir, { allowDirectSight: getInteractionMode() === 'info' })) return true;
+      if (interact && !pressCast) host.profNeed?.();
+      return false;
+    }   // VEIN-NEED (INDOOR-SKIN): a body that passed E on says what it needs
     // AUDIT 65 MC-2: THE REFUSAL, where DFU keeps it - inside the
     // handler the one ray dispatched into. `midScreenText.js`'s header
     // named eleven `youAreTooFarAway` sites and the port could reach
@@ -9582,6 +9595,7 @@ let _lastInteriorNecroAlertMs = 0;
     closeUnitInspect({ restorePause: false, relock: false });
     exitTacticalPause({ relock: false });
     clearAllCorpses();
+    host.waysHost?.onModeTransition?.();
     const leavingMiniDungeon = interiorMiniDungeon;
     const leavingMdDoor = exteriorDoor;
     const caravanOut = isCaravanRoom(interiorCabin);   // WAGONS1: out of the caravan's door, onto the ground behind it
@@ -10097,6 +10111,7 @@ let _lastInteriorNecroAlertMs = 0;
     closeUnitInspect({ restorePause: false, relock: false });
     exitTacticalPause({ relock: false });
     clearAllCorpses();
+    host.waysHost?.onModeTransition?.();
     // INSTANCES (bible/11-Multiplayer/Instances.md): THE ENTRY IS DECIDED, NEVER ASKED HERE (the audit: a popup asked from
     // here answered "not entered" to a quest's transfer, which then stood the player at dungeon coordinates outside) - a
     // player's door hands its popup's answer (enterDungeonDoor); every other way in takes the door's rule
@@ -10152,6 +10167,7 @@ let _lastInteriorNecroAlertMs = 0;
       const ctx = await buildDungeonContext(
         { renderer, arch, getGpuMesh: dungeonHold.getGpuMesh, cpuModels, getTexture, uploadRecord: dungeonHold.uploadRecord, uploadRecordFrame: dungeonHold.uploadRecordFrame, palette, placeHold: dungeonHold },
         dfLocation, hit.blocksFile ?? blocks, dfLocation.climate.climateType, {   // WB3b: the court's blocks file answers its one made block
+          waysHost: host.waysHost ?? null,
           openPotionMaker: () => modesApi.openPotionMaker(),
           onApotheosisMantellaUsurp: () => {
             if (host.onApotheosisMantellaUsurp) host.onApotheosisMantellaUsurp();
@@ -10355,7 +10371,7 @@ let _lastInteriorNecroAlertMs = 0;
           wildBodies: () => host.wildBodies?.() ?? null, wildStrike: (id, w, sw, o) => !!host.wildStrike?.(id, w, sw, o), wildSpellMarks: () => host.wildSpellMarks?.() ?? null, wildSpellOut: (id, sp) => !!host.wildSpellOut?.(id, sp),   // PVPDUNGEON: a fair player of the zone, struck in its dungeons
           onArenaHit: (hit) => !!host.onArenaHit?.(hit),   // ARENA4: and the door a blow's number on them leaves through - to the referee
           spoilContents: (key) => host.spoilContents?.(key) ?? null,   // WB9f: a piece of his spoils, listed on the plaque
-          onActions: (data) => host.onActions?.(data), peers: () => host.peers?.() ?? null, selfId: () => host.selfId?.() ?? null, party: () => host.partyNear?.() ?? [], nodeMarks: (feet) => host.professionMarks?.(feet) ?? null, questMarks: () => dungeonQuestMarksHere(), grants: () => host.grants?.() ?? null,   // GUIDE8: the Exact tier's quest resources, on the dungeon's map and compass; NODE-MARKS: the dungeon's nodes on its compass, at its own feet; WORLD3: a door moved goes out; the peers the foes see; whose blow a puppet's is
+          onActions: (data) => host.onActions?.(data), peers: () => host.peers?.() ?? null, selfId: () => host.selfId?.() ?? null, party: () => host.partyNear?.() ?? [], nodeMarks: (feet) => host.professionMarks?.(feet) ?? null, extraNodes: (feet) => host.waysHost?.compassExtraNodes?.(feet) ?? null, questMarks: () => dungeonQuestMarksHere(), grants: () => host.grants?.() ?? null,   // GUIDE8: the Exact tier's quest resources, on the dungeon's map and compass; NODE-MARKS: the dungeon's nodes on its compass, at its own feet; WORLD3: a door moved goes out; the peers the foes see; whose blow a puppet's is
           linkItem: (item) => host.linkItem?.(item) ?? false, canPostItem: () => host.canPostItem?.() ?? false,   // CHAT-POST: the dungeon's pack links through the outer host
           allyMarks: (sp) => host.allyMarks?.(sp) ?? null,   // AID1 onto ALLY-CAST: the party mates' bodies, in the dungeon's frame - SPELL-GIFT: with the spell
           companionBodies: () => host.companionBodies?.() ?? null,   // COMPANION-KIT: my companions underground (the dungeon's own records)
@@ -10792,7 +10808,16 @@ let _lastInteriorNecroAlertMs = 0;
     if (_pick && _pick === _boatPick) { host.csaActivate?.(_pick); return true; }   // CSA-D
     const key = _pick?.key ?? null;
     // VEIN-NEED (FIELD BUGS 2026-09-29h): nothing under the ray took E - a vein that passed it on (AUDIT 29 C1) says what it needs
-    if (key === null) { if (interact && !pressCast) host.profNeed?.(); return false; }
+    if (key === null) {
+      if (interact && !pressCast) {
+        const useFwd = [Math.sin(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch), Math.cos(cam.yaw) * Math.cos(cam.pitch)];
+        const dTrap = dungeonCtx.rangerTraps?.nearestOwnedTrap?.(cam.pos, useFwd);
+        if (dTrap && dungeonCtx.rangerTraps.reclaimTrap(dTrap, playerEntity)) { surfacePlayer?.(); return true; }
+        if (host.waysHost?.tryReclaimOrExamine?.(cam.pos, useFwd, { allowDirectSight: getInteractionMode() === 'info' })) return true;
+        host.profNeed?.();
+      }
+      return false;
+    }
     // AUDIT 65 MC-2: the refusal each handler speaks for itself in C# -
     // the action door (:686-689), the loot container (:868-873) and
     // the corpse (:936-941). Their targets reach for the ray now and
@@ -10839,6 +10864,23 @@ let _lastInteriorNecroAlertMs = 0;
       return true;
     }
     if (!key.startsWith('exit:')) {
+      // WAYS-W2: Listen at Doors (crouch or Info mode at closed dungeon door -> 8s _trackPool pips; stays closed!)
+      const actObj = dungeonCtx.actions?.objects?.get?.(key);
+      if (actObj?.kind === 'door' && actObj.state === 'start' && (player.crouching || getInteractionMode() === 'info')) {
+        const dPos = actObj.matrix?.length >= 15
+          ? [actObj.matrix[12], actObj.matrix[13], actObj.matrix[14]]
+          : (actObj.pivot ?? actObj.pos ?? null);
+        if (dPos && host.waysHost?.listenAtDoor) {
+          const listened = host.waysHost.listenAtDoor({
+            playerPos: player.pos,
+            doorPos: dPos,
+            foes: dungeonCtx.foes,
+            crouching: !!player.crouching,
+            infoMode: getInteractionMode() === 'info',
+          });
+          if (listened?.handled || (Array.isArray(listened) && listened.length > 0)) return true;
+        }
+      }
       dungeonCtx.actions.activate(key, { steal: getInteractionMode() === 'steal', doorSpell: doorSpellFor(playerEntity) });   // X1
       return true;
     }
@@ -10899,6 +10941,7 @@ let _lastInteriorNecroAlertMs = 0;
     closeUnitInspect({ restorePause: false, relock: false });
     exitTacticalPause({ relock: false });
     clearAllCorpses();
+    host.waysHost?.onModeTransition?.();
     const wasApotheosisOrrery = isApotheosisOrrery(dungeonLoc);
     unleveledLootPreTransition();   // UL1: OnPreTransition (TransitionDungeonExterior) - and NO OnTransitionExterior here, bug for bug
     // PositionPlayerToDungeonExit, but for its height (TALL-DOOR, player/enterExit.js dungeonExitFeet); the camera faces the normal.
@@ -11496,7 +11539,7 @@ let _lastInteriorNecroAlertMs = 0;
     // camera's aspect from its viewport - so the lens takes the bar's
     // height out of its denominator. Both modal arms below share this
     // one projection, and both draw the bar.
-    const proj = mirrorProjectionX(perspective(fieldOfView() + (host.climbFeel?.fovRad() ?? 0), largeHudWorldAspect(canvas.clientWidth, canvas.clientHeight), 0.05, 500));   // HANDEDNESS (mat4's law)   // CLIMB4: a leap's kick
+    const proj = mirrorProjectionX(perspective(fieldOfView() + (host.climbFeel?.fovRad() ?? 0) + bowCadenceFovRad(), largeHudWorldAspect(canvas.clientWidth, canvas.clientHeight), 0.05, 500));   // HANDEDNESS (mat4's law)   // CLIMB4: a leap's kick; WAYS-W2: Hunter's Cadence draw zoom
     // MW-D25: the modal hosts ride the same Morrowind camera machine as
     // the walk hosts - one eye law, this context's own collider.
     const mwv = mwViewFrame({
@@ -11604,7 +11647,7 @@ let _lastInteriorNecroAlertMs = 0;
         // 16-slot shader cap picks from what survives (dungeonLights.js
         // carries the composition and why that order).
         _dgNear,   // EL1: the installed set's cap
-        abyssCandle(dungeonCtx.candleLight(), _abyss), ...(dungeonCtx.boltLights?.(cam.pos) ?? []), _abyss?.torchOff ? null : _dgTint(playerTorchLight(playerEntity, player.feetAt(), cam.yaw)), _dgTint(thunderlockMuzzleLight(playerEntity, player.feetAt(), cam.yaw)), ...(host.peerLights?.({ torches: !_abyss?.torchOff }) ?? []).map((l) => abyssCandle(_dgTint(l), _abyss)), ...dungeonCtx.campLights().map(_dgTint), ...dungeonCtx.torchLights().map(_dgTint), ...(dungeonCtx.sdEndLights?.() ?? []), ...(host.modeLights?.() ?? []));   // OH-E: the abyss's candle at half, its torch put out; AUDIT PRE-MERGE 0928 M4: and the others' (PEERLIGHT1/2), as on their own screens; X11 the Light effect's candle; T1 the torch. DISC19-B: the DUNGEON's engine's candle - every cast down here is the context's engine's, and this host's own `magic` is not updated underground (its candle stood dark, or lit at the street it was cast on); HT1 the dropped lights; SURV3 the campfires; FIELD-GUN13 the muzzle flash; DISC13-A the hand lights ride the render feet (feetAt), as the camera does
+        abyssCandle(dungeonCtx.candleLight(), _abyss), ...(dungeonCtx.boltLights?.(cam.pos) ?? []), _abyss?.torchOff ? null : _dgTint(playerTorchLight(playerEntity, player.feetAt(), cam.yaw)), _dgTint(thunderlockMuzzleLight(playerEntity, player.feetAt(), cam.yaw)), ...(host.peerLights?.({ torches: !_abyss?.torchOff }) ?? []).map((l) => abyssCandle(_dgTint(l), _abyss)), ...dungeonCtx.campLights().map(_dgTint), ...dungeonCtx.torchLights().map(_dgTint), ...activeAetherFlareLights(), ...(dungeonCtx.sdEndLights?.() ?? []), ...(host.modeLights?.() ?? []));   // OH-E: the abyss's candle at half, its torch put out; AUDIT PRE-MERGE 0928 M4: and the others' (PEERLIGHT1/2), as on their own screens; X11 the Light effect's candle; T1 the torch. DISC19-B: the DUNGEON's engine's candle - every cast down here is the context's engine's, and this host's own `magic` is not updated underground (its candle stood dark, or lit at the street it was cast on); HT1 the dropped lights; SURV3 the campfires; FIELD-GUN13 the muzzle flash; DISC13-A the hand lights ride the render feet (feetAt), as the camera does
       renderer.setPointLights(_dgLit.data, null, (_dgFade && capFadePairs(_dgLit.data, _dgLit.data.length / 4 - _dgNear.data.length / 4, cam.pos, renderer.maxPointLights, _dgLit.colors)) || _dgLit.colors);   // LA-AUDIT A5
       // WB3b: the braziers, in their own fire's colour, after the player's lights; WB4: and the glow on the boss - WB9b: the
       // fight's own lights first (his glow, the crystals, the spoils), then the braziers nearest first, so the renderer's
@@ -11621,6 +11664,7 @@ let _lastInteriorNecroAlertMs = 0;
       renderer.beginCharacterSpriteBatch?.();
       try {
         mwViewDrawBody(canvas, { proj, view, eye: mwv.eye, feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), viewYaw: mwv.viewYaw ?? cam.yaw });   // MW-D24; DISC18: the body at the capsule's own feet, not the camera's smoothed ones
+        host.waysHost?.drawDruid2dBody?.(renderer, { feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), eye: mwv.eye, moving: !player.standing || Math.abs(player.moveForward || 0) > 0.05 || Math.abs(player.moveStrafe || 0) > 0.05, attacking: Boolean(dungeonCtx?.weaponRig?.()?.playerWeapon?.machine?.state && dungeonCtx.weaponRig().playerWeapon.machine.state !== 'Idle') });
         host.drawPeerBodies?.({ proj, view, eye: mwv.eye });   // MWBODY1: the others' bodies, after the player's own
       } finally { renderer.flushCharacterSpriteBatch?.(); }   // MWNPC2: every body's picture in one bind of the sprite target
       if (isEgHall(dungeonLoc)) dungeonCtx.egSpanCull?.(proj, view);   // EG-G2: the Spire's pieces batched a kind and culled against this frame's frustum (scenes/eliteGates/egPieceBatch.js) - every one noShadow, so the shadow record never moves with a cull
@@ -11630,7 +11674,7 @@ let _lastInteriorNecroAlertMs = 0;
       for (const d of dungeonCtx.dynamicDraws) if (!d.hidden && !d.culled) renderer.drawMesh(d.gpu, d.object.matrix, d.texRemap ?? dungeonCtx.texRemap, d.noShadow ? DRAW_NO_SHADOW : DRAW_SHADOW);   // AUDIT SD II (L2 F11): a draw that says it is hidden (the Hour's gone steps and bodies) is no draw, and no shadow's record; SD-LOOK: a draw's own texRemap (a state's records), `noShadow` (a part that turns rebuilds no cube) and `culled` (a stage out of sight) - each read only where a draw carries it
       host.drawModeMeshes?.();   // CSA-C: a boat on the dungeon's water
       drawCrownHall({ proj, view, eye: mwv.eye });   // CROWN-HALL: the throne room's board, chest and banners - opaque, before the flats
-      drawArenaWall(); if (isArenaFloor(dungeonLoc) || isKetchShip(dungeonLoc)) host.drawSky?.(mwv.viewYaw ?? cam.yaw, (mwv.viewPitch ?? cam.pitch) + (host.climbFeel?.pitch?.() ?? 0), fieldOfView() + (host.climbFeel?.fovRad() ?? 0), largeHudWorldAspect(canvas.clientWidth, canvas.clientHeight), renderer.worldViewportPx ?? [0, 0, renderer.gl.drawingBufferWidth, renderer.gl.drawingBufferHeight]);   // ARENA5: the Hall of Champions' plaques - opaque, before the flats; HOTFIX 1003l (live: "the private sessions are missing the sky and the entrance is black"): the floor is drawn as a dungeon, cleared to black - the world's own sky over it now, after the opaque level (it shades only what nothing nearer claimed) and before the flats
+      drawArenaWall(); if (isArenaFloor(dungeonLoc) || isKetchShip(dungeonLoc)) host.drawSky?.(mwv.viewYaw ?? cam.yaw, (mwv.viewPitch ?? cam.pitch) + (host.climbFeel?.pitch?.() ?? 0), fieldOfView() + (host.climbFeel?.fovRad() ?? 0) + bowCadenceFovRad(), largeHudWorldAspect(canvas.clientWidth, canvas.clientHeight), renderer.worldViewportPx ?? [0, 0, renderer.gl.drawingBufferWidth, renderer.gl.drawingBufferHeight]);   // ARENA5: the Hall of Champions' plaques - opaque, before the flats; HOTFIX 1003l (live: "the private sessions are missing the sky and the entrance is black"): the floor is drawn as a dungeon, cleared to black - the world's own sky over it now, after the opaque level (it shades only what nothing nearer claimed) and before the flats
       if (isGateArena(dungeonLoc)) host.drawGateBackdrop?.({ proj, view, eye: mwv.eye });   // WB6a: the Deadlands' sea and sky - after the court's solid geometry, so they burn only where they show (PERF2's law), before its flats, so a flat blended over the sky lands on it
       if (isSdRealm(dungeonLoc) || isApotheosisOrrery(dungeonLoc)) host.drawSdSky?.({ proj, view, eye: mwv.eye });   // SD5b: the Hour's sky - after its islands, before its flats (PERF2's law)
       if (isEgHall(dungeonLoc)) host.drawEgSky?.({ proj, view, eye: mwv.eye });   // EG-PLAY; EG-G2: the Spire's own sky (render/eliteGates/egSkyPass.js - its band's void and the Spire's underside)
@@ -11640,9 +11684,11 @@ let _lastInteriorNecroAlertMs = 0;
       if (isGateArena(dungeonLoc)) host.drawGateBodies?.(canvas, proj, view, mwv.eye, dt);   // MWNPC10: the court's creatures in their bodies (their batches ride extraBillboards)
       if (windowHoldsDungeon(dungeonCtx.hasModalWindow, aliveUnder())) dungeonCtx.drawWindowBodies?.(canvas, { proj, view, eye: cam.pos });   // AUDIT MW-NPC C6, FB1015 LOOT-BODY: under a window drawFoes' last bodies, frozen
       dungeonCtx.bloodMarks?.draw?.(camRight, UP_Y);   // BLOOD1a: the dungeon's own marks, on this host's pass   // BLOOD1b: and its chunks, on this host's own basis
+      host.waysHost?.drawDecals?.();   // WAYS-W2: 3D dungeon tracks & Blaze Trail chalk decals
       dungeonCtx.drawPeople?.(canvas, proj, view, mwv.eye, dt, offerDungeonQuestStands);   // MWNPC8b: the people in their bodies - before the level's billboards draw; MWNPC8c: and the quest's
       dungeonCtx.drawMwProps?.(cam.pos);
       renderer.drawBillboards([...dungeonCtx.billboardBatches, ...dungeonCtx.campBatches(), ...dungeonCtx.torchBatches(), ...(host.extraBillboards?.() ?? [])], camRight, UP_Y);   // ONLINE1: the peers on the dungeon's own pass; HT1 the dropped torches; SURV3 the campfires
+      host.waysHost?.drawSenseGlow?.();   // WAYS-W2/W3: shared waySenseGlow (Cold-Draft secrets, Bat Sonar)
       npcMarks.gather(npcMarkCtx, dungeonCtx.people, dungeonQuestFlats);   // NPC-MARKS: who of the people drawPeople stood earns a mark
       host.drawLootLines?.({ proj, view, eye: mwv.eye, finds: () => dungeonCtx.lootFinds?.() ?? [] });   // LOOT11: the lines of light over the dungeon's finds
       if (npcMarks.draw(proj, view, mwv.eye, dungeonCtx.peopleLane, performance.now() / 1000)) renderer.markForeignPass();   // NPC-MARKS: the marks over its people, after the flats
@@ -11748,7 +11794,7 @@ let _lastInteriorNecroAlertMs = 0;
         ? nearestLights(_iilIt.lights, cam.pos, renderer.maxPointLights, _iilIt.ranges, _iilIt.colorOf)
         : nearestLights(interiorCtx.lights, cam.pos, renderer.maxPointLights, interiorCtx.lights.map((l) => l.range),   // EL1: the installed set's cap
           (l) => interiorLightColor(!!renderer.lightingLane, l.color, l.intensity)),   // INTERIOR-DIM: on the lane the room's lamps burn lower, the white ones in the flame
-      magic?.candleLight(), ...(magic?.boltLights?.(cam.pos) ?? []), (_iilOnIt ? iilTorch : (l) => l)(playerTorchLight(playerEntity, player.feetAt(), cam.yaw)), thunderlockMuzzleLight(playerEntity, player.feetAt(), cam.yaw), ...(host.modeLights?.() ?? []), ...(host.peerLights?.() ?? []), ...interiorTorches.lights());   // PEERLIGHT1: the others' torches   // X11 candle; T1 torch; HT1 the dropped lights; FIELD-GUN13 the muzzle flash; DISC13-A the hand lights ride the render feet (feetAt), as the camera does
+      magic?.candleLight(), ...(magic?.boltLights?.(cam.pos) ?? []), (_iilOnIt ? iilTorch : (l) => l)(playerTorchLight(playerEntity, player.feetAt(), cam.yaw)), thunderlockMuzzleLight(playerEntity, player.feetAt(), cam.yaw), ...activeAetherFlareLights(), ...(host.modeLights?.() ?? []), ...(host.peerLights?.() ?? []), ...interiorTorches.lights());   // PEERLIGHT1: the others' torches   // X11 candle; T1 torch; HT1 the dropped lights; FIELD-GUN13 the muzzle flash; DISC13-A the hand lights ride the render feet (feetAt), as the camera does
     renderer.setPointLights(_itLit.data, null, _itLit.colors);
     renderer.everyLightCasts();   // DISC15: the building is drawn whole below (no view cull) - every lamp keeps a shadow map, none lights through the ceiling as the nearest eight change
     // AUDIT 39 (#33): the gate the dungeon arm above already carries.
@@ -11770,11 +11816,14 @@ let _lastInteriorNecroAlertMs = 0;
     renderer.beginCharacterSpriteBatch?.();
     try {
       mwViewDrawBody(canvas, { proj, view, eye: mwv.eye, feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), viewYaw: mwv.viewYaw ?? cam.yaw });   // MW-D24; DISC18: the body at the capsule's own feet, not the camera's smoothed ones
+      host.waysHost?.drawDruid2dBody?.(renderer, { feet: player.bodyFeetAt(), yaw: player.bodyYawFor(cam.yaw), eye: mwv.eye, moving: !player.standing || Math.abs(player.moveForward || 0) > 0.05 || Math.abs(player.moveStrafe || 0) > 0.05, attacking: Boolean(interiorWeapon?.playerWeapon?.machine?.state && interiorWeapon.playerWeapon.machine.state !== 'Idle') });
       host.drawPeerBodies?.({ proj, view, eye: mwv.eye });   // MWBODY1: the others' bodies, after the player's own
       host.drawCardRegulars?.({ proj, view, eye: mwv.eye });   // CARDS4b: the card table's regulars, in their chairs
     } finally { renderer.flushCharacterSpriteBatch?.(); }   // MWNPC2: every body's picture in one bind of the sprite target
     if (interiorCtx.staticBatch) renderer.drawMesh(interiorCtx.staticBatch, BATCH_IDENTITY, null);   // PERF6: the room's static models, one call per texture
     for (const d of interiorCtx.drawList) if (!d._batched) renderer.drawMesh(d.mesh, d.matrix, interiorCtx.texRemap);
+    host.waysHost?.drawDecals?.();
+    host.waysHost?.drawSenseGlow?.();
     // WM4b: the mill's machinery turns at Kamer's rate, in here too.
     for (const r of interiorCtx.rotors) {
       // #33: the rotors are movers too - the DRAW below still paints them
@@ -11840,9 +11889,29 @@ let _lastInteriorNecroAlertMs = 0;
       // AssignBowDamageToTarget (:661-688) hands it on. Both sibling
       // hosts already feed both of theirs.
       foeTargets: interiorFoePool().filter((t) => !t.dead && t.ai).map((t) => ({ feet: t.ai.feet, ref: t })),
+      checkArrowHitsTrap: (a, b, o) => host.waysHost?.checkArrowHitsTrap?.(a, b, o) ?? null,
+      playerEntity,
+      impactFx: magic?.impactFx?.() ?? null,
+      hurtPlayer: (dmg) => {
+        if (!(dmg > 0)) return;
+        hurtPlayer(playerEntity, dmg);
+        flashPlayerDamage(dmg);
+        surfacePlayer();
+      },
+      onSurfaceArrowDamage: (f, d, dir, weapon) => (f._encounter
+        ? interiorFoes?.damageFoe(f, d, player.pos, dir, { kind: 'arrow', weapon })
+        : interiorGuards?.hurtGuard(f, d, player.pos, dir, { kind: 'arrow' })),
+      say: (l) => say(l),
       onFoeHit: (m, t) => interiorFoes?.arrowHitFoe(m, t),
       onPlayerArrowHitFoe: (m, t) => playerArrowHitFoe(m, t, {
         playerEntity, playerWeapon: interiorWeapon.playerWeapon, playerFeet: player.pos,
+        impactFx: magic?.impactFx?.() ?? null,
+        hurtPlayer: (dmg) => {
+          if (!(dmg > 0)) return;
+          hurtPlayer(playerEntity, dmg);
+          flashPlayerDamage(dmg);
+          surfacePlayer();
+        },
         // ...and the damage door splits by pool the same way this
         // host's sinks do (`insideFoeSinks`), so a killed watchman
         // runs the crime and the corpse in the pool that owns it.
@@ -12072,11 +12141,21 @@ let _lastInteriorNecroAlertMs = 0;
       // EVERY RANGED WEAPON, not only the bow: `isBowWeapon` is
       // "scored on Archery", which is what the Thunderlock is too.
       if (isBowWeapon(interiorWeapon.playerWeapon.weapon)) {
-        const shot = { summoned: false };   // STUCK-ARROWS: DFU's isArrowSummoned, carried by the shaft
+        const shot = { summoned: false, arrowTemplate: 131, fallbackMessage: null };   // STUCK-ARROWS & WAYS-W2 custom arrow
         if (spendAmmoFor(playerEntity.items, interiorWeapon.playerWeapon.weapon, shot)) {
+          if (shot.fallbackMessage) say(shot.fallbackMessage);
           if (!interiorWeapon.playerWeapon.techniqueBlow) drainInteriorFatigue(swingFatigueCost(interiorWeapon.playerWeapon.weapon, playerEntity, { offHand: !!interiorWeapon.playerWeapon.offStrike }), { combatAction: true });
           tallySwingSkills(playerEntity, interiorWeapon.playerWeapon.weapon, interiorWeapon.playerWeapon.blowWeight);
-          interiorArrows.fire(player.eye, eyeDir(), { fromPlayer: true, weapon: interiorWeapon.playerWeapon.weapon, muzzle: interiorWeapon.thunderlockMuzzle(fieldOfView()), summoned: shot.summoned }); interiorWeapon.noteShot?.(interiorWeapon.playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // #64: LastBowUsed rides the shaft - the impact prices off it   // ROAD-H H1c: ArrowFlight.fire applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
+          interiorArrows.fire(player.eye, eyeDir(), {
+            fromPlayer: true,
+            weapon: interiorWeapon.playerWeapon.weapon,
+            muzzle: interiorWeapon.thunderlockMuzzle(fieldOfView()),
+            summoned: shot.summoned,
+            arrowTemplate: shot.arrowTemplate,
+            cadence: interiorWeapon.playerWeapon._lastBowCadence ?? null,
+            crouching: Boolean(player?.crouching ?? playerEntity?.isCrouching),
+          });
+          interiorWeapon.noteShot?.(interiorWeapon.playerWeapon.weapon);   // SPELLFX1: the peers draw it   // FIELD-GUN17: the barrel's own offset when the hand holds the gun, null for every bow - the rig answers, the lane forks   // #64: LastBowUsed rides the shaft - the impact prices off it   // ROAD-H H1c: ArrowFlight.fire applies GetAimPosition's player arm (the bow hand), as DFU's missile does its own
         }
         continue;
       }
@@ -12213,6 +12292,7 @@ let _lastInteriorNecroAlertMs = 0;
         ((Math.atan2(_hfw[0], _hfw[1]) / (Math.PI * 2)) % 1 + 1) % 1, dt,
         { detected: _detected, playerXZ: [player.pos[0], player.pos[2]],
           party: partyCompassPoints({ bodies: () => host.partyNear?.() ?? [] }),   // COMPASS-PARTY: the mates standing in this building
+          extraNodes: host.waysHost?.compassExtraNodes?.(player.pos) ?? null,
           quest: questCompassPick(interiorQuestMarksHere(), player.pos),   // GUIDE8's Exact tier, indoors (AUDIT DELVE): the followed quest's nearest, else the nearest
           // QS4: the phone's own doors, this mode's own rig - see world.js's twin.
           quickUse: (n) => interiorKeyCtx.quickUse(n), quickSwap: () => interiorKeyCtx.quickSwap(),
@@ -13004,6 +13084,7 @@ let _lastInteriorNecroAlertMs = 0;
   // marker CanRest picked (PlayerMotor.transform.position +
   // FixStanding; the port's spawn does the standing fix).
   const interiorRestDeps = createRestDeps(playerEntity, {
+    openWays: () => openPauseFlow((w) => mountInterior(w), { at: 'ways', waysReflect: true, ...interiorPauseHooks() }),
     onClosedUnrested: () => host.cancelPartyRestStart?.(),   // PARTY-REST29: the window closed with no rest chosen (restDoor.js)
     partyRest: () => host.partyRestHere?.() === true,   // OVH4: a party's rest opens the party card on either skin (restDoor.js)
     // ROAD-B B5: `uiManager.TopWindow` for TickRest's two top-window
@@ -13039,6 +13120,7 @@ let _lastInteriorNecroAlertMs = 0;
     // this exactly as much as one resting outdoors does - a follower's mirror is never location-specific.
     canceledByFollower: () => host.canceledByFollower?.() ?? false,
     place: interiorRestPlaceHere,
+    restPlace: interiorRestPlaceHere,
     // MoveToBed (:601-609) is `transform.position = allocatedBed` and
     // then FixStanding(0.4, 0.4) - the snap is NOT optional. floorLanding
     // is this port's FixStanding, and skipping it is the exact failure
@@ -14536,9 +14618,11 @@ let _lastInteriorNecroAlertMs = 0;
     // M2: the cast engine's mode-aware raycast reads the INTERIOR's
     // collider while a building is mounted.
     get interiorCollider() { return interiorCtx?.collider ?? null; },
+    dungeonCollider: () => dungeonCtx?.collider ?? null,
     /** FIELD BUGS 2026-10-07 INDOOR-SKIN: the building's own foe pool (makeInteriorFoes - a quest's, a punishment's), null
      *  outside one - Hunting's bodies where they lie (scenes/huntHost.js bodiesHere); and a body's loot by its key. */
     get interiorFoes() { return interiorFoes; },
+    get interiorGuards() { return interiorGuards; },
     openInteriorBody: (key) => { if (interiorCtx && typeof key === 'string') openInteriorBodyLoot(key); },
     /** LW-LODGE: the room's beds - its Rest markers (feet), RentRoom's own list - and the index among them of the bed of
      *  the room the player rents here (-1 none): the living world deals the rest to the tavern's lodgers. */
@@ -15258,6 +15342,10 @@ let _lastInteriorNecroAlertMs = 0;
     attemptExteriorDoorBash,   // ROAD-B: WeaponEnvDamage's static-door arm (PlayerActivate.cs:1056-1079)
     frame,
     liveFoes: () => (mode === 'interior' ? interiorFoePool() : mode === 'dungeon' ? (dungeonCtx?.liveFoes?.() ?? []) : []),
+    unsheatheWeapon: () => {
+      const rig = mode === 'interior' ? interiorWeapon : mode === 'dungeon' ? (dungeonCtx?.weaponRig?.() ?? null) : null;
+      if (rig?.playerWeapon) rig.playerWeapon.sheathed = false;
+    },
     installShotProbes,
   };
   // SIT1: A CHAIR'S SEAT ON THE WIRE - the card seat's pose answers first (CARDS2b's own door, as it was), and a chair's

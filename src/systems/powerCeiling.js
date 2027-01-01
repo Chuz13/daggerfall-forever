@@ -6,12 +6,12 @@
 // the registry past its own top is the one cut. The runners (entityMods.js, playerEntity.js) and registries import it.
 
 /** THE BLOW POWERS' TOPS: each registry's most onto one blow (per cent), measured from today's records and laws. */
-export const BLOW_TOPS = Object.freeze({ sigil: 12, sets: 200, loot: 240, firmament: 50, mastery: 400, martial: 40, racial: 25 }); // WEAPON-GEAR: mastery's top the axe's climb 80 + its gear's 320 (weaponMastery.js), was the climb's +80%; racial: Nord/Wood Elf +25% (racialOverhaul.js)
+export const BLOW_TOPS = Object.freeze({ sigil: 12, sets: 200, loot: 240, firmament: 50, mastery: 400, martial: 40, racial: 25, ways: 45 }); // WEAPON-GEAR: mastery's top the axe's climb 80 + its gear's 320 (weaponMastery.js), was the climb's +80%; racial: Nord/Wood Elf +25% (racialOverhaul.js); ways: Ways of Tamriel shared 6-Way pool +45% (waysFolds.js)
 /** THE GUARDS' TOPS: each registry's most off one hurt (per cent), its guards multiplied. */
-export const GUARD_TOPS = Object.freeze({ loot: 55, sets: 50, firmament: 15, martial: 30, arcane: 20 });
-/** A blow is at most this many times what its powers were handed (x149.94; x119.95 before racial; x43.18 before WEAPON-GEAR). */
+export const GUARD_TOPS = Object.freeze({ loot: 55, sets: 50, firmament: 15, martial: 30, arcane: 20, ways: 20 });
+/** A blow is at most this many times what its powers were handed (x217.413; x149.94 before ways; x119.95 before racial; x43.18 before WEAPON-GEAR). */
 export const BLOW_MOST = Object.values(BLOW_TOPS).reduce((k, p) => k * (1 + p / 100), 1);
-/** A hurt keeps at least this share of what reached the guards (10.71%). Points (Bulwark, a ward, a Shield's pool), a
+/** A hurt keeps at least this share of what reached the guards (8.568%; 10.71% before ways). Points (Bulwark, a ward, a Shield's pool), a
  *  hit capped by health (Unyielding) and a blow turned aside whole are no share, and stand outside it. */
 export const GUARD_LEAST = Object.values(GUARD_TOPS).reduce((k, p) => k * (1 - p / 100), 1);
 /** Rounding's slack: a product taken in another order differs in its last bits, and that is no stacking. */
@@ -54,7 +54,8 @@ export function blowRoom(pct, registry = null) {
   const k = _blow?.k ?? 1,
     own = (registry != null ? _blow?.per[registry] : null) ?? 1;
   const top = registry == null ? BLOW_MOST : 1 + (BLOW_TOPS[registry] ?? 0) / 100;
-  const room = Math.max(0, (Math.min(BLOW_MOST / k, top / own) - 1) * 100);
+  const rawRoom = (Math.min(BLOW_MOST / k, top / own) - 1) * 100;
+  const room = rawRoom > SLACK ? rawRoom : 0;
   const take = pct <= room + SLACK ? pct : room;
   if (_blow) {
     _blow.k = k * (1 + take / 100);
@@ -70,7 +71,8 @@ export function guardRoom(less, registry = null) {
   const k = _guard?.k ?? 1,
     own = (registry != null ? _guard?.per[registry] : null) ?? 1;
   const least = registry == null ? GUARD_LEAST : 1 - (GUARD_TOPS[registry] ?? 0) / 100;
-  const room = Math.max(0, (1 - Math.max(GUARD_LEAST / k, least / own)) * 100);
+  const rawRoom = (1 - Math.max(GUARD_LEAST / k, least / own)) * 100;
+  const room = rawRoom > SLACK ? rawRoom : 0;
   const take = less <= room + SLACK ? less : room;
   if (_guard) {
     _guard.k = k * (1 - take / 100);

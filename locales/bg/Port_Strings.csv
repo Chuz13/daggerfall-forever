@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Бурите нахлуват бързо откъм б
 merchant.wayfaring.rumor4,Търговията между големите градове кипи — добрата стомана и алхимичните билки носят добра пара.
 merchant.wayfaring.noCoin,Търговецът няма достатъчно монети за всички тези стоки.
 frontier.door.barredTag,Залостено
+settings.sec.ways,Пътища на Тамриел
+menu.dep.needWays,Изисква „Пътища на Тамриел“
+menu.dep.needWayRanger,Изисква „Път на Рейнджъра“
+menu.dep.needWayDruid,Изисква „Път на Друида“
+features.dffWays.title,Пътища на Тамриел
+features.dffWays.note,"Включва живи призвания във всички 71 региона на Тамриел: откривайте, полагайте клетви и овладявайте Пътища чрез дела и синергии в Пауза > Развитие > Пътища. Безопасно за превключване по всяко време."
+features.dffWaysOathLimit.title,Лимит на активните Пътища
+features.dffWaysOathLimit.note,"Изберете колко Пътища са активни едновременно: Без лимит (всички), Двойна клетва (2) или Една клетва (1). Намаляването приспива излишните без загуба на напредък."
+features.dffWaysOathLimit.unbound,Без лимит
+features.dffWaysOathLimit.dual,Двойна клетва (2)
+features.dffWaysOathLimit.single,Една клетва (1)
+features.dffWaysDiscovery.title,Откриване на Пътища
+features.dffWaysDiscovery.note,"Органично разкрива Пътища чрез дела, знаци в света и трактати. Отворено отключва всички включени Пътища в Пауза > Развитие > Пътища от 1-во ниво."
+features.dffWaysDiscovery.organic,Органично
+features.dffWaysDiscovery.open,Отворено
+features.dffWaysTenets.title,Завети и Хармония
+features.dffWaysTenets.note,"Следи ролевия отклик към заветите на Пътищата: Съзвучие дава бонус дела, а Разлад притъпява обредите до изкупление. Изкл. спира промените в Хармонията."
+features.dffWaysTenets.gentle,Мек
+features.dffWaysTenets.strict,Строг
+features.dffWaysOverworldTracking.title,Карта на света: следи и мъгла
+features.dffWaysOverworldTracking.note,"Заменя всевиждащите далечни вражески икони на картата със следи, дим от огньове и честна видимост. Потапяне скрива и следите; Класически икони връща всички знаци."
+features.dffWaysOverworldTracking.tracks,Следи и мъгла
+features.dffWaysOverworldTracking.immersive,Потапяне
+features.dffWaysOverworldTracking.classic,Класически икони
+features.dffWays3dTracks.title,3D следи в света
+features.dffWays3dTracks.note,"Проектира животински следи, отпечатъци от ботуши, кървави дири и белези по терена и подовете на подземията. Сдържани намалява гъстотата; Изкл. скрива 3D следите."
+features.dffWays3dTracks.on,Вкл.
+features.dffWays3dTracks.subtle,Сдържани
+features.dffWayRanger.title,Път на Рейнджъра
+features.dffWayRanger.note,"Включва призванието на Рейнджъра: специални стрели, Белег на дивеча, полеви умения, избягване на засади и ловни дарове."
+features.dffWayRangerBow.title,Ритъм на лъка (Рейнджър)
+features.dffWayRangerBow.note,"Добавя златен прозорец при опъване на лъка с по-висока точност, по-бързи стрели и тактически изстрели. Сдържан смекчава бонусите; Изкл. връща стандартния ритъм."
+features.dffWayRangerBow.full,Пълен
+features.dffWayRangerBow.subtle,Сдържан
+features.dffWayRangerTraps.title,Капани и примки на Рейнджъра
+features.dffWayRangerTraps.note,"Позволява изработка и поставяне на многократни мечи капани, шипове, смолисти гърнета, примамки и ледено-спорови примки."
+features.dffWayDruid.title,Път на Друида
+features.dffWayDruid.note,"Включва призванието на Друида: диви облици от трето лице, билкови лапи, верни зверове и закрила на горите из Тамриел."
+features.dffWayDruidShapeshift.title,Диви облици на Друида
+features.dffWayDruidShapeshift.note,"Позволява преобразяване в Горски вълк, Велик мечок, Гигантски прилеп и Трънен сприган от трето лице с пълни анимации на съществата."
+features.dffWayDruidWildbond.title,Спътници от Дивата връзка
+features.dffWayDruidWildbond.note,"Позволява обвързване с верни диви зверове, които пътуват до вас, пазят лагера при почивка и носят леки дисаги."
+features.dffWayDruidHerbalism.title,Билкарство на Друида
+features.dffWayDruidHerbalism.note,"Включва ботанически взор, внимателно бране и полева изработка на живи лапи, примамки, отвари за огнище и семена за горички."
+features.dffWayDruidNatureEvents.title,Събития за защита на природата
+features.dffWayDruidNatureEvents.note,"Добавя осквернени горички, бракониерски лагери, прокълнати алфа зверове и спорове за свещени гори във всички 71 региона."
+growth.rail.ways,Пътища
+growth.rail.waysSub,Призвания на Тамриел
+ways.ui.title,Пътища на Тамриел
+ways.ui.masterOff,"„Пътища на Тамриел“ в момента е изключено. Напредъкът ви почива сигурно, докато не го включите отново в Настройки › DFF › Пътища на Тамриел."
+ways.ui.oathSummaryUnbound,Активни клетви: {count} (Без лимит)
+ways.ui.oathSummaryLimited,Активни клетви: {count} / {max}
+ways.ui.noActiveOaths,Все още няма положени клетви
+ways.ui.activeSynergy,Активна синергия
+ways.ui.synergyNone,Няма
+ways.ui.synergyNeedTwo,Положете 2 активни Пътя
+ways.ui.sheetEpithet,Титла на героя
+ways.ui.epithetNone,Няма
+ways.ui.statusActive,Активен · Ст. {roman}
+ways.ui.statusDormantLimit,Спящ (лимит) · Ст. {roman}
+ways.ui.statusDormant,Спящ · Ст. {roman}
+ways.ui.statusDiscovered,Открит
+ways.ui.statusRumor,Слух
+ways.ui.statusDisabled,Изключен
+ways.ui.comingSoon,В идните хроники
+ways.ui.comingSoonDesc,"Шепот за това призвание вече обикаля пътищата на Тамриел, но обредите, уменията и изпитанията му още не са разгърнати напълно."
+ways.ui.btnSwear,Положи клетва
+ways.ui.btnReaffirm,Потвърди клетвата
+ways.ui.btnMakePrimary,Направи основен
+ways.ui.btnRelease,Обред на освобождаване
+ways.ui.oathBlocked,Тази клетва не може да бъде положена сега.
+ways.ui.releaseAsk,Да освободите клетвата към {way}?
+ways.ui.releaseNote,"Степента, делата и даровете ви остават запазени и могат да се възобновят по-късно."
+ways.ui.rumorHint,"Разкрийте това призвание чрез полеви дела, знаци в света или трактати из Тамриел."
+ways.ui.disabledHint,Този Път е изключен в Настройки › DFF › Пътища на Тамриел.
+ways.ui.rankLadder,Степени I – V
+ways.ui.rankGateInit,Ниво {lv}
+ways.ui.rankGate,{deeds} дела · Ниво {lv} / Умение {sk}
+ways.ui.deedsTitle,Дела и напредък
+ways.ui.maxRankReached,Майсторство степен V ({deeds} дела)
+ways.ui.deedProgress,{deeds} / {next} дела ({pct}%)
+ways.ui.bucketCraft,Занаят и практика
+ways.ui.dailyCraft,Днес: {day} / {cap}
+ways.ui.bucketField,Полеви дела
+ways.ui.bucketFieldNote,Достойни врагове и полеви действия
+ways.ui.bucketMilestone,Световни вехи
+ways.ui.bucketMilestoneNote,"Без лимит · Горички, поръчки, огнища"
+ways.ui.tenetsTitle,Завети и Хармония
+ways.ui.harmonyAttuned,Съзвучие
+ways.ui.harmonyBalanced,Равновесие
+ways.ui.harmonyDiscordant,Разлад
+ways.ui.boonsTitle,Дарове по степени
+ways.rest.reflect,Размисли върху Пътищата си
+ways.hud.meta,Път на Тамриел
+ways.hud.quarry,Белязан дивеч
+ways.hud.traps,Заложени капани
+ways.overworld.hintTitle,Следи и мъгла
+ways.overworld.hintBody,Далечните вражески дружини вече не се разкриват отдалеч. Следвайте пресни следи и дим от лагери в пустошта или върнете „Класически икони“ в Настройки › DFF › Пътища на Тамриел.
+ways.overworld.hintDismiss,Разбрано
+ways.overworld.trackLabel,Пресни следи
+ways.overworld.dangerTrackLabel,Пресни следи наблизо
+ways.overworld.smokeLabel,Дим от далечен огън
+ways.log.discovered,"Разкрихте {way}. Отворете Пауза › Развитие › Пътища, за да изучите заветите му."
+ways.log.sworn,Положихте клетва пред {way}.
+ways.log.released,Извършихте Обред на освобождаване за {way}. Напредъкът ви почива запазен.
+ways.log.rankUp,Делата ви издигнаха до степен {rank} в {way}.
+ways.log.limitDormant,Лимитът на клетвите е намален: {way} преминава в покой с целия си напредък.
+ways.log.limitRestored,Лимитът на клетвите е повишен: {way} отново се пробуди.
+ways.primer.druid.title,Шепоти на Вирда
+ways.primer.ranger.title,Алманах на Следотърсача
+ways.primer.corsair.title,Писма на Илиакския прилив
+ways.primer.artificer.title,Летопис на Майстора
+ways.primer.vigilant.title,Хроники на Сребърната стража
+ways.primer.ansei.title,Откъси от Книгата на кръговете
+ways.ui.oathLimitReached,Лимитът за активни клетви е запълнен. Освободете един активен Път или вдигнете лимита в Настройки.
+ways.druid.name,Път на Друида
+ways.druid.short,Друид
+ways.druid.desc,"Преобразяване, диво билкарство, верни зверове и закрила на живите горички на Тамриел."
+ways.druid.rank.1,Кълн
+ways.druid.rank.2,Горски странник
+ways.druid.rank.3,Пазител на Вирда
+ways.druid.rank.4,Страж на Сърцевината
+ways.druid.rank.5,Архидруид
+ways.druid.tenet.1,"+ Хармония: пречиствай природни събития, сади Свещени горички, събирай билки и общувай със светилища или времето."
+ways.druid.tenet.2,+ Хармония: опитомявай и се грижи за диви зверове.
+ways.druid.tenet.3,− Хармония: убивай усмирени зверове.
+ways.druid.boon.r1a.name,Стъпка на глутницата
+ways.druid.boon.r1a.desc,"−6% умора, +5 Бягане."
+ways.druid.boon.r1b.name,Нежна беритба
+ways.druid.boon.r1b.desc,"+15% суха защита, +1 билка при събиране."
+ways.druid.boon.r2a.name,Желязна кора
+ways.druid.boon.r2a.desc,−4% получени щети (общ лимит 20%).
+ways.druid.boon.r2b.name,Глас на леговището
+ways.druid.boon.r2b.desc,"+15 доверие на звяра, +10% лечение от Воя."
+ways.druid.boon.r3a.name,Лунен зъб
+ways.druid.boon.r3a.desc,+5% щети с нокти/без оръжие (лимит 45%).
+ways.druid.boon.r3b.name,Сок на обновлението
+ways.druid.boon.r3b.desc,"+20% лечение от Лапа, −4% умора."
+ways.druid.boon.r4a.name,Трънен страж
+ways.druid.boon.r4a.desc,"−3% щети, +10% магическа защита."
+ways.druid.boon.r4b.name,Взор на нощното крило
+ways.druid.boon.r4b.desc,"−15% щети от падане, +0.06 нощно зрение."
+ways.druid.boon.r5a.name,Първичен връх
+ways.druid.boon.r5a.desc,+6% щети с оръжие/нокти (лимит 45%).
+ways.druid.boon.r5b.name,Старейшина на Вирда
+ways.druid.boon.r5b.desc,"+8° студ/жега, +15% защита от отрова."
+ways.ranger.name,Път на Рейнджъра
+ways.ranger.short,Рейнджър
+ways.ranger.desc,"Майсторство на особени стрели, ритъм на лъка, полеви капани, следене на дивеч и горски занаят."
+ways.ranger.rank.1,Разузнавач
+ways.ranger.rank.2,Следотърсач
+ways.ranger.rank.3,Ловчия
+ways.ranger.rank.4,Страж на пустошта
+ways.ranger.rank.5,Майстор ловец
+ways.ranger.tenet.1,+ Хармония: проследявай и убивай белязана плячка; избягвай или заобикаляй засади по пътя.
+ways.ranger.tenet.2,+ Хармония: хващай врагове в полски капани и се свързвай с диви зверове.
+ways.ranger.tenet.3,− Хармония: убивай усмирени зверове.
+ways.ranger.boon.r1a.name,Далечен взор
+ways.ranger.boon.r1a.desc,"+120 м следи, +40 м разкриване, +5 Стрелба."
+ways.ranger.boon.r1b.name,Тиха стъпка
+ways.ranger.boon.r1b.desc,"−6% умора, +5 Скритност."
+ways.ranger.boon.r2a.name,Занаят на стреларя
+ways.ranger.boon.r2a.desc,+4% щети с лък (лимит 45%).
+ways.ranger.boon.r2b.name,Ръце на капанджия
+ways.ranger.boon.r2b.desc,"−25% време за капан, +15% сила на капани."
+ways.ranger.boon.r3a.name,Съсредоточие на ловеца
+ways.ranger.boon.r3a.desc,"+10 точност, +10% засада срещу плячка (2.25×)."
+ways.ranger.boon.r3b.name,Лагерно умение
+ways.ranger.boon.r3b.desc,"+8° студ, +15% суха защита."
+ways.ranger.boon.r4a.name,Стъпка на стрелеца
+ways.ranger.boon.r4a.desc,−4% получени щети (общ лимит 20%).
+ways.ranger.boon.r4b.name,Четец на ветрове
+ways.ranger.boon.r4b.desc,"+4° студ, +8% избягване на срещи."
+ways.ranger.boon.r5a.name,Търсач на сърца
+ways.ranger.boon.r5a.desc,+6% щети с лък (лимит 45%).
+ways.ranger.boon.r5b.name,Властелин на пътеката
+ways.ranger.boon.r5b.desc,"−6% умора, +5 Скритност, +80 м следи."
+ways.corsair.name,Път на Корсара
+ways.corsair.short,Корсар
+ways.corsair.desc,"Ритъм на сабя и пистолет, морски крака, крайбрежни карти и дръзки каперски грамоти."
+ways.corsair.rank.1,Моряк
+ways.corsair.rank.2,Флибустиер
+ways.corsair.rank.3,Капер
+ways.corsair.rank.4,Капитан на прилива
+ways.corsair.rank.5,Морски властелин
+ways.corsair.tenet.1,Посрещай буря и вражи меч с лице; никога не отстъпвай палубата.
+ways.corsair.tenet.2,Почитай верния екипаж и дръж кораба годен за море.
+ways.corsair.tenet.3,Търси неизследвани води и съкровища отвъд Залива.
+ways.artificer.name,Път на Майстора
+ways.artificer.short,Майстор
+ways.artificer.desc,"Полеви точила, рунни нарези, двемерски заряди, разглобяване на плячка и фина поддръжка."
+ways.artificer.rank.1,Сръчко
+ways.artificer.rank.2,Механик
+ways.artificer.rank.3,Рунен ковач
+ways.artificer.rank.4,Тонален мъдрец
+ways.artificer.rank.5,Велик майстор
+ways.artificer.tenet.1,"Дръж острие, броня и сечиво в безупречна изправност."
+ways.artificer.tenet.2,Разкривай изгубени двемерски механизми и редки реликви.
+ways.artificer.tenet.3,Не похабявай скрапа; превръщай отломките в сила.
+ways.vigilant.name,Път на Стража
+ways.vigilant.short,Страж
+ways.vigilant.desc,"Сребърни масла, сияйни защити, знание за нечистите и отбрана на селища от даедра и немъртви."
+ways.vigilant.rank.1,Дозорник
+ways.vigilant.rank.2,Фенероносец
+ways.vigilant.rank.3,Инквизитор
+ways.vigilant.rank.4,Сребърен рицар
+ways.vigilant.rank.5,Велик страж
+ways.vigilant.tenet.1,Застани между гражданите и настъпващите орди.
+ways.vigilant.tenet.2,"Преследвай неспокойни немъртви, даедра и хищни ужаси."
+ways.vigilant.tenet.3,Дари на падналите покой и пази смъртния закон.
+ways.ansei.name,Път на Ансей
+ways.ansei.short,Ансей
+ways.ansei.desc,"Йокуданската школа на Певците на меча: духовно острие, париране на тиха вода и плавна пустинна стъпка."
+ways.ansei.rank.1,Посветен в Кръга
+ways.ansei.rank.2,Ученик на острието
+ways.ansei.rank.3,Пустинен дуелист
+ways.ansei.rank.4,Певец на стоманата
+ways.ansei.rank.5,Ансей от първи кръг
+ways.ansei.tenet.1,"Срещай достойни съперници с честна стомана, без малодушие."
+ways.ansei.tenet.2,Калявай тяло и дух всеки ден чрез медитация и стойка.
+ways.ansei.tenet.3,Носи паметта за Йокуда с тихо достойнство из всички земи.
+ways.synergy.wyrd_warden.name,Пазител на Вирда
+ways.synergy.wyrd_warden.epithet,Пазител на Вирда
+ways.synergy.wyrd_warden.desc,Обединява билкарството на Друида и следотърсачеството на Рейнджъра: по-дълбока връзка със зверове и по-богат сбор.
+ways.synergy.corsair_scout.name,Корсар-Следотърсач
+ways.synergy.corsair_scout.epithet,Корсар-Следотърсач
+ways.synergy.corsair_scout.desc,Съчетава крайбрежна навигация със следене за светкавични схватки на суша и бряг.
+ways.synergy.sapper.name,Сапьор
+ways.synergy.sapper.epithet,Полеви сапьор
+ways.synergy.sapper.desc,Свързва точни капани и особени стрели с рунна инженерия и издръжливост под тежък товар.
+ways.synergy.witch_hunter.name,Ловец на вещици
+ways.synergy.witch_hunter.epithet,Ловец на вещици
+ways.synergy.witch_hunter.desc,Съчетава посребрени стрели и преследване на дивеч с безмилостно знание срещу тъмни врагове.
+ways.synergy.dawn_warden.name,Пазител на Зората
+ways.synergy.dawn_warden.epithet,Пазител на Зората
+ways.synergy.dawn_warden.desc,Освещава живи горички и закриля смъртни селища със слънчева устойчивост.
+ways.synergy.desert_strider.name,Пустинен скитник
+ways.synergy.desert_strider.epithet,Пустинен скитник
+ways.synergy.desert_strider.desc,Съчетава йокуданска стъпка с неуморно разузнаване из сухи дюни и сурови предели.
+ways.synergy.dawn_singer.name,Певец на Зората
+ways.synergy.dawn_singer.epithet,Певец на Зората
+ways.synergy.dawn_singer.desc,Слива школата на Певеца на меча със сияйния дозор на Стража или дръзкия меч на Корсара.
+ways.synergy.resonance.name,Резонанс на призванията
+ways.synergy.resonance.epithet,Пътник по два пътя
+ways.synergy.resonance.desc,"Всеки два активни Пътя влизат в съзвучие, давайки +5% по-бърз напредък в делата и двойна титла."
+input.action.cycleArrow,Смяна на вида стрели
+ways.arrow.standard,Стрела
+ways.arrow.broadhead,Ловна стрела
+ways.arrow.silverBodkin,Сребърна бронебойна стрела
+ways.arrow.venomBarbed,Отровна зъбчата стрела
+ways.arrow.pitchFire,Смолисто-огнена стрела
+ways.arrow.hoarfrost,Скрежна стрела
+ways.arrow.aetherFlare,Етерна сигнална стрела
+ways.arrow.tag.std,ОБК
+ways.arrow.tag.brd,ЛОВ
+ways.arrow.tag.slv,СРБ
+ways.arrow.tag.vnm,ОТР
+ways.arrow.tag.fir,ОГН
+ways.arrow.tag.frs,СКР
+ways.arrow.tag.flr,СГН
+ways.arrow.cycled,Колчaнът е настроен на {name} ({count}).
+ways.arrow.fallback,Последните {name} свършиха; посягате към обикновени стрели.
+ways.arrow.noneCarried,Нямате други видове стрели в раницата.
+ways.arrow.campfireRelit,Смолисто-огнената стрела разпалва угасналия огън.
+ways.arrow.flareLit,Етерната сигналка пламва ярко и привлича погледи.
+ways.fletch.batch5,Направи x5
+ways.bow.sweetSpot,Точен опън!
+ways.bow.overHoldCancel,Ръцете ви отмаляват и тетивата се отпуска.
+ways.bow.pinningShot,Изстрелът забавя {target}!
+ways.bow.interruptShot,Изстрелът разклаща {target} по време на замах!
+ways.bow.ambushShot,Засаден изстрел! ({mult}x)
+ways.trap.ironJaw,Железен капан
+ways.trap.briarCaltrops,Трънливи четиришипи
+ways.trap.pitchFirepot,Смолен огнен съд
+ways.trap.huntersLure,Ловна примамка
+ways.trap.frostVenomSnare,Скрежно-отровна примка
+ways.trap.arming,Залагане на {name}...
+ways.trap.tossing,Хвърляне на {name}...
+ways.trap.placed,{name} е заложен.
+ways.trap.reclaimed,Прибрахте {name}.
+ways.trap.reclaimHint,[E] Прибери {name}
+ways.trap.capReached,Вече имате {cap} заложени капана; най-старият се задейства безвредно.
+ways.trap.busy,Не можете да заложите капан сега.
+ways.trap.winded,"Прекалено сте задъхани, за да заложите капан."
+ways.trap.cancelled,Залагането на капана беше прекъснато.
+ways.trap.triggered,{name} щраква върху {target}!
+ways.trap.detonated,Стрелата ви взривява {name}!
+ways.trap.lureActive,Ароматът и звънът на примамката привличат близки врагове.
+ways.trap.coopDisabled,Полевите капани са недостъпни при игра онлайн.
+ways.hud.trapsChip,Капани
+ways.bushcraft.fieldDress,Одрах и разфасовах
+ways.bushcraft.fieldDressDone,Обработен дивеч ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Не е останало нищо годно за обработка.
+ways.bushcraft.bivouacSet,Устроен е следопитски бивак — отпочинахте спокойно въпреки пустошта.
+ways.bushcraft.bivouacGuarded,Вашият верен спътник пази стража край бивака.
+ways.ranger.blaze.name,Белязване на пътя
+ways.ranger.blaze.automapNote,Пътен белег
+ways.ranger.blaze.marked,Начертавате тебеширен знак на пода и го отбелязвате на картата.
+ways.track.wildTrail,Прясна следа
+ways.track.campTrail,Следи от набег
+ways.track.woundedPrey,Ранена плячка
+ways.track.whisperBlood,Пресни алени капки бележат пътя на ранена жертва напред.
+ways.track.whisperPaw,Дълбоки следи от лапи — хищници са минали неотдавна.
+ways.track.whisperClaw,Остри следи от нокти браздят земята напред.
+ways.track.whisperHoof,Тежки следи от копита пресичат пътеката.
+ways.track.whisperDrag,"Бавни, тежки бразди от влачене личат в пръстта."
+ways.track.whisperBoot,Пресни стъпки от ботуши водят напред — наблизо има разбойници или съгледвачи.
+ways.track.quarryLocked,Белязана плячка: {name}.
+ways.track.listenHeard,Отвъд вратата се долавят стъпки ({count}).
+ways.track.coldDraft,Лек студен полъх шушне от камъка наблизо.
+ways.track.intelTopicLabel,Обмяна на вести за пътищата
+ways.track.intelQuestion,Какво разказват съгледвачите и пътниците за друмищата?
+ways.track.intelHudGranted,Получени са сведения за пътищата от местни следопити (24ч).
+ways.track.intelAlreadyDone,Днес вече обменихте бележки за пътищата в тази област. Върнете се след изгрев.
+ways.track.intelReplyHotspot,Обменяте знаци и предупреждения за пътищата и научавате за пресни следи край {place}.
+ways.track.intelReplyTavern,Сравнявате следи и слухове с редовните посетители и си осигурявате по-безопасен път днес.
+ways.track.intelReplyTraveler,Сравнявате пътни знаци с пътника край огнището и чертаете по-безопасен маршрут за утре.
+ways.track.travelerIntelOpt,[Бележки за пътя] Сравни пътни знаци и следи
+ways.druid.form.wolf,Горски вълк
+ways.druid.form.bear,Велик мечок
+ways.druid.form.bat,Гигантски прилеп
+ways.druid.form.spriggan,Трънен сприган
+ways.druid.shift.enter,Костите ви се подчиняват на дивото — приемате облика на {form}.
+ways.druid.shift.revert,Дивият облик се разсейва и отново стоите в смъртна форма.
+ways.druid.shift.lockedRank,"Пътят на друида все още не е достатъчно дълбок, за да приемете облика на {form}."
+ways.druid.shift.lockedLycan,"Кръвта на Хирсин владее над вас — друидските форми не откликват, докато звярът ви управлява."
+ways.druid.shift.lockedOnline,"Диви форми не могат да се тъкат, докато вървите редом с други пътници."
+ways.druid.shift.lockedDisabled,Друидското преобразяване в момента е изключено в настройките ви.
+ways.druid.shift.noCast,Само Трънният сприган може да тъче заклинания в див облик.
+ways.druid.shift.noSpyglass,Зверските очи не могат да гледат през далекоглед.
+ways.druid.bat.featherGrace,Порив на горски вятър смекчава спускането ви.
+ways.druid.bat.winded,Крилете ви се уморяват и губят подем — потърсете опора!
+ways.druid.bat.warded,Магическа преграда притиска крилете ви надолу.
+ways.druid.ability.howl.name,Вой на глутницата
+ways.druid.ability.howl.cast,"Воят ви се носи над пустошта, зовейки сродници и усещайки {count} живи присъствия."
+ways.druid.ability.roar.name,Мечи рев
+ways.druid.ability.roar.cast,Гръмотевичен рев разтърсва земята пред вас.
+ways.druid.ability.sonar.name,Ехолокация
+ways.druid.ability.sonar.cast,Остър вик отеква обратно от {count} силуета в мрака.
+ways.druid.ability.cooldown,"{ability} се нуждае от {secs} сек, преди да бъде призовано отново."
+ways.druid.ability.needForm,"Приемете див облик, преди да призовете гласа му."
+ways.druid.commune.name,Единение със земята
+ways.druid.commune.start,"Коленичите и се вслушвате в корени, вятър и камък..."
+ways.druid.commune.combat,"Не можете да се слеете със земята, докато остриетата са извадени."
+ways.druid.commune.cooldown,Земята проговори наскоро; изчакайте преди ново единение.
+ways.druid.commune.result,Земята отговаря: {summary}
+ways.druid.weather.name,Хармония на времето
+ways.druid.weather.cast,Отправяте тиха молитва към Кинарет; небесата започват да омекват.
+ways.druid.weather.cooldown,Към небесата може да се отправя молба само веднъж на ден.
+ways.druid.weather.lockedRank,Хармония на времето се отключва при Пазител на Вирда.
+ways.druid.town.warn,"Гражданите отстъпват уплашено от дивия ви облик — върнете се в човешка форма, преди стражата да се намеси."
+ways.druid.town.guard,Градската стража се втурва да прогони дивия звяр от улиците!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Милост на вятъра
+ways.druid.hud.tideSkin,Дар на прилива
+ways.druid.lich.taintConsecrate,Тленната поквара на нежит отблъсква живата горичка; прикрийте естеството си или първо пречистете покварата.
+ways.wildbond.defaultName,Див спътник
+ways.wildbond.stance.wait,Стой
+ways.wildbond.stance.defensive,Пази
+ways.wildbond.stance.aggressive,Ловувай
+ways.wildbond.stance.follow,Редом
+ways.wildbond.trust.kin,Сроден
+ways.wildbond.trust.loyal,Верен
+ways.wildbond.trust.wary,Спокоен
+ways.wildbond.trust.skittish,Плашлив
+ways.wildbond.needWay,"Положете клетва по Пътя на друида или Пътя на следотърсача, за да създадете Дива връзка."
+ways.wildbond.notBeast,Само диви зверове от пустошта могат да откликнат на Дива връзка.
+ways.wildbond.needSprigganRank,Само Пазител на Сърцевината по Пътя на друида може да се свърже със сприган.
+ways.wildbond.capFull,Вашата Дива връзка вече е пълна ({cur}/{max}).
+ways.wildbond.tooFierce,"Този звяр все още е твърде свиреп, за да чуе зова ви."
+ways.wildbond.needCalmOrLure,"Успокойте звяра или предложете Сърцевинна примамка, преди да създадете връзка."
+ways.wildbond.bonded,{name} откликва на зова ви и тръгва редом с вас.
+ways.wildbond.packFull,{name} не може да носи повече от {max} предмета.
+ways.wildbond.epithetEarned,Дълбоко доверие разцъфва — спътникът ви вече носи името {name}.
+ways.wildbond.petted,{name} се притиска топло в дланта ви.
+ways.wildbond.needPoultice,"Нямате Жива лапа, за да се погрижите за спътника си."
+ways.wildbond.fed,{name} приема Живата лапа — силите и доверието са възстановени.
+ways.wildbond.epithetLocked,"Изградете по-дълбоко доверие с {name}, преди да изберете прозвище."
+ways.wildbond.renamed,Спътникът ви вече е известен като {name}.
+ways.wildbond.whistle.name,Зверска свирка
+ways.wildbond.whistle.none,"Свирката ви отеква в дивото, но никой свързан звяр не отговаря."
+ways.wildbond.whistle.called,Остър свист връща дивите ви спътници до крака ви.
+ways.wildbond.rescuedItems,Дивата връзка утихна: {count} носен(и) предмет(а) са върнати в раницата ви.
+ways.wildbond.tameTitle,Дива връзка: {name}
+ways.wildbond.tamePrompt,Съществото ви наблюдава спокойно. Да създадете Дива връзка?
+ways.wildbond.opt.bond,Свържи като див спътник
+ways.wildbond.statusLine,Здр.: {hp}/{maxHp}  ·  Доверие: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Погали и похвали
+ways.wildbond.opt.feed,Лекувай с Жива лапа
+ways.wildbond.opt.pack,Отвори дисаги ({cur}/{max})
+ways.wildbond.opt.stance,Смени стойка ({stance})
+ways.wildbond.stanceSet,Стойка на {name}: {stance}.
+ways.wildbond.opt.epithet,Избери прозвище
+ways.wildbond.opt.dismiss,Пусни в дивото
+ways.wildbond.dismissedItems,{name} се връща в дивото. {count} предмет(а) са върнати в раницата ви.
+ways.wildbond.dismissed,{name} се връща в дивото в мир.
+ways.wildbond.recovered,{name} се възстанови и отново крачи до вас.
+ways.wildbond.townWait,{name} чака търпеливо извън градските стени.
+ways.wildbond.knockedOut,"{name} се оттегля да ближе рани и ще се върне, щом закрепне."
+ways.wildbond.levelUp,{name} става по-свиреп (нив. {lvl})!
+ways.wildbond.roster.head,Спътници от Дива връзка ({used} от {cap})
+ways.wildbond.roster.trust,Доверие {n}% ({tier})
+ways.wildbond.epithet.1,Сенкокож
+ways.wildbond.epithet.2,Тръночелюст
+ways.wildbond.epithet.3,Ветробег
+ways.wildbond.epithet.4,Пазител на Гората
+ways.wildbond.epithet.5,Пепелоклик
+ways.wildbond.epithet.6,Лунослед
+ways.wildcraft.disabled,Друидското билкарство в момента е изключено.
+ways.wildcraft.needRank,"Задълбочете Пътя на друида, за да приготвите {name}."
+ways.wildcraft.needHerbs,"Съберете още билки ({family}), за да приготвите {name}."
+ways.wildcraft.crafted,Приготвено: {count}× {name}.
+ways.wildcraft.grove.combat,"Не можете да засадите Свещена горичка, докато остриетата са извадени."
+ways.wildcraft.grove.wildOnly,Семето на Свещена горичка може да пусне корени само в открита дива почва.
+ways.wildcraft.grove.water,Семето не може да пусне корени във вода.
+ways.wildcraft.grove.occupied,Дялан камък и стражеви постове задушават почвата тук; намерете недокосната дива земя.
+ways.wildcraft.poulticeUsed,Живата лапа затваря раните и облекчава пътната умора.
+ways.wildcraft.grovePlanted,"Изумрудени филизи израстват в Живо светилище, закриляйки тази земя за {days} ден(а)."
+ways.wildcraft.hearthbloomUsed,"Топлина се разлива от Огнищната отвара, успокоявайки дъха и крайниците."
+ways.wildcraft.wyrdPitchUsed,Смола и дива отрова покриват ударите ви за 90 секунди.
+ways.wildcraft.lureReady,Дръжте Сърцевинната примамка край див звяр или я съчетайте с Ловджийска примамка.
+ways.wildcraft.forage.doneToday,"Вече събрахте всичко, което растеше свободно тук днес."
+ways.wildcraft.forage.found,Събирате {count} диви билки от подлеса.
+ways.wildcraft.livingPoultice,Жива лапа
+ways.wildcraft.livingPoultice.desc,"Възстановява 35% здраве за 25 сек, премахва кървене и скованост или лекува свързан звяр."
+ways.wildcraft.wildheartLure,Сърцевинна примамка
+ways.wildcraft.wildheartLure.desc,Привлича и успокоява диви зверове (+15 доверие при връзка) и усилва Ловджийските примамки.
+ways.wildcraft.sacredGroveSeed,Семе на Свещена горичка
+ways.wildcraft.sacredGroveSeed.desc,"Извън бой засажда Живо светилище с белег на картата, закрилящо почивката (-75% засади)."
+ways.wildcraft.hearthbloomSteep,Огнищна билкова отвара
+ways.wildcraft.hearthbloomSteep.desc,"Сгряваща запарка, която стабилизира възстановяването на издръжливостта и гони студ и умора."
+ways.wildcraft.wyrdPitchResin,Смола на Вирда и отровен сок
+ways.wildcraft.wyrdPitchResin.desc,"Покрива ноктите за 90 сек, удължава отровите по оръжия (+20%) и дава 1.5× добив на особени стрели и примки на Следотърсача."
+ways.wildcraft.hud.meta,Билкарство
+ways.wildcraft.wyrdPitchActive,Смолата на Вирда е активна ({secs} сек)
+ways.wildcraft.poulticeActive,Живата лапа възстановява здраве ({secs} сек)
+ways.wildcraft.groveMapLabel,Свещена горичка
+ways.wildcraft.family.leaf,Всеки лист или цвят
+ways.wildcraft.family.berry,Всяка ягода или плод
+ways.wildcraft.family.root,"Всеки корен, кора или мъх"
+ways.wildcraft.family.rare,Всяка дива гъба или рядка билка
+ways.druid.notice.title,Шепотът на дивото
+ways.druid.notice.activeBody,"Дървари и поклонници на Кинарет говорят за смут в близката пустош: {event}. Последвайте зеления вятър, за да изцелите земята."
+ways.druid.notice.ambientBody,Жреци на Кинарет отбелязват неспокойни зверове и покварени корени по дивите краища на провинцията. Тръгнете из пустошта на зова на природата.
+ways.druid.nature.resolved,Равновесието се завръща в {site}; дивото диша по-леко.
+ways.druid.nature.groveKeepers,Пазители на горичката
+ways.druid.nature.blightCult,Сеячи на поквара
+ways.druid.nature.blightedGrove.c1,1. Прогони [{f2}] и пречисти осквернения олтар
+ways.druid.nature.blightedGrove.c2,2. Пречисти корените мирно с обред на спригана или Семе на Свещена горичка (Възстановяване / Изменение)
+ways.druid.nature.blightedGrove.c3,3. Остави горичката на съдбата ѝ
+ways.druid.nature.cagedBeast,Звяр в клетка
+ways.druid.nature.poachers,Бракониери
+ways.druid.nature.poacherCamp.c1,1. Счупи примката и прогони [{f2}] (бонус за Дива връзка)
+ways.druid.nature.poacherCamp.c2,2. Сплаши ловците в облик на Велик мечок или със студена власт (Улична хитрост)
+ways.druid.nature.poacherCamp.c3,3. Откупи свободата на звяра (150 злато)
+ways.druid.nature.poacherCamp.c4,"4. Отмини, без да се намесваш"
+ways.druid.nature.wilds,Пустошта
+ways.druid.nature.cursedAlpha,Измъчен водач
+ways.druid.nature.cursedBeast.c1,1. Укроти звяра внимателно (5 сек примирие под 35% здраве за пречистване)
+ways.druid.nature.cursedBeast.c2,2. Успокой проклятието отдалеч (Възстановяване / Изменение)
+ways.druid.nature.cursedBeast.c3,3. Заобиколи звяра отдалеч
+ways.druid.nature.loggers,Дървари
+ways.druid.nature.encroachment.c1,1. Очертай Граница на равновесието между селото и горичката (Етикет / Сприган / Семе на Свещена горичка)
+ways.druid.nature.encroachment.c2,2. Изгони [{f2}] от свещената гора
+ways.druid.nature.encroachment.c3,3. Остави дърварите и гората сами да решат спора си
+ways.druid.nature.ceasefire,"Измъченият водач се препъва — съюзниците спират за 5 секунди, за да пречистите проклятието!"
+ways.druid.nature.blightedGrove.c4,"2. Застани на страната на [{f2}], за да съберете покварения сок"
+ways.druid.nature.poacherCamp.c2atk,2. Помогни на [{f2}] да уловят плячката срещу дял от кожите
+ways.druid.nature.cursedBeast.c4,2. Убий измъчения звяр направо и вземи кожата му
+ways.druid.nature.encroachment.c4,2. Застани на страната на [{f2}] да насечете дървен материал за селото
+ways.wildcraft.ui.satchel,Полева торба за диво билковство
+ways.wildcraft.ui.forage,Събиране на диви билки
+ways.wildcraft.ui.prepare,Приготви
+ways.trap.disabled,Капаните на рейнджъра са изключени.
+ways.trap.blocked,Не може да поставите капана сега.
+ways.druid.form.noCast,Не можете да правите магии в зверска форма.
+ways.fletch.title,Полево оперение на стрели
+ways.arrow.selectStandard,Използвай обикновени стрели
+ways.holdup.trailSensePrompt,Пресни следи и сподавен шепот отпред издават засада край пътя.
+ways.holdup.trailSenseSlip,[Усет за следи] Заобиколи отдалеч и се промъкни незабелязано
+ways.holdup.trailSenseFlank,"[Следотърсач] Заобиколи срещу вятъра, за да обходиш водача им незабелязано"
+ways.holdup.trailSenseWalkIn,Пристъпи открито и се изправи срещу тях
+ways.holdup.trailSenseEvaded,"Тихо заобикаляш билото, оставяйки разбойниците да дебнат празен път."
+ways.holdup.trailSenseFlanked,Промъкваш се незабелязано по високия фланг; водачът им е точно на прицел.
+ways.travel.turnTablesOpt,[Следотърсач] Обърни играта — обходи ги по фланга незабелязано
+ways.travel.turnTablesDone,"Безшумно заемаш фланг, докато налетчиците дебнат пътя; водачът им е белязан като твоя плячка."
+ways.druid.nature.seedSpent,Засадено 1× Семе на Свещена горичка
+ways.druid.cursedBeast.title,Коленичил {name}
+ways.druid.cursedBeast.prompt,"Измъченият алфа звяр коленичи, потрепервайки от тъмна поквара. Действай бързо, преди лудостта да се върне."
+ways.druid.cursedBeast.optCleansePoultice,Пречисти и освободи (изразходва 1× Жив компрес)
+ways.druid.cursedBeast.optCleanseSpriggan,Пречисти и освободи (Обред на Трънния сприган)
+ways.druid.cursedBeast.optCleanseRoll,Пречисти и освободи (Възстановяване / Промяна)
+ways.druid.cursedBeast.optBond,Обвържи като див спътник (Дива връзка)
+ways.druid.cursedBeast.optLeave,Остави с мир
+ways.druid.cursedBeast.cleanseFail,Покварата се съпротивлява на обреда; звярът отново се хвърля в боя!
+ways.druid.cursedBeast.cleansedPoultice,"Живият компрес извлича покварата. Най-сетне свободен, {name} се втурва в пустошта, оставяйки {herb}."
+ways.druid.cursedBeast.cleansed,"Проклятието се разчупва в смарагдова светлина. Най-сетне свободен, {name} се втурва в пустошта, оставяйки {herb}."
+ways.wildcraft.lureCalmed,"Примамката Диво сърце укротява {count} див(и) звяр(а) наблизо; приближи се, за да сключиш Дива връзка."
+ways.wildbond.opt.rename,Преименувай
+ways.wildbond.opt.saveName,Запази
+ways.ui.harmonyExplain,+30 В синхрон: +10% деяния на Пътя · −30 Разлад: пасивните бонуси на Пътя са наполовина.
+ways.dialogue.epithetGreet,"Добре срещнат, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Опасна зона
+ways.overworld.windLabel,Вятър: {dir}
+ways.overworld.windCalm,Вятър: тихо
+ways.ui.unlocksTitle,Отключва се по ранг
+ways.ui.howToUseTitle,Как да използвате уменията
+ways.druid.tenet.4,"− Хармония: заставай на страната на бракониери или поквара, или вдигай градска тревога в дива форма."
+ways.ranger.tenet.4,− Хармония: наранявай граждани с капани или заставай на страната на нападатели срещу защитници и пътници.
+ways.druid.unlock.r1,"Форма на Горски вълк (+30% скорост, Нощно зрение), Глутнически вой, Общуване със земята, Дива връзка (1 звяр), Лапа и Примамка на дивото сърце."
+ways.druid.unlock.r2,"Форма на Велика мечка (+35% здраве, Мечешки рев), Нежна реколта (+1 билка), Семе на свещена горичка и Отвара от огнищен цвят."
+ways.druid.unlock.r3,"Форма на Гигантски прилеп (полет, Въздушен сонар, 4 с Плавно падане), Хармония на времето, Смола от коварната гора."
+ways.druid.unlock.r4,"Форма на Трънлив сприган (-25% мана, +20% скорост на магии, Мир със зверове), Приливна кожа (подводно дишане, +60% плуване; Р-III аргонианец), 2-ри див спътник."
+ways.druid.unlock.r5,Първична еволюция (върхови показатели на формите и нокти от даедричен клас; +20% растеж на бой без оръжие/нокти).
+ways.ranger.unlock.r1,"Стрели: Широкоостри, Сребърни, Отровни и Етер-сигнални; Железен капан, Трънени шипове, Ловджийска примамка; Дива връзка (1 звяр); Следи 660 м; Скритост по вятъра (-15%)."
+ways.ranger.unlock.r2,Огнени и Скрежни стрели; Смолен огнен съд и Ледено-отровна примка; Приковаващ изстрел; Разузнавачески бивак; Тайни от студено течение; Следи 720 м.
+ways.ranger.unlock.r3,Сребърни стрели → Митрил; Плячка +10% пробив на броня и Засада от фланг; По вятъра (-22%); Следи 780 м.
+ways.ranger.unlock.r4,Макс. поставени капани 4 → 5; Следи 840 м.
+ways.ranger.unlock.r5,Сребърни стрели → Даедрични; Плячка +20 точност и +35% засада; По вятъра (-30%); Следи 900 м.
+ways.druid.howto.1,"Дивите форми, Воят/Ревът/Сонарът, Общуването, Хармонията на времето и Свирката за зверове се появяват автоматично в Книгата със заклинания — плъзнете ги на бързата лента 1–0."
+ways.druid.howto.2,"Използвайте заклинание за Дива форма веднъж, за да се превърнете (3-то лице); използвайте същата форма отново, за да се върнете в смъртен облик."
+ways.druid.howto.3,"Събирайте билки и приготвяйте лекове в полевата торбичка долу, след което ги използвайте от Инвентара или бързата лента."
+ways.ranger.howto.1,"Избирайте специални стрели чрез Инвентар → Използвай, бързата лента, клавиша CycleArrow (Настройки › Управление) или с клик върху брояча на HUD; изработвайте в Стрелоделие."
+ways.ranger.howto.2,"Поставяйте капани чрез Инвентар → Използвай или бързата лента; натиснете E на задействан капан, за да го приберете, или стреляйте по огнени съдове/примки за детонация."
+ways.ranger.howto.3,"Натиснете E или Инфо върху 3D следи, за да заключите Плячка; Маркиране на пътека и Свирка за зверове се появяват автоматично в Книгата със заклинания."
+ways.ui.quickActionsTitle,Бързи действия
+ways.ui.hotbarSlotted,{ability} е поставено в слот {slot} на лентата.
+ways.ui.actRevertForm,Върни форма
+ways.ui.actCycleArrow,Стрела: {name}
+ways.ui.actLockQuarry,Маркирай плячка
+ways.ui.actBlazeTrail,Белег по пътя
+ways.ui.actWhistle,Свирка за звяр
+ways.ui.actWorldOnly,Достъпно в игра.
+ways.prey.boardTitle,Неуловим дивеч: {name}
+ways.prey.boardBody,Местни ловци забелязаха {name} в посока {dir} из {region}. Проследете и повалете звяра за {gold} злато и ловна слава.
+ways.prey.boardFrom,Местни следотърсачи
+ways.prey.accepted,Неуловим дивеч отбелязан: {name} ({dir}).
+ways.prey.spotted,Пресни следи напред — {name} дебне наблизо!
+ways.prey.slain,Неуловим дивеч повален: {name}! Получени {gold} злато и {deeds} ключови деяния.
+ways.druid.holdup.optBearRoar,[Мечешка форма] Изревете срещу разбойниците — изплашете ги
+ways.druid.holdup.bearTriumph,Гръмотевичният ви мечешки рев сломява волята им — хвърлят {gold} злато и бягат в храсталака!
+ways.druid.holdup.bearFled,Първичният ви рев разтърсва пътя; разбойниците пребледняват и се разбягват без удар.
+ways.druid.holdup.bearFail,Отчаяните разбойници преодоляват страха си и се хвърлят с извадени остриета!
+ways.rumor.topicLabel,Слухове от дивите земи
+ways.rumor.question,Говорили ли са пътниците за странни следи или безпокойство тук?
+ways.rumor.replyHotspot,Опитен разузнавач прошепва: „Сенки се събират край {place} в {region}. Отбелязах пътеката.“
+ways.rumor.replyNature,"Билкарите шепнат, че природата е неспокойна край {site} в {region}."
+ways.rumor.replyPrey,"Ловците край огнището говорят тихо за {prey}, който дебне из {region}."
+ways.rumor.replyFallback,"Опитни странници споделят знания за скритите проходи из {region}, улеснявайки пътя ви."
+ways.rumor.alreadyHeard,Вече събрахте слухове в тази провинция днес. Върнете се след изгрев.
+ways.rumor.hudReward,Получени сведения за дивите земи (+10 деяния на Пътя).
+ways.track.class.boot,Следи от ботуши
+ways.track.class.paw,Зверски следи
+ways.track.class.claw,Следи от нокти
+ways.track.class.hoof,Следи от копита
+ways.track.class.drag,Следи от влачене
+ways.track.size.lone,един
+ways.track.size.few,няколко
+ways.track.size.many,много
+ways.track.owWho,Следи: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Дим от огън ({cls})
+ways.track.campWho,Лагер: {name}
+ways.track.campWhoSize,Лагер: {name} ({count})
+ways.track.whisperWho,Напред има пресни следи от {name}.
+ways.track.whisperWhoSize,Напред водят пресни следи от {name} ({count}).
+ways.wildcraft.forageOutdoorsOnly,"Трябва да сте на суха земя навън, за да събирате билки."
+ways.druid.ability.spriggan.name,Усет за природата
+ways.spell.innateDesc,Вродена способност на Пътищата на Тамриел (0 мана). Плъзнете на лентата или използвайте.
+ways.spell.cannotDelete,Вродените способности на Пътищата не могат да бъдат изтрити.
+ways.trap.craftJaw,Капан (20 зл.)
+ways.trap.craftCaltrops,Шипове (20 зл.)
+ways.trap.craftLure,Примамка (20 зл.)
+ways.trap.craftFirepot,Огнен съд (35 зл.)
+ways.trap.craftSnare,Ледена примка (35 зл.)
+ways.trap.crafted,Изработени {count}× {name} ({cost} зл. части).
+ways.trap.needGold,Нужни са {cost} зл. за части.
+ways.trap.needRank,Изисква Път на Рейнджъра ранг {r}+.
+ways.arrow.venomApplied,Отровната стрела отравя целта.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Хармония на времето се ползва само на открито.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Глас на дивата форма
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Бивак на разузнавача: без скованост, -50% засада."
+ways.spell.badge,Способност на Пътя
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Плячката е маркирана: {name} (120с) — на компаса с бойни бонуси.
+ways.quarry.noneNearby,Няма враг или прясна следа в рамките на 45м.
+ways.ui.actLockQuarryTip,Маркира най-близкия враг или следа (45м) за 120с.
+ways.ui.reflectRequired,"Починете при лагер, светилище, дом или стая в хан (Размисъл за Пътищата), за да сменяте клетви."
+ways.ui.reflectActive,"Спокойствие за размисъл — можете да променяте клетви, синергии и епитет."
+ways.rest.sacredGrove,"Светилището на Свещената горичка е активно: топлина на лагера, -75% риск от засада и отключено «Размисъл за своите пътища»."
+ways.druid.nature.spawned,Дивите земи са разтревожени напред: {site}.
+ways.druid.nature.cursedSlain,"{site} падна в бой; дивите земи утихнаха, но покварата не беше пречистена."
+ways.druid.nature.failedHeader,СЪБИТИЕТО Е ПРОВАЛЕНО: {name}
+ways.druid.nature.consequencesHeading,Последици:
+ways.druid.nature.poacherBeastSaved,"Спасеният звяр е свободен — приближете се, за да сключите Дива връзка."
+ways.druid.nature.poacherBeastLost,"Плененият звяр загина, преди бракониерите да бъдат прогонени."
+ways.druid.nature.sidedAgainst,Застанахте на страната на [{foe}] срещу дивата природа.
+ways.druid.nature.abandoned,"Напуснахте поляната, преди равновесието да бъде възстановено."
+ways.druid.nature.leftAlone,Оставихте поляната необезпокоявана.
+ways.druid.nature.deedsGain,+{n} друидски дела
+ways.druid.nature.harmonyChange,{delta} хармония на друида
+ways.druid.nature.kynarethRep,{delta} репутация при Кинарет
+ways.druid.nature.noDeeds,Не са получени друидски дела за подвиг
+ways.druid.nature.blightUnpurged,Покварата остана непречистена

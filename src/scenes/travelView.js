@@ -785,10 +785,51 @@ export function createTravelView(deps) {
     const h = f && a && f.front && a.front ? (Math.atan2(a.x - f.x, -(a.y - f.y)) * 180) / Math.PI : null;
     if (h != null) lastHeading = h;
     const proj = (p) => (deps.project && p ? deps.project(p) : null);
+    const windV = deps.windV?.() ?? null;
+    const rangerWindOn = Boolean(deps.rangerWindOn?.());
+    let windScreenAng = NaN;
+    let windCompass = '';
+    if (windV && Number.isFinite(windV[0]) && Number.isFinite(windV[1])) {
+      const wLen = Math.hypot(windV[0], windV[1]);
+      if (wLen >= 0.002) {
+        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+        const deg = ((Math.atan2(windV[0], windV[1]) * 180) / Math.PI + 360) % 360;
+        windCompass = dirs[Math.round(deg / 45) % 8];
+        if (feet && f?.front) {
+          const wp = proj([feet[0] + (windV[0] / wLen) * 12, feet[1], feet[2] + (windV[1] / wLen) * 12]);
+          if (wp?.front && Math.hypot(wp.x - f.x, wp.y - f.y) > 0.5) {
+            windScreenAng = Math.atan2(wp.y - f.y, wp.x - f.x);
+          }
+        }
+      }
+    }
     const routeWorld = deps.route?.() ?? [];
     const marks = [];
     for (const m of deps.marks?.() ?? []) {
       const at = proj(m.at);
+      let arcPx = 0;
+      if (Number.isFinite(m.arcRadiusM) && m.arcRadiusM > 0 && at?.front && Array.isArray(m.at)) {
+        const ax = proj([m.at[0] + m.arcRadiusM, m.at[1], m.at[2]]);
+        const az = proj([m.at[0], m.at[1], m.at[2] + m.arcRadiusM]);
+        let sum = 0;
+        let cnt = 0;
+        if (ax?.front && Number.isFinite(ax.x) && Number.isFinite(ax.y)) {
+          sum += Math.hypot(ax.x - at.x, ax.y - at.y);
+          cnt++;
+        }
+        if (az?.front && Number.isFinite(az.x) && Number.isFinite(az.y)) {
+          sum += Math.hypot(az.x - at.x, az.y - at.y);
+          cnt++;
+        }
+        if (cnt > 0) arcPx = sum / cnt;
+      }
+      let headingScreenAng = NaN;
+      if (m.tipPoint && Number.isFinite(m.heading) && at?.front && Array.isArray(m.at)) {
+        const hp = proj([m.at[0] + Math.sin(m.heading) * 10, m.at[1], m.at[2] + Math.cos(m.heading) * 10]);
+        if (hp?.front && Math.hypot(hp.x - at.x, hp.y - at.y) > 0.5) {
+          headingScreenAng = Math.atan2(hp.y - at.y, hp.x - at.x);
+        }
+      }
       marks.push({
         key: m.key,
         x: at?.x ?? 0,
@@ -810,6 +851,15 @@ export function createTravelView(deps) {
         ...(m.wpKind ? { wpKind: m.wpKind } : {}),
         ...(m.followed ? { followed: true } : {}),
         ...(m.skull ? { skull: m.skull } : {}),
+        ...(m.smoke ? { smoke: true } : {}),
+        ...(m.tipPoint ? { tipPoint: true } : {}),
+        ...(m.danger ? { danger: true } : {}),
+        ...(Number.isFinite(m.age01) ? { age01: m.age01 } : {}),
+        ...(Number.isFinite(m.heading) ? { heading: m.heading } : {}),
+        ...(Number.isFinite(headingScreenAng) ? { headingScreenAng } : {}),
+        ...(m.trackGroup ? { trackGroup: m.trackGroup } : {}),
+        ...(Number.isFinite(m.trackIdx) ? { trackIdx: m.trackIdx } : {}),
+        ...(arcPx > 0 ? { arcPx } : {}),
       }); // AUDIT NAMES N2-1: and the player's badge - dropped here, every marker was a bare name; AUDIT GATHER-OW: and a group's colour (every diamond was brass); FIELD BUGS 2026-10-04e: OW-KIN's kin, OW-WHO's Renown, OW-NODE-KM's distance, OW-HUBS' wheel and SEAT-TIP's card - each field the readout reads is carried, or it is dropped here; WAYPOINTS: a flag's kind and whether it is followed
     }
     deps.hud.update({
@@ -821,6 +871,9 @@ export function createTravelView(deps) {
       fade: t,
       camHeight: camera?.height ?? null,
       marks,
+      windScreenAng: Number.isFinite(windScreenAng) ? windScreenAng : null,
+      windCompass,
+      rangerWindOn,
       keys: hintKeys,
       route: routeWorld.map(proj),
       trip: planning() ? planningLine() : (deps.trip?.() ?? ''),

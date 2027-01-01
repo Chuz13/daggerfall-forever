@@ -254,6 +254,24 @@ export const SKIRMISH_REP_MATRIX = Object.freeze({
     f1: Object.freeze([LOCAL_LAW, FAC(GENERIC_TEMPLE, 0.8), SG(SOCIAL_GROUPS.Commoners, 0.5)]),
     f2: NONE,
   }),
+
+  // ── 13. WAYS OF TAMRIEL W3: DRUID NATURE DEFENSE (4) ───────────────────────
+  EVT_DRUID_BLIGHTED_GROVE: Object.freeze({
+    f1: Object.freeze([FAC(GENERIC_TEMPLE, 0.8), SG(SOCIAL_GROUPS.Commoners, 0.5)]),
+    f2: NONE,
+  }),
+  EVT_DRUID_POACHER_CAMP: Object.freeze({
+    f1: Object.freeze([LOCAL_LAW, SG(SOCIAL_GROUPS.Commoners, 0.5)]),
+    f2: Object.freeze([SG(SOCIAL_GROUPS.Underworld)]),
+  }),
+  EVT_DRUID_CURSED_BEAST: Object.freeze({
+    f1: Object.freeze([FAC(GENERIC_TEMPLE, 0.8), SG(SOCIAL_GROUPS.Commoners, 0.5)]),
+    f2: NONE,
+  }),
+  EVT_DRUID_ENCROACHMENT: Object.freeze({
+    f1: Object.freeze([FAC(GENERIC_TEMPLE, 0.6)]),
+    f2: Object.freeze([SG(SOCIAL_GROUPS.Commoners, 0.5)]),
+  }),
 });
 
 /**

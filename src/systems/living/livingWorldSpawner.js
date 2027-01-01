@@ -25,7 +25,11 @@ import { sphereAabb } from '../../render/frustum.js';
 import { drawSeen } from '../../scenes/decor/decorRoom.js';
 import { GLOBAL_SCALE } from '../../player/activate.js';
 import { equipAdventurerEntity } from './adventurerGear.js';
-import { getActiveRoadIntelBuff } from './travelDirector.js';
+import {
+  getActiveRoadIntelBuff,
+  evaluateRangerAmbushOptions,
+  computeRangerFlankSpot,
+} from './travelDirector.js';
 import {
   rollBossTraits,
   mobTraitChance,
@@ -87,7 +91,14 @@ import {
   isSkirmishBlowCriminal,
   SKIRMISH_TEAMS,
 } from './urbanDirector.js';
-import { resolveCrisisChoiceCheck, getEventDisplayName, SKIRMISH_PROP_THEME } from './crisisRegistry.js';
+import { resolveCrisisChoiceCheck, getEventDisplayName, SKIRMISH_PROP_THEME, DRUID_NATURE_EVENT_IDS } from './crisisRegistry.js';
+import { beginSparEnd } from './sparSurrender.js';
+import { REGION_FLAGS, turnOnConditionFlag, turnOffConditionFlag } from '../region/regionConditions.js';
+import { activeDruidFormId, canConsecrateGrove } from '../ways/druidForms.js';
+import { recordWayDeed, isWayActive, wayRank, shiftWayHarmony } from '../ways/waysCore.js';
+import { getWayData, notifyWaysChanged, waysMasterOn } from '../ways/waysStore.js';
+import { setActiveQuarry } from '../ways/rangerTracking.js';
+import { DRUID_WILDCRAFT_TEMPLATES, consumeSacredGroveSeed } from '../ways/druidWildcraft.js';
 import { applySkirmishReputationOutcome, previewSkirmishReputationOutcome } from './skirmishReputation.js';
 import { recordOfflineLtDefenseDuty } from '../offlineChapters.js';
 import { messageBox } from '../notify.js';
@@ -234,6 +245,8 @@ import {
   resolveHoldupFight,
   resolveHoldupStreetwise,
   resolveHoldupIntimidate,
+  canHoldupBearIntimidate,
+  resolveHoldupBearForm,
   resolveHoldupBribe,
   resolveHoldupDuel,
   resolveHoldupMagic,
@@ -242,6 +255,8 @@ import {
   resolveHoldupKinPeace,
   resolveHoldupKinBetray,
   planBanditAmbushRing,
+  evaluateHoldupTrailSense,
+  resolveHoldupTrailSense,
 } from './banditHoldup.js';
 
 export { LIVING_WORDS };
@@ -1128,6 +1143,8 @@ export function buildLivingSiteBlueprint({
   nowMinutes = 0,
   onRoad = false,
   ambushDetectedByStealth = false,
+  isTravelAmbush = false,
+  spawnUnalerted = false,
   rng = Math.random,
   adv: passedAdv = null,
   dfLocation = null,
@@ -1219,7 +1236,21 @@ export function buildLivingSiteBlueprint({
       });
     }
   } else if (kind === LIVING_SITE_KINDS.BANDIT_CAMP) {
-    meta = { ...meta, ambushDetectedByStealth: Boolean(ambushDetectedByStealth) };
+    const rangerRankNow = waysMasterOn() && isWayActive('ranger') ? wayRank('ranger') : 0;
+    const rangerAmbush = (isTravelAmbush || ambushDetectedByStealth)
+      ? evaluateRangerAmbushOptions(playerEntity, {
+          rangerRank: rangerRankNow,
+          stealthDetected: Boolean(ambushDetectedByStealth),
+          nowMinutes,
+        })
+      : null;
+    const effectiveAmbushDetected = Boolean(ambushDetectedByStealth || rangerAmbush?.canSlipPast);
+    meta = {
+      ...meta,
+      ambushDetectedByStealth: effectiveAmbushDetected,
+      rangerAmbush,
+      facingYaw: Number.isFinite(facingYaw) ? facingYaw : 0,
+    };
     meshes.push(
       { modelId: LIVING_MODELS.TENT, feet: [centerX - 4.0, snapPropToGround(heightAt, centerX - 4.0, centerZ - 2.0), centerZ - 2.0], yawDeg: 45 },
       { modelId: LIVING_MODELS.TENT, feet: [centerX + 4.0, snapPropToGround(heightAt, centerX + 4.0, centerZ - 2.0), centerZ - 2.0], yawDeg: -45 },
@@ -1243,7 +1274,7 @@ export function buildLivingSiteBlueprint({
       feet: [centerX + 1.8, snapPropToGround(heightAt, centerX + 1.8, centerZ + 1.0), centerZ + 1.0],
       yaw: Math.PI * 0.75,
       allied: false,
-      hostile: !ambushDetectedByStealth,
+      hostile: !effectiveAmbushDetected,
       role: 'bandit_camp',
       team: 'Criminals',
       suppressInfighting: true,
@@ -1283,7 +1314,7 @@ export function buildLivingSiteBlueprint({
         feet: [bx, snapPropToGround(heightAt, bx, bz), bz],
         yaw: Math.atan2(centerX - bx, centerZ - bz),
         allied: false,
-        hostile: !ambushDetectedByStealth,
+        hostile: !effectiveAmbushDetected,
         role: 'bandit_camp',
         team: 'Criminals',
         suppressInfighting: true,
@@ -1312,18 +1343,38 @@ export function buildLivingSiteBlueprint({
       inTown: Boolean(inTown),
     });
 
-    const ring = planBanditAmbushRing({
-      playerFeet: [centerX, y0, centerZ],
-      facingYaw,
-      subordinates: subRoster,
-      inTown: Boolean(inTown),
-      heightAt,
-      raycastHit,
-      collider,
-      lodgedIn: lodgedInFn,
-      freeLodgedFeet: freeLodgedFeetFn,
-      rng,
-    });
+    const ring = spawnUnalerted
+      ? {
+          leader: {
+            feet: [centerX, snapPropToGround(heightAt, centerX, centerZ, 0, y0), centerZ],
+            yaw: Number.isFinite(facingYaw) ? facingYaw : 0,
+          },
+          subordinates: subRoster.map((sub, i) => {
+            const ang = (i / Math.max(1, subRoster.length)) * Math.PI * 2 + 0.4;
+            const r = 2.4 + (i % 3) * 1.1;
+            const sx = centerX + Math.cos(ang) * r;
+            const sz = centerZ + Math.sin(ang) * r;
+            return {
+              ...sub,
+              feet: [sx, snapPropToGround(heightAt, sx, sz, 0, y0), sz],
+              yaw: Number.isFinite(facingYaw) ? facingYaw : 0,
+            };
+          }),
+          cratesSpot: null,
+          lanternSpot: null,
+        }
+      : planBanditAmbushRing({
+          playerFeet: [centerX, y0, centerZ],
+          facingYaw,
+          subordinates: subRoster,
+          inTown: Boolean(inTown),
+          heightAt,
+          raycastHit,
+          collider,
+          lodgedIn: lodgedInFn,
+          freeLodgedFeet: freeLodgedFeetFn,
+          rng,
+        });
 
     if (!inTown && ring.cratesSpot) {
       meshes.push({
@@ -1351,7 +1402,7 @@ export function buildLivingSiteBlueprint({
       feet: ring.leader.feet,
       yaw: ring.leader.yaw,
       allied: false,
-      hostile: false,
+      hostile: Boolean(spawnUnalerted),
       role: 'holdup_leader',
       team: 'Criminals',
       suppressInfighting: true,
@@ -1367,7 +1418,7 @@ export function buildLivingSiteBlueprint({
         feet: sub.feet,
         yaw: sub.yaw,
         allied: false,
-        hostile: false,
+        hostile: Boolean(spawnUnalerted),
         role: 'holdup_minion',
         team: 'Criminals',
         suppressInfighting: true,
@@ -1386,6 +1437,8 @@ export function buildLivingSiteBlueprint({
       inTown: Boolean(inTown),
       context: resolvedContext,
       isNight,
+      spawnUnalerted: Boolean(spawnUnalerted),
+      autoQuarryLeader: Boolean(spawnUnalerted),
     };
   } else if (kind === LIVING_SITE_KINDS.TRAVELER_REST) {
     const pleaCheck = evaluatePleaEncounter({ regionIndex, nowMinutes, playerEntity, rng: () => 0.05 });
@@ -1609,6 +1662,7 @@ export function buildLivingSiteBlueprint({
         campId: 'skirmish_rebels',
         factionSide: 'rebels',
         ...(isUndeadHorde ? { isHordeMinion: true } : {}),
+        ...(plan.event?.id === 'EVT_DRUID_CURSED_BEAST' && i === 0 ? { isCursedBeastAlpha: true } : {}),
         ...(isSwarm ? {} : {
           skirmishLeader: i === 0,
           allowThreatScaling: true,
@@ -3848,12 +3902,7 @@ export function createLivingSceneHost(deps) {
         }
       };
 
-      deps.openChoice({
-        lines: [
-          LIVING_WORDS.holdupHeader(leader.name, titleText, totalCount),
-          greetText,
-        ],
-        options: [
+      const holdupOptions = [
           {
             code: 'Digit1',
             label: `1. ${LIVING_WORDS.holdupOptSurrender()}`,
@@ -3948,7 +3997,35 @@ export function createLivingSceneHost(deps) {
               }
             },
           },
+      ];
+      if (canHoldupBearIntimidate(player)) {
+        holdupOptions.push({
+          code: 'Digit8',
+          label: `8. ${t('ways.druid.holdup.optBearRoar', '[Bear Form] Roar at the bandits — intimidate them')}`,
+          action: () => {
+            const res = resolveHoldupBearForm({ playerEntity: player, leader, regionIndex: regIdx, rng });
+            if (res.bearIntimidated && !res.startHostile) {
+              recordWayDeed('druid', { bucket: 'field', amount: res.deedsDelta ?? 8, entity: player });
+              shiftWayHarmony('druid', res.harmonyDelta ?? 4, { entity: player });
+            }
+            applyHoldupOutcome(res, () => {
+              if (res.outcome === HOLDUP_OUTCOME.INTIMIDATED_LOOT) {
+                return [t('ways.druid.holdup.bearTriumph', 'Your thunderous bear roar breaks their nerve — they drop {gold} gold and bolt into the brush!', { gold: res.goldDelta })];
+              }
+              if (res.outcome === HOLDUP_OUTCOME.INTIMIDATED_FLED) {
+                return [t('ways.druid.holdup.bearFled', 'Your primal roar shakes the road; the bandits pale and scatter without a blow struck.')];
+              }
+              return [t('ways.druid.holdup.bearFail', 'The desperate brigands steel themselves against your roar and lunge with drawn blades!')];
+            });
+          },
+        });
+      }
+      deps.openChoice({
+        lines: [
+          LIVING_WORDS.holdupHeader(leader.name, titleText, totalCount),
+          greetText,
         ],
+        options: holdupOptions,
       });
     } else if (s.kind === LIVING_SITE_KINDS.NEMESIS_AMBUSH) {
       deps.playSound?.(LIVING_SOUNDS.DRAW_WEAPON);
@@ -4472,65 +4549,117 @@ export function createLivingSceneHost(deps) {
       }
     } else if (s.kind === LIVING_SITE_KINDS.BANDIT_CAMP && s.blueprint.meta?.ambushDetectedByStealth) {
       const ransomCalc = calculateSurrenderRansom(player, Number(player?.level ?? 1));
+      const rangerAmbush = s.blueprint.meta?.rangerAmbush ?? null;
+      const canTurnTables = Boolean(rangerAmbush?.canTurnTables);
+      const options = [
+        {
+          code: 'Digit1',
+          label: `1. ${LIVING_WORDS.travelStealthEvadeOption()}`,
+          action: () => {
+            setSiteHostile(s, false);
+            if (isWayActive('ranger')) {
+              shiftWayHarmony('ranger', 4, { entity: player });
+              recordWayDeed('ranger', { bucket: 'field', amount: 8, entity: player });
+            }
+            deps.say(LIVING_WORDS.travelStealthEvaded(), 5);
+            if (rangerAmbush?.available) releaseSite();
+          },
+        },
+      ];
+      if (canTurnTables) {
+        options.push({
+          code: 'Digit2',
+          label: `2. ${t('ways.travel.turnTablesOpt', '[Stalker] Turn the tables — circle to flank them unseen')}`,
+          action: () => {
+            const pPos = deps.playerFeet?.() ?? s.blueprint.center;
+            const yaw = Number.isFinite(s.blueprint.meta?.facingYaw)
+              ? s.blueprint.meta.facingYaw
+              : (deps.facingYaw?.() ?? 0);
+            const flank = computeRangerFlankSpot(pPos, yaw, { distM: rangerAmbush.flankDistanceM || 31 });
+            let leaderFoe = null;
+            for (let fi = 0; fi < s.foes.length; fi++) {
+              const f = s.foes[fi];
+              if (!f || f.dead || !f.ai) continue;
+              const ang = (fi / Math.max(1, s.foes.length)) * Math.PI * 2;
+              const r = fi === 0 ? 0 : 2.2 + (fi % 3) * 1.1;
+              const fx = flank[0] + Math.cos(ang) * r;
+              const fz = flank[2] + Math.sin(ang) * r;
+              const fy = snapPropToGround(deps.heightAt, fx, fz, 0, flank[1]);
+              f.ai.feet[0] = fx;
+              f.ai.feet[1] = fy;
+              f.ai.feet[2] = fz;
+              f.ai.yaw = yaw;
+              f.ai.isHostile = true;
+              f.ai.detected = false;
+              f.ai.inSight = false;
+              f.ai.giveUpTimer = 0;
+              f.ai.hasEncounteredPlayer = false;
+              if (!leaderFoe && (f.entity?.skirmishLeader || fi === 0)) leaderFoe = f;
+            }
+            if (leaderFoe) setActiveQuarry(leaderFoe);
+            if (isWayActive('ranger')) {
+              shiftWayHarmony('ranger', 4, { entity: player });
+              recordWayDeed('ranger', { bucket: 'field', amount: 8, entity: player });
+            }
+            deps.say(
+              t('ways.travel.turnTablesDone', 'You circle silently into the flank while the raiders watch the road; their leader is marked as your quarry.'),
+              5,
+            );
+          },
+        });
+      }
+      const surpriseNum = options.length + 1;
+      options.push({
+        code: `Digit${surpriseNum}`,
+        label: `${surpriseNum}. ${LIVING_WORDS.travelStealthSurpriseOption()}`,
+        action: () => {
+          for (const f of s.foes) {
+            if (f?.entity) {
+              if (Number.isFinite(f.entity.currentHealth)) {
+                f.entity.currentHealth = Math.max(1, Math.floor(f.entity.currentHealth * 0.75));
+              }
+              if (Number.isFinite(f.entity.health)) {
+                f.entity.health = Math.max(1, Math.floor(f.entity.health * 0.75));
+              }
+            }
+          }
+          setSiteHostile(s, true);
+          deps.say(LIVING_WORDS.travelAmbush(), 4);
+        },
+      });
+      const surrenderNum = options.length + 1;
+      options.push({
+        code: `Digit${surrenderNum}`,
+        label: `${surrenderNum}. ${LIVING_WORDS.surrenderOptionPurse(ransomCalc.ransomGold)}`,
+        action: () => {
+          const res = resolveLivingSurrender({ playerEntity: player, threatLevel: Number(player?.level ?? 1) });
+          recordSurrenderResolution({
+            actor: 'player',
+            target: 'wandering_foes',
+            outcome: res.outcome,
+            accepted: true,
+            healthRemaining: res.healthRemaining,
+            fatigueRemaining: res.fatigueRemaining,
+            goldTaken: res.goldTaken ?? 0,
+          });
+          if (res.outcome === SURRENDER_OUTCOME.BEATEN_PAUPER) {
+            deps.say(LIVING_WORDS.surrenderOutcomeBeaten(), 5);
+            const lostHp = Math.max(0, (player?.maxHealth ?? 50) - res.healthRemaining);
+            const lostFatigue = Math.max(0, (player?.maxFatigue ?? 100) - (res.fatigueRemaining ?? 0));
+            deps.say(LIVING_WORDS.surrenderBeatenDetails(lostHp, lostFatigue), 5);
+          } else {
+            deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
+            deps.say(LIVING_WORDS.surrenderOutcomeRobbed(), 5);
+            deps.say(LIVING_WORDS.surrenderRobbedDetails(res.goldTaken), 5);
+          }
+          releaseSite();
+        },
+      });
       deps.openChoice({
         lines: [
           LIVING_WORDS.travelStealthSpotted(),
         ],
-        options: [
-          {
-            code: 'Digit1',
-            label: `1. ${LIVING_WORDS.travelStealthEvadeOption()}`,
-            action: () => {
-              setSiteHostile(s, false);
-              deps.say(LIVING_WORDS.travelStealthEvaded(), 5);
-            },
-          },
-          {
-            code: 'Digit2',
-            label: `2. ${LIVING_WORDS.travelStealthSurpriseOption()}`,
-            action: () => {
-              for (const f of s.foes) {
-                if (f?.entity) {
-                  if (Number.isFinite(f.entity.currentHealth)) {
-                    f.entity.currentHealth = Math.max(1, Math.floor(f.entity.currentHealth * 0.75));
-                  }
-                  if (Number.isFinite(f.entity.health)) {
-                    f.entity.health = Math.max(1, Math.floor(f.entity.health * 0.75));
-                  }
-                }
-              }
-              setSiteHostile(s, true);
-              deps.say(LIVING_WORDS.travelAmbush(), 4);
-            },
-          },
-          {
-            code: 'Digit3',
-            label: `3. ${LIVING_WORDS.surrenderOptionPurse(ransomCalc.ransomGold)}`,
-            action: () => {
-              const res = resolveLivingSurrender({ playerEntity: player, threatLevel: Number(player?.level ?? 1) });
-              recordSurrenderResolution({
-                actor: 'player',
-                target: 'wandering_foes',
-                outcome: res.outcome,
-                accepted: true,
-                healthRemaining: res.healthRemaining,
-                fatigueRemaining: res.fatigueRemaining,
-                goldTaken: res.goldTaken ?? 0,
-              });
-              if (res.outcome === SURRENDER_OUTCOME.BEATEN_PAUPER) {
-                deps.say(LIVING_WORDS.surrenderOutcomeBeaten(), 5);
-                const lostHp = Math.max(0, (player?.maxHealth ?? 50) - res.healthRemaining);
-                const lostFatigue = Math.max(0, (player?.maxFatigue ?? 100) - (res.fatigueRemaining ?? 0));
-                deps.say(LIVING_WORDS.surrenderBeatenDetails(lostHp, lostFatigue), 5);
-              } else {
-                deps.playSound?.(LIVING_SOUNDS.GOLD_COINS);
-                deps.say(LIVING_WORDS.surrenderOutcomeRobbed(), 5);
-                deps.say(LIVING_WORDS.surrenderRobbedDetails(res.goldTaken), 5);
-              }
-              releaseSite();
-            },
-          },
-        ],
+        options,
       });
     } else if (s.kind === LIVING_SITE_KINDS.URBAN_SKIRMISH) {
       deps.playSound?.(LIVING_SOUNDS.DRAW_WEAPON);
@@ -4545,10 +4674,41 @@ export function createLivingSceneHost(deps) {
           code: `Digit${idx + 1}`,
           label: c.text,
           action: () => {
-            const checkRes = resolveCrisisChoiceCheck(player, c, {
-              regionIndex: regIdx,
-              rng,
-            });
+            if (evt?.id === 'EVT_DRUID_BLIGHTED_GROVE' && c.druidPacifistCleanse) {
+              const groveGate = canConsecrateGrove(player);
+              if (!groveGate.ok) {
+                deps.say(groveGate.message, 5);
+                return;
+              }
+            }
+            const formNow = activeDruidFormId(player);
+            const hasGroveSeed = Array.isArray(player?.items) &&
+              player.items.some((it) => it && !it.questItem && it.templateIndex === DRUID_WILDCRAFT_TEMPLATES.sacredGroveSeed);
+            const usedGroveSeed = Boolean(c.druidPacifistCleanse && formNow !== 'spriggan' && hasGroveSeed);
+            const autoPassDruid = Boolean(
+              (c.bearAutoPass && formNow === 'bear') ||
+              (c.druidPacifistCleanse && (formNow === 'spriggan' || hasGroveSeed)),
+            );
+            const checkRes = autoPassDruid
+              ? {
+                hasSkillCheck: false,
+                degree: LIVING_ROLL_DEGREE.SUCCESS,
+                passed: true,
+                peaceResolved: true,
+                hostileToPlayer: false,
+                goldShortage: false,
+                xpAwarded: Number(c.xp ?? 150),
+                repF1Delta: Number(c.repF1 ?? 6),
+                repF2Delta: Number(c.repF2 ?? 0),
+                goldCost: Number(c.goldCost ?? 0),
+                goldReward: Number(c.goldReward ?? 0),
+                fatigueCost: 0,
+                rollResult: null,
+              }
+              : resolveCrisisChoiceCheck(player, c, {
+                regionIndex: regIdx,
+                rng,
+              });
 
             if (checkRes.goldShortage) {
               deps.say(LIVING_WORDS.roadAdvNoGold(checkRes.goldCost), 5);
@@ -4615,6 +4775,9 @@ export function createLivingSceneHost(deps) {
               retargetSkirmishFoes(s);
 
               const rewardLines = [];
+              if (usedGroveSeed && consumeSacredGroveSeed(player)) {
+                rewardLines.push(t('ways.druid.nature.seedSpent', 'Planted 1× Sacred Grove Seed'));
+              }
               if (checkRes.goldCost > 0) rewardLines.push(LIVING_WORDS.notifyGoldSpent(checkRes.goldCost));
               if (checkRes.fatigueCost > 0) rewardLines.push(LIVING_WORDS.notifyFatigueLost(checkRes.fatigueCost));
               if (checkRes.goldReward > 0 && player) {
@@ -4685,6 +4848,28 @@ export function createLivingSceneHost(deps) {
                 id: `lt:${evt?.id}:${s.id ?? Math.floor(nowMin)}`,
               });
               if (dutyRes?.summaryLine) rewardLines.push(dutyRes.summaryLine);
+              if (evt?.id && DRUID_NATURE_EVENT_IDS.includes(evt.id)) {
+                if (player && Number(c.kynarethRep) > 0) {
+                  player.factionRep ??= {};
+                  player.factionRep[35] = (Number(player.factionRep[35]) || 0) + Number(c.kynarethRep);
+                }
+                if (evt.id === 'EVT_DRUID_BLIGHTED_GROVE' && player?.regionConditions) {
+                  turnOffConditionFlag(player.regionConditions, regIdx, REGION_FLAGS.BadHarvest);
+                  turnOnConditionFlag(player.regionConditions, regIdx, REGION_FLAGS.PlagueEnding, rng);
+                }
+                const wd = getWayData('druid');
+                if (wd) {
+                  wd.natureDeeds = (Number(wd.natureDeeds) || 0) + 1;
+                  const gid = `${evt.id}:${regIdx}`;
+                  if (Array.isArray(wd.tendedGroves) && !wd.tendedGroves.includes(gid)) {
+                    wd.tendedGroves.push(gid);
+                    if (wd.tendedGroves.length > 16) wd.tendedGroves.shift();
+                  }
+                }
+                recordWayDeed('druid', { bucket: 'milestone', amount: 50, entity: player });
+                shiftWayHarmony('druid', 8, { entity: player });
+                notifyWaysChanged();
+              }
 
               queueEventNotice(
                 buildCompletedNoticeRows({
@@ -4733,6 +4918,19 @@ export function createLivingSceneHost(deps) {
                 deps.say(LIVING_WORDS.hordeObeliskShatteredDuel(bossName), 6);
               } else {
                 s.skirmishStance = isDefenders ? 'watch' : 'rebels';
+                if (!isDefenders && evt?.id && DRUID_NATURE_EVENT_IDS.includes(evt.id)) {
+                  shiftWayHarmony('druid', -10, { entity: player });
+                }
+                if (
+                  !isDefenders &&
+                  (evt?.id === 'EVT_CRIME_DAYLIGHT_HEIST' ||
+                    evt?.id === 'EVT_WAR_DESERTERS_SHAKEDOWN' ||
+                    evt?.id === 'EVT_FAMINE_BARN_RAID' ||
+                    evt?.category === 'CRIME') &&
+                  isWayActive('ranger')
+                ) {
+                  shiftWayHarmony('ranger', -8, { entity: player });
+                }
                 retargetSkirmishFoes(s);
                 if (checkRes.goldCost > 0) deps.say(LIVING_WORDS.notifyGoldSpent(checkRes.goldCost), 4);
                 if (rollMsg) deps.say(rollMsg, 5);
@@ -5433,6 +5631,7 @@ export function createLivingSceneHost(deps) {
           rec.shipmate = Boolean(a.allied);
           rec.isHordeMinion = Boolean(a.isHordeMinion);
           rec.isHordeNecromancer = Boolean(a.isHordeNecromancer);
+          if (a.isCursedBeastAlpha) rec._isCursedBeastAlpha = true;
           if (a.isHordeNecromancer) {
             site.necromancerFoe = rec;
           }
@@ -5577,6 +5776,9 @@ export function createLivingSceneHost(deps) {
             }
           }
           site.foes.push(rec);
+          if (blueprint.meta?.autoQuarryLeader && a.skirmishLeader) {
+            setActiveQuarry(rec);
+          }
           rescueSiteFoeFromProps(site, rec);
           if (
             blueprint.kind === LIVING_SITE_KINDS.URBAN_SKIRMISH ||
@@ -5609,7 +5811,7 @@ export function createLivingSceneHost(deps) {
       navalSquadron: null,
       skirmishStance: blueprint.meta?.skirmishStance ?? null,
       _lastSyncedPlayerStance: blueprint.meta?.warDesc?.playerStance ?? null,
-      interacted: false,
+      interacted: Boolean(blueprint.meta?.spawnUnalerted),
       hordeReserve: Array.isArray(blueprint.meta?.hordeReserve) ? [...blueprint.meta.hordeReserve] : [],
       hordeWaveBatchSize: blueprint.meta?.hordeWaveBatchSize ?? 6,
       hordeWaveTimerS: UNDEAD_HORDE_WAVE_INTERVAL_S,
@@ -5852,26 +6054,93 @@ export function createLivingSceneHost(deps) {
           locationEventCooldowns.set(locKey, nowMin);
           setLastBanditHoldupMinute(nowMin);
           lastSpawnMinute = nowMin;
-          const site = standSite(
-            buildLivingSiteBlueprint({
-              kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
-              centerX: feet[0],
-              centerZ: feet[2],
-              heightAt: deps.heightAt,
-              regionIndex: regIdx,
-              playerEntity: player,
-              nowMinutes: nowMin,
-              inTown: true,
-              holdupContext: holdupEval.context,
-              facingYaw: deps.facingYaw?.() ?? angle,
-              raycastHit: deps.raycastHit,
-              collider: deps.collider,
-              lodgedIn: deps.lodgedIn,
-              freeLodgedFeet: deps.freeLodgedFeet,
-              rng,
-            }),
-          );
-          triggerSiteInteraction(site);
+          const hAngle = deps.facingYaw?.() ?? angle;
+          const spawnTownRing = () => {
+            const site = standSite(
+              buildLivingSiteBlueprint({
+                kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+                centerX: feet[0],
+                centerZ: feet[2],
+                heightAt: deps.heightAt,
+                regionIndex: regIdx,
+                playerEntity: player,
+                nowMinutes: nowMin,
+                inTown: true,
+                holdupContext: holdupEval.context,
+                facingYaw: hAngle,
+                raycastHit: deps.raycastHit,
+                collider: deps.collider,
+                lodgedIn: deps.lodgedIn,
+                freeLodgedFeet: deps.freeLodgedFeet,
+                rng,
+              }),
+            );
+            triggerSiteInteraction(site);
+          };
+          const rRank = waysMasterOn() && isWayActive('ranger') ? wayRank('ranger') : 0;
+          const ts = evaluateHoldupTrailSense({ playerEntity: player, rangerRank: rRank, inTown: true, isNight: true, rng });
+          if (ts.triggered && typeof deps.openChoice === 'function') {
+            const tsOpts = [
+              {
+                code: 'Digit1',
+                label: `1. ${t('ways.holdup.trailSenseSlip', '[Trail-Sense] Circle wide and slip past unseen')}`,
+                action: () => {
+                  resolveHoldupTrailSense({ choice: 'slip_past', rangerRank: rRank });
+                  shiftWayHarmony('ranger', 4, { entity: player });
+                  recordWayDeed('ranger', { bucket: 'field', amount: 8, entity: player });
+                  deps.say(t('ways.holdup.trailSenseEvaded', 'You skirt the ridge in silence, leaving the highwaymen waiting on an empty road.'), 5);
+                },
+              },
+            ];
+            if (rRank >= 3) {
+              tsOpts.push({
+                code: 'Digit2',
+                label: `2. ${t('ways.holdup.trailSenseFlank', '[Stalker] Circle upwind to flank their leader unseen')}`,
+                action: () => {
+                  const res = resolveHoldupTrailSense({ choice: 'flank_ambush', rangerRank: rRank });
+                  const flank = computeRangerFlankSpot(feet, hAngle, { distM: res.flankDistanceM || 31 });
+                  standSite(
+                    buildLivingSiteBlueprint({
+                      kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+                      centerX: flank[0],
+                      centerZ: flank[2],
+                      heightAt: deps.heightAt,
+                      regionIndex: regIdx,
+                      playerEntity: player,
+                      nowMinutes: nowMin,
+                      inTown: true,
+                      holdupContext: holdupEval.context,
+                      facingYaw: hAngle,
+                      spawnUnalerted: true,
+                      raycastHit: deps.raycastHit,
+                      collider: deps.collider,
+                      lodgedIn: deps.lodgedIn,
+                      freeLodgedFeet: deps.freeLodgedFeet,
+                      rng,
+                    }),
+                  );
+                  shiftWayHarmony('ranger', 4, { entity: player });
+                  recordWayDeed('ranger', { bucket: 'field', amount: 8, entity: player });
+                  deps.say(t('ways.holdup.trailSenseFlanked', 'You slip onto the high flank unseen, their leader squarely in your sights.'), 5);
+                },
+              });
+            }
+            const walkNum = tsOpts.length + 1;
+            tsOpts.push({
+              code: `Digit${walkNum}`,
+              label: `${walkNum}. ${t('ways.holdup.trailSenseWalkIn', 'Step forward openly and confront them')}`,
+              action: () => {
+                resolveHoldupTrailSense({ choice: 'confront', rangerRank: rRank });
+                spawnTownRing();
+              },
+            });
+            deps.openChoice({
+              lines: [t('ways.holdup.trailSensePrompt', 'Fresh tracks and hushed whispers ahead betray an ambush waiting along the way.')],
+              options: tsOpts,
+            });
+          } else {
+            spawnTownRing();
+          }
           return;
         }
       }
@@ -6087,27 +6356,94 @@ export function createLivingSceneHost(deps) {
         const hAngle = deps.facingYaw?.() ?? angle;
         setLastBanditHoldupMinute(nowMin);
         lastSpawnMinute = nowMin;
-        const site = standSite(
-          buildLivingSiteBlueprint({
-            kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
-            centerX: feet[0],
-            centerZ: feet[2],
-            heightAt: deps.heightAt,
-            regionIndex: regIdx,
-            playerEntity: player,
-            nowMinutes: nowMin,
-            onRoad,
-            inTown: false,
-            holdupContext: holdupEval.context,
-            facingYaw: hAngle,
-            raycastHit: deps.raycastHit,
-            collider: deps.collider,
-            lodgedIn: deps.lodgedIn,
-            freeLodgedFeet: deps.freeLodgedFeet,
-            rng,
-          }),
-        );
-        triggerSiteInteraction(site);
+        const spawnWildRing = () => {
+          const site = standSite(
+            buildLivingSiteBlueprint({
+              kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+              centerX: feet[0],
+              centerZ: feet[2],
+              heightAt: deps.heightAt,
+              regionIndex: regIdx,
+              playerEntity: player,
+              nowMinutes: nowMin,
+              onRoad,
+              inTown: false,
+              holdupContext: holdupEval.context,
+              facingYaw: hAngle,
+              raycastHit: deps.raycastHit,
+              collider: deps.collider,
+              lodgedIn: deps.lodgedIn,
+              freeLodgedFeet: deps.freeLodgedFeet,
+              rng,
+            }),
+          );
+          triggerSiteInteraction(site);
+        };
+        const rRank = waysMasterOn() && isWayActive('ranger') ? wayRank('ranger') : 0;
+        const ts = evaluateHoldupTrailSense({ playerEntity: player, rangerRank: rRank, inTown: false, isNight: isWildNight, rng });
+        if (ts.triggered && typeof deps.openChoice === 'function') {
+          const tsOpts = [
+            {
+              code: 'Digit1',
+              label: `1. ${t('ways.holdup.trailSenseSlip', '[Trail-Sense] Circle wide and slip past unseen')}`,
+              action: () => {
+                resolveHoldupTrailSense({ choice: 'slip_past', rangerRank: rRank });
+                shiftWayHarmony('ranger', 4, { entity: player });
+                recordWayDeed('ranger', { bucket: 'field', amount: 8, entity: player });
+                deps.say(t('ways.holdup.trailSenseEvaded', 'You skirt the ridge in silence, leaving the highwaymen waiting on an empty road.'), 5);
+              },
+            },
+          ];
+          if (rRank >= 3) {
+            tsOpts.push({
+              code: 'Digit2',
+              label: `2. ${t('ways.holdup.trailSenseFlank', '[Stalker] Circle upwind to flank their leader unseen')}`,
+              action: () => {
+                const res = resolveHoldupTrailSense({ choice: 'flank_ambush', rangerRank: rRank });
+                const flank = computeRangerFlankSpot(feet, hAngle, { distM: res.flankDistanceM || 31 });
+                standSite(
+                  buildLivingSiteBlueprint({
+                    kind: LIVING_SITE_KINDS.BANDIT_HOLDUP,
+                    centerX: flank[0],
+                    centerZ: flank[2],
+                    heightAt: deps.heightAt,
+                    regionIndex: regIdx,
+                    playerEntity: player,
+                    nowMinutes: nowMin,
+                    onRoad,
+                    inTown: false,
+                    holdupContext: holdupEval.context,
+                    facingYaw: hAngle,
+                    spawnUnalerted: true,
+                    raycastHit: deps.raycastHit,
+                    collider: deps.collider,
+                    lodgedIn: deps.lodgedIn,
+                    freeLodgedFeet: deps.freeLodgedFeet,
+                    rng,
+                  }),
+                );
+                shiftWayHarmony('ranger', 4, { entity: player });
+                recordWayDeed('ranger', { bucket: 'field', amount: 8, entity: player });
+                deps.say(t('ways.holdup.trailSenseFlanked', 'You slip onto the high flank unseen, their leader squarely in your sights.'), 5);
+              },
+            });
+          }
+          const walkNum = tsOpts.length + 1;
+          tsOpts.push({
+            code: `Digit${walkNum}`,
+            label: `${walkNum}. ${t('ways.holdup.trailSenseWalkIn', 'Step forward openly and confront them')}`,
+            action: () => {
+              resolveHoldupTrailSense({ choice: 'confront', rangerRank: rRank });
+              spawnWildRing();
+            },
+          });
+          deps.openChoice({
+            lines: [t('ways.holdup.trailSensePrompt', 'Fresh tracks and hushed whispers ahead betray an ambush waiting along the way.')],
+            options: tsOpts,
+          });
+        } else {
+          spawnWildRing();
+        }
         return;
       }
     }
@@ -6298,6 +6634,28 @@ export function createLivingSceneHost(deps) {
           }
           retargetSkirmishFoes(stood);
           if (stood.kind === LIVING_SITE_KINDS.URBAN_SKIRMISH) {
+            if (stood.blueprint?.meta?.event?.id === 'EVT_DRUID_CURSED_BEAST') {
+              const nowMs = Date.now();
+              for (const f of stood.foes) {
+                if (!f || f.dead || !f._isCursedBeastAlpha) continue;
+                const hp = Number(f.entity?.health) || 0;
+                const maxHp = Math.max(1, Number(f.entity?.maxHealth) || 1);
+                if (f._cursedBeastCeasefire && nowMs >= (f._cursedBeastCeasefireUntil ?? 0)) {
+                  f._cursedBeastCeasefire = false;
+                } else if (!f._cursedBeastCeasefireTriggered && hp > 0 && hp / maxHp < 0.35) {
+                  f._cursedBeastCeasefireTriggered = true;
+                  f._cursedBeastCeasefire = true;
+                  f._cursedBeastCeasefireUntil = nowMs + 5000;
+                  beginSparEnd(f, {
+                    playerWon: true,
+                    foes: stood.foes,
+                    playerEntity: deps.playerEntity?.(),
+                    now: nowMs,
+                  });
+                  deps.say(t('ways.druid.nature.ceasefire', 'The tormented alpha falters—allies hold off for 5 seconds so you may cleanse the curse!'), 5);
+                }
+              }
+            }
             const guards = stood.foes.filter((f) => f?.livingRole === 'skirmish_guard');
             const rebels = stood.foes.filter((f) => f?.livingRole === 'skirmish_rebel');
             const guardsDead = guards.length > 0 && guards.every((g) => g.dead || !deps.inPool(g));
@@ -6432,6 +6790,28 @@ export function createLivingSceneHost(deps) {
                     id: `lt:${po.eventId}:${stood.id ?? Math.floor(nowMin)}`,
                   });
                   if (dutyRes?.summaryLine) rewardLines.push(dutyRes.summaryLine);
+                }
+                if (po.eventId && DRUID_NATURE_EVENT_IDS.includes(po.eventId)) {
+                  if (pl) {
+                    pl.factionRep ??= {};
+                    pl.factionRep[35] = (Number(pl.factionRep[35]) || 0) + 6;
+                    if (po.eventId === 'EVT_DRUID_BLIGHTED_GROVE' && pl.regionConditions) {
+                      turnOffConditionFlag(pl.regionConditions, po.regionIndex, REGION_FLAGS.BadHarvest);
+                      turnOnConditionFlag(pl.regionConditions, po.regionIndex, REGION_FLAGS.PlagueEnding, rng);
+                    }
+                  }
+                  const wd = getWayData('druid');
+                  if (wd) {
+                    wd.natureDeeds = (Number(wd.natureDeeds) || 0) + 1;
+                    const gid = `${po.eventId}:${po.regionIndex}`;
+                    if (Array.isArray(wd.tendedGroves) && !wd.tendedGroves.includes(gid)) {
+                      wd.tendedGroves.push(gid);
+                      if (wd.tendedGroves.length > 16) wd.tendedGroves.shift();
+                    }
+                  }
+                  recordWayDeed('druid', { bucket: 'milestone', amount: 50, entity: pl });
+                  if (po.stance !== 'attackers') shiftWayHarmony('druid', 8, { entity: pl });
+                  notifyWaysChanged();
                 }
                 if (po.targetSide === 'rebels' || po.targetSide === 'boss') {
                   const contractRes = completeRegionalCrisisContract(po.regionIndex, pl);
@@ -7155,6 +7535,52 @@ export function createLivingSceneHost(deps) {
         return true;
       }
       deps.openChoice(spec);
+      return true;
+    },
+
+    /** WAYS-W3 (#8a): Cleanly resolves a kneeling `EVT_DRUID_CURSED_BEAST` cease-fire after Cleanse or Wild-Bond. */
+    resolveCursedBeastCeasefire(foe, outcome = 'cleanse') {
+      if (!stood || stood.blueprint?.meta?.event?.id !== 'EVT_DRUID_CURSED_BEAST') return false;
+      const regIdx = stood.blueprint?.regionIndex ?? deps.regionIndex?.() ?? 0;
+      const pl = deps.playerEntity?.() ?? null;
+      stood.pendingOutcome = null;
+      stood.skirmishStance = 'peace';
+      stood.orderRestored = true;
+      if (foe) {
+        foe._cursedBeastCeasefire = false;
+        foe._cursedBeastCeasefireUntil = 0;
+        foe._isCursedBeastAlpha = false;
+      }
+      retargetSkirmishFoes(stood);
+      if (foe && deps.inPool?.(foe)) {
+        (deps.removeFoe ?? deps.remove)?.(foe);
+      }
+      applyPlayerCrisisImpact(regIdx, {
+        stance: 'peace',
+        degree: 'SUCCESS',
+        category: stood.blueprint?.meta?.event?.category || 'WILDLIFE',
+        playerEntity: pl,
+        rolls: rng,
+      });
+      onContractCompleted(regIdx);
+      // WAYS-W3 (#8a): buildCursedBeastInteractSpec already awards natureDeeds/tendedGroves/harmony
+      // and stamps `foe._cursedBeastCleansed = true` before firing onResolved; guard against double-awarding.
+      if (!foe?._cursedBeastCleansed) {
+        if (foe) foe._cursedBeastCleansed = true;
+        const wd = getWayData('druid');
+        if (wd) {
+          wd.natureDeeds = (Number(wd.natureDeeds) || 0) + 1;
+          const gid = `EVT_DRUID_CURSED_BEAST:${regIdx}`;
+          if (Array.isArray(wd.tendedGroves) && !wd.tendedGroves.includes(gid)) {
+            wd.tendedGroves.push(gid);
+            if (wd.tendedGroves.length > 16) wd.tendedGroves.shift();
+          }
+        }
+        if (outcome !== 'leave') {
+          shiftWayHarmony('druid', 8, { entity: pl });
+        }
+      }
+      notifyWaysChanged();
       return true;
     },
 

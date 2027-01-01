@@ -198,7 +198,7 @@ export function isStackable(item) {
   if (item.group === 'UselessItems1' && item.templateIndex === GLASS_BOTTLE_TEMPLATE) return true;   // IsPotion
   if (item.group === 'Books') return true;                        // ItemGroup == ItemGroups.Books
   if (item.group === 'Currency') return true;                     // IsOfTemplate(Currency, Gold_pieces)
-  if (item.group === 'Weapons' && item.templateIndex === ARROW_TEMPLATE) return true;
+  if (item.group === 'Weapons' && (item.templateIndex === ARROW_TEMPLATE || isAmmunition(item))) return true;
   if (item.group === 'UselessItems2' && item.templateIndex === OIL_TEMPLATE) return true;
   return false;
 }
@@ -515,28 +515,83 @@ export const spendArrow = (list) => removeOne(list, ARROW_TEMPLATE,
  * A bow, or anything else that reaches here, still spends an Arrow:
  * the answer for every classic weapon is unchanged.
  */
+let _bowAmmoResolver = null;
+/** Registers a cycle-free bow-ammo selector (Ways W2 rangerArrows.js) for `spendAmmoFor` / `ammoCountFor`. */
+export function registerBowAmmoResolver(fn) {
+  _bowAmmoResolver = typeof fn === 'function' ? fn : null;
+}
+
 export function spendAmmoFor(list, weapon, shot = null) {
-  const template = ammoTemplateFor(weapon) ?? ARROW_TEMPLATE;
+  const fixedAmmo = ammoTemplateFor(weapon);
+  let template = fixedAmmo ?? ARROW_TEMPLATE;
+  let resolverRes = null;
+  if (fixedAmmo == null && _bowAmmoResolver) {
+    resolverRes = _bowAmmoResolver(list, 'spend');
+    if (Number.isInteger(resolverRes?.templateIndex)) template = resolverRes.templateIndex;
+  }
   if (template === ARROW_TEMPLATE && hasInfiniteArrow(list)) {
-    if (shot) shot.summoned = true;   // Anti-farm: never sticks in walls or lodges in enemy corpses
+    if (shot) {
+      shot.summoned = true;   // Anti-farm: never sticks in walls or lodges in enemy corpses
+      shot.arrowTemplate = ARROW_TEMPLATE;
+    }
     return true;
   }
   const opts = { group: 'Weapons', allowQuestItem: false, priorityToConjured: true };
   // ARENA-ARROWS: a REAL round spent is a shot the bout's tally counts (systems/shotTally.js) - asked before it goes
   const real = !isSummoned(getItem(list, opts.group, template, opts));
-  if (!removeOne(list, template, opts)) return false;
+  if (!removeOne(list, template, opts)) {
+    // Dry custom-arrow fallback to standard #131 (Starflight or carried #131)
+    if (template !== ARROW_TEMPLATE) {
+      if (hasInfiniteArrow(list)) {
+        if (shot) { shot.summoned = true; shot.arrowTemplate = ARROW_TEMPLATE; shot.fellBack = true; }
+        resolverRes?.onDryFallback?.(template);
+        return true;
+      }
+      const stdReal = !isSummoned(getItem(list, opts.group, ARROW_TEMPLATE, opts));
+      if (removeOne(list, ARROW_TEMPLATE, opts)) {
+        if (stdReal) noteShot(list, ARROW_TEMPLATE);
+        if (shot) { shot.summoned = !stdReal; shot.arrowTemplate = ARROW_TEMPLATE; shot.fellBack = true; }
+        resolverRes?.onDryFallback?.(template);
+        return true;
+      }
+    }
+    return false;
+  }
   if (real) noteShot(list, template);
-  if (shot) shot.summoned = !real;   // STUCK-ARROWS: DFU's isArrowSummoned (WeaponManager.cs:404-407), for the shaft to carry
+  if (shot) {
+    shot.summoned = !real;   // STUCK-ARROWS: DFU's isArrowSummoned (WeaponManager.cs:404-407), for the shaft to carry
+    shot.arrowTemplate = template;
+    if (template !== ARROW_TEMPLATE) {
+      const remaining = getItem(list, opts.group, template, opts);
+      if (!remaining) {
+        const fb = resolverRes?.onDryFallback?.(template);
+        if (fb) {
+          shot.fellBack = true;
+          shot.fallbackMessage = fb;
+        }
+      }
+    }
+  }
   return true;
 }
 
 /** How much ammunition the pack holds for that weapon - the number the
  *  out-of-ammo sheathe and the quiver both read. */
 export function ammoCountFor(list, weapon) {
-  const template = ammoTemplateFor(weapon) ?? ARROW_TEMPLATE;
+  const fixedAmmo = ammoTemplateFor(weapon);
+  if (fixedAmmo != null) {
+    let n = 0;
+    for (const it of list ?? []) if (it?.templateIndex === fixedAmmo) n += Math.max(0, it.stackCount ?? 1);
+    return n;
+  }
   let n = 0;
-  for (const it of list ?? []) if (it?.templateIndex === template) n += Math.max(0, it.stackCount ?? 1);
-  if (template === ARROW_TEMPLATE && hasInfiniteArrow(list)) return Math.max(n, 12);
+  for (const it of list ?? []) {
+    if (!it || it.questItem) continue;
+    if (it.templateIndex === ARROW_TEMPLATE || (it.group === 'Weapons' && isAmmunition(it) && it.templateIndex >= 770 && it.templateIndex <= 775)) {
+      n += Math.max(0, it.stackCount ?? 1);
+    }
+  }
+  if (hasInfiniteArrow(list)) return Math.max(n, 12);
   return n;
 }
 

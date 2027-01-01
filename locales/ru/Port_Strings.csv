@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Бури быстро накатывают с побе
 merchant.wayfaring.rumor4,Торговля между крупными городами кипит — хорошая сталь и алхимические травы в цене.
 merchant.wayfaring.noCoin,У торговца недостаточно монет за все эти товары.
 frontier.door.barredTag,Заперто на засов
+settings.sec.ways,Пути Тамриэля
+menu.dep.needWays,Требуются «Пути Тамриэля»
+menu.dep.needWayRanger,Требуется «Путь Рейнджера»
+menu.dep.needWayDruid,Требуется «Путь Друида»
+features.dffWays.title,Пути Тамриэля
+features.dffWays.note,"Включает живые призвания во всех 71 регионах Тамриэля: открывайте, принимайте клятвы и развивайте Пути деяниями и синергиями в Пауза > Развитие > Пути. Безопасно переключать в любой момент."
+features.dffWaysOathLimit.title,Лимит активных Путей
+features.dffWaysOathLimit.note,"Сколько Путей может быть активно одновременно: Без лимита (все принятые), Двойная клятва (2) или Одна клятва (1). При снижении лишние Пути засыпают без потери прогресса."
+features.dffWaysOathLimit.unbound,Без лимита
+features.dffWaysOathLimit.dual,Двойная клятва (2)
+features.dffWaysOathLimit.single,Одна клятва (1)
+features.dffWaysDiscovery.title,Открытие Путей
+features.dffWaysDiscovery.note,"Органическое открывает Пути через деяния, знаки мира и трактаты. Открытое открывает все включённые Пути в Пауза > Развитие > Пути с 1-го уровня."
+features.dffWaysDiscovery.organic,Органическое
+features.dffWaysDiscovery.open,Открытое
+features.dffWaysTenets.title,Заветы и Гармония
+features.dffWaysTenets.note,"Отслеживает ролевой отклик на заветы принятых Путей: Созвучие ускоряет деяния, а Разлад приглушает обряды до искупления. Выкл. отключает сдвиги Гармонии."
+features.dffWaysTenets.gentle,Мягкий
+features.dffWaysTenets.strict,Строгий
+features.dffWaysOverworldTracking.title,Оверворлд: следы и туман
+features.dffWaysOverworldTracking.note,"Заменяет всевидящие значки далёких врагов на карте пути свежими следами, дымом костров и честной видимостью. Погружение скрывает и следы; Классические значки возвращают все метки."
+features.dffWaysOverworldTracking.tracks,Следы и туман
+features.dffWaysOverworldTracking.immersive,Погружение
+features.dffWaysOverworldTracking.classic,Классические значки
+features.dffWays3dTracks.title,3D-следы в мире
+features.dffWays3dTracks.note,"Проецирует звериные тропы, следы сапог, кровавые дорожки и зарубки на землю и полы подземелий. Сдержанные снижают плотность; Выкл. скрывает 3D-следы."
+features.dffWays3dTracks.on,Вкл.
+features.dffWays3dTracks.subtle,Сдержанные
+features.dffWayRanger.title,Путь Рейнджера
+features.dffWayRanger.note,"Включает призвание Рейнджера: особые стрелы, Метку Добычи, бушкрафт, уход от засад и охотничьи дары."
+features.dffWayRangerBow.title,Боевая каденция лука
+features.dffWayRangerBow.note,"Добавляет золотое окно натяжения лука с повышенной меткостью, быстрыми стрелами и тактическими выстрелами. Сдержанный смягчает бонусы; Выкл. возвращает обычный ритм."
+features.dffWayRangerBow.full,Полная
+features.dffWayRangerBow.subtle,Сдержанная
+features.dffWayRangerTraps.title,Ловушки и капканы Рейнджера
+features.dffWayRangerTraps.note,"Позволяет создавать и ставить многоразовые медвежьи капканы, терновые чесноки, смоляные горшки, приманки и морозно-споровые силки."
+features.dffWayDruid.title,Путь Друида
+features.dffWayDruid.note,"Включает призвание Друида: дикие облики от 3-го лица, полевые припарки, верных зверей и защиту священных рощ Тамриэля."
+features.dffWayDruidShapeshift.title,Дикие облики Друида
+features.dffWayDruidShapeshift.note,"Позволяет принимать облик Лесного Волка, Великого Медведя, Гигантской Летучей Мыши и Тернового Сприггана от 3-го лица с полными анимациями существ."
+features.dffWayDruidWildbond.title,Спутники Дикой Связи
+features.dffWayDruidWildbond.note,"Позволяет приручать верных диких зверей, которые следуют за вами, охраняют привал и носят лёгкие вьюки."
+features.dffWayDruidHerbalism.title,Травное дело Друида
+features.dffWayDruidHerbalism.note,"Открывает ботанический взор, бережный сбор трав и полевое изготовление припарок, приманок, отваров очага и семян рощи."
+features.dffWayDruidNatureEvents.title,События защиты природы
+features.dffWayDruidNatureEvents.note,"Добавляет порченые рощи, лагеря браконьеров, проклятых альфа-зверей и споры о священных лесах во всех 71 регионах."
+growth.rail.ways,Пути
+growth.rail.waysSub,Призвания Тамриэля
+ways.ui.title,Пути Тамриэля
+ways.ui.masterOff,"«Пути Тамриэля» сейчас отключены. Ваш прогресс бережно сохранён и вернётся, когда вы снова включите их в Настройки › DFF › Пути Тамриэля."
+ways.ui.oathSummaryUnbound,Активные клятвы: {count} (без лимита)
+ways.ui.oathSummaryLimited,Активные клятвы: {count} / {max}
+ways.ui.noActiveOaths,Клятвы ещё не принесены
+ways.ui.activeSynergy,Активная синергия
+ways.ui.synergyNone,Нет
+ways.ui.synergyNeedTwo,Примите 2 активных Пути
+ways.ui.sheetEpithet,Эпитет персонажа
+ways.ui.epithetNone,Нет
+ways.ui.statusActive,Активен · Ст. {roman}
+ways.ui.statusDormantLimit,Спит (лимит) · Ст. {roman}
+ways.ui.statusDormant,Спит · Ст. {roman}
+ways.ui.statusDiscovered,Открыт
+ways.ui.statusRumor,Слух
+ways.ui.statusDisabled,Выключен
+ways.ui.comingSoon,В грядущих хрониках
+ways.ui.comingSoonDesc,"Молва об этом призвании уже ходит по дорогам Тамриэля, но его обряды, ремёсла и испытания ещё ждут своего часа."
+ways.ui.btnSwear,Принести клятву
+ways.ui.btnReaffirm,Подтвердить клятву
+ways.ui.btnMakePrimary,Сделать основным
+ways.ui.btnRelease,Обряд отречения
+ways.ui.oathBlocked,Сейчас эту клятву принести нельзя.
+ways.ui.releaseAsk,Снять клятву «{way}»?
+ways.ui.releaseNote,"Ваша ступень, деяния и дары останутся в покое — вы сможете вернуться позже."
+ways.ui.rumorHint,"Откройте это призвание через полевые деяния, знаки в мире или трактаты-путеводители Тамриэля."
+ways.ui.disabledHint,Этот Путь выключен в Настройки › DFF › Пути Тамриэля.
+ways.ui.rankLadder,Ступени I – V
+ways.ui.rankGateInit,Ур. {lv}
+ways.ui.rankGate,{deeds} деяний · Ур. {lv} / Навык {sk}
+ways.ui.deedsTitle,Деяния и прогресс
+ways.ui.maxRankReached,Мастерство ступени V ({deeds} деяний)
+ways.ui.deedProgress,{deeds} / {next} деяний ({pct}%)
+ways.ui.bucketCraft,Ремесло и практика
+ways.ui.dailyCraft,Сегодня: {day} / {cap}
+ways.ui.bucketField,Полевые деяния
+ways.ui.bucketFieldNote,Достойные враги и полевые дела
+ways.ui.bucketMilestone,Вехи мира
+ways.ui.bucketMilestoneNote,"Без лимита · Рощи, контракты, очаги"
+ways.ui.tenetsTitle,Заветы и Гармония
+ways.ui.harmonyAttuned,Созвучие
+ways.ui.harmonyBalanced,Равновесие
+ways.ui.harmonyDiscordant,Разлад
+ways.ui.boonsTitle,Дары по ступеням
+ways.rest.reflect,Поразмышлять о Путях
+ways.hud.meta,Путь Тамриэля
+ways.hud.quarry,Метка Добычи
+ways.hud.traps,Взведённые ловушки
+ways.overworld.hintTitle,Следы и туман
+ways.overworld.hintBody,Далёкие враждебные отряды больше не видны издалека. Ищите свежие следы и дым костров в диких землях или верните «Классические значки» в Настройки › DFF › Пути Тамриэля.
+ways.overworld.hintDismiss,Понятно
+ways.overworld.trackLabel,Свежие следы
+ways.overworld.dangerTrackLabel,Свежие следы рядом
+ways.overworld.smokeLabel,Дым далёкого костра
+ways.log.discovered,"Вы открыли «{way}». Откройте Пауза › Развитие › Пути, чтобы изучить его заветы."
+ways.log.sworn,Вы принесли клятву призвания «{way}».
+ways.log.released,Вы совершили Обряд отречения от «{way}». Прогресс сохранён в покое.
+ways.log.rankUp,Ваши деяния возвысили вас до ступени {rank} в призвании «{way}».
+ways.log.limitDormant,Лимит клятв снижен: «{way}» уходит в покой с сохранением всего прогресса.
+ways.log.limitRestored,Лимит клятв повышен: «{way}» вновь пробудился.
+ways.primer.druid.title,Шёпоты Вирда
+ways.primer.ranger.title,Альманах Следопыта
+ways.primer.corsair.title,Письма Илиакского Прилива
+ways.primer.artificer.title,Книга Искусника
+ways.primer.vigilant.title,Хроники Серебряного Дозора
+ways.primer.ansei.title,Выдержки из Книги Кругов
+ways.ui.oathLimitReached,Лимит активных клятв заполнен. Отрекитесь от одного Пути или увеличьте лимит в Настройках.
+ways.druid.name,Путь Друида
+ways.druid.short,Друид
+ways.druid.desc,"Дикие облики, полевое травничество, верные звери и хранение живых рощ Тамриэля."
+ways.druid.rank.1,Росток
+ways.druid.rank.2,Ходок рощ
+ways.druid.rank.3,Хранитель Вирда
+ways.druid.rank.4,Страж Сердцевины
+ways.druid.rank.5,Архидруид
+ways.druid.tenet.1,"+ Гармония: очищай природные события, сажай Священные рощи, собирай травы и общайся со святилищами или погодой."
+ways.druid.tenet.2,+ Гармония: приручай диких зверей и заботься о них.
+ways.druid.tenet.3,− Гармония: убивай усмирённых диких зверей.
+ways.druid.boon.r1a.name,Поступь стаи
+ways.druid.boon.r1a.desc,"−6% расхода усталости, +5 к Бегу."
+ways.druid.boon.r1b.name,Бережный сбор
+ways.druid.boon.r1b.desc,"+15% защиты от промокания, +1 трава при сборе."
+ways.druid.boon.r2a.name,Шкура железнокоры
+ways.druid.boon.r2a.desc,−4% входящего урона (общий кап Путей 20%).
+ways.druid.boon.r2b.name,Голос логова
+ways.druid.boon.r2b.desc,"+15 к доверию зверя (приручение/ласка/корм), +10% лечения зверей от Воя Стаи."
+ways.druid.boon.r3a.name,Лунный клык
+ways.druid.boon.r3a.desc,+5% урона без оружия/когтями (общий кап Путей 45%).
+ways.druid.boon.r3b.name,Сок обновления
+ways.druid.boon.r3b.desc,"+20% лечения Живой припаркой, −4% расхода усталости."
+ways.druid.boon.r4a.name,Терновый страж
+ways.druid.boon.r4a.desc,"−3% входящего урона, +10% сопротивления магии."
+ways.druid.boon.r4b.name,Взор ночного крыла
+ways.druid.boon.r4b.desc,"−15% урона от падения, +0.06 к ночному зрению в облике Волка/Летучей мыши."
+ways.druid.boon.r5a.name,Первородный венец
+ways.druid.boon.r5a.desc,+6% урона оружием/когтями (общий кап Путей 45%).
+ways.druid.boon.r5b.name,Старейшина Вирда
+ways.druid.boon.r5b.desc,"+8° к защите от холода и жары, +15% сопротивления яду."
+ways.ranger.name,Путь Рейнджера
+ways.ranger.short,Рейнджер
+ways.ranger.desc,"Искусство особых стрел, каденции лука, полевых ловушек, выслеживания добычи и бушкрафта."
+ways.ranger.rank.1,Разведчик
+ways.ranger.rank.2,Следопыт
+ways.ranger.rank.3,Ловчий
+ways.ranger.rank.4,Страж глуши
+ways.ranger.rank.5,Мастер охоты
+ways.ranger.tenet.1,+ Гармония: выслеживай и убивай отмеченную добычу; избегай засад на дорогах или обходи их с фланга.
+ways.ranger.tenet.2,+ Гармония: лови врагов в полевые ловушки и заводи связь с дикими зверями.
+ways.ranger.tenet.3,− Гармония: убивай усмирённых диких зверей.
+ways.ranger.boon.r1a.name,Дальний взор
+ways.ranger.boon.r1a.desc,"+120 м дальности следов на оверворлде, +40 м раскрытия, +5 к Стрельбе."
+ways.ranger.boon.r1b.name,Тихий шаг
+ways.ranger.boon.r1b.desc,"−6% расхода усталости, +5 к Скрытности."
+ways.ranger.boon.r2a.name,Ремесло стрельника
+ways.ranger.boon.r2a.desc,+4% урона из лука (общий кап Путей 45%).
+ways.ranger.boon.r2b.name,Руки зверолова
+ways.ranger.boon.r2b.desc,"−25% времени установки ловушек, +15% урона и силы ловушек."
+ways.ranger.boon.r3a.name,Сосредоточие охотника
+ways.ranger.boon.r3a.desc,+10 к попаданию и +10% урона из засады по отмеченной добыче (кап 2.25×).
+ways.ranger.boon.r3b.name,Походный быт
+ways.ranger.boon.r3b.desc,"+8° к защите от холода, +15% защиты от промокания."
+ways.ranger.boon.r4a.name,Шаг застрельщика
+ways.ranger.boon.r4a.desc,−4% входящего урона (общий кап Путей 20%).
+ways.ranger.boon.r4b.name,Чтец ветров
+ways.ranger.boon.r4b.desc,"+4° к защите от холода, +8% шанса избежать встречи."
+ways.ranger.boon.r5a.name,Искатель сердца
+ways.ranger.boon.r5a.desc,+6% урона из лука (общий кап Путей 45%).
+ways.ranger.boon.r5b.name,Владыка тропы
+ways.ranger.boon.r5b.desc,"−6% расхода усталости, +5 к Скрытности, +80 м дальности следов на оверворлде."
+ways.corsair.name,Путь Корсара
+ways.corsair.short,Корсар
+ways.corsair.desc,"Темп абордажной сабли и пистолета, морская походка, лоции берегов и дерзкие каперские грамоты."
+ways.corsair.rank.1,Матрос
+ways.corsair.rank.2,Флибустьер
+ways.corsair.rank.3,Капер
+ways.corsair.rank.4,Капитан прилива
+ways.corsair.rank.5,Владыка морей
+ways.corsair.tenet.1,Встречай шторм и вражий клинок лицом к лицу; не сдавай палубы.
+ways.corsair.tenet.2,Чти верную команду и держи судно готовым к морю.
+ways.corsair.tenet.3,Ищи неизведанные воды и клады за пределами Залива.
+ways.artificer.name,Путь Искусника
+ways.artificer.short,Искусник
+ways.artificer.desc,"Полевые точильные камни, рунные насечки, двемерские заряды, разбор снаряжения и тонкий уход."
+ways.artificer.rank.1,Умелец
+ways.artificer.rank.2,Механик
+ways.artificer.rank.3,Рунный кузнец
+ways.artificer.rank.4,Тональный знаток
+ways.artificer.rank.5,Великий искусник
+ways.artificer.tenet.1,"Содержи клинок, латы и инструмент в безупречной исправности."
+ways.artificer.tenet.2,Разыскивай утраченные механизмы двемеров и редкие реликвии.
+ways.artificer.tenet.3,Не трать лом впустую — обращай обломки в силу.
+ways.vigilant.name,Путь Стража
+ways.vigilant.short,Страж
+ways.vigilant.desc,"Серебряные масла, светлые обереги, знание нечисти и оборона поселений от даэдра и нежити."
+ways.vigilant.rank.1,Дозорный
+ways.vigilant.rank.2,Фонарщик
+ways.vigilant.rank.3,Инквизитор
+ways.vigilant.rank.4,Серебряный рыцарь
+ways.vigilant.rank.5,Великий страж
+ways.vigilant.tenet.1,Встань между горожанами и наступающими ордами.
+ways.vigilant.tenet.2,"Выслеживай неупокоенную нежить, даэдра и хищных тварей."
+ways.vigilant.tenet.3,Даруй павшим покой и храни смертный закон.
+ways.ansei.name,Путь Ансея
+ways.ansei.short,Ансей
+ways.ansei.desc,"Йокуданская школа Певцов Меча: духовный клинок, парирование тихой воды и текучая поступь пустыни."
+ways.ansei.rank.1,Посвящённый Круга
+ways.ansei.rank.2,Ученик клинка
+ways.ansei.rank.3,Дуэлянт песков
+ways.ansei.rank.4,Певец стали
+ways.ansei.rank.5,Ансей первого круга
+ways.ansei.tenet.1,"Встречай достойных соперников честной сталью, без трусости."
+ways.ansei.tenet.2,Ежедневно оттачивай тело и дух медитацией и стойкой.
+ways.ansei.tenet.3,Неси память о Йокуде с тихим достоинством по всем землям.
+ways.synergy.wyrd_warden.name,Хранитель Вирда
+ways.synergy.wyrd_warden.epithet,Хранитель Вирда
+ways.synergy.wyrd_warden.desc,"Соединяет травничество Друида и искусство тропы Рейнджера: крепче связь со зверем, богаче сборы и острее чутьё глуши."
+ways.synergy.corsair_scout.name,Корсар-Следопыт
+ways.synergy.corsair_scout.epithet,Корсар-Следопыт
+ways.synergy.corsair_scout.desc,Сплетает прибрежную навигацию и выслеживание для стремительных стычек на суше и у берега.
+ways.synergy.sapper.name,Сапёр
+ways.synergy.sapper.epithet,Полевой сапёр
+ways.synergy.sapper.desc,Сочетает точные ловушки и особые стрелы с рунной инженерией и выносливостью под тяжестью.
+ways.synergy.witch_hunter.name,Охотник на ведьм
+ways.synergy.witch_hunter.epithet,Охотник на ведьм
+ways.synergy.witch_hunter.desc,Объединяет посеребрённые стрелы и погоню за добычей с неумолимым знанием тёмных врагов.
+ways.synergy.dawn_warden.name,Хранитель Рассвета
+ways.synergy.dawn_warden.epithet,Хранитель Рассвета
+ways.synergy.dawn_warden.desc,Освящает живые рощи и укрывает смертные поселения солнечной стойкостью.
+ways.synergy.desert_strider.name,Странник Пустыни
+ways.synergy.desert_strider.epithet,Странник Пустыни
+ways.synergy.desert_strider.desc,Соединяет йокуданскую поступь с неутомимой разведкой среди дюн и суровых рубежей.
+ways.synergy.dawn_singer.name,Певец Рассвета
+ways.synergy.dawn_singer.epithet,Певец Рассвета
+ways.synergy.dawn_singer.desc,Сливает искусство Певца Меча со светлым дозором Стража или дерзким клинком Корсара.
+ways.synergy.resonance.name,Резонанс Призваний
+ways.synergy.resonance.epithet,Идущий Двумя Путями
+ways.synergy.resonance.desc,"Любые два активных Пути входят в созвучие, давая +5% к росту деяний и двойной титул."
+input.action.cycleArrow,Сменить тип стрел
+ways.arrow.standard,Стрела
+ways.arrow.broadhead,Охотничья стрела
+ways.arrow.silverBodkin,Посеребрённая бронебойная стрела
+ways.arrow.venomBarbed,Ядовитая зазубренная стрела
+ways.arrow.pitchFire,Смоляно-огненная стрела
+ways.arrow.hoarfrost,Инеевая стрела
+ways.arrow.aetherFlare,Эфирно-сигнальная стрела
+ways.arrow.tag.std,ОБЫ
+ways.arrow.tag.brd,ОХТ
+ways.arrow.tag.slv,СРБ
+ways.arrow.tag.vnm,ЯД
+ways.arrow.tag.fir,ОГН
+ways.arrow.tag.frs,ИНЙ
+ways.arrow.tag.flr,СГН
+ways.arrow.cycled,Колчан переключён на: {name} ({count}).
+ways.arrow.fallback,Последние «{name}» закончились; взяты обычные стрелы.
+ways.arrow.noneCarried,В рюкзаке нет других типов стрел.
+ways.arrow.campfireRelit,Смоляно-огненная стрела вновь разжигает потухший костёр.
+ways.arrow.flareLit,"Сигнальная вспышка ярко горит, привлекая любопытные взгляды."
+ways.fletch.batch5,Сделать ×5
+ways.bow.sweetSpot,Точный натяг!
+ways.bow.overHoldCancel,Руки слабеют; тетива ослабляется.
+ways.bow.pinningShot,Подрезающий выстрел замедляет цель ({target})!
+ways.bow.interruptShot,Выстрел сбивает замах цели ({target})!
+ways.bow.ambushShot,Засадный выстрел! ({mult}×)
+ways.trap.ironJaw,Медвежий капкан
+ways.trap.briarCaltrops,Терновые чесноки
+ways.trap.pitchFirepot,Смоляной огненный горшок
+ways.trap.huntersLure,Охотничья приманка
+ways.trap.frostVenomSnare,Морозно-споровый силок
+ways.trap.arming,Установка: {name}...
+ways.trap.tossing,Бросок: {name}...
+ways.trap.placed,Установлено: {name}.
+ways.trap.reclaimed,Подобрано: {name}.
+ways.trap.reclaimHint,[E] Забрать: {name}
+ways.trap.capReached,Уже установлено {cap} ловушек; самая старая срабатывает вхолостую.
+ways.trap.busy,Сейчас нельзя установить ловушку.
+ways.trap.winded,"Слишком мало сил, чтобы поставить ловушку."
+ways.trap.cancelled,Установка ловушки прервана.
+ways.trap.triggered,{name} срабатывает на цели ({target})!
+ways.trap.detonated,Ваша стрела подрывает {name}!
+ways.trap.lureActive,Запах и звон приманки приманивают врагов поблизости.
+ways.trap.coopDisabled,Полевые ловушки недоступны при игре по сети.
+ways.hud.trapsChip,Ловушки
+ways.bushcraft.fieldDress,Разделать добычу
+ways.bushcraft.fieldDressDone,Разделано ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Не осталось ничего пригодного для разделки.
+ways.bushcraft.bivouacSet,Бивуак следопыта разбит — спокойный отдых посреди глуши.
+ways.bushcraft.bivouacGuarded,Ваш приручённый спутник стережёт бивуак.
+ways.ranger.blaze.name,Зарубка на пути
+ways.ranger.blaze.automapNote,Зарубка пути
+ways.ranger.blaze.marked,Вы ставите меловую зарубку на полу и отмечаете её на карте.
+ways.track.wildTrail,Свежий след
+ways.track.campTrail,Следы вылазки
+ways.track.woundedPrey,Раненая добыча
+ways.track.whisperBlood,Свежие алые капли тянутся следом за раненой добычей.
+ways.track.whisperPaw,Глубокие отпечатки лап в земле — недавно прошли хищники.
+ways.track.whisperClaw,Резкие борозды от когтей исчерчивают землю впереди.
+ways.track.whisperHoof,Тяжёлые следы копыт пересекают тропу.
+ways.track.whisperDrag,Медленные глубокие борозды волочения тянутся по пыли.
+ways.track.whisperBoot,Свежие следы сапог уходят вперёд — поблизости разбойники или лазутчики.
+ways.track.quarryLocked,Добыча помечена: {name}.
+ways.track.listenHeard,За дверью слышны шаги ({count}).
+ways.track.coldDraft,Слабый холодный сквозняк тянет от камня неподалёку.
+ways.track.intelTopicLabel,Обменяться сводками о следах
+ways.track.intelQuestion,Какие вести принесли следопыты и путники с дорог?
+ways.track.intelHudGranted,Получены дорожные сведения от местных следопытов (24ч).
+ways.track.intelAlreadyDone,Сегодня вы уже обменивались сводками о следах в этой провинции. Возвращайтесь после рассвета.
+ways.track.intelReplyHotspot,Вы делитесь знаками и предупреждениями с дорог и узнаёте о свежих следах близ {place}.
+ways.track.intelReplyTavern,"Вы сверяете приметы и слухи с завсегдатаями, обеспечив себе более безопасный путь сегодня."
+ways.track.intelReplyTraveler,"Вы сверяете дорожные приметы с путником у очага, намечая безопасные тропы на завтра."
+ways.track.travelerIntelOpt,[Сводки о следах] Сверить дорожные приметы и следы
+ways.druid.form.wolf,Лесной волк
+ways.druid.form.bear,Великий медведь
+ways.druid.form.bat,Гигантская летучая мышь
+ways.druid.form.spriggan,Терновый спригган
+ways.druid.shift.enter,Ваши кости покоряются дикой природе — вы принимаете облик: {form}.
+ways.druid.shift.revert,"Дикий облик рассеивается, и вы вновь обретаете смертную форму."
+ways.druid.shift.lockedRank,"Путь Друида ещё недостаточно глубок, чтобы принять облик: {form}."
+ways.druid.shift.lockedLycan,"Кровь Хирсина властвует над вами — друидские облики не отзываются, пока вами правит зверь."
+ways.druid.shift.lockedOnline,"Дикие облики нельзя сплетать, пока вы идёте бок о бок с другими путниками."
+ways.druid.shift.lockedDisabled,Друидское оборотничество сейчас отключено в ваших настройках.
+ways.druid.shift.noCast,Лишь Терновый спригган способен творить заклинания в диком облике.
+ways.druid.shift.noSpyglass,Звериные глаза не могут смотреть в подзорную трубу.
+ways.druid.bat.featherGrace,Порыв лесного ветра смягчает ваш спуск.
+ways.druid.bat.winded,Крылья устают и теряют подъёмную силу — ищите опору!
+ways.druid.bat.warded,Чародейский оберег прижимает ваши крылья к земле.
+ways.druid.ability.howl.name,Вой стаи
+ways.druid.ability.howl.cast,"Ваш вой катится над чащей, откликаясь родичам и чуя {count} живых существ."
+ways.druid.ability.roar.name,Рёв медведя
+ways.druid.ability.roar.cast,Громовой рёв сотрясает землю перед вами.
+ways.druid.ability.sonar.name,Эхолокация
+ways.druid.ability.sonar.cast,Резкий крик отражается эхом от {count} силуэтов во тьме.
+ways.druid.ability.cooldown,«{ability}» требует {secs} с до повторного зова.
+ways.druid.ability.needForm,"Примите дикий облик, прежде чем взывать к его голосу."
+ways.druid.commune.name,Единение с землёй
+ways.druid.commune.start,"Вы преклоняете колено и прислушиваетесь к корням, ветру и камню..."
+ways.druid.commune.combat,"Нельзя вступить в единение с землёй, пока обнажены клинки."
+ways.druid.commune.cooldown,Земля недавно отвечала вам — повремените перед новым единением.
+ways.druid.commune.result,Земля отвечает: {summary}
+ways.druid.weather.name,Гармония погоды
+ways.druid.weather.cast,"Вы возносите тихую молитву Кинарет, и небеса начинают смягчаться."
+ways.druid.weather.cooldown,Взывать к небесам можно лишь раз в сутки.
+ways.druid.weather.lockedRank,Гармония погоды открывается на ступени Хранителя Вирда.
+ways.druid.town.warn,"Горожане в страхе отшатываются от вашего дикого облика — верните человеческий вид, пока не вмешалась стража."
+ways.druid.town.guard,Городская стража спешит прогнать дикого зверя с улиц!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Покров ветра
+ways.druid.hud.tideSkin,Дар прилива
+ways.druid.lich.taintConsecrate,Тлетворная скверна нежити отталкивает живую рощу; скройте свою суть или сперва очистите скверну.
+ways.wildbond.defaultName,Дикий спутник
+ways.wildbond.stance.wait,Ждать
+ways.wildbond.stance.defensive,Охрана
+ways.wildbond.stance.aggressive,Охота
+ways.wildbond.stance.follow,Рядом
+ways.wildbond.trust.kin,Родной
+ways.wildbond.trust.loyal,Преданный
+ways.wildbond.trust.wary,Спокойный
+ways.wildbond.trust.skittish,Пугливый
+ways.wildbond.needWay,"Примите клятву Пути Друида или Пути Следопыта, чтобы создать Дикую связь."
+ways.wildbond.notBeast,Лишь дикие звери пустошей способны откликнуться на Дикую связь.
+ways.wildbond.needSprigganRank,Лишь Хранитель Сердцевины Пути Друида способен связаться со спригганом.
+ways.wildbond.capFull,Ваша Дикая связь уже заполнена ({cur}/{max}).
+ways.wildbond.tooFierce,"Этот зверь пока слишком свиреп, чтобы внять вашему зову."
+ways.wildbond.needCalmOrLure,Успокойте зверя или предложите Сердцевинную приманку перед созданием связи.
+ways.wildbond.bonded,{name} отвечает на ваш зов и шагает рядом с вами.
+ways.wildbond.packFull,{name} не может нести более {max} предметов.
+ways.wildbond.epithetEarned,Глубокое доверие расцветает — отныне вашего спутника зовут {name}.
+ways.wildbond.petted,{name} доверчиво прижимается к вашей ладони.
+ways.wildbond.needPoultice,"У вас нет Живой припарки, чтобы позаботиться о спутнике."
+ways.wildbond.fed,{name} принимает Живую припарку — силы и доверие восстановлены.
+ways.wildbond.epithetLocked,"Укрепите доверие с {name}, прежде чем выбирать прозвище."
+ways.wildbond.renamed,Отныне вашего спутника зовут {name}.
+ways.wildbond.whistle.name,Свист зверя
+ways.wildbond.whistle.none,"Ваш свист разносится по диким землям, но ни один связанный зверь не откликается."
+ways.wildbond.whistle.called,Резкий свист возвращает ваших диких спутников к ноге.
+ways.wildbond.rescuedItems,Дикая связь затихла: {count} предмет(ов) возвращено в ваш рюкзак.
+ways.wildbond.tameTitle,Дикая связь: {name}
+ways.wildbond.tamePrompt,Существо спокойно наблюдает за вами. Установить Дикую связь?
+ways.wildbond.opt.bond,Связать как дикого спутника
+ways.wildbond.statusLine,ОЗ: {hp}/{maxHp}  ·  Доверие: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Погладить и похвалить
+ways.wildbond.opt.feed,Подлечить Живой припаркой
+ways.wildbond.opt.pack,Открыть вьюк ({cur}/{max})
+ways.wildbond.opt.stance,Сменить стойку ({stance})
+ways.wildbond.stanceSet,Стойка {name}: {stance}.
+ways.wildbond.opt.epithet,Выбрать прозвище
+ways.wildbond.opt.dismiss,Отпустить в дикие земли
+ways.wildbond.dismissedItems,{name} возвращается в дикие земли. {count} предмет(ов) возвращено в ваш рюкзак.
+ways.wildbond.dismissed,{name} с миром возвращается в дикие земли.
+ways.wildbond.recovered,{name} восстановил силы и вновь бежит рядом с вами.
+ways.wildbond.townWait,{name} терпеливо ждёт за городскими стенами.
+ways.wildbond.knockedOut,"{name} отступает зализывать раны и вернётся, когда окрепнет."
+ways.wildbond.levelUp,{name} становится свирепее (ур. {lvl})!
+ways.wildbond.roster.head,Спутники Дикой связи ({used} из {cap})
+ways.wildbond.roster.trust,Доверие {n}% ({tier})
+ways.wildbond.epithet.1,Тенешкур
+ways.wildbond.epithet.2,Тернозуб
+ways.wildbond.epithet.3,Ветробег
+ways.wildbond.epithet.4,Страж Рощи
+ways.wildbond.epithet.5,Пеплоклык
+ways.wildbond.epithet.6,Лунослед
+ways.wildcraft.disabled,Полевое травное дело Друида сейчас отключено.
+ways.wildcraft.needRank,"Углубите Путь Друида, чтобы приготовить: {name}."
+ways.wildcraft.needHerbs,"Соберите больше трав ({family}), чтобы приготовить: {name}."
+ways.wildcraft.crafted,Приготовлено: {count}× {name}.
+ways.wildcraft.grove.combat,"Нельзя посадить Священную рощу, пока обнажены клинки."
+ways.wildcraft.grove.wildOnly,Семя Священной рощи способно прорасти лишь в открытой дикой земле.
+ways.wildcraft.grove.water,Семя не может пустить корни на воде.
+ways.wildcraft.grove.occupied,Тёсаный камень и посты душат здешнюю почву; найдите нетронутую дикую землю.
+ways.wildcraft.poulticeUsed,Живая припарка затягивает раны и снимает дорожную усталость.
+ways.wildcraft.grovePlanted,"Изумрудные ростки образуют Живое святилище, укрывая это место на {days} дн."
+ways.wildcraft.hearthbloomUsed,"Тепло Травяного отвара очага разливается по телу, выравнивая дыхание и шаг."
+ways.wildcraft.wyrdPitchUsed,Смола и дикий яд покрывают ваши удары на 90 секунд.
+ways.wildcraft.lureReady,Держите Сердцевинную приманку рядом с диким зверем или соедините её с Охотничьей приманкой.
+ways.wildcraft.forage.doneToday,"Вы уже собрали всё, что росло здесь сегодня."
+ways.wildcraft.forage.found,Вы собираете дикие травы из подлеска: {count} шт.
+ways.wildcraft.livingPoultice,Живая припарка
+ways.wildcraft.livingPoultice.desc,"Восстанавливает 35% здоровья за 25 с, снимает кровотечение и скованность или лечит связанного зверя."
+ways.wildcraft.wildheartLure,Сердцевинная приманка
+ways.wildcraft.wildheartLure.desc,Привлекает и успокаивает диких зверей (+15 доверия при связи) и усиливает Охотничьи приманки.
+ways.wildcraft.sacredGroveSeed,Семя Священной рощи
+ways.wildcraft.sacredGroveSeed.desc,"Вне боя выращивает Живое святилище с меткой на карте, укрывающее привал (-75% засад)."
+ways.wildcraft.hearthbloomSteep,Травяной отвар очага
+ways.wildcraft.hearthbloomSteep.desc,"Согревающий настой, ускоряющий восстановление выносливости и снимающий стужу и усталость."
+ways.wildcraft.wyrdPitchResin,Смола Вирда и ядосок
+ways.wildcraft.wyrdPitchResin.desc,"Покрывает когти на 90 с, продлевает яды на оружии (+20%) и даёт 1.5× выход особых стрел и силков Следопыта."
+ways.wildcraft.hud.meta,Травное дело
+ways.wildcraft.wyrdPitchActive,Смола Вирда активна ({secs} с)
+ways.wildcraft.poulticeActive,Живая припарка восстанавливает здоровье ({secs} с)
+ways.wildcraft.groveMapLabel,Священная роща
+ways.wildcraft.family.leaf,Любой лист или цветок
+ways.wildcraft.family.berry,Любая ягода или плод
+ways.wildcraft.family.root,"Любой корень, кора или мох"
+ways.wildcraft.family.rare,Любой дикий гриб или редкая трава
+ways.druid.notice.title,Шёпот диких земель
+ways.druid.notice.activeBody,"Дровосеки и паломники Кинарет говорят о тревожном знаке поблизости: {event}. Следуйте за зелёным ветром, чтобы исцелить землю."
+ways.druid.notice.ambientBody,Жрецы Кинарет замечают беспокойных зверей и порченые корни на диких окраинах этой провинции. Ступите в открытые пустоши на зов природы.
+ways.druid.nature.resolved,Равновесие возвращается в «{site}»; дикие земли дышат свободнее.
+ways.druid.nature.groveKeepers,Хранители рощи
+ways.druid.nature.blightCult,Сеятели порчи
+ways.druid.nature.blightedGrove.c1,1. Изгнать [{f2}] и очистить осквернённый алтарь
+ways.druid.nature.blightedGrove.c2,2. Мирно очистить корни обрядом сприггана или Семенем Священной рощи (Восстановление / Изменение)
+ways.druid.nature.blightedGrove.c3,3. Оставить рощу на произвол судьбы
+ways.druid.nature.cagedBeast,Зверь в клетке
+ways.druid.nature.poachers,Браконьеры
+ways.druid.nature.poacherCamp.c1,1. Сломать силки и прогнать [{f2}] (бонус Дикой связи)
+ways.druid.nature.poacherCamp.c2,2. Запугать ловцов в облике Великого медведя или холодной властью (Знание улиц)
+ways.druid.nature.poacherCamp.c3,3. Выкупить свободу зверя (150 золотых)
+ways.druid.nature.poacherCamp.c4,"4. Пройти мимо, не вмешиваясь"
+ways.druid.nature.wilds,Дикие земли
+ways.druid.nature.cursedAlpha,Истерзанный вожак
+ways.druid.nature.cursedBeast.c1,1. Осторожно усмирить зверя (5 с перемирия ниже 35% ОЗ для очищения)
+ways.druid.nature.cursedBeast.c2,2. Унять проклятие издалека (Восстановление / Изменение)
+ways.druid.nature.cursedBeast.c3,3. Обойти зверя стороной
+ways.druid.nature.loggers,Лесорубы
+ways.druid.nature.encroachment.c1,1. Провести Границу равновесия между селением и рощей (Этикет / Спригган / Семя Священной рощи)
+ways.druid.nature.encroachment.c2,2. Прогнать [{f2}] из священного леса
+ways.druid.nature.encroachment.c3,3. Оставить лесорубов и лес разбираться самим
+ways.druid.nature.ceasefire,"Истерзанный вожак слабеет — союзники отступают на 5 секунд, чтобы вы успели снять проклятие!"
+ways.druid.nature.blightedGrove.c4,2. Встать на сторону [{f2}] ради сбора порченого сока
+ways.druid.nature.poacherCamp.c2atk,2. Помочь [{f2}] удержать добычу за долю шкур
+ways.druid.nature.cursedBeast.c4,2. Добить истерзанного зверя и забрать его шкуру
+ways.druid.nature.encroachment.c4,2. Встать на сторону [{f2}] и нарубить леса для деревни
+ways.wildcraft.ui.satchel,Полевая сумка дикого травничества
+ways.wildcraft.ui.forage,Собрать дикие травы
+ways.wildcraft.ui.prepare,Приготовить
+ways.trap.disabled,Ловушки следопыта сейчас отключены.
+ways.trap.blocked,Сейчас невозможно установить ловушку.
+ways.druid.form.noCast,В зверином облике нельзя творить заклинания.
+ways.fletch.title,Полевое изготовление стрел
+ways.arrow.selectStandard,Взять обычные стрелы
+ways.holdup.trailSensePrompt,Свежие следы и приглушённый шёпот впереди выдают засаду у дороги.
+ways.holdup.trailSenseSlip,[Чутьё тропы] Обойти стороной и проскользнуть незамеченным
+ways.holdup.trailSenseFlank,[Следопыт] Зайти с наветренной стороны во фланг их главарю
+ways.holdup.trailSenseWalkIn,Выйти открыто и встретить их лицом к лицу
+ways.holdup.trailSenseEvaded,"Вы бесшумно огибаете гребень, оставляя разбойников караулить пустую дорогу."
+ways.holdup.trailSenseFlanked,Вы незаметно занимаете фланг на возвышенности; их главарь прямо на мушке.
+ways.travel.turnTablesOpt,[Следопыт] Перехватить инициативу — зайти им во фланг незаметно
+ways.travel.turnTablesDone,"Вы бесшумно заходите во фланг, пока налётчики стерегут дорогу; их главарь помечен как добыча."
+ways.druid.nature.seedSpent,Потрачено 1× Семя Священной Рощи
+ways.druid.cursedBeast.title,Преклонённый {name}
+ways.druid.cursedBeast.prompt,"Измученный вожак опустился на колени, содрогаясь от тёмной порчи. Действуйте быстро, пока безумие не вернулось."
+ways.druid.cursedBeast.optCleansePoultice,Очистить и отпустить (1× Живой компресс)
+ways.druid.cursedBeast.optCleanseSpriggan,Очистить и отпустить (обряд Тернового сприггана)
+ways.druid.cursedBeast.optCleanseRoll,Очистить и отпустить (Восстановление / Изменение)
+ways.druid.cursedBeast.optBond,Приручить как дикого спутника (Дикая связь)
+ways.druid.cursedBeast.optLeave,Оставить с миром
+ways.druid.cursedBeast.cleanseFail,Порча сопротивляется обряду — зверь вновь бросается в бой!
+ways.druid.cursedBeast.cleansedPoultice,"Живой компресс вытягивает порчу. Освободившись, {name} уносится в чащу, оставляя {herb}."
+ways.druid.cursedBeast.cleansed,"Проклятие рассеивается в изумрудном свете. Освободившись, {name} уносится в чащу, оставляя {herb}."
+ways.wildcraft.lureCalmed,"Приманка Дикого сердца успокаивает диких зверей поблизости ({count}); подойдите, чтобы заключить Дикую связь."
+ways.wildbond.opt.rename,Переименовать
+ways.wildbond.opt.saveName,Сохранить
+ways.ui.harmonyExplain,+30 Единение: +10% деяний Пути · −30 Разлад: пассивные бонусы Пути вдвое ниже.
+ways.dialogue.epithetGreet,"Рад встрече, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Опасная зона
+ways.overworld.windLabel,Ветер: {dir}
+ways.overworld.windCalm,Ветер: штиль
+ways.ui.unlocksTitle,Открывается по рангам
+ways.ui.howToUseTitle,Как использовать способности
+ways.druid.tenet.4,"− Гармония: вставай на сторону браконьеров или скверны, либо поднимай тревогу в городе в зверином облике."
+ways.ranger.tenet.4,− Гармония: рань горожан ловушками или вставай на сторону разбойников против защитников и путников.
+ways.druid.unlock.r1,"Форма Лесного волка (+30% скорости, ночное зрение), Вой Стаи, Единение с землёй, Дикая связь (1 зверь), Припарка и Сердцевинная приманка."
+ways.druid.unlock.r2,"Форма Великого медведя (+35% HP, Рёв), Бережный сбор (+1 трава), Семя Священной рощи и Травяной отвар."
+ways.druid.unlock.r3,"Форма Гигантской летучей мыши (полёт, эхолокация, 4с Плавного падения), Гармония погоды, Смола Вирда."
+ways.druid.unlock.r4,"Форма Тернового сприггана (−25% маны, +20% скорости каста, мир со зверями), Дар прилива (дыхание под водой, +60% плавания; R-III у аргониан), 2-й зверь Дикой связи."
+ways.druid.unlock.r5,Первородная эволюция (пик характеристик форм и когти уровня даэдра; +20% скейлинг без оружия/когтями).
+ways.ranger.unlock.r1,"Стрелы Broadhead, Silver-Bodkin (серебро), Venom и Aether-Flare; Капкан, Чесноки, Охотничья приманка; Дикая связь (1 зверь); следы 660 м; подветренная скрытность (−15%)."
+ways.ranger.unlock.r2,Стрелы Pitch-Fire и Hoarfrost; Огненный горшок и Морозно-ядовитый силок; Подрезающий выстрел; Бивуак; Холодный сквозняк; следы 720 м.
+ways.ranger.unlock.r3,Silver-Bodkin → мифрил; +10% пробивания брони и обход с фланга по добыче; подветренная скрытность (−22%); следы 780 м.
+ways.ranger.unlock.r4,Лимит установленных ловушек 4 → 5; следы 840 м.
+ways.ranger.unlock.r5,Silver-Bodkin → даэдра; +20 к попаданию и +35% урона из засады по добыче; подветренная скрытность (−30%); следы 900 м.
+ways.druid.howto.1,"Формы зверя, Вой/Рёв/Сонар, Единение, Гармония погоды и Свист зверя автоматически появляются в книге заклинаний — перетащи их на слоты 1–0."
+ways.druid.howto.2,"Примени заклинание формы один раз, чтобы превратиться (3-е лицо); примени ту же форму повторно, чтобы вернуться в обычный облик."
+ways.druid.howto.3,"Собирай травы и готовь снадобья в полевом сатчеле ниже, затем используй их из инвентаря или с панели быстрого доступа."
+ways.ranger.howto.1,"Выбирай спецстрелы через Инвентарь → Использовать, хотбар, клавишу CycleArrow (Настройки › Управление) или клик по счётчику стрел; крафт — в Флетчинге."
+ways.ranger.howto.2,"Ставь ловушки из инвентаря или хотбара; нажми E на сработавшем капкане, чтобы забрать его, или выстрели в горшок/силок для подрыва."
+ways.ranger.howto.3,"Нажми E или Info на 3D-следах, чтобы отметить добычу; Зарубка и Свист зверя находятся в книге заклинаний (вынеси на хотбар)."
+ways.ui.quickActionsTitle,Быстрые действия
+ways.ui.hotbarSlotted,{ability}: добавлено в слот {slot} панели.
+ways.ui.actRevertForm,Вернуть облик
+ways.ui.actCycleArrow,Стрела: {name}
+ways.ui.actLockQuarry,Отметить добычу
+ways.ui.actBlazeTrail,Зарубка на пути
+ways.ui.actWhistle,Свист зверя
+ways.ui.actWorldOnly,Доступно в живой игре.
+ways.prey.boardTitle,Неуловимая добыча: {name}
+ways.prey.boardBody,Местные охотники видели зверя {name} к {dir} в землях {region}. Выследите и сразите его за {gold} зол. и охотничью славу.
+ways.prey.boardFrom,Местные следопыты
+ways.prey.accepted,Неуловимая добыча отмечена: {name} ({dir}).
+ways.prey.spotted,Впереди свежие следы — {name} рыщет рядом!
+ways.prey.slain,Неуловимая добыча повержена: {name}! Награда: {gold} зол. и {deeds} веховых деяний.
+ways.druid.holdup.optBearRoar,[Облик медведя] Зарычать на разбойников — запугать их
+ways.druid.holdup.bearTriumph,Ваш громовой рёв медведя ломает их дух — они бросают {gold} зол. и кидаются в кусты!
+ways.druid.holdup.bearFled,Ваш первобытный рёв сотрясает дорогу; разбойники бледнеют и разбегаются без боя.
+ways.druid.holdup.bearFail,Отчаявшиеся разбойники собирают волю в кулак и бросаются на вас с клинками!
+ways.rumor.topicLabel,Слухи диких земель
+ways.rumor.question,Говорили ли путники о странных следах или тревоге в этих краях?
+ways.rumor.replyHotspot,Бывалый разведчик тихо говорит: «Тени сгущаются у {place} в {region}. Я отметил тропу».
+ways.rumor.replyNature,"Травники шепчутся, что природа неспокойна у {site} в {region}."
+ways.rumor.replyPrey,"Охотники у очага вполголоса говорят о {prey}, рыщущем в дебрях {region}."
+ways.rumor.replyFallback,"Опытные путники делятся тихими вестями о тайных тропах {region}, облегчая вам путь."
+ways.rumor.alreadyHeard,Вы уже собирали слухи диких земель в этой провинции сегодня. Вернитесь после рассвета.
+ways.rumor.hudReward,Получены вести о диких землях (+10 деяний Пути).
+ways.track.class.boot,Следы сапог
+ways.track.class.paw,Звериные следы
+ways.track.class.claw,Следы когтей
+ways.track.class.hoof,Следы копыт
+ways.track.class.drag,Следы волочения
+ways.track.size.lone,один
+ways.track.size.few,несколько
+ways.track.size.many,много
+ways.track.owWho,Следы: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Дым костра ({cls})
+ways.track.campWho,Лагерь: {name}
+ways.track.campWhoSize,Лагерь: {name} ({count})
+ways.track.whisperWho,Впереди свежие следы: {name}.
+ways.track.whisperWhoSize,Впереди свежие следы: {name} ({count}).
+ways.wildcraft.forageOutdoorsOnly,Собирать травы можно только на сухой земле под открытым небом.
+ways.druid.ability.spriggan.name,Чутьё природы
+ways.spell.innateDesc,Врождённая способность Путей Тамриэля (0 маны). Перетащите на панель или применяйте напрямую.
+ways.spell.cannotDelete,Врождённые способности Путей нельзя удалить.
+ways.trap.craftJaw,Капкан (20 зол.)
+ways.trap.craftCaltrops,Шипы (20 зол.)
+ways.trap.craftLure,Приманка (20 зол.)
+ways.trap.craftFirepot,Огненный горшок (35 зол.)
+ways.trap.craftSnare,Ледяная петля (35 зол.)
+ways.trap.crafted,Изготовлено: {count}× {name} ({cost} зол. за детали).
+ways.trap.needGold,Нужно {cost} зол. на детали ловушки.
+ways.trap.needRank,Требуется Путь Рейнджера ранга {r}+.
+ways.arrow.venomApplied,Ядовитая стрела отравляет цель.
+ways.ranger.blaze.markedGround,Вы ставите меловой знак на земле впереди ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,Вы отмечаете это место на карте подземелья.
+ways.ranger.blaze.noSurface,Нет твёрдой поверхности для меловой метки.
+ways.druid.weather.indoors,Гармонию Погоды можно творить только под открытым небом.
+ways.druid.bat.hint,"Гигантская летучая мышь: летай свободно, кликай для укуса или используй Эхолокацию (хотбар/книга) для поиска врагов и тайн."
+ways.druid.ability.voice.name,Голос Звериного Облика
+ways.druid.commune.indoors,Общение с Землёй требует открытого неба и дикой земли.
+ways.druid.commune.fullMoon,полнолуние усиливает дикие облики
+ways.druid.commune.rainy,дождь питает травы рядом
+ways.druid.commune.clear,спокойное небо
+ways.druid.commune.waterYes,рядом есть пресная вода
+ways.druid.commune.waterNo,рек и озёр рядом нет
+ways.druid.commune.herbsSome,травы отмечены на компасе (20с): {count}
+ways.druid.commune.herbsNone,нет трав в радиусе 45м
+ways.druid.commune.distSome,нарушений природы рядом: {count}
+ways.druid.commune.distNone,нарушений природы нет
+ways.rest.bivouac,"Бивуак следопыта активен: без скованности, -50% шанс засады, сон в умеренном климате."
+ways.spell.badge,Способность Пути
+ways.spell.desc.wolf,"Превращение в Лесного Волка (3-е лицо). Быстрый спринт, ночное зрение, +25% урона с фланга по Добыче/питомцу. Повторный каст возвращает облик."
+ways.spell.desc.bear,"Превращение в Большого Медведя (3-е лицо). Много ОЗ и природной брони, оглушающие когти, запугивание разбойников на дороге. Повторный каст возвращает облик."
+ways.spell.desc.bat,"Превращение в Гигантскую Летучую Мышь (3-е лицо). Свободный полёт (тратит выносливость/магию), ночное зрение, 4с плавного спуска при выходе. Уязвима к стрелам и огню."
+ways.spell.desc.spriggan,"Превращение в Тернового Сприггана (3-е лицо). Доступны заклинания (-25% цена, +20% скорость), шипы отражают урон, успокаивает зверей. Уязвим к огню."
+ways.spell.desc.formVoice,"Активная сила текущей формы: Вой стаи (лечит союзников), Рёв медведя (оглушает врагов), Эхолокация мыши (35м) или Чутьё природы сприггана."
+ways.spell.desc.commune,"Ритуал снаружи вне боя (2с, 1/час). Показывает фазу луны/дождь, воду рядом, события защиты природы и отмечает травы (45м) на компасе на 20с."
+ways.spell.desc.weather,"Ритуал снаружи с III ранга (1/день). Смягчает бурю, дождь, снег или туман на 6 игровых часов."
+ways.spell.desc.blaze,Ставит яркую меловую стрелку на земле впереди (до 16 активных). В подземельях также добавляет заметку на карту.
+ways.spell.desc.whistle,Призывает приручённых зверей прямо к вам.
+ways.quarry.lockedMsg,"Добыча отмечена: {name} (120с) — видна на компасе, даёт бонусы боя Рейнджера и Волка."
+ways.quarry.noneNearby,Нет врагов или свежих следов в радиусе 45м для отметки Добычи.
+ways.ui.actLockQuarryTip,Отмечает ближайшего врага или след (45м) как Добычу на 120с: метка на компасе + бонусы боя Рейнджера и Волка.
+ways.ui.reflectRequired,"Отдохните у костра, в Священной роще, у святилища, в своём доме или снятой комнате таверны (Отдых › Поразмышлять о Путях), чтобы менять клятвы, синергии и эпитет."
+ways.ui.reflectActive,"Время размышлений — можно давать или снимать клятвы Путей, менять синергию и эпитет."
+ways.rest.sacredGrove,"Святилище Священной рощи активно: тепло лагеря, −75% к риску засады и доступно «Размышление о своих путях»."
+ways.druid.nature.spawned,Впереди неспокойно в диких землях: {site}.
+ways.druid.nature.cursedSlain,"{site} пал в бою; дикие земли затихли, но скверна так и не была очищена."
+ways.druid.nature.failedHeader,СОБЫТИЕ ПРОВАЛЕНО: {name}
+ways.druid.nature.consequencesHeading,Последствия:
+ways.druid.nature.poacherBeastSaved,"Спасённый зверь свободен — подойдите, чтобы заключить Дикую связь."
+ways.druid.nature.poacherBeastLost,"Пленённый зверь погиб до того, как браконьеры были прогнаны."
+ways.druid.nature.sidedAgainst,Вы встали на сторону [{foe}] против дикой природы.
+ways.druid.nature.abandoned,"Вы покинули поляну до того, как равновесие было восстановлено."
+ways.druid.nature.leftAlone,Вы оставили поляну в покое.
+ways.druid.nature.deedsGain,+{n} подвигов друида
+ways.druid.nature.harmonyChange,{delta} гармонии друида
+ways.druid.nature.kynarethRep,{delta} репутации у Кинарет
+ways.druid.nature.noDeeds,Ключевые подвиги друида не получены
+ways.druid.nature.blightUnpurged,Скверна осталась неочищенной

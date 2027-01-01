@@ -66,11 +66,14 @@ import { recordBestiaryKill } from '../systems/bestiary/bestiaryStore.js';
 import { CORPSE_ACTIVATION_DISTANCE, RAY_DISTANCE } from '../player/activate.js';
 import { enemyDisplayName, ENEMY_BASICS } from '../characters/enemy/enemyBasics.js';
 import { FlatAnim, isAnimatedFlat } from '../render/flatAnimation.js'; // AUDIT DEX B3: a corpse of more than one frame animates, as DFU's billboard does
-import { localizedText, getLocalizedEnemyName } from '../systems/textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language; L10N3e: and the enemy's name
+import { localizedText, getLocalizedEnemyName, t } from '../systems/textManager.js'; // L10N3d: DFU's Internal_Strings, read in the player's language; L10N3e: and the enemy's name
 import { silverFindAt } from '../systems/silverFinds.js'; // SILVER-FINDS: a body opened holds silver now and then
 import { registerCorpse, getCorpse, canHarvestCorpseWithInventory, classifyCorpseEntityType } from '../systems/necromancy/corpseRegistry.js';
 import { hideOfFoe } from '../net/professionLaw.js';
 import { isNecroActive } from '../systems/necromancy/necroConfig.js';
+import { isWayActive, recordWayDeed } from '../systems/ways/waysCore.js';
+import { createSurvivalItem, TEMPLATE as SURVIVAL_TPL } from '../systems/survival/items.js';
+import { recordBestiaryHarvest } from '../systems/bestiary/bestiaryStore.js';
 
 let _corpseClockReader = () => 0;
 export function setCorpseClockReader(fn) {
@@ -578,8 +581,9 @@ function corpsePrelude(entry, playerEntity, say) {
     entry.lootDisabled = true;
     const canSkin = entry.hide || (entry.entity?.mobileType != null && hideOfFoe(entry.entity.mobileType) != null);
     const canHarvest = !entry._necroHarvested && !entry.entity?._necroHarvested;
-    // Only completely disable the corpse billboard if neither skinning nor harvesting remains
-    if (!canSkin && !canHarvest) {
+    const canDress = canFieldDressCorpse(entry);
+    // Only completely disable the corpse billboard if neither skinning, harvesting, nor Ranger field-dressing remains
+    if (!canSkin && !canHarvest && !canDress) {
       entry.corpseDisabled = true;
     }
     say(localizedText('theBodyHasNoTreasure', 'The body has no treasure.'));
@@ -693,4 +697,56 @@ export function takeCorpseLoot(entry, playerEntity, say = () => {}) {
   }
   say(n === 1 ? 'You take 1 item.' : `You take ${n} items.`);
   return n;
+}
+
+// ── WAYS-W2: Ranger Bushcraft [Field-Dress] (strictly below Search on beast/monster corpses) ──
+
+/** True if `entry` is a beast/monster corpse eligible for Ranger `[Field-Dress]` (once per corpse). */
+export function canFieldDressCorpse(entry) {
+  if (!entry || !isWayActive('ranger')) return false;
+  if (entry._rangerFieldDressed || entry.entity?._rangerFieldDressed || entry.foeRef?._rangerFieldDressed) return false;
+  const mt = entry.foe ?? entry.mobileType ?? entry.entity?.mobileType ?? null;
+  if (mt == null) return false;
+  // Beasts and monsters (mobileType < 128 or has a hide) — never humanoid townsfolk
+  const isBeastOrMonster = (typeof mt === 'number' && mt < 128) || Boolean(entry.hide || hideOfFoe(mt) != null);
+  return isBeastOrMonster;
+}
+
+/**
+ * Performs Ranger `[Field-Dress]` on a fallen beast/monster corpse:
+ * yields C&C Raw Meat (when available), updates Bestiary harvest, records Ranger field deeds,
+ * and marks the corpse field-dressed so it cannot be repeated.
+ */
+export function fieldDressCorpse(entry, playerEntity, { say = null } = {}) {
+  if (!canFieldDressCorpse(entry) || !playerEntity) {
+    const msg = t('ways.bushcraft.fieldDressNothing', 'Nothing usable left to field-dress.');
+    say?.(msg);
+    return { ok: false, yields: [], message: msg };
+  }
+  entry._rangerFieldDressed = true;
+  if (entry.entity) entry.entity._rangerFieldDressed = true;
+  if (entry.foeRef) entry.foeRef._rangerFieldDressed = true;
+
+  const mt = entry.foe ?? entry.mobileType ?? entry.entity?.mobileType ?? null;
+  const targetName = (mt != null ? corpseEntityName(mt) : null) ?? entry.entity?.name ?? 'beast';
+  const yields = [];
+  playerEntity.items = playerEntity.items || [];
+
+  // 1. C&C Raw Meat (canonical survival item factory)
+  const meat = createSurvivalItem(SURVIVAL_TPL.RawMeat);
+  if (meat) {
+    addItem(playerEntity.items, meat);
+    yields.push(meat.name || 'Raw Meat');
+  }
+
+  // 2. Bestiary harvest entry + Ranger field deed
+  if (mt != null) {
+    recordBestiaryHarvest(playerEntity, { mobileType: mt, _key: entry.key ?? `fd:${mt}` }, { regionIndex: playerEntity?.regionIndex ?? null });
+  }
+  recordWayDeed('ranger', { bucket: 'field', amount: 4, entity: playerEntity });
+
+  const lootText = yields.join(', ') || 'provisions';
+  const msg = t('ways.bushcraft.fieldDressDone', 'Field-dressed {target}: {loot}.', { target: targetName, loot: lootText });
+  say?.(msg);
+  return { ok: true, yields, message: msg };
 }

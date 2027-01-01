@@ -680,8 +680,19 @@ export function tacticsStep(ai, dx, dz) {
       clearBlowState(ai);
     } // knocked, paralysed or turned away in the gap: the chain is spent
   }
-  // A charge running its lane - committed; the verdict swept between its turns
-  if (s.state === 'dash') return dashTurn(ai, s, now, skipped);
+  // WAYS-W2: rooted foe (#785 Iron Jaw Trap) cannot dash, leap, backoff, or kite!
+  const rooted = ai.rootUntil > 0 && now < ai.rootUntil;
+  // A charge running its lane - committed; broken immediately if rooted!
+  if (s.state === 'dash') {
+    if (rooted) {
+      s.dash = null;
+      s.state = 'engage';
+      clearBlowState(ai);
+      ai.moving = false;
+    } else {
+      return dashTurn(ai, s, now, skipped);
+    }
+  }
   // A wind-up, once begun, is committed - it lands where it was aimed whether or not the target stays in sight
   if (s.state === 'windup' && s.blow) return windupTurn(ai, s, now, skipped);
   if (s.key !== key) {
@@ -718,6 +729,7 @@ export function tacticsStep(ai, dx, dz) {
       return true;
     }
     if (
+      !rooted &&
       !v.fearless &&
       !v.shadowBoss &&
       s.hp.length > 1 &&
@@ -785,7 +797,7 @@ export function tacticsStep(ai, dx, dz) {
     // AUDIT TACT A1: inside the bow band's near edge it backs out, past the edge, and only then stands to shoot.
     // FEEDBACK: with or without a token (the token is the shot's, not the step's), it turns and walks out, one burst of
     // at most KITE_MAX - caught, or a wall at its back, and it fights hand to hand until its kite is back
-    if (s.kiting ? dist < TACT.KITE_OUT : dist < TACT.KITE_IN) {
+    if (!rooted && (s.kiting ? dist < TACT.KITE_OUT : dist < TACT.KITE_IN)) {
       if (!s.kiting) {
         s.kiting = true;
         s.kiteUntil = now + TACT.KITE_MAX;
@@ -1233,6 +1245,7 @@ export function signatureReaches(ai, ent, kind, dist, near, dx, dz) {
  *  point, never a flyer. A shape of reach: never out of it. */
 export function gapCloses(ai, kind, dist, dx, dz, ent = null) {
   if (kind !== 'charge' && kind !== 'leap') return false;
+  if (ai?.rootUntil > 0 && clock() < ai.rootUntil) return false;
   const P = BLOW[kind];
   if (!(dist >= P.from && dist <= (kind === 'charge' ? P.to : P.range))) return false;
   if (kind === 'leap' && ENEMY_BASICS[ent?.mobileType]?.behaviour === 'Flying') return false;

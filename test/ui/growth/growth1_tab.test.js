@@ -55,12 +55,14 @@ const family = (m, id) => m.families.find((f) => f.id === id);
 
 test('GROWTH1 THE TAB: Growth stands after Stats in the window\'s one list; a landing names it, a page of it, or a family\'s guide - each a Growth landing, no other tab\'s (mutants: the tab left out; a family landing unread; the leaf drifting from the tab)', () => {
   const menu = rd('src/ui/enhanced/enhancedMenu.js');
-  assert.match(menu, /const PAUSE_TABS = Object\.freeze\(\[\['quests', 'Quests'\], \['stats', 'Stats'\], \['growth', 'Growth'\], \['holdings', 'Holdings'\],/);
+  // [DFF-INTENT] Bestiary tab (808dca437) stands between Growth and Holdings; Growth still stands right after Stats
+  assert.match(menu, /const PAUSE_TABS = Object\.freeze\(\[\['quests', 'Quests'\], \['stats', 'Stats'\], \['growth', 'Growth'\], \['bestiary', 'Bestiary'\], \['holdings', 'Holdings'\],/);
   assert.match(menu, /growth: pauseGrowth,/);
   assert.match(menu, /else if \(growthPageAt\(at\)\) pauseTab = 'growth';/);
   assert.match(menu, /resetGrowthTab\(at\);/);
-  assert.deepEqual(GROWTH_PAGE_SECTIONS.map(([id]) => id), ['level', 'specs', 'firmament', 'captain']);
-  for (const at of ['growth', 'level', 'specs', 'firmament', 'captain', 'specs:arcane', 'specs:martial']) assert.equal(growthPageAt(at), true, at);
+  // [DFF-INTENT] Ways of Tamriel adds 'ways' to GROWTH_PAGE_SECTIONS (between specs and firmament) without touching PAUSE_TABS
+  assert.deepEqual(GROWTH_PAGE_SECTIONS.map(([id]) => id), ['level', 'specs', 'ways', 'firmament', 'captain']);
+  for (const at of ['growth', 'level', 'specs', 'ways', 'firmament', 'captain', 'specs:arcane', 'specs:martial']) assert.equal(growthPageAt(at), true, at);
   for (const at of ['stats', 'holdings', 'family', 'revenants', null, undefined, 'specs:nope']) assert.equal(growthPageAt(at), false, String(at));
   assert.deepEqual(SPEC_LANDINGS, { 'specs:arcane': 'arcane', 'specs:martial': 'martial' });
   resetGrowthTab('specs:martial'); assert.equal(growthSection(), 'specs');
@@ -73,15 +75,16 @@ test('GROWTH1 THE TAB: Growth stands after Stats in the window\'s one list; a la
   assert.doesNotMatch(rd('src/ui/pauseDoor.js'), /growth\/growthTab\.js/);
 });
 
-test('GROWTH1 THE RAIL: the Captain\'s Stars where the host hands a captain\'s sky over (else three pages); what waits - a level owed, the paths open, the captain\'s points unspent (mutants: the captain drawn for any host; a due page read off another\'s count)', () => {
-  assert.deepEqual(growthSections({}).map(([id]) => id), ['level', 'specs', 'firmament']);
-  assert.deepEqual(growthSections({ captain: { stars: () => ({}) } }).map(([id]) => id), ['level', 'specs', 'firmament', 'captain']);
+test('GROWTH1 THE RAIL: the Captain\'s Stars where the host hands a captain\'s sky over (else four pages incl. Ways); what waits - a level owed, the paths open, ways due, the captain\'s points unspent (mutants: the captain drawn for any host; a due page read off another\'s count)', () => {
+  // [DFF-INTENT] Ways of Tamriel adds 'ways' to the Growth rail and growthDue()
+  assert.deepEqual(growthSections({}).map(([id]) => id), ['level', 'specs', 'ways', 'firmament']);
+  assert.deepEqual(growthSections({ captain: { stars: () => ({}) } }).map(([id]) => id), ['level', 'specs', 'ways', 'firmament', 'captain']);
   const e = spellsword({ mastered: [LB, AR] });
   e.readyToLevelUp = true;
   const due = growthDue({ entity: e, captain: { model: () => ({ stars: { points: 6, set: 2 } }) } });
-  assert.deepEqual(due, { level: 1, specs: 1, firmament: 0, captain: 4 });
+  assert.deepEqual(due, { level: 1, specs: 1, ways: 0, firmament: 0, captain: 4 });
   e.readyToLevelUp = false;
-  assert.deepEqual(growthDue({ entity: e }), { level: 0, specs: 1, firmament: 0, captain: 0 });
+  assert.deepEqual(growthDue({ entity: e }), { level: 0, specs: 1, ways: 0, firmament: 0, captain: 0 });
 });
 
 // ── GROWTH2: the guide's law ────────────────────────────────────────────────────────────────────────────────────────

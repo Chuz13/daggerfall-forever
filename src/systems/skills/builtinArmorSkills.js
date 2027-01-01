@@ -227,6 +227,12 @@ export function formatArmorSkillBonusText(info) {
   return `+${info.bonusArmor} (+${info.bonusPercent}%) · ${statusText}`;
 }
 
+let _skipArmorXpPredicate = null;
+/** WAYS-W3: Cycle-free predicate to skip armor hit-XP (e.g. Druid Wolf/Bear/Bat wild forms). */
+export function registerArmorXpSkipPredicate(fn) {
+  _skipArmorXpPredicate = typeof fn === 'function' ? fn : null;
+}
+
 /**
  * Struck listener: tallies Light/Medium/Heavy Armor when taking a damaging hit while wearing that armor weight.
  * @param {any} _attacker
@@ -236,6 +242,7 @@ export function formatArmorSkillBonusText(info) {
  */
 export function onArmorSkillStruck(_attacker, target, damage, info = undefined) {
   if (!target || !armorSkillsEnabled() || !(damage > 0)) return;
+  if (_skipArmorXpPredicate?.(target)) return;
   const table = equipTableOf(target);
   if (!table) return;
   if (Number.isInteger(info?.struckPart)) {

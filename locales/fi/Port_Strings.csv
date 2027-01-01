@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Myrskyt nousevat nopeasti rannikolta. Parasta löytä�
 merchant.wayfaring.rumor4,Kauppa käy vilkkaana suurten kaupunkien välillä — hyvä teräs ja alkemian yrtit tuovat kelpo kolikon.
 merchant.wayfaring.noCoin,Kauppiaalla ei ole tarpeeksi kolikoita kaikkeen tuohon tavaraan.
 frontier.door.barredTag,Salvattu
+settings.sec.ways,Tamrielin Tiet
+menu.dep.needWays,Vaatii Tamrielin Tiet
+menu.dep.needWayRanger,Vaatii Samoojan Tien
+menu.dep.needWayDruid,Vaatii Druidin Tien
+features.dffWays.title,Tamrielin Tiet
+features.dffWays.note,"Ottaa käyttöön elävät kutsumukset kaikilla Tamrielin 71 alueella: löydä, vanno ja hallitse Teitä teoilla ja synergioilla kohdassa Tauko > Kasvu > Tiet. Turvallista vaihtaa milloin tahansa."
+features.dffWaysOathLimit.title,Aktiivisten Teiden raja
+features.dffWaysOathLimit.note,"Valitse kuinka monta Tietä voi olla aktiivisena kerralla: Rajaton (kaikki), Kaksoisvala (2) tai Yksi vala (1). Rajan lasku asettaa ylimääräiset lepotilaan edistymistä menettämättä."
+features.dffWaysOathLimit.unbound,Rajaton
+features.dffWaysOathLimit.dual,Kaksoisvala (2)
+features.dffWaysOathLimit.single,Yksi vala (1)
+features.dffWaysDiscovery.title,Teiden löytäminen
+features.dffWaysDiscovery.note,"Luonnollinen paljastaa Tiet tekojen, maailman merkkien ja kirjoitusten kautta. Avoin avaa kaikki käytössä olevat Tiet tasolta 1 alkaen kohdassa Tauko > Kasvu > Tiet."
+features.dffWaysDiscovery.organic,Luonnollinen
+features.dffWaysDiscovery.open,Avoin
+features.dffWaysTenets.title,Ohjeet ja Harmonia
+features.dffWaysTenets.note,"Seuraa sopusointua kunkin vannotun Tien ohjeiden kanssa: Sopusoinnussa antaa lisätekoja, Ristiriita himmentää riittejä hyvitykseen saakka. Pois poistaa Harmonian muutokset."
+features.dffWaysTenets.gentle,Lempeä
+features.dffWaysTenets.strict,Tiukka
+features.dffWaysOverworldTracking.title,Ulkomaailma: jäljet ja sumu
+features.dffWaysOverworldTracking.note,"Korvaa kaukaiset viholliskuvakkeet tuoreilla jäljillä, nuotiosavulla ja rehellisellä näköyhteydellä. Uppoutuva piilottaa myös jäljet; Klassiset kuvakkeet palauttaa kaikki merkit."
+features.dffWaysOverworldTracking.tracks,Jäljet ja sumu
+features.dffWaysOverworldTracking.immersive,Uppoutuva
+features.dffWaysOverworldTracking.classic,Klassiset kuvakkeet
+features.dffWays3dTracks.title,3D-maailmanjäljet
+features.dffWays3dTracks.note,"Heijastaa eläinten jäljet, saappaanjäljet, verivanat ja reittimerkit maastoon ja luolastojen lattioille. Hienovarainen vähentää tiheyttä; Pois piilottaa 3D-jäljet."
+features.dffWays3dTracks.on,Päällä
+features.dffWays3dTracks.subtle,Hienovarainen
+features.dffWayRanger.title,Samoojan Tie
+features.dffWayRanger.note,"Ottaa käyttöön Samoojan kutsumuksen: erikoisnuolet, Saalismerkki, erätaidot, väijytysten välttäminen ja metsästäjän lahjat."
+features.dffWayRangerBow.title,Samoojan jousirytmi
+features.dffWayRangerBow.note,Lisää jousille kultaisen vetoikkunan tarkemmilla ja nopeammilla nuolilla sekä taktisilla laukauksilla. Hienovarainen pehmentää bonuksia; Pois käyttää tavallista rytmiä.
+features.dffWayRangerBow.full,Täysi
+features.dffWayRangerBow.subtle,Hienovarainen
+features.dffWayRangerTraps.title,Samoojan ansat ja paulat
+features.dffWayRangerTraps.note,"Mahdollistaa uudelleenkäytettävien karhunrautojen, piikkirautojen, pikituliruukkujen, syöttien ja huurresporipaulojen valmistuksen ja asettamisen."
+features.dffWayDruid.title,Druidin Tie
+features.dffWayDruid.note,"Ottaa käyttöön Druidin kutsumuksen: kolmannen persoonan villihahmot, yrttihauteet, eläinkumppanit ja pyhien lehtojen suojelun Tamrielissa."
+features.dffWayDruidShapeshift.title,Druidin villihahmot
+features.dffWayDruidShapeshift.note,"Mahdollistaa muodonmuutoksen Metsäsudeksi, Suurkarhuksi, Jättilepakoksi ja Orjantappurasprigganiksi kolmannessa persoonassa täysin olentoanimaatioin."
+features.dffWayDruidWildbond.title,Villisiteen eläinkumppanit
+features.dffWayDruidWildbond.note,"Mahdollistaa uskollisten villieläinten sitomisen kulkemaan rinnallasi, vartioimaan leiriä ja kantamaan kevyitä satulalaukkuja."
+features.dffWayDruidHerbalism.title,Druidin yrttioppi
+features.dffWayDruidHerbalism.note,"Ottaa käyttöön kasviaistin, hellävaraisen keruun sekä elävien hauteiden, syöttien, tulisijajuomien ja lehtosiementen kenttävalmistuksen."
+features.dffWayDruidNatureEvents.title,Luonnonsuojelutapahtumat
+features.dffWayDruidNatureEvents.note,"Lisää puhdistettavia turmeltuneita lehtoja, salametsästäjien leirejä, kirottuja alfahirviöitä ja pyhien metsien kiistoja kaikille 71 alueelle."
+growth.rail.ways,Tiet
+growth.rail.waysSub,Tamrielin kutsumukset
+ways.ui.title,Tamrielin Tiet
+ways.ui.masterOff,"Tamrielin Tiet on tällä hetkellä pois päältä. Edistymisesi lepää turvassa, kunnes otat sen takaisin käyttöön kohdasta Asetukset › DFF › Tamrielin Tiet."
+ways.ui.oathSummaryUnbound,Aktiiviset valat: {count} (Rajaton)
+ways.ui.oathSummaryLimited,Aktiiviset valat: {count} / {max}
+ways.ui.noActiveOaths,Ei vannottuja valoja vielä
+ways.ui.activeSynergy,Aktiivinen synergia
+ways.ui.synergyNone,Ei mitään
+ways.ui.synergyNeedTwo,Vanno 2 aktiivista Tietä
+ways.ui.sheetEpithet,Hahmon lisänimi
+ways.ui.epithetNone,Ei mitään
+ways.ui.statusActive,Aktiivinen · A-{roman}
+ways.ui.statusDormantLimit,Lepäävä (raja) · A-{roman}
+ways.ui.statusDormant,Lepäävä · A-{roman}
+ways.ui.statusDiscovered,Löydetty
+ways.ui.statusRumor,Huhu
+ways.ui.statusDisabled,Pois käytöstä
+ways.ui.comingSoon,Tulevissa kronikoissa
+ways.ui.comingSoonDesc,"Kuiskaukset tästä kutsumuksesta kulkevat jo Tamrielin teillä, mutta sen riitit, välineet ja koettelemukset avautuvat myöhemmin."
+ways.ui.btnSwear,Vanno vala
+ways.ui.btnReaffirm,Vahvista vala
+ways.ui.btnMakePrimary,Aseta ensisijaiseksi
+ways.ui.btnRelease,Vapautuksen riitti
+ways.ui.oathBlocked,Tätä valaa ei voi vannoa juuri nyt.
+ways.ui.releaseAsk,Vapautetaanko valasi tielle {way}?
+ways.ui.releaseNote,"Arvosi, tekosi ja lahjasi säilyvät turvassa lepotilassa ja voidaan vahvistaa myöhemmin."
+ways.ui.rumorHint,"Paljasta tämä kutsumus kenttäteoilla, maailman merkeillä tai Tamrielista löytyvillä oppailla."
+ways.ui.disabledHint,Tämä Tie on pois päältä kohdassa Asetukset › DFF › Tamrielin Tiet.
+ways.ui.rankLadder,Arvot I – V
+ways.ui.rankGateInit,Taso {lv}
+ways.ui.rankGate,{deeds} tekoa · Taso {lv} / Taito {sk}
+ways.ui.deedsTitle,Teot ja edistyminen
+ways.ui.maxRankReached,Arvon V mestaruus ({deeds} tekoa)
+ways.ui.deedProgress,{deeds} / {next} tekoa ({pct}%)
+ways.ui.bucketCraft,Käsityö ja harjoitus
+ways.ui.dailyCraft,Tänään: {day} / {cap}
+ways.ui.bucketField,Kenttäteot
+ways.ui.bucketFieldNote,Arvoisat viholliset ja kenttätoimet
+ways.ui.bucketMilestone,Maailman virstanpylväät
+ways.ui.bucketMilestoneNote,"Rajaton · Lehdot, palkkiot, polttopisteet"
+ways.ui.tenetsTitle,Ohjeet ja Harmonia
+ways.ui.harmonyAttuned,Sopusoinnussa
+ways.ui.harmonyBalanced,Tasapainossa
+ways.ui.harmonyDiscordant,Ristiriidassa
+ways.ui.boonsTitle,Lahjat arvoittain
+ways.rest.reflect,Pohdi Teitäsi
+ways.hud.meta,Tamrielin Tie
+ways.hud.quarry,Saalis merkitty
+ways.hud.traps,Viritetyt ansat
+ways.overworld.hintTitle,Jäljet ja sumu
+ways.overworld.hintBody,Kaukaiset vihollisjoukot eivät enää näy kaukaa. Seuraa tuoreita jälkiä ja nuotiosavua erämaassa tai palaa Klassisiin kuvakkeisiin kohdassa Asetukset › DFF › Tamrielin Tiet.
+ways.overworld.hintDismiss,Selvä
+ways.overworld.trackLabel,Tuoreet jäljet
+ways.overworld.dangerTrackLabel,Tuoreita jälkiä lähellä
+ways.overworld.smokeLabel,Kaukainen nuotiosavu
+ways.log.discovered,Löysit tien {way}. Avaa Tauko › Kasvu › Tiet tutkiaksesi sen ohjeita.
+ways.log.sworn,Olet vannonut valan tielle {way}.
+ways.log.released,Suoritit Vapautuksen riitin tielle {way}. Edistymisesi lepää turvassa.
+ways.log.rankUp,Tekosi ovat nostaneet sinut arvoon {rank} tiellä {way}.
+ways.log.limitDormant,Valarajaa laskettiin: {way} lepää nyt kaiken edistymisen säilyessä.
+ways.log.limitRestored,Valarajaa nostettiin: {way} on jälleen herännyt.
+ways.primer.druid.title,Wyrdin Kuiskaukset
+ways.primer.ranger.title,Jäljittäjän Almanakka
+ways.primer.corsair.title,Iliacin Vuoroveden Kirjeet
+ways.primer.artificer.title,Taitoniekan Päiväkirja
+ways.primer.vigilant.title,Hopeavartion Kronikat
+ways.primer.ansei.title,Otteita Ympyröiden Kirjasta
+ways.ui.oathLimitReached,Aktiivisten valojen raja on täynnä. Vapauta yksi aktiivinen Tie tai nosta rajaa Asetuksissa.
+ways.druid.name,Druidin Tie
+ways.druid.short,Druidi
+ways.druid.desc,"Muodonmuutos, villiyrttioppi, sidotut pedot ja Tamrielin elävien lehtojen suojelu."
+ways.druid.rank.1,Verso
+ways.druid.rank.2,Lehtokulkija
+ways.druid.rank.3,Wyrdin Hoitaja
+ways.druid.rank.4,Sydänpuun Vartija
+ways.druid.rank.5,Arkkidruidi
+ways.druid.tenet.1,"+ Harmonia: puhdista luontotapahtumia, istuta Pyhiä lehtoja, kerää yrttejä ja keskustele pyhäkköjen tai sään kanssa."
+ways.druid.tenet.2,+ Harmonia: kesytä ja hoida villieläimiä.
+ways.druid.tenet.3,− Harmonia: tapa rauhoitettuja eläimiä.
+ways.druid.boon.r1a.name,Lauman askel
+ways.druid.boon.r1a.desc,"−6 % väsymys, +5 Juoksu."
+ways.druid.boon.r1b.name,Hellä sadonkorjuu
+ways.druid.boon.r1b.desc,"+15 % kosteussuoja, +1 yrtti kerätessä."
+ways.druid.boon.r2a.name,Rautakaarnanahka
+ways.druid.boon.r2a.desc,−4 % saatu vahinko (raja 20 %).
+ways.druid.boon.r2b.name,Pesän ääni
+ways.druid.boon.r2b.desc,"+15 eläinluottamus, +10 % Ulvonnan parannus."
+ways.druid.boon.r3a.name,Kuutamohammas
+ways.druid.boon.r3a.desc,+5 % kynsi-/aseeton vahinko (raja 45 %).
+ways.druid.boon.r3b.name,Uudistuksen mahla
+ways.druid.boon.r3b.desc,"+20 % Hauteiden parannus, −4 % väsymys."
+ways.druid.boon.r4a.name,Orjantappuravartija
+ways.druid.boon.r4a.desc,"−3 % vahinko, +10 % taiankestävyys."
+ways.druid.boon.r4b.name,Yösiiven katse
+ways.druid.boon.r4b.desc,"−15 % putoamisvahinko, +0.06 pimeänäkö."
+ways.druid.boon.r5a.name,Alkukantainen huippu
+ways.druid.boon.r5a.desc,+6 % ase-/kynsivahinko (raja 45 %).
+ways.druid.boon.r5b.name,Wyrdin Vanhin
+ways.druid.boon.r5b.desc,"+8° kylmä/kuuma, +15 % myrkynkestävyys."
+ways.ranger.name,Samoojan Tie
+ways.ranger.short,Samooja
+ways.ranger.desc,"Erikoisnuolten, jousirytmin, kenttäansojen, jäljityksen ja erätaitojen hallinta."
+ways.ranger.rank.1,Etujoukko
+ways.ranger.rank.2,Tiennäyttäjä
+ways.ranger.rank.3,Vaanija
+ways.ranger.rank.4,Erämaan Vartija
+ways.ranger.rank.5,Mestarimetsästäjä
+ways.ranger.tenet.1,+ Harmonia: jäljitä ja kaada merkitty saalis; vältä tai kierrä tienvarsiväijytykset.
+ways.ranger.tenet.2,+ Harmonia: vangitse vihollisia kenttäansoihin ja solmi side villieläimiin.
+ways.ranger.tenet.3,− Harmonia: tapa rauhoitettuja eläimiä.
+ways.ranger.boon.r1a.name,Kaukonäkö
+ways.ranger.boon.r1a.desc,"+120 m jäljet, +40 m paljastus, +5 Jousiammunta."
+ways.ranger.boon.r1b.name,Pehmeä pohja
+ways.ranger.boon.r1b.desc,"−6 % väsymys, +5 Hiivintä."
+ways.ranger.boon.r2a.name,Nuolentekijän taito
+ways.ranger.boon.r2a.desc,+4 % jousivahinko (raja 45 %).
+ways.ranger.boon.r2b.name,Ansanvirittäjän kädet
+ways.ranger.boon.r2b.desc,"−25 % ansa-aika, +15 % ansateho."
+ways.ranger.boon.r3a.name,Metsästäjän keskittyminen
+ways.ranger.boon.r3a.desc,"+10 osuma, +10 % väijytys saaliiseen (2.25×)."
+ways.ranger.boon.r3b.name,Leiritaito
+ways.ranger.boon.r3b.desc,"+8° kylmä, +15 % kosteussuoja."
+ways.ranger.boon.r4a.name,Kahakoijan askel
+ways.ranger.boon.r4a.desc,−4 % saatu vahinko (raja 20 %).
+ways.ranger.boon.r4b.name,Tuulenlukija
+ways.ranger.boon.r4b.desc,"+4° kylmä, +8 % kohtaamisen väistö."
+ways.ranger.boon.r5a.name,Sydämenetsijä
+ways.ranger.boon.r5a.desc,+6 % jousivahinko (raja 45 %).
+ways.ranger.boon.r5b.name,Polun Herra
+ways.ranger.boon.r5b.desc,"−6 % väsymys, +5 Hiivintä, +80 m jäljet."
+ways.corsair.name,Korsaaritien Tie
+ways.corsair.short,Korsaari
+ways.corsair.desc,"Sapelin ja pistoolin tahti, merijalat, rannikkokartat ja rohkeat kaapparikirjat joka rannikolla."
+ways.corsair.rank.1,Kansimies
+ways.corsair.rank.2,Vapaasoturi
+ways.corsair.rank.3,Kaappari
+ways.corsair.rank.4,Vuorovesikapteeni
+ways.corsair.rank.5,Merten Valtias
+ways.corsair.tenet.1,Kohtaa myrsky ja vihollisterä suoraan; älä koskaan luovuta kantta.
+ways.corsair.tenet.2,Kunnioita vannonutta miehistöä ja pidä alus merikelpoisena.
+ways.corsair.tenet.3,Etsi kartoittamattomia vesiä ja aarteita Lahden tuolta puolen.
+ways.artificer.name,Taitoniekan Tie
+ways.artificer.short,Taitoniekkä
+ways.artificer.desc,"Kenttähiomakivet, riimulovet, Dwemer-lataukset, romun hyödyntäminen ja mestarillinen huolto."
+ways.artificer.rank.1,Näpertelijä
+ways.artificer.rank.2,Koneenkäyttäjä
+ways.artificer.rank.3,Riimuseppä
+ways.artificer.rank.4,Säveloppinut
+ways.artificer.rank.5,Suurtaitoniekkä
+ways.artificer.tenet.1,"Pidä terä, haarniska ja työkalut uskollisesti kunnossa."
+ways.artificer.tenet.2,Paljasta kadonneita Dwemer-koneistoja ja harvinaisia pyhäinjäännöksiä.
+ways.artificer.tenet.3,Älä haaskaa romua; käännä jäännökset voimaksi.
+ways.vigilant.name,Valvojan Tie
+ways.vigilant.short,Valvoja
+ways.vigilant.desc,"Hopeaöljyt, säteilevät suojat, hirviötieto ja asutusten puolustus Daedroja ja epäkuolleita vastaan."
+ways.vigilant.rank.1,Vahti
+ways.vigilant.rank.2,Lyhdynkantaja
+ways.vigilant.rank.3,Inkvisiittori
+ways.vigilant.rank.4,Hopearitari
+ways.vigilant.rank.5,Suurvalvoja
+ways.vigilant.tenet.1,Seiso kaupunkilaisten ja hyökkäävien laumojen välissä.
+ways.vigilant.tenet.2,"Metsästä levottomia epäkuolleita, Daedroja ja saalistavia kauhuja."
+ways.vigilant.tenet.3,Anna kaatuneille rauhallinen lepo ja vaali kuolevaisten lakia.
+ways.ansei.name,Ansein Tie
+ways.ansei.short,Ansei
+ways.ansei.desc,"Yokudalainen Miekkalaulajan oppi: henkiterä, tyyneveden torjunnat ja virtaava aavikkoaskel."
+ways.ansei.rank.1,Ympyrän Vihitty
+ways.ansei.rank.2,Terän Oppilas
+ways.ansei.rank.3,Aavikkokaksintaistelija
+ways.ansei.rank.4,Teräksen Laulaja
+ways.ansei.rank.5,Ensimmäisen Arvon Ansei
+ways.ansei.tenet.1,"Kohtaa arvoisat vastustajat rehdillä teräksellä, älä koskaan pelkuruudella."
+ways.ansei.tenet.2,Hio kehoa ja henkeä päivittäin mietiskelyllä ja asennolla.
+ways.ansei.tenet.3,Kanna Yokudan muistoa hiljaisella arvokkuudella kaikilla mailla.
+ways.synergy.wyrd_warden.name,Wyrdin Vartija
+ways.synergy.wyrd_warden.epithet,Wyrdin Vartija
+ways.synergy.wyrd_warden.desc,Yhdistää Druidin yrttiopin ja Samoojan polkutaidon: syvempi petoside ja runsaampi sadonkorjuu.
+ways.synergy.corsair_scout.name,Korsaari-Tiedustelija
+ways.synergy.corsair_scout.epithet,Korsaari-Tiedustelija
+ways.synergy.corsair_scout.desc,Sulauttaa rannikkonavigoinnin ja erämaajäljityksen nopeisiin kahakoihin maalla ja rannalla.
+ways.synergy.sapper.name,Pioneeri
+ways.synergy.sapper.epithet,Kenttäpioneeri
+ways.synergy.sapper.desc,Yhdistää tarkat ansat ja erikoisnuolet riimutekniikkaan ja raskaaseen kantokykyyn.
+ways.synergy.witch_hunter.name,Noidanmetsästäjä
+ways.synergy.witch_hunter.epithet,Noidanmetsästäjä
+ways.synergy.witch_hunter.desc,Yhdistää hopeakärjet ja saaliin ajon armottomaan tietoon pimeitä vihollisia vastaan.
+ways.synergy.dawn_warden.name,Aamunkoiton Vartija
+ways.synergy.dawn_warden.epithet,Aamunkoiton Vartija
+ways.synergy.dawn_warden.desc,Pyhittää elävät lehdot ja suojaa kuolevaisten asutuksia aurinkoisella sitkeydellä.
+ways.synergy.desert_strider.name,Aavikkokulkija
+ways.synergy.desert_strider.epithet,Aavikkokulkija
+ways.synergy.desert_strider.desc,Yhdistää yokudalaisen jalkatyön uupumattomaan tiedusteluun dyyneillä ja karuilla rajoilla.
+ways.synergy.dawn_singer.name,Aamunkoiton Laulaja
+ways.synergy.dawn_singer.epithet,Aamunkoiton Laulaja
+ways.synergy.dawn_singer.desc,Sulauttaa Miekkalaulajan opin Valvojan säteilevään vahtiin tai Korsaaritien rohkeaan terään.
+ways.synergy.resonance.name,Kaksoiskutsumuksen Soihtu
+ways.synergy.resonance.epithet,Kahden Tien Kulkija
+ways.synergy.resonance.desc,"Mitkä tahansa kaksi aktiivista Tietä sointuvat yhteen, antaen +5 % nopeammat teot ja kaksoislisänimen."
+input.action.cycleArrow,Vaihda nuolityyppiä
+ways.arrow.standard,Nuoli
+ways.arrow.broadhead,Metsästysnuoli
+ways.arrow.silverBodkin,Hopeinen lävistysnuoli
+ways.arrow.venomBarbed,Myrkkyväkäsnuoli
+ways.arrow.pitchFire,Pikituulinuoli
+ways.arrow.hoarfrost,Huurrenuoli
+ways.arrow.aetherFlare,Eetterisoihdun nuoli
+ways.arrow.tag.std,PER
+ways.arrow.tag.brd,MET
+ways.arrow.tag.slv,HOP
+ways.arrow.tag.vnm,MYR
+ways.arrow.tag.fir,TUL
+ways.arrow.tag.frs,HUU
+ways.arrow.tag.flr,SOI
+ways.arrow.cycled,Viini asetettu: {name} ({count}).
+ways.arrow.fallback,Viimeinen {name} käytetty; otetaan tavallisia nuolia.
+ways.arrow.noneCarried,Repussasi ei ole muita nuolityyppejä.
+ways.arrow.campfireRelit,Pikituulinuolesi sytyttää sammuneen leiritulen uudelleen.
+ways.arrow.flareLit,Eetterisoihtu palaa kirkkaasti ja houkuttelee uteliaita katseita.
+ways.fletch.batch5,Sulita x5
+ways.bow.sweetSpot,Tarkka veto!
+ways.bow.overHoldCancel,Kätesi väsyvät ja jänne löystyy.
+ways.bow.pinningShot,Jänneosuma hidastaa kohdetta {target}!
+ways.bow.interruptShot,Laukaus horjuttaa kohdetta {target} kesken iskun!
+ways.bow.ambushShot,Väijytyslaukaus! ({mult}x)
+ways.trap.ironJaw,Rautaleuka-ansa
+ways.trap.briarCaltrops,Orjantappurajalkapiikit
+ways.trap.pitchFirepot,Pikituliruukku
+ways.trap.huntersLure,Metsästäjän houkutin
+ways.trap.frostVenomSnare,Huurre-myrkkysilmukka
+ways.trap.arming,Viritetään: {name}...
+ways.trap.tossing,Heitetään: {name}...
+ways.trap.placed,{name} viritetty.
+ways.trap.reclaimed,Kerätty talteen: {name}.
+ways.trap.reclaimHint,[E] Kerää {name}
+ways.trap.capReached,Sinulla on jo {cap} ansaa; vanhin laukeaa vaarattomasti.
+ways.trap.busy,Ansaa ei voi asettaa juuri nyt.
+ways.trap.winded,Olet liian hengästynyt asettaaksesi ansan.
+ways.trap.cancelled,Ansan asettaminen keskeytyi.
+ways.trap.triggered,{name} laukeaa kohteeseen {target}!
+ways.trap.detonated,Nuolesi räjäyttää kohteen {name}!
+ways.trap.lureActive,Houkuttimen tuoksu ja helinä vetävät läheisiä vihollisia puoleensa.
+ways.trap.coopDisabled,Kenttäansat eivät ole käytettävissä verkkopelissä.
+ways.hud.trapsChip,Ansat
+ways.bushcraft.fieldDress,Suolista saalis
+ways.bushcraft.fieldDressDone,Käsitelty ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Mitään hyödyllistä ei ole enää jäljellä.
+ways.bushcraft.bivouacSet,Tiedustelijan bivakki pystytetty — lepäsit sikeästi erämaasta huolimatta.
+ways.bushcraft.bivouacGuarded,Sidottu kumppanisi vartioi bivakkia.
+ways.ranger.blaze.name,Merkitse polku
+ways.ranger.blaze.automapNote,Polkumerkki
+ways.ranger.blaze.marked,Piirrät liitumerkin lattiaan ja merkitset sen karttaasi.
+ways.track.wildTrail,Tuore jälki
+ways.track.campTrail,Ruuanhakujälkiä
+ways.track.woundedPrey,Haavoittunut saalis
+ways.track.whisperBlood,Tuoreet veripisarat merkitsevät haavoittuneen jäljen edessä.
+ways.track.whisperPaw,Syvät tassunjäljet maassa — petoja kulki ohi hiljattain.
+ways.track.whisperClaw,Terävät kynsien jäljet viiltävät maata edessä.
+ways.track.whisperHoof,Raskaat kavionjäljet ylittävät polun.
+ways.track.whisperDrag,"Hitaat, raskaat laahausuurteet uurtavat maata."
+ways.track.whisperBoot,Tuoreet saappaanjäljet johtavat eteenpäin — rosvoja tai tiedustelijoita lähistöllä.
+ways.track.quarryLocked,Saalis merkitty: {name}.
+ways.track.listenHeard,Oven takaa kuuluu askeleita ({count}).
+ways.track.coldDraft,Heikko kylmä veto kuiskii läheisestä kivestä.
+ways.track.intelTopicLabel,Vaihda polkuraportteja
+ways.track.intelQuestion,Mitä sanaa tiedustelijat ja matkalaiset ovat tuoneet teiltä?
+ways.track.intelHudGranted,Tietietoa saatu paikallisista jälkiraporteista (24h).
+ways.track.intelAlreadyDone,Olet jo vertaillut jälkimuistiinpanoja tässä maakunnassa tänään. Palaa auringonnousun jälkeen.
+ways.track.intelReplyHotspot,Vaihdat jälkimerkkejä ja varoituksia teistä ja kuulet tuoreista jäljistä paikan {place} lähellä.
+ways.track.intelReplyTavern,Vertailet jälkimerkkejä ja huhuja kantavieraiden kanssa ja varmistat turvallisemman matkan tänään.
+ways.track.intelReplyTraveler,Vertailet tiemerkkejä tulisijan äärellä olevan matkalaisen kanssa ja kartoitat turvallisempia polkuja huomiselle.
+ways.track.travelerIntelOpt,[Jälkimuistiinpanot] Vertaa tiemerkkejä ja jälkiä
+ways.druid.form.wolf,Metsäsusi
+ways.druid.form.bear,Suurkarhu
+ways.druid.form.bat,Jättilepakko
+ways.druid.form.spriggan,Piikkispriggan
+ways.druid.shift.enter,Luusi taipuvat erämaalle — otat muodon: {form}.
+ways.druid.shift.revert,Villi muoto väistyy ja seisot jälleen kuolevaisessa hahmossa.
+ways.druid.shift.lockedRank,Druidin Tie ei ole vielä kyllin syvä muotoon: {form}.
+ways.druid.shift.lockedLycan,"Hircinen veri vallitsee; yksikään druidin muoto ei vastaa, kun peto hallitsee sinua."
+ways.druid.shift.lockedOnline,Villejä muotoja ei voi kutoa kulkiessasi muiden matkalaisten rinnalla.
+ways.druid.shift.lockedDisabled,Druidin muodonmuutos on tällä hetkellä pois käytöstä asetuksissasi.
+ways.druid.shift.noCast,Vain Piikkispriggan voi punoa loitsuja villissä muodossa.
+ways.druid.shift.noSpyglass,Pedon silmät eivät kykene katsomaan kaukoputken läpi.
+ways.druid.bat.featherGrace,Metsätuulen vire pehmentää laskeutumistasi.
+ways.druid.bat.winded,Siipesi uupuvat ja menettävät nosteen — etsi laskeutumispaikka!
+ways.druid.bat.warded,Salainen suojaloitsu painaa siipiäsi alas.
+ways.druid.ability.howl.name,Lauman ulvonta
+ways.druid.ability.howl.cast,"Ulvontasi kiirii erämaan yli, kutsuu sukua ja vainuaa {count} elävää olentoa."
+ways.druid.ability.roar.name,Karhun karjaisu
+ways.druid.ability.roar.cast,Ukkosmainen karjaisu järisyttää maata edessäsi.
+ways.druid.ability.sonar.name,Kaikuluotaus
+ways.druid.ability.sonar.cast,Terävä huuto kaikuu takaisin {count} hahmosta pimeydessä.
+ways.druid.ability.cooldown,{ability} vaatii vielä {secs} s ennen kuin sitä voi kutsua uudelleen.
+ways.druid.ability.needForm,Ota villi muoto ennen kuin kutsut sen ääntä.
+ways.druid.commune.name,Yhteys maahan
+ways.druid.commune.start,"Polvistut ja kuuntelet juuria, tuulta ja kiveä..."
+ways.druid.commune.combat,Et voi hakea yhteyttä maahan terien ollessa paljastettuina.
+ways.druid.commune.cooldown,Maa puhui hiljattain; odota ennen uutta yhteyttä.
+ways.druid.commune.result,Maa vastaa: {summary}
+ways.druid.weather.name,Sään harmonia
+ways.druid.weather.cast,Lausut hiljaisen rukouksen Kynarethille; taivas alkaa tyyntyä.
+ways.druid.weather.cooldown,Taivasta voi anoa vain kerran päivässä.
+ways.druid.weather.lockedRank,Sään harmonia avautuu Wyrdin Hoitaja -tasolla.
+ways.druid.town.warn,Kaupunkilaiset kavahtavat villiä muotoasi — palaa ihmismuotoon ennen kuin vartio puuttuu.
+ways.druid.town.guard,Kaupunginvartio ryntää ajamaan villipedon kaduilta!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Tuulen armo
+ways.druid.hud.tideSkin,Vuoroveden iho
+ways.druid.lich.taintConsecrate,Epäkuolleisuuden tahra karkottaa elävän lehdon; kätke luontosi tai puhdista tahra ensin.
+ways.wildbond.defaultName,Villi kumppani
+ways.wildbond.stance.wait,Odota
+ways.wildbond.stance.defensive,Vartioi
+ways.wildbond.stance.aggressive,Metsästä
+ways.wildbond.stance.follow,Seuraa
+ways.wildbond.trust.kin,Sielunkumppani
+ways.wildbond.trust.loyal,Uskollinen
+ways.wildbond.trust.wary,Tyyni
+ways.wildbond.trust.skittish,Arka
+ways.wildbond.needWay,Vanno Druidin Tien tai Samoilijan Tien vala luodaksesi Villisiteen.
+ways.wildbond.notBeast,Vain erämaan kesyttämättömät pedot voivat vastata Villisiteeseen.
+ways.wildbond.needSprigganRank,Vain Druidin Tien Sydänpuun Vartija voi solmia siteen sprigganin kanssa.
+ways.wildbond.capFull,Villisiteesi on jo täynnä ({cur}/{max}).
+ways.wildbond.tooFierce,Tämä peto on vielä liian raju totellakseen kutsuasi.
+ways.wildbond.needCalmOrLure,Rauhoita peto tai tarjoa Villisydämen Houkutin ennen siteen luomista.
+ways.wildbond.bonded,{name} vastaa kutsuusi ja kulkee rinnallasi.
+ways.wildbond.packFull,{name} ei voi kantaa enempää kuin {max} esinettä.
+ways.wildbond.epithetEarned,Syvä luottamus kukoistaa — kumppanisi tunnetaan nyt nimellä {name}.
+ways.wildbond.petted,{name} nojautuu lämpimästi kättäsi vasten.
+ways.wildbond.needPoultice,Sinulla ei ole Elävää Haudetta kumppanisi hoitamiseen.
+ways.wildbond.fed,{name} ottaa vastaan Elävän Hauteen — voima ja luottamus palautuvat.
+ways.wildbond.epithetLocked,Kasvata syvempi luottamus kumppaniin {name} ennen lisänimen valintaa.
+ways.wildbond.renamed,Kumppanisi tunnetaan nyt nimellä {name}.
+ways.wildbond.whistle.name,Petopilli
+ways.wildbond.whistle.none,"Vihellyksesi kantaa erämaahan, mutta yksikään sidottu peto ei vastaa."
+ways.wildbond.whistle.called,Terävä vihellys kutsuu villit kumppanisi takaisin vierellesi.
+ways.wildbond.rescuedItems,Villiside vaimeni: {count} kannettua esinettä palautettu reppuusi.
+ways.wildbond.tameTitle,Villiside: {name}
+ways.wildbond.tamePrompt,Olento tarkkailee sinua tyynesti. Solmitaanko Villiside?
+ways.wildbond.opt.bond,Sido villiksi kumppaniksi
+ways.wildbond.statusLine,Elämä: {hp}/{maxHp}  ·  Luottamus: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Silitä ja kiitä
+ways.wildbond.opt.feed,Hoida Elävällä Hautella
+ways.wildbond.opt.pack,Avaa kantamus ({cur}/{max})
+ways.wildbond.opt.stance,Vaihda asento ({stance})
+ways.wildbond.stanceSet,Kumppanin {name} asento: {stance}.
+ways.wildbond.opt.epithet,Valitse lisänimi
+ways.wildbond.opt.dismiss,Päästä erämaahan
+ways.wildbond.dismissedItems,{name} palaa erämaahan. {count} esinettä palautettu reppuusi.
+ways.wildbond.dismissed,{name} palaa rauhassa erämaahan.
+ways.wildbond.recovered,{name} on toipunut ja kipittää takaisin rinnallesi.
+ways.wildbond.townWait,{name} odottaa kärsivällisesti kaupungin muurien ulkopuolella.
+ways.wildbond.knockedOut,{name} vetäytyy nuolemaan haavojaan ja palaa toivuttuaan.
+ways.wildbond.levelUp,{name} vahvistuu hurjemmaksi (taso {lvl})!
+ways.wildbond.roster.head,Villisiteen kumppanit ({used} / {cap})
+ways.wildbond.roster.trust,Luottamus {n}% ({tier})
+ways.wildbond.epithet.1,Varjoturkki
+ways.wildbond.epithet.2,Piikkileuka
+ways.wildbond.epithet.3,Tuulenjuoksija
+ways.wildbond.epithet.4,Lehdonvartija
+ways.wildbond.epithet.5,Tuhkahammas
+ways.wildbond.epithet.6,Kuunvaanija
+ways.wildcraft.disabled,Druidin kenttäyrttitaito on tällä hetkellä pois käytöstä.
+ways.wildcraft.needRank,Syvennä Druidin Tietä valmistaaksesi: {name}.
+ways.wildcraft.needHerbs,Kerää lisää yrttejä ({family}) valmistaaksesi: {name}.
+ways.wildcraft.crafted,Valmistettu: {count}× {name}.
+ways.wildcraft.grove.combat,Et voi istuttaa Pyhää Lehtoa terien ollessa paljastettuina.
+ways.wildcraft.grove.wildOnly,Pyhän Lehdon Siemen juurtuu vain avoimeen villiin maaperään.
+ways.wildcraft.grove.water,Siemen ei voi juurtua veden päälle.
+ways.wildcraft.grove.occupied,Hakattu kivi ja vartiopaikat tukahduttavat maan täällä; etsi koskematonta erämaata.
+ways.wildcraft.poulticeUsed,Elävä Haude umpeuttaa haavat ja lievittää matkaväsymystä.
+ways.wildcraft.grovePlanted,Smaragdinversot nostavat Elävän Pyhäkön suojaten tätä maata {days} päivän ajan.
+ways.wildcraft.hearthbloomUsed,Liesikukan Uutteen lämpö leviää vakauttaen hengityksen ja jäsenet.
+ways.wildcraft.wyrdPitchUsed,Pihka ja villi myrkky peittävät iskusi 90 sekunniksi.
+ways.wildcraft.lureReady,Pidä Villisydämen Houkutinta villipedon lähellä tai yhdistä se Metsästäjän Houkuttimeen.
+ways.wildcraft.forage.doneToday,Olet jo kerännyt tänään kaiken täällä vapaasti kasvavan.
+ways.wildcraft.forage.found,Keräät {count} villiyrttiä aluskasvillisuudesta.
+ways.wildcraft.livingPoultice,Elävä Haude
+ways.wildcraft.livingPoultice.desc,"Palauttaa 35 % terveyttä 25 s aikana, poistaa verenvuodon ja jäykkyyden tai parantaa sidotun pedon."
+ways.wildcraft.wildheartLure,Villisydämen Houkutin
+ways.wildcraft.wildheartLure.desc,Houkuttelee ja rauhoittaa villipetoja (+15 luottamusta sidottaessa) sekä vahvistaa Metsästäjän Houkuttimia.
+ways.wildcraft.sacredGroveSeed,Pyhän Lehdon Siemen
+ways.wildcraft.sacredGroveSeed.desc,"Taistelun ulkopuolella istuttaa kartalle merkityn Elävän Pyhäkön, joka suojaa lepoa (-75 % väijytyksiä)."
+ways.wildcraft.hearthbloomSteep,Liesikukan Uute
+ways.wildcraft.hearthbloomSteep.desc,"Lämmittävä hauduke, joka vakauttaa kestävyyden palautumista ja lievittää kylmyyttä tai uupumusta."
+ways.wildcraft.wyrdPitchResin,Wyrd-Piki ja Myrkkypihka
+ways.wildcraft.wyrdPitchResin.desc,"Peittää kynnet 90 s, pidentää asemyrkkyjä (+20 %) ja antaa 1,5× erikoisia Samoilijan nuolia ja ansoja."
+ways.wildcraft.hud.meta,Yrttitaito
+ways.wildcraft.wyrdPitchActive,Wyrd-Piki aktiivinen ({secs} s)
+ways.wildcraft.poulticeActive,Elävä Haude parantaa ({secs} s)
+ways.wildcraft.groveMapLabel,Pyhä Lehto
+ways.wildcraft.family.leaf,Mikä tahansa lehti tai kukka
+ways.wildcraft.family.berry,Mikä tahansa marja tai hedelmä
+ways.wildcraft.family.root,"Mikä tahansa juuri, kuori tai sammal"
+ways.wildcraft.family.rare,Mikä tahansa villisieni tai harvinainen yrtti
+ways.druid.notice.title,Erämaan Kuiskaus
+ways.druid.notice.activeBody,Metsurit ja Kynarethin pyhiinvaeltajat puhuvat levottomuudesta lähierämaassa: {event}. Seuraa vihreää tuulta parantaaksesi maan.
+ways.druid.notice.ambientBody,Kynarethin papit huomaavat levottomia petoja ja mätäneviä juuria maakunnan villireunoilla. Astu erämaahan luonnon kutsuun.
+ways.druid.nature.resolved,Tasapaino palaa kohteeseen {site}; erämaa hengittää vapaammin.
+ways.druid.nature.groveKeepers,Lehdon vartijat
+ways.druid.nature.blightCult,Rutonkylväjät
+ways.druid.nature.blightedGrove.c1,1. Aja [{f2}] tiehensä ja puhdista saastunut alttari
+ways.druid.nature.blightedGrove.c2,2. Puhdista juuret rauhallisesti spriggan-riitillä tai Pyhän Lehdon Siemenellä (Parantaminen / Muuttaminen)
+ways.druid.nature.blightedGrove.c3,3. Jätä lehto oman onnensa nojaan
+ways.druid.nature.cagedBeast,Häkitty peto
+ways.druid.nature.poachers,Salametsästäjät
+ways.druid.nature.poacherCamp.c1,1. Riko ansa ja aja [{f2}] pois (Villiside-bonus)
+ways.druid.nature.poacherCamp.c2,2. Pelottele pyytäjät Suurkarhun hahmossa tai kylmällä arvovallalla (Katutuntemus)
+ways.druid.nature.poacherCamp.c3,3. Osta pedon vapaus (150 kultaa)
+ways.druid.nature.poacherCamp.c4,4. Kulje ohi puuttumatta asiaan
+ways.druid.nature.wilds,Erämaa
+ways.druid.nature.cursedAlpha,Piinattu johtajapeto
+ways.druid.nature.cursedBeast.c1,1. Taltuta peto varovasti (5 s aselepo alle 35 % terveydessä puhdistusta varten)
+ways.druid.nature.cursedBeast.c2,2. Tyynnytä kirous etäältä (Parantaminen / Muuttaminen)
+ways.druid.nature.cursedBeast.c3,3. Kierrä peto kaukaa
+ways.druid.nature.loggers,Hakkuujoukko
+ways.druid.nature.encroachment.c1,1. Merkitse Tasapainon Raja kylän ja lehdon välille (Etiketti / Spriggan / Pyhän Lehdon Siemen)
+ways.druid.nature.encroachment.c2,2. Aja [{f2}] pois pyhästä metsästä
+ways.druid.nature.encroachment.c3,3. Jätä metsurit ja metsä ratkaisemaan kiistansa keskenään
+ways.druid.nature.ceasefire,"Piinattu johtajapeto horjuu — liittolaiset pidättäytyvät 5 sekunnin ajan, jotta voit poistaa kirouksen!"
+ways.druid.nature.blightedGrove.c4,2. Asetu [{f2}]-joukon puolelle kerätäksesi turmeltunutta mahlaa
+ways.druid.nature.poacherCamp.c2atk,2. Auta [{f2}]-joukkoa varmistamaan saalis osuudesta turkkeihin
+ways.druid.nature.cursedBeast.c4,2. Metsästä piinattu peto suoraan ja ota sen talja
+ways.druid.nature.encroachment.c4,2. Asetu [{f2}]-joukon puolelle kaatamaan puuta kylälle
+ways.wildcraft.ui.satchel,Villiyrttien kenttälaukku
+ways.wildcraft.ui.forage,Kerää villikasveja
+ways.wildcraft.ui.prepare,Valmista
+ways.trap.disabled,Samoojan ansat eivät ole tällä hetkellä käytössä.
+ways.trap.blocked,Ansaa ei voi virittää juuri nyt.
+ways.druid.form.noCast,Et voi loitsia petomuodossa.
+ways.fletch.title,Kenttänuolten valmistus
+ways.arrow.selectStandard,Valitse tavalliset nuolet
+ways.holdup.trailSensePrompt,Tuoreet jäljet ja vaimeat kuiskaukset edessä paljastavat tien varrella odottavan väijytyksen.
+ways.holdup.trailSenseSlip,[Jälkivaisto] Kierrä kaukaa ja livahda ohi huomaamatta
+ways.holdup.trailSenseFlank,[Vaanija] Kierrä vastatuuleen heidän johtajansa sivustaan huomaamatta
+ways.holdup.trailSenseWalkIn,Astu avoimesti esiin ja kohtaa heidät
+ways.holdup.trailSenseEvaded,Kierrät harjanteen äänettömästi ja jätät maantierosvot vahtimaan tyhjää tietä.
+ways.holdup.trailSenseFlanked,"Livahdat huomaamatta ylempään sivustaan, heidän johtajansa suoraan tähtäimessäsi."
+ways.travel.turnTablesOpt,[Vaanija] Käännä asetelma — kierrä heidän sivustaansa huomaamatta
+ways.travel.turnTablesDone,Kierrät äänettömästi sivustaan rosvojen vahtiessa tietä; heidän johtajansa on merkitty saaliiksesi.
+ways.druid.nature.seedSpent,Istutettu 1× Pyhän Lehdon Siemen
+ways.druid.cursedBeast.title,Polvistuva {name}
+ways.druid.cursedBeast.prompt,Riivattu johtajapeto polvistuu vapisten tumman turmeluksen alla. Toimi nopeasti ennen kuin raivo palaa.
+ways.druid.cursedBeast.optCleansePoultice,Puhdista ja vapauta (kuluu 1× Elävä Haude)
+ways.druid.cursedBeast.optCleanseSpriggan,Puhdista ja vapauta (Piikkisprigganin riitti)
+ways.druid.cursedBeast.optCleanseRoll,Puhdista ja vapauta (Parannus / Muutos)
+ways.druid.cursedBeast.optBond,Sido villikumppaniksi (Villiside)
+ways.druid.cursedBeast.optLeave,Jätä rauhaan
+ways.druid.cursedBeast.cleanseFail,Turmelus haraa riittiäsi vastaan; peto syöksyy takaisin taisteluun!
+ways.druid.cursedBeast.cleansedPoultice,Elävä Haude imee turmeluksen pois. Viimein vapaa {name} loikkaa erämaahan jättäen jälkeensä {herb}.
+ways.druid.cursedBeast.cleansed,Kirous murtuu smaragdinvihreässä valossa. Viimein vapaa {name} loikkaa erämaahan jättäen jälkeensä {herb}.
+ways.wildcraft.lureCalmed,Villisydämen Houkutin rauhoittaa {count} villipetoa lähellä; lähesty solmiaksesi Villisiteen.
+ways.wildbond.opt.rename,Nimeä uudelleen
+ways.wildbond.opt.saveName,Tallenna
+ways.ui.harmonyExplain,+30 Sopusoinnussa: +10 % Polun tekoja · −30 Epäsoinnussa: passiiviset Polku-bonukset puolitettu.
+ways.dialogue.epithetGreet,"Hyvää päivää, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Vaaravyöhyke
+ways.overworld.windLabel,Tuuli: {dir}
+ways.overworld.windCalm,Tuuli: tyyni
+ways.ui.unlocksTitle,Avautuu arvon mukaan
+ways.ui.howToUseTitle,Kykyjen käyttö
+ways.druid.tenet.4,− Harmonia: asetu salametsästäjien tai ruton puolelle tai laukaise kaupungin hälytys eläinmuodossa.
+ways.ranger.tenet.4,− Harmonia: vahingoita kaupunkilaisia ansoilla tai asetu ryöstäjien puolelle puolustajia ja kulkijoita vastaan.
+ways.druid.unlock.r1,"Metsäsuden hahmo (+30% nopeus, Pimeänäkö), Laumahuuto, Yhteys maahan, Villiside (1 peto), Hauteet ja Villisydänsyötti."
+ways.druid.unlock.r2,"Suurkarhun hahmo (+35% terveys, Karhunkarjunta), Hellä sato (+1 yrtti), Pyhän lehton siemen ja Liesikukan haude."
+ways.druid.unlock.r3,"Jättilepakon hahmo (lento, Ilmakaikuluotain, 4 s Höyhenlasku), Sään harmonia, Wyrd-piki."
+ways.druid.unlock.r4,"Okasprigganin hahmo (-25% mana, +20% loitsunopeus, Petorauha), Vuorovesi-iho (hengitys vedessä, +60% uinti; R-III Argonialainen), 2. villikumppani."
+ways.druid.unlock.r5,Alkukantainen evoluutio (huipputehot hahmoissa ja daedriset kynnet; +20% aseeton/kynsiskaalaus).
+ways.ranger.unlock.r1,"Nuolet: Leveäkärki, Hopeakärki (Hopea), Myrkky ja Eetterivalo; Rautarauta, Orapihlakat, Metsästäjänsyötti; Villiside (1 peto); Jäljet 660 m; Myötätuulihiipiminen (-15%)."
+ways.ranger.unlock.r2,Pikituli- ja Huurrenuolet; Pikipata ja Jäämyrkkyansa; Naulaava laukaus; Tiedustelijan leiri; Kylmän vedon salaisuudet; Jäljet 720 m.
+ways.ranger.unlock.r3,Hopeakärki → Mithril; Saalis +10% panssarinläpäisy ja Sivustahyökkäys; Myötätuuli (-22%); Jäljet 780 m.
+ways.ranger.unlock.r4,Enintään asetettuja ansoja 4 → 5; Jäljet 840 m.
+ways.ranger.unlock.r5,Hopeakärki → Daedrinen; Saalis +20 osuma ja +35% väijytys; Myötätuuli (-30%); Jäljet 900 m.
+ways.druid.howto.1,"Villit hahmot, Huuto/Karjunta/Luotain, Yhteys, Sään harmonia ja Petopilli ilmestyvät automaattisesti loitsukirjaasi — vedä ne pikapalkkiin 1–0."
+ways.druid.howto.2,Loitsi Villin hahmon kerran muuttuaksesi (3. persoona); loitsi sama hahmo uudelleen palataksesi kuolevaiseksi.
+ways.druid.howto.3,"Kerää yrttejä ja valmista rohtoja alla olevassa kenttälaukussa, ja käytä niitä tavaraluettelosta tai pikapalkista."
+ways.ranger.howto.1,"Valitse erikoisnuolet Tavaraluettelo → Käytä, pikapalkista, CycleArrow-näppäimellä (Asetukset › Ohjaimet) tai napsauttamalla HUD-nuolilaskuria."
+ways.ranger.howto.2,Aseta ansat Tavaraluettelo → Käytä tai pikapalkista; paina E lauenneessa rautaraudassa kerätäksesi sen takaisin tai ammu pikituliastioita/ansoja räjäyttääksesi ne.
+ways.ranger.howto.3,Paina E tai Info 3D-jälkiin lukitaksesi Saaliin; Reitin merkitseminen ja Petopilli ilmestyvät automaattisesti loitsukirjaasi.
+ways.ui.quickActionsTitle,Pikatoiminnot
+ways.ui.hotbarSlotted,{ability} asetettu paikkaan {slot}.
+ways.ui.actRevertForm,Palauta muoto
+ways.ui.actCycleArrow,Nuoli: {name}
+ways.ui.actLockQuarry,Merkitse saalis
+ways.ui.actBlazeTrail,Merkitse polku
+ways.ui.actWhistle,Petopilli
+ways.ui.actWorldOnly,Saatavilla pelissä.
+ways.prey.boardTitle,Harvinainen saalis: {name}
+ways.prey.boardBody,Paikalliset metsästäjät näkivät olennon {name} suunnassa {dir} alueella {region}. Jäljitä ja kaada peto {gold} kullasta ja maineesta.
+ways.prey.boardFrom,Paikalliset jäljittäjät
+ways.prey.accepted,Harvinainen saalis merkitty: {name} ({dir}).
+ways.prey.spotted,Tuoreita jälkiä edessä — {name} vaanii lähellä!
+ways.prey.slain,Harvinainen saalis kaadettu: {name}! Sait {gold} kultaa ja {deeds} virstanpylvästekoa.
+ways.druid.holdup.optBearRoar,[Karhun hahmo] Karju rosvoille — pelottele heidät
+ways.druid.holdup.bearTriumph,Jylymäinen karhunkarjuntasi murtaa heidän rohkeutensa — he pudottavat {gold} kultaa ja pakenevat pusikkoon!
+ways.druid.holdup.bearFled,Alkavoimainen karjuntasi järisyttää tietä; rosvot kalpenevat ja hajaantuvat ilman taistelua.
+ways.druid.holdup.bearFail,Epätoivoiset rosvot kovettavat mielensä karjuntaasi vastaan ja hyökkäävät miekat paljastettuina!
+ways.rumor.topicLabel,Erämaan huhut
+ways.rumor.question,Ovatko matkalaiset puhuneet oudoista jäljistä tai levottomuudesta näillä mailla?
+ways.rumor.replyHotspot,"Kokenut tiedustelija kuiskaa: ""Varjot kerääntyvät paikan {place} luo alueella {region}. Merkitsin polun."""
+ways.rumor.replyNature,"Yrttitietäjät kuiskaavat, että luonto on levoton paikan {site} lähellä alueella {region}."
+ways.rumor.replyPrey,"Metsästäjät takan äärellä puhuvat hiljaa olennosta {prey}, joka vaanii alueella {region}."
+ways.rumor.replyFallback,Kokeneet kulkijat jakavat tietoa kätketyistä poluista alueella {region} keventäen matkaasi.
+ways.rumor.alreadyHeard,Olet jo kuullut erämaan huhuja tässä provinssissa tänään. Palaa auringonnousun jälkeen.
+ways.rumor.hudReward,Sait paikallista erämaatietoa (+10 Polun tekoa).
+ways.track.class.boot,Saappaanjäljet
+ways.track.class.paw,Pedon jäljet
+ways.track.class.claw,Kynsijäljet
+ways.track.class.hoof,Kavionjäljet
+ways.track.class.drag,Raahausjäljet
+ways.track.size.lone,yksinäinen
+ways.track.size.few,muutama
+ways.track.size.many,monia
+ways.track.owWho,Jäljet: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Nuotionsavu ({cls})
+ways.track.campWho,Leiri: {name}
+ways.track.campWhoSize,Leiri: {name} ({count})
+ways.track.whisperWho,Edessä on tuoreita jälkiä: {name}.
+ways.track.whisperWhoSize,Eteenpäin johtaa tuoreita jälkiä: {name} ({count}).
+ways.wildcraft.forageOutdoorsOnly,Kerääminen vaatii kuivan ulkomaaston.
+ways.druid.ability.spriggan.name,Luontoaisti
+ways.spell.innateDesc,Tamrielin polkujen synnynnäinen kyky (0 mana). Vedä pikapalkkiin tai käytä suoraan.
+ways.spell.cannotDelete,Synnynnäisiä polkukykyjä ei voi poistaa.
+ways.trap.craftJaw,Rautarauta (20k)
+ways.trap.craftCaltrops,Piikit (20k)
+ways.trap.craftLure,Syötti (20k)
+ways.trap.craftFirepot,Pikipata (35k)
+ways.trap.craftSnare,Jääansa (35k)
+ways.trap.crafted,Valmistettiin {count}× {name} ({cost}k osat).
+ways.trap.needGold,Tarvitaan {cost} kultaa osiin.
+ways.trap.needRank,Vaatii Samoilijan polun arvon {r}+.
+ways.arrow.venomApplied,Myrkkynuoli myrkyttää kohteen.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Sääharmonia toimii vain taivasalla.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Villimuodon ääni
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Tiedustelijan bivouac: ei jäykkyyttä, -50% väijytys."
+ways.spell.badge,Polun kyky
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Saalis lukittu: {name} (120s) — näkyy kompassissa taistelubonuksin.
+ways.quarry.noneNearby,Ei vihollista tai jälkeä 45m säteellä.
+ways.ui.actLockQuarryTip,Merkitsee lähimmän vihollisen tai jäljen (45m) saaliiksi 120s ajaksi.
+ways.ui.reflectRequired,"Lepää leirissä, pyhäkössä, kotona tai majatalossa (Pohdi polkujasi) vaihtaaksesi valoja."
+ways.ui.reflectActive,"Pohdiskelu — voit vaihtaa valoja, synergioita ja lisänimeä."
+ways.rest.sacredGrove,"Pyhän lehdikon turvapaikka aktiivinen: leirin lämpö, -75 % väijytysriski ja Pohdi teitäsi avattu."
+ways.druid.nature.spawned,Erämaa on levoton edessäpäin: {site}.
+ways.druid.nature.cursedSlain,"{site} kaatui taistelussa; erämaa hiljenee, mutta ruttoa ei puhdistettu."
+ways.druid.nature.failedHeader,TAPAHTUMA EPÄONNISTUI: {name}
+ways.druid.nature.consequencesHeading,Seuraukset:
+ways.druid.nature.poacherBeastSaved,Pelastettu peto on vapaa — lähesty luodaksesi Villisiteen.
+ways.druid.nature.poacherBeastLost,Vangittu peto menehtyi ennen kuin salametsästäjät ajettiin pois.
+ways.druid.nature.sidedAgainst,Asetuit ryhmän [{foe}] puolelle erämaata vastaan.
+ways.druid.nature.abandoned,Hylkäsit aukion ennen kuin tasapaino ehdittiin palauttaa.
+ways.druid.nature.leftAlone,Jätit aukion rauhaan.
+ways.druid.nature.deedsGain,+{n} druiditekoa
+ways.druid.nature.harmonyChange,{delta} druidin harmonia
+ways.druid.nature.kynarethRep,{delta} Kynareth-maine
+ways.druid.nature.noDeeds,Ei druidien virstanpylvästekoja ansaittu
+ways.druid.nature.blightUnpurged,Rutto jäi puhdistamatta

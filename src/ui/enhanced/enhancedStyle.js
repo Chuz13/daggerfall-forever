@@ -3668,6 +3668,7 @@ ${paceControlsCss('tview')}
 .hud-clock, .hud-arrows { position: relative; display: flex; align-items: center; gap: 5px; padding: 2px 8px 2px 5px;
   white-space: nowrap; background: rgba(10,12,17,0.75); border: 2px solid;
   border-color: #c2b79a #3a352a #3a352a #c2b79a; box-shadow: 0 0 0 1px #050608; }
+.hud-arrows { pointer-events: auto; }
 .hud-clockglyph, .hud-arrowglyph { display: block; width: 16px; height: 16px; image-rendering: pixelated; }
 .hud-clocktime, .hud-arrowtext { font-size: 13px; line-height: 1; color: #efe6cf; font-variant-numeric: tabular-nums;
   text-shadow: 1px 1px 0 #050608; }

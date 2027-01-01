@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Stormer ruller raskt inn fra kysten. Best å finne et 
 merchant.wayfaring.rumor4,Handelen går livlig mellom de store byene — godt stål og alkymistiske urter gir god mynt.
 merchant.wayfaring.noCoin,Kjøpmannen har ikke nok mynter til alle disse varene.
 frontier.door.barredTag,Stengt med slå
+settings.sec.ways,Tamriels Veier
+menu.dep.needWays,Krever Tamriels Veier
+menu.dep.needWayRanger,Krever Skogvokterens Vei
+menu.dep.needWayDruid,Krever Druidens Vei
+features.dffWays.title,Tamriels Veier
+features.dffWays.note,"Aktiverer levende kall i alle 71 regioner i Tamriel: oppdag, sverg og mestre Veier gjennom dåder og synergier i Pause > Vekst > Veier. Trygt å slå av og på når som helst."
+features.dffWaysOathLimit.title,Grense for aktive Veier
+features.dffWaysOathLimit.note,"Velg hvor mange Veier som kan være aktive samtidig: Ubundet (alle), Dobbeled (2) eller Enkeled (1). Senkes grensen, hviler overskytende Veier uten tap av fremgang."
+features.dffWaysOathLimit.unbound,Ubundet
+features.dffWaysOathLimit.dual,Dobbeled (2)
+features.dffWaysOathLimit.single,Enkeled (1)
+features.dffWaysDiscovery.title,Oppdagelse av Veier
+features.dffWaysDiscovery.note,"Organisk avdekker Veier gjennom dåder, tegn i verden og skrifter. Åpen låser opp alle aktiverte Veier fra nivå 1 i Pause > Vekst > Veier."
+features.dffWaysDiscovery.organic,Organisk
+features.dffWaysDiscovery.open,Åpen
+features.dffWaysTenets.title,Leveregler og Harmoni
+features.dffWaysTenets.note,"Følger rollespillsamklang med hver svoren Veis leveregler: Samstemt gir bonusdåder, mens Misklang demper riter til bot. Av slår av Harmoniendringer."
+features.dffWaysTenets.gentle,Mild
+features.dffWaysTenets.strict,Streng
+features.dffWaysOverworldTracking.title,Oververden: spor og tåke
+features.dffWaysOverworldTracking.note,"Erstatter allvitende fiendeikoner på kartet med ferske spor, bålrøyk og ærlig siktlinje. Fordypende skjuler også spor; Klassiske ikoner gjenoppretter alle ikoner."
+features.dffWaysOverworldTracking.tracks,Spor og tåke
+features.dffWaysOverworldTracking.immersive,Fordypende
+features.dffWaysOverworldTracking.classic,Klassiske ikoner
+features.dffWays3dTracks.title,3D-verdensspor
+features.dffWays3dTracks.note,"Viser dyrespor, støvelavtrykk, blodspor og merker på terreng og hulegulv. Dempet reduserer tettheten; Av skjuler 3D-spor."
+features.dffWays3dTracks.on,På
+features.dffWays3dTracks.subtle,Dempet
+features.dffWayRanger.title,Skogvokterens Vei
+features.dffWayRanger.note,"Aktiverer Skogvokterens kall: spesialpiler, Byttemerke, villmarkskunst, unngåelse av bakhold og jegergaver."
+features.dffWayRangerBow.title,Skogvokterens buekadens
+features.dffWayRangerBow.note,"Legger til et gyllent spennvindu for buer med skarpere treffsikkerhet, raskere piler og taktiske skudd. Dempet mildner bonusene; Av bruker vanlig rytme."
+features.dffWayRangerBow.full,Full
+features.dffWayRangerBow.subtle,Dempet
+features.dffWayRangerTraps.title,Skogvokterens feller og snarer
+features.dffWayRangerTraps.note,"Lar deg lage og legge ut gjenbrukbare bjørnefeller, tornekaltraper, bekildkrukker, lokkemidler og frostspore-snarer."
+features.dffWayDruid.title,Druidens Vei
+features.dffWayDruid.note,"Aktiverer Druidens kall: ville skikkelser i tredjeperson, urteomslag, dyrefølgesvenner og vern av lunder i hele Tamriel."
+features.dffWayDruidShapeshift.title,Druidens ville skikkelser
+features.dffWayDruidShapeshift.note,"Lar deg skifte form til Skogulv, Kjempebjørn, Kjempeflaggermus og Torne-Spriggan i tredjeperson med fulle skapningsanimasjoner."
+features.dffWayDruidWildbond.title,Villbånd-dyrefølgesvenner
+features.dffWayDruidWildbond.note,"Lar deg binde trofaste ville dyr som reiser ved din side, vokter leiren under hvile og bærer lette salvesker."
+features.dffWayDruidHerbalism.title,Druidens urtekunst
+features.dffWayDruidHerbalism.note,"Aktiverer plantesyn, varsom høsting og feltlaging av levende omslag, lokkemidler, arnebrygg og lundfrø."
+features.dffWayDruidNatureEvents.title,Naturvernshendelser
+features.dffWayDruidNatureEvents.note,"Legger til fordervede lunder, krypskytterleirer, forbannede alfadyr og strider om hellige skoger i alle 71 regioner."
+growth.rail.ways,Veier
+growth.rail.waysSub,Tamriels kall
+ways.ui.title,Tamriels Veier
+ways.ui.masterOff,Tamriels Veier er for øyeblikket slått av. Fremgangen din hviler trygt til du slår den på igjen under Innstillinger › DFF › Tamriels Veier.
+ways.ui.oathSummaryUnbound,Aktive eder: {count} (Ubundet)
+ways.ui.oathSummaryLimited,Aktive eder: {count} / {max}
+ways.ui.noActiveOaths,Ingen eder svoret ennå
+ways.ui.activeSynergy,Aktiv synergi
+ways.ui.synergyNone,Ingen
+ways.ui.synergyNeedTwo,Sverg 2 aktive Veier
+ways.ui.sheetEpithet,Karaktertilnavn
+ways.ui.epithetNone,Ingen
+ways.ui.statusActive,Aktiv · R-{roman}
+ways.ui.statusDormantLimit,Hvilende (grense) · R-{roman}
+ways.ui.statusDormant,Hvilende · R-{roman}
+ways.ui.statusDiscovered,Oppdaget
+ways.ui.statusRumor,Rykte
+ways.ui.statusDisabled,Deaktivert
+ways.ui.comingSoon,I kommende krøniker
+ways.ui.comingSoonDesc,"Hvisking om dette kallet vandrer langs Tamriels veier, men dets riter, redskaper og prøver har ennå ikke utfoldet seg fullt ut."
+ways.ui.btnSwear,Sverg ed
+ways.ui.btnReaffirm,Bekreft ed
+ways.ui.btnMakePrimary,Gjør primær
+ways.ui.btnRelease,Løsningens rite
+ways.ui.oathBlocked,Denne eden kan ikke sverges akkurat nå.
+ways.ui.releaseAsk,Løse eden din til {way}?
+ways.ui.releaseNote,"Rang, dåder og gaver forblir trygt bevart og kan bekreftes igjen senere."
+ways.ui.rumorHint,"Avdekk dette kallet gjennom feltdåder, verdenstegn eller skrifter funnet i Tamriel."
+ways.ui.disabledHint,Denne Veien er slått av under Innstillinger › DFF › Tamriels Veier.
+ways.ui.rankLadder,Ranger I – V
+ways.ui.rankGateInit,Niv. {lv}
+ways.ui.rankGate,{deeds} dåder · Niv. {lv} / Ferd. {sk}
+ways.ui.deedsTitle,Dåder og fremgang
+ways.ui.maxRankReached,Rang V-mesterskap ({deeds} dåder)
+ways.ui.deedProgress,{deeds} / {next} dåder ({pct}%)
+ways.ui.bucketCraft,Håndverk og øvelse
+ways.ui.dailyCraft,I dag: {day} / {cap}
+ways.ui.bucketField,Feltdåder
+ways.ui.bucketFieldNote,Verdige fiender og felthandlinger
+ways.ui.bucketMilestone,Verdensmilepæler
+ways.ui.bucketMilestoneNote,"Ubegrenset · Lunder, dusører, brennpunkter"
+ways.ui.tenetsTitle,Leveregler og Harmoni
+ways.ui.harmonyAttuned,Samstemt
+ways.ui.harmonyBalanced,Balansert
+ways.ui.harmonyDiscordant,Misklang
+ways.ui.boonsTitle,Gaver etter rang
+ways.rest.reflect,Grunn over dine Veier
+ways.hud.meta,Tamriels Vei
+ways.hud.quarry,Bytte merket
+ways.hud.traps,Spente feller
+ways.overworld.hintTitle,Spor og tåke
+ways.overworld.hintBody,"Fjerne fiendtlige flokker avsløres ikke lenger på avstand. Følg ferske spor og bålrøyk i villmarken, eller bytt til Klassiske ikoner i Innstillinger › DFF › Tamriels Veier."
+ways.overworld.hintDismiss,Forstått
+ways.overworld.trackLabel,Ferske spor
+ways.overworld.dangerTrackLabel,Ferske spor i nærheten
+ways.overworld.smokeLabel,Fjern bålrøyk
+ways.log.discovered,Du har oppdaget {way}. Åpne Pause › Vekst › Veier for å studere levereglene.
+ways.log.sworn,Du har svoret eden for {way}.
+ways.log.released,Du har utført Løsningens rite for {way}. Fremgangen din hviler trygt.
+ways.log.rankUp,Dådene dine har løftet deg til rang {rank} i {way}.
+ways.log.limitDormant,Edgrensen ble senket: {way} hviler nå med all fremgang bevart.
+ways.log.limitRestored,Edgrensen ble hevet: {way} har våknet igjen.
+ways.primer.druid.title,Wyrdens Hvisking
+ways.primer.ranger.title,Sporfinnerens Almanakk
+ways.primer.corsair.title,Brev fra Iliac-tidevannet
+ways.primer.artificer.title,Kunstsmedens Protokoll
+ways.primer.vigilant.title,Sølvvaktens Krøniker
+ways.primer.ansei.title,Utdrag fra Sirklens Bok
+ways.ui.oathLimitReached,Grensen for aktive eder er nådd. Løs en aktiv Vei eller øk grensen i Innstillinger.
+ways.druid.name,Druidens Vei
+ways.druid.short,Druide
+ways.druid.desc,"Hamskifte, villurtekunst, bundne villdyr og vern om Tamriels levende lunder."
+ways.druid.rank.1,Spire
+ways.druid.rank.2,Lundvandrer
+ways.druid.rank.3,Wyrdvokter
+ways.druid.rank.4,Kjerneveds-Vokter
+ways.druid.rank.5,Erkedruide
+ways.druid.tenet.1,"+ Harmoni: rens naturhendelser, plant Hellige Lunder, sank urter og søk kontakt med helligdommer eller været."
+ways.druid.tenet.2,+ Harmoni: tem og ta vare på ville dyr.
+ways.druid.tenet.3,− Harmoni: drep beroligede dyr.
+ways.druid.boon.r1a.name,Flokkens steg
+ways.druid.boon.r1a.desc,"−6 % tretthet, +5 Løping."
+ways.druid.boon.r1b.name,Skånsom høst
+ways.druid.boon.r1b.desc,"+15 % tørr beskyttelse, +1 urt."
+ways.druid.boon.r2a.name,Jernbarkhud
+ways.druid.boon.r2a.desc,−4 % innkommende skade (grense 20 %).
+ways.druid.boon.r2b.name,Hiets stemme
+ways.druid.boon.r2b.desc,"+15 dyretillit, +10 % Ul-heling."
+ways.druid.boon.r3a.name,Måneskinnstann
+ways.druid.boon.r3a.desc,+5 % klo-/ubævæpnet skade (grense 45 %).
+ways.druid.boon.r3b.name,Fornyelsens sevje
+ways.druid.boon.r3b.desc,"+20 % Grøtomslag-heling, −4 % tretthet."
+ways.druid.boon.r4a.name,Tornevokter
+ways.druid.boon.r4a.desc,"−3 % skade, +10 % magiresistens."
+ways.druid.boon.r4b.name,Nattvingesyn
+ways.druid.boon.r4b.desc,"−15 % fallskade, +0.06 nattsyn."
+ways.druid.boon.r5a.name,Urvill topp
+ways.druid.boon.r5a.desc,+6 % våpen-/kloskade (grense 45 %).
+ways.druid.boon.r5b.name,Wyrdens Eldste
+ways.druid.boon.r5b.desc,"+8° kulde/varme, +15 % giftresistens."
+ways.ranger.name,Skogvokterens Vei
+ways.ranger.short,Skogvokter
+ways.ranger.desc,"Mesterskap i spesialpiler, buekadens, feltfeller, byttesporing og villmarkskunst."
+ways.ranger.rank.1,Forrider
+ways.ranger.rank.2,Stifinner
+ways.ranger.rank.3,Smygjeger
+ways.ranger.rank.4,Villmarksvokter
+ways.ranger.rank.5,Mesterjeger
+ways.ranger.tenet.1,+ Harmoni: spor og fell merket bytte; unngå eller flanker bakhold langs veiene.
+ways.ranger.tenet.2,+ Harmoni: fang fiender i feltfeller og knyt bånd til ville dyr.
+ways.ranger.tenet.3,− Harmoni: drep beroligede dyr.
+ways.ranger.boon.r1a.name,Fjernsyn
+ways.ranger.boon.r1a.desc,"+120 m spor, +40 m avsløring, +5 Bueskyting."
+ways.ranger.boon.r1b.name,Myk såle
+ways.ranger.boon.r1b.desc,"−6 % tretthet, +5 Sniking."
+ways.ranger.boon.r2a.name,Pilmakerens kunst
+ways.ranger.boon.r2a.desc,+4 % bueskade (grense 45 %).
+ways.ranger.boon.r2b.name,Felleleggerens hender
+ways.ranger.boon.r2b.desc,"−25 % felletid, +15 % fellestyrke."
+ways.ranger.boon.r3a.name,Jegerfokus
+ways.ranger.boon.r3a.desc,"+10 treff, +10 % bakhold på bytte (2.25×)."
+ways.ranger.boon.r3b.name,Leirkunst
+ways.ranger.boon.r3b.desc,"+8° kulde, +15 % tørr beskyttelse."
+ways.ranger.boon.r4a.name,Trefningssteg
+ways.ranger.boon.r4a.desc,−4 % innkommende skade (grense 20 %).
+ways.ranger.boon.r4b.name,Vindleser
+ways.ranger.boon.r4b.desc,"+4° kulde, +8 % unngå møter."
+ways.ranger.boon.r5a.name,Hjertesøker
+ways.ranger.boon.r5a.desc,+6 % bueskade (grense 45 %).
+ways.ranger.boon.r5b.name,Stiens Herre
+ways.ranger.boon.r5b.desc,"−6 % tretthet, +5 Sniking, +80 m spor."
+ways.corsair.name,Korsarens Vei
+ways.corsair.short,Korsar
+ways.corsair.desc,"Sabel- og pistoltempo, sjøbein, kystkart og dristige kaperbrev langs hver kyst."
+ways.corsair.rank.1,Dekksgutt
+ways.corsair.rank.2,Fribytter
+ways.corsair.rank.3,Kaper
+ways.corsair.rank.4,Tidevannskaptein
+ways.corsair.rank.5,Sjøherre
+ways.corsair.tenet.1,Møt storm og fiendens klinge rett på; gi aldri opp dekket.
+ways.corsair.tenet.2,Ær ditt svorne mannskap og hold skipet sjødyktig.
+ways.corsair.tenet.3,Søk ukjente farvann og skatter hinsides Bukta.
+ways.artificer.name,Kunstsmedens Vei
+ways.artificer.short,Kunstsmed
+ways.artificer.desc,"Feltbrynesteiner, runehakk, Dwemer-ladninger, berging og mesterlig vedlikehold."
+ways.artificer.rank.1,Fikser
+ways.artificer.rank.2,Mekaniker
+ways.artificer.rank.3,Runesmed
+ways.artificer.rank.4,Tonal vismann
+ways.artificer.rank.5,Storkunstsmed
+ways.artificer.tenet.1,"Hold klinge, rustning og redskap i trofast stand."
+ways.artificer.tenet.2,Avdekk tapte Dwemer-mekanismer og sjeldne relikvier.
+ways.artificer.tenet.3,Sløs ikke med skrap; forvandle rester til styrke.
+ways.vigilant.name,Vokterens Vei
+ways.vigilant.short,Vokter
+ways.vigilant.desc,"Sølvbelagte oljer, strålende vern, uhyrekunnskap og forsvar av bosetninger mot Daedra og vandøde."
+ways.vigilant.rank.1,Vekter
+ways.vigilant.rank.2,Lyktebærer
+ways.vigilant.rank.3,Inkvisitor
+ways.vigilant.rank.4,Sølvridder
+ways.vigilant.rank.5,Storvokter
+ways.vigilant.tenet.1,Stå mellom byfolk og fremstormende horder.
+ways.vigilant.tenet.2,"Jakt rastløse vandøde, Daedra og rovgriske redsler."
+ways.vigilant.tenet.3,Gi de falne fredelig hvile og håndhev dødelig lov.
+ways.ansei.name,Ansei-Veien
+ways.ansei.short,Ansei
+ways.ansei.desc,"Den yokudanske Sverdsanger-disiplinen: åndeklinge, stilvannspareringer og flytende ørkenfotarbeid."
+ways.ansei.rank.1,Sirklens Innvidde
+ways.ansei.rank.2,Klingeelev
+ways.ansei.rank.3,Ørkenduellist
+ways.ansei.rank.4,Stålets Sanger
+ways.ansei.rank.5,Førsterangs Ansei
+ways.ansei.tenet.1,"Møt verdige rivaler med ærlig stål, aldri feighet."
+ways.ansei.tenet.2,Skjerp kropp og ånd daglig gjennom meditasjon og stilling.
+ways.ansei.tenet.3,Bær minnet om Yokuda med stille verdighet gjennom alle land.
+ways.synergy.wyrd_warden.name,Wyrdvokter
+ways.synergy.wyrd_warden.epithet,Wyrdvokter
+ways.synergy.wyrd_warden.desc,"Forener Druidens urtekunst og Skogvokterens spor: dypere dyrebånd, rikere høst og skarpt villmarkssyn."
+ways.synergy.corsair_scout.name,Korsar-Speider
+ways.synergy.corsair_scout.epithet,Korsar-Speider
+ways.synergy.corsair_scout.desc,Forener kystseilas med villmarkssporing for raske trefninger på land og ved kysten.
+ways.synergy.sapper.name,Sappør
+ways.synergy.sapper.epithet,Feltsappør
+ways.synergy.sapper.desc,Kobler presise feller og spesialpiler med runeteknikk og sterk bæreevne.
+ways.synergy.witch_hunter.name,Heksejeger
+ways.synergy.witch_hunter.epithet,Heksejeger
+ways.synergy.witch_hunter.desc,Kombinerer sølvpiler og byttejakt med ubønnhørlig kunnskap mot mørke fiender.
+ways.synergy.dawn_warden.name,Daggrysvokter
+ways.synergy.dawn_warden.epithet,Daggrysvokter
+ways.synergy.dawn_warden.desc,Helliggjør levende lunder og verner dødelige bosetninger med sollysets styrke.
+ways.synergy.desert_strider.name,Ørkenvandrer
+ways.synergy.desert_strider.epithet,Ørkenvandrer
+ways.synergy.desert_strider.desc,Forener yokudansk fotarbeid med utrettelig speiding over sanddyner og barske grenser.
+ways.synergy.dawn_singer.name,Daggryssanger
+ways.synergy.dawn_singer.epithet,Daggryssanger
+ways.synergy.dawn_singer.desc,Forener Sverdsangerens kunst med Vokterens lysende vakt eller Korsarens dristige klinge.
+ways.synergy.resonance.name,Dobbeltkallets Klang
+ways.synergy.resonance.epithet,Vandrer på To Veier
+ways.synergy.resonance.desc,"Enhver kombinasjon av to aktive Veier harmonerer, gir +5 % raskere dåder og et dobbelt tilnavn."
+input.action.cycleArrow,Bytt piltype
+ways.arrow.standard,Pil
+ways.arrow.broadhead,Bredbladet pil
+ways.arrow.silverBodkin,Sølv-bodkinpil
+ways.arrow.venomBarbed,Gift-mothakepil
+ways.arrow.pitchFire,Bek-ildpil
+ways.arrow.hoarfrost,Rimfrostpil
+ways.arrow.aetherFlare,Eter-blusspil
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,BRD
+ways.arrow.tag.slv,SLV
+ways.arrow.tag.vnm,GFT
+ways.arrow.tag.fir,ILD
+ways.arrow.tag.frs,FRS
+ways.arrow.tag.flr,BLS
+ways.arrow.cycled,Kogger satt til {name} ({count}).
+ways.arrow.fallback,Siste {name} brukt; trekker vanlige piler.
+ways.arrow.noneCarried,Ingen andre piltyper i sekken din.
+ways.arrow.campfireRelit,Bek-ildpilen din tenner det kalde leirbålet igjen.
+ways.arrow.flareLit,Eterblusset brenner klart og trekker nysgjerrige blikk.
+ways.fletch.batch5,Lag x5
+ways.bow.sweetSpot,Rent trekk!
+ways.bow.overHoldCancel,Armene dine svikter; buestrengen slakker.
+ways.bow.pinningShot,Haseskudd bremser {target}!
+ways.bow.interruptShot,Skuddet får {target} til å vakle midt i slaget!
+ways.bow.ambushShot,Bakholdsskudd! ({mult}x)
+ways.trap.ironJaw,Jernkjevefelle
+ways.trap.briarCaltrops,Torne-fotangler
+ways.trap.pitchFirepot,Bek-ildkrukke
+ways.trap.huntersLure,Jegerens lokkemiddel
+ways.trap.frostVenomSnare,Frost-giftsnare
+ways.trap.arming,Setter opp {name}...
+ways.trap.tossing,Kaster {name}...
+ways.trap.placed,{name} klargjort.
+ways.trap.reclaimed,Hentet tilbake {name}.
+ways.trap.reclaimHint,[E] Hent {name}
+ways.trap.capReached,Du har allerede {cap} feller satt; den eldste smeller harmløst.
+ways.trap.busy,Kan ikke sette en felle akkurat nå.
+ways.trap.winded,For andpusten til å sette en felle.
+ways.trap.cancelled,Felleoppsett avbrutt.
+ways.trap.triggered,{name} smeller over {target}!
+ways.trap.detonated,Pilen din detonerer {name}!
+ways.trap.lureActive,Duften og klangen fra lokkemiddelet trekker nære fiender til.
+ways.trap.coopDisabled,Feltfeller er utilgjengelige mens du spiller på nett.
+ways.hud.trapsChip,Feller
+ways.bushcraft.fieldDress,Slakt vilt
+ways.bushcraft.fieldDressDone,Slaktet {target}: {loot}.
+ways.bushcraft.fieldDressNothing,Ingenting brukbart igjen å ta vare på.
+ways.bushcraft.bivouacSet,Speiderbivuakk satt opp — hvilte godt tross villmarken.
+ways.bushcraft.bivouacGuarded,Din bundne følgesvenn holder vakt ved bivuakken.
+ways.ranger.blaze.name,Merk sti
+ways.ranger.blaze.automapNote,Stimerke
+ways.ranger.blaze.marked,Du risser et krittmerke på gulvet og merker kartet ditt.
+ways.track.wildTrail,Ferskt spor
+ways.track.campTrail,Sankespor
+ways.track.woundedPrey,Såret bytte
+ways.track.whisperBlood,Ferske røde dråper merker et såret spor fremover.
+ways.track.whisperPaw,Dype potespor trykker ned i jorden — rovdyr passerte nylig.
+ways.track.whisperClaw,Kvasse klomerker furer bakken foran.
+ways.track.whisperHoof,Tunge hovspor krysser stien.
+ways.track.whisperDrag,"Treg, tung slepefure arrer jorden."
+ways.track.whisperBoot,Ferske støvelspor leder videre — banditter eller speidere i nærheten.
+ways.track.quarryLocked,Bytte merket: {name}.
+ways.track.listenHeard,Fottrinn rører seg bak døren ({count}).
+ways.track.coldDraft,"Et svakt, kaldt trekk hvisker fra steinen i nærheten."
+ways.track.intelTopicLabel,Utveksle stirapporter
+ways.track.intelQuestion,Hvilke nyheter har speidere og reisende brakt fra veiene?
+ways.track.intelHudGranted,Veikunnskap oppnådd fra lokale sporrapporter (24t).
+ways.track.intelAlreadyDone,Du har allerede sammenlignet spornotater i denne provinsen i dag. Kom tilbake etter soloppgang.
+ways.track.intelReplyHotspot,Du utveksler spormerker og advarsler for veiene og hører om ferske spor nær {place}.
+ways.track.intelReplyTavern,Du sammenligner veitegn og rykter med stamgjestene og sikrer tryggere ferd i dag.
+ways.track.intelReplyTraveler,Du sammenligner veitegn med den reisende ved gruen og kartlegger tryggere stier til i morgen.
+ways.track.travelerIntelOpt,[Spornotater] Sammenlign veitegn og spor
+ways.druid.form.wolf,Skogulv
+ways.druid.form.bear,Stor bjørn
+ways.druid.form.bat,Kjempeflaggermus
+ways.druid.form.spriggan,Tornespriggan
+ways.druid.shift.enter,Knoklene dine gir etter for villmarken — du tar skikkelse av {form}.
+ways.druid.shift.revert,"Den ville skikkelsen ebber ut, og du står igjen i dødelig form."
+ways.druid.shift.lockedRank,Druidens Vei er ennå ikke dyp nok til å ta skikkelse av {form}.
+ways.druid.shift.lockedLycan,Hircines blod råder; ingen druidisk form svarer mens udyret styrer deg.
+ways.druid.shift.lockedOnline,Ville skikkelser kan ikke veves mens du går side om side med andre reisende.
+ways.druid.shift.lockedDisabled,Druidisk hamskifte er for tiden slått av i innstillingene dine.
+ways.druid.shift.noCast,Bare Tornesprigganen kan veve formler i vill skikkelse.
+ways.druid.shift.noSpyglass,Et udyrs øyne kan ikke se gjennom en kikkert.
+ways.druid.bat.featherGrace,Et drag av skogsvind demper nedstigningen din.
+ways.druid.bat.winded,Vingene dine blir slitne og mister løft — finn et sted å lande!
+ways.druid.bat.warded,En arkan sperre presser vingene dine ned.
+ways.druid.ability.howl.name,Flokkhyl
+ways.druid.ability.howl.cast,"Hylet ditt ruller over villmarken, kaller på frender og værer {count} levende vesener."
+ways.druid.ability.roar.name,Bjørnebrøl
+ways.druid.ability.roar.cast,Et tordnende brøl ryster bakken foran deg.
+ways.druid.ability.sonar.name,Ekkolokalisering
+ways.druid.ability.sonar.cast,Et skarpt skrik gir ekko tilbake fra {count} skikkelser i mørket.
+ways.druid.ability.cooldown,{ability} trenger {secs} s før det kan kalles igjen.
+ways.druid.ability.needForm,Ta en vill skikkelse før du påkaller dens stemme.
+ways.druid.commune.name,Samklang med landet
+ways.druid.commune.start,"Du kneler og lytter til rot, vind og stein..."
+ways.druid.commune.combat,Du kan ikke søke samklang med landet mens våpen er trukket.
+ways.druid.commune.cooldown,Landet talte nylig; vent før du søker samklang igjen.
+ways.druid.commune.result,Landet svarer: {summary}
+ways.druid.weather.name,Værharmoni
+ways.druid.weather.cast,Du ber en stille bønn til Kynareth; himmelen begynner å mildnes.
+ways.druid.weather.cooldown,Himmelen kan bare bes om mildhet én gang om dagen.
+ways.druid.weather.lockedRank,Værharmoni åpnes ved rangen Wyrd-Vokter.
+ways.druid.town.warn,Byfolk viker unna din ville skikkelse — vend tilbake til menneskeform før vakten griper inn.
+ways.druid.town.guard,Byvakten rykker ut for å drive det ville dyret ut av gatene!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Vindnåde
+ways.druid.hud.tideSkin,Tidevannshud
+ways.druid.lich.taintConsecrate,De udødes flekk støter bort den levende lunden; skjul din natur eller rens flekken først.
+ways.wildbond.defaultName,Vill følgesvenn
+ways.wildbond.stance.wait,Bli
+ways.wildbond.stance.defensive,Vokt
+ways.wildbond.stance.aggressive,Jag
+ways.wildbond.stance.follow,På plass
+ways.wildbond.trust.kin,Beslektet
+ways.wildbond.trust.loyal,Trofast
+ways.wildbond.trust.wary,Rolig
+ways.wildbond.trust.skittish,Sky
+ways.wildbond.needWay,Sverg Druidens Vei eller Speiderens Vei for å knytte et Villbånd.
+ways.wildbond.notBeast,Bare utemmede dyr fra villmarken kan svare på et Villbånd.
+ways.wildbond.needSprigganRank,Bare en Kjerneved-Vokter av Druidens Vei kan binde seg til en spriggan.
+ways.wildbond.capFull,Villbåndet ditt er allerede fullt ({cur}/{max}).
+ways.wildbond.tooFierce,Dette dyret er ennå for vilt til å adlyde kallet ditt.
+ways.wildbond.needCalmOrLure,Ro ned dyret eller tilby et Villhjerte-åte før du knytter bånd.
+ways.wildbond.bonded,{name} svarer på kallet ditt og går ved din side.
+ways.wildbond.packFull,{name} kan ikke bære mer enn {max} gjenstander.
+ways.wildbond.epithetEarned,Dyp tillit blomstrer — følgesvennen din er nå kjent som {name}.
+ways.wildbond.petted,{name} lener seg varmt mot hånden din.
+ways.wildbond.needPoultice,Du har intet Levende Omslag til å stelle følgesvennen din.
+ways.wildbond.fed,{name} tar imot det Levende Omslaget — styrke og tillit er gjenopprettet.
+ways.wildbond.epithetLocked,Bygg dypere tillit med {name} før du velger et tilnavn.
+ways.wildbond.renamed,Følgesvennen din er nå kjent som {name}.
+ways.wildbond.whistle.name,Dyrefløyte
+ways.wildbond.whistle.none,"Fløyten din bærer ut i villmarken, men intet bundet dyr svarer."
+ways.wildbond.whistle.called,Et skarpt fløyt kaller dine ville følgesvenner tilbake på plass.
+ways.wildbond.rescuedItems,Villbånd stillet: {count} båret/bårne gjenstand(er) lagt tilbake i sekken din.
+ways.wildbond.tameTitle,Villbånd: {name}
+ways.wildbond.tamePrompt,Skapningen ser rolig på deg. Knytte et Villbånd?
+ways.wildbond.opt.bond,Bind som vill følgesvenn
+ways.wildbond.statusLine,HP: {hp}/{maxHp}  ·  Tillit: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Klapp og ros
+ways.wildbond.opt.feed,Stell med Levende Omslag
+ways.wildbond.opt.pack,Åpne kløv ({cur}/{max})
+ways.wildbond.opt.stance,Bytt holdning ({stance})
+ways.wildbond.stanceSet,Holdning for {name}: {stance}.
+ways.wildbond.opt.epithet,Velg tilnavn
+ways.wildbond.opt.dismiss,Slipp fri i villmarken
+ways.wildbond.dismissedItems,{name} vender tilbake til villmarken. {count} gjenstand(er) lagt tilbake i sekken din.
+ways.wildbond.dismissed,{name} vender tilbake til villmarken i fred.
+ways.wildbond.recovered,{name} har kommet seg og tusler tilbake til din side.
+ways.wildbond.townWait,{name} venter tålmodig utenfor bymurene.
+ways.wildbond.knockedOut,{name} trekker seg tilbake for å slikke sårene og kommer tilbake når kreftene er gjenvunnet.
+ways.wildbond.levelUp,{name} blir villere (nivå {lvl})!
+ways.wildbond.roster.head,Villbånd-følgesvenner ({used} av {cap})
+ways.wildbond.roster.trust,Tillit {n}% ({tier})
+ways.wildbond.epithet.1,Skyggepels
+ways.wildbond.epithet.2,Tornekjeve
+ways.wildbond.epithet.3,Vindløper
+ways.wildbond.epithet.4,Lundvokter
+ways.wildbond.epithet.5,Asketann
+ways.wildbond.epithet.6,Månesporer
+ways.wildcraft.disabled,Druidisk urtekunst er for tiden slått av.
+ways.wildcraft.needRank,Utdyp Druidens Vei for å tilberede {name}.
+ways.wildcraft.needHerbs,Samle flere urter ({family}) for å tilberede {name}.
+ways.wildcraft.crafted,Tilberedt: {count}× {name}.
+ways.wildcraft.grove.combat,Du kan ikke plante en Hellig Lund mens våpen er trukket.
+ways.wildcraft.grove.wildOnly,Et Frø av Hellig Lund slår bare rot i åpen vill jord.
+ways.wildcraft.grove.water,Frøet kan ikke slå rot på vann.
+ways.wildcraft.grove.occupied,Til hugget stein og vaktposter kveler jorden her; finn urørt villmark.
+ways.wildcraft.poulticeUsed,Det Levende Omslaget lukker sår og letter reisetretthet.
+ways.wildcraft.grovePlanted,Smaragdspirer reiser et Levende Helligsted som verner denne grunnen i {days} dag(er).
+ways.wildcraft.hearthbloomUsed,Varme fra Arneblomst-uttrekket brer seg og roer pust og lemmer.
+ways.wildcraft.wyrdPitchUsed,Harpiks og vill gift dekker slagene dine i 90 sekunder.
+ways.wildcraft.lureReady,Hold Villhjerte-åtet nær et vilt dyr eller kombiner det med et Jegeråte.
+ways.wildcraft.forage.doneToday,Du har allerede sanket alt som vokste fritt her i dag.
+ways.wildcraft.forage.found,Du sanker {count} ville urter fra underskogen.
+ways.wildcraft.livingPoultice,Levende Omslag
+ways.wildcraft.livingPoultice.desc,"Gjenoppretter 35 % helse over 25 s, fjerner blødning og stivhet eller heler et bundet dyr."
+ways.wildcraft.wildheartLure,Villhjerte-åte
+ways.wildcraft.wildheartLure.desc,Lokker og roer ville dyr (+15 tillit ved binding) og styrker Jegeråter.
+ways.wildcraft.sacredGroveSeed,Frø av Hellig Lund
+ways.wildcraft.sacredGroveSeed.desc,Utenfor kamp planter det et Levende Helligsted på kartet som verner hvile (-75 % bakhold).
+ways.wildcraft.hearthbloomSteep,Arneblomst-uttrekk
+ways.wildcraft.hearthbloomSteep.desc,Varmende uttrekk som styrker utholdenhetsgjenoppretting og lindrer kulde eller tretthet.
+ways.wildcraft.wyrdPitchResin,Wyrd-Bek & Giftharpiks
+ways.wildcraft.wyrdPitchResin.desc,"Dekker klør i 90 s, forlenger våpengifter (+20 %) og gir 1,5× spesielle Speider-piler og snarer."
+ways.wildcraft.hud.meta,Urtekunst
+ways.wildcraft.wyrdPitchActive,Wyrd-Bek aktiv ({secs} s)
+ways.wildcraft.poulticeActive,Levende Omslag heler ({secs} s)
+ways.wildcraft.groveMapLabel,Hellig Lund
+ways.wildcraft.family.leaf,Hvilket som helst blad eller blomst
+ways.wildcraft.family.berry,Hvilket som helst bær eller frukt
+ways.wildcraft.family.root,"Hvilken som helst rot, bark eller mose"
+ways.wildcraft.family.rare,Hvilken som helst vill sopp eller sjelden urt
+ways.druid.notice.title,Villmarkens Hvisking
+ways.druid.notice.activeBody,Tømmerhoggere og Kynareth-pilegrimer forteller om uro i villmarken i nærheten: {event}. Følg den grønne vinden for å lege landet.
+ways.druid.notice.ambientBody,Prester av Kynareth merker urolige dyr og råtne røtter langs provinsens ville utkanter. Gå ut i villmarken på naturens kall.
+ways.druid.nature.resolved,Balansen vender tilbake til {site}; villmarken puster lettere.
+ways.druid.nature.groveKeepers,Lundvoktere
+ways.druid.nature.blightCult,Råtesåere
+ways.druid.nature.blightedGrove.c1,1. Drive ut [{f2}] og rense det urene alteret
+ways.druid.nature.blightedGrove.c2,2. Rense røttene fredelig med sprigganrite eller Frø av Hellig Lund (Gjenoppretting / Forandring)
+ways.druid.nature.blightedGrove.c3,3. Overlate lunden til sin skjebne
+ways.druid.nature.cagedBeast,Fangeholdt dyr
+ways.druid.nature.poachers,Krypskyttere
+ways.druid.nature.poacherCamp.c1,1. Bryte snaren og drive bort [{f2}] (Villbånd-bonus)
+ways.druid.nature.poacherCamp.c2,2. Skremme fangstmennene i skikkelse av Stor bjørn eller med kald myndighet (Gateklokskap)
+ways.druid.nature.poacherCamp.c3,3. Kjøpe dyrets frihet (150 gull)
+ways.druid.nature.poacherCamp.c4,4. Gå forbi uten å blande seg inn
+ways.druid.nature.wilds,Villmarken
+ways.druid.nature.cursedAlpha,Plaget alfa
+ways.druid.nature.cursedBeast.c1,1. Betvinge dyret varsomt (5 s våpenhvile under 35 % HP for å rense)
+ways.druid.nature.cursedBeast.c2,2. Dempe forbannelsen på avstand (Gjenoppretting / Forandring)
+ways.druid.nature.cursedBeast.c3,3. Gå i vid bue rundt dyret
+ways.druid.nature.loggers,Tømmerlag
+ways.druid.nature.encroachment.c1,1. Merke en Balansegrense mellom landsby og lund (Etikette / Spriggan / Frø av Hellig Lund)
+ways.druid.nature.encroachment.c2,2. Drive [{f2}] ut av den hellige skogen
+ways.druid.nature.encroachment.c3,3. La tømmerhoggere og skog ordne opp selv
+ways.druid.nature.ceasefire,Den plagede alfan vakler — allierte holder inne i 5 sekunder så du kan heve forbannelsen!
+ways.druid.nature.blightedGrove.c4,2. Still deg på [{f2}]s side for å høste den råtne sevjen
+ways.druid.nature.poacherCamp.c2atk,2. Hjelp [{f2}] med å sikre byttet mot en andel av skinnene
+ways.druid.nature.cursedBeast.c4,2. Fell det plagede dyret direkte og ta pelsen
+ways.druid.nature.encroachment.c4,2. Still deg på [{f2}]s side for å hogge tømmer til landsbyen
+ways.wildcraft.ui.satchel,Feltveske for villurtlære
+ways.wildcraft.ui.forage,Sank vill flora
+ways.wildcraft.ui.prepare,Tilbered
+ways.trap.disabled,Jegerfeller er slått av akkurat nå.
+ways.trap.blocked,Kan ikke legge ut fellen nå.
+ways.druid.form.noCast,Du kan ikke kaste formler i dyreform.
+ways.fletch.title,Feltpilmakeri
+ways.arrow.selectStandard,Velg vanlige piler
+ways.holdup.trailSensePrompt,Ferske spor og dempede hviskestemmer foran røper et bakhold langs veien.
+ways.holdup.trailSenseSlip,[Sporsans] Gå i en vid bue og smyg deg usett forbi
+ways.holdup.trailSenseFlank,[Smyger] Gå mot vinden og flankér lederen deres usett
+ways.holdup.trailSenseWalkIn,Trå åpent frem og konfrontér dem
+ways.holdup.trailSenseEvaded,Du følger ryggen i stillhet og lar landeveisrøverne vente ved en tom vei.
+ways.holdup.trailSenseFlanked,"Du glir usett inn på den høye flanken, med lederen deres rett i siktet."
+ways.travel.turnTablesOpt,[Smyger] Snu spillet — gå usett i flanken på dem
+ways.travel.turnTablesDone,Du smyger deg lydløst i flanken mens røverne vokter veien; lederen deres er merket som ditt bytte.
+ways.druid.nature.seedSpent,Plantet 1× Hellig Lund-frø
+ways.druid.cursedBeast.title,Knelende {name}
+ways.druid.cursedBeast.prompt,"Den plagede alfaen kneler, skjelvende under mørk fordervelse. Handle raskt før galskapen vender tilbake."
+ways.druid.cursedBeast.optCleansePoultice,Rens og slipp fri (bruker 1× Levende Omslag)
+ways.druid.cursedBeast.optCleanseSpriggan,Rens og slipp fri (Tornespriggan-rite)
+ways.druid.cursedBeast.optCleanseRoll,Rens og slipp fri (Helbredelse / Forandring)
+ways.druid.cursedBeast.optBond,Bind som vill følgesvenn (Villbånd)
+ways.druid.cursedBeast.optLeave,La være i fred
+ways.druid.cursedBeast.cleanseFail,Fordervelsen stritter imot riten din; beistet kaster seg tilbake i kampen!
+ways.druid.cursedBeast.cleansedPoultice,Det Levende Omslaget trekker ut fordervelsen. Endelig fri bykser {name} ut i villmarken og etterlater {herb}.
+ways.druid.cursedBeast.cleansed,Forbannelsen brister i smaragdgrønt lys. Endelig fri bykser {name} ut i villmarken og etterlater {herb}.
+ways.wildcraft.lureCalmed,Villhjerte-lokkemiddel roer {count} villdyr i nærheten; gå nærmere for å knytte et Villbånd.
+ways.wildbond.opt.rename,Gi nytt navn
+ways.wildbond.opt.saveName,Lagre
+ways.ui.harmonyExplain,+30 Samstemt: +10 % Veigjerninger · −30 Ubalanse: passive Veibonuser halvert.
+ways.dialogue.epithetGreet,"Vel møtt, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Faresone
+ways.overworld.windLabel,Vind: {dir}
+ways.overworld.windCalm,Vind: stille
+ways.ui.unlocksTitle,Låst opp etter rang
+ways.ui.howToUseTitle,Slik bruker du evner
+ways.druid.tenet.4,"− Harmoni: støtt krypskyttere eller råte, eller utløs byalarm i dyreform."
+ways.ranger.tenet.4,"− Harmoni: skad byfolk med feller, eller støtt røvere mot forsvarere og reisende."
+ways.druid.unlock.r1,"Skogulvform (+30% fart, Nattsyn), Flokkul, Samklang med landet, Villbånd (1 dyr), Omslag og Villhjerte-lokkemat."
+ways.druid.unlock.r2,"Storbjørnform (+35% helse, Bjørnebrøl), Skånsom høst (+1 urt), Hellig lunds frø og Arneblomst-avkok."
+ways.druid.unlock.r3,"Kjempeflaggermus-form (flukt, Luftsonar, 4 s Fjærfall), Værharmoni, Wyrd-bekharpiks."
+ways.druid.unlock.r4,"Tornespriggan-form (-25% mana, +20% trylle-fart, Dyrefred), Tidevannshud (pust under vann, +60% svømming; R-III Argonier), 2. ville følgesvenn."
+ways.druid.unlock.r5,Urevolusjon (toppform-verdier og Daedrisk-klasse klør; +20% ubevæpnet/kloskalering).
+ways.ranger.unlock.r1,"Piler: Bredspiss, Sølv-bodkin (Sølv), Gift og Eterbluss; Jernfelle, Tornefotangler, Jegerlokkemat; Villbånd (1 dyr); Spor 660 m; Sniking i le (-15%)."
+ways.ranger.unlock.r2,Bekild- og Rimfrostpiler; Bek-ildkrukke og Frostgift-snare; Fastnaglende skudd; Speiderbivuakk; Kaldtrekks-hemmeligheter; Spor 720 m.
+ways.ranger.unlock.r3,Sølv-bodkin → Mithril; Bytte +10% rustningsgjennombrudd og Flankeangrep; I le (-22%); Spor 780 m.
+ways.ranger.unlock.r4,Maks. utplasserte feller 4 → 5; Spor 840 m.
+ways.ranger.unlock.r5,Sølv-bodkin → Daedrisk; Bytte +20 treff og +35% bakhold; I le (-30%); Spor 900 m.
+ways.druid.howto.1,"Ville former, Ul/Brøl/Sonar, Samklang, Værharmoni og Dyrefløyte vises automatisk i Trylleboken — dra dem til hurtigfelt 1–0."
+ways.druid.howto.2,Kast en Vill form én gang for å forvandles (3. person); kast samme form igjen for å bli dødelig igjen.
+ways.druid.howto.3,"Samle urter og lag remedier i feltvesken under, og bruk dem fra Inventar eller hurtigfelt."
+ways.ranger.howto.1,"Velg spesialpiler via Inventar → Bruk, hurtigfelt, CycleArrow-tasten (Innstillinger › Styring) eller klikk på HUD-piltelleren."
+ways.ranger.howto.2,"Plasser feller via Inventar → Bruk eller hurtigfelt; trykk E på en utløst jernfelle for å hente den, eller skyt ildkrukker/snarer for å utløse dem."
+ways.ranger.howto.3,Trykk E eller Info på 3D-spor for å låse Bytte; Merk sti og Dyrefløyte vises automatisk i Trylleboken.
+ways.ui.quickActionsTitle,Hurtighandlinger
+ways.ui.hotbarSlotted,{ability} lagt på plass {slot}.
+ways.ui.actRevertForm,Tilbake til form
+ways.ui.actCycleArrow,Pil: {name}
+ways.ui.actLockQuarry,Marker bytte
+ways.ui.actBlazeTrail,Merk sti
+ways.ui.actWhistle,Dyrefløyte
+ways.ui.actWorldOnly,Tilgjengelig i spillet.
+ways.prey.boardTitle,Sjelden bytte: {name}
+ways.prey.boardBody,Lokale jegere så {name} streife mot {dir} i {region}. Spor opp og fell udyret for {gold} gull og jegerry.
+ways.prey.boardFrom,Lokale sporfindere
+ways.prey.accepted,Sjelden bytte merket: {name} ({dir}).
+ways.prey.spotted,Ferske spor foran — {name} lusker i nærheten!
+ways.prey.slain,Sjelden bytte felt: {name}! Tjent {gold} gull og {deeds} milepælsdåder.
+ways.druid.holdup.optBearRoar,[Bjørneform] Brøl mot bandittene — skrem dem bort
+ways.druid.holdup.bearTriumph,Det tordnende bjørnebrølet ditt knekker motet deres — de slipper {gold} gull og rømmer inn i krattet!
+ways.druid.holdup.bearFled,Det ville urbrølet ditt rister veien; bandittene blekner og sprer seg uten et slag.
+ways.druid.holdup.bearFail,De desperate røverne trosser brølet ditt og stormer fram med trukne klinger!
+ways.rumor.topicLabel,Rykter fra villmarken
+ways.rumor.question,Har reisende snakket om merkelige spor eller uro i disse landene?
+ways.rumor.replyHotspot,En herdet speider hvisker: «Skygger samler seg nær {place} i {region}. Jeg har merket stien.»
+ways.rumor.replyNature,Urtekjennere hvisker at villmarken er urolig nær {site} i {region}.
+ways.rumor.replyPrey,Jegere ved gruen snakker lavt om {prey} som lusker i {region}.
+ways.rumor.replyFallback,Erfarne veifarende deler kunnskap om skjulte stier gjennom {region} og letter ferden din.
+ways.rumor.alreadyHeard,Du har allerede samlet rykter i denne provinsen i dag. Kom tilbake etter soloppgang.
+ways.rumor.hudReward,Fikk innsikt i villmarken (+10 Vei-dåder).
+ways.track.class.boot,Støvelspor
+ways.track.class.paw,Dyrespor
+ways.track.class.claw,Klospor
+ways.track.class.hoof,Hovspor
+ways.track.class.drag,Slepespor
+ways.track.size.lone,enslig
+ways.track.size.few,få
+ways.track.size.many,mange
+ways.track.owWho,Spor: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Bålrøyk ({cls})
+ways.track.campWho,Leir: {name}
+ways.track.campWhoSize,Leir: {name} ({count})
+ways.track.whisperWho,Ferske spor etter {name} vises foran.
+ways.track.whisperWhoSize,Ferske spor etter {name} ({count}) fører videre.
+ways.wildcraft.forageOutdoorsOnly,Du må stå på tørr utmark utendørs for å sanke.
+ways.druid.ability.spriggan.name,Natursans
+ways.spell.innateDesc,Medfødt evne fra Tamriels Veier (0 mana). Dra til hurtigfelt eller bruk direkte.
+ways.spell.cannotDelete,Medfødte Vei-evner kan ikke slettes.
+ways.trap.craftJaw,Jernfelle (20g)
+ways.trap.craftCaltrops,Fotangler (20g)
+ways.trap.craftLure,Lokkemat (20g)
+ways.trap.craftFirepot,Ildkrukke (35g)
+ways.trap.craftSnare,Frostsnare (35g)
+ways.trap.crafted,Laget {count}× {name} ({cost}g deler).
+ways.trap.needGold,Trenger {cost} gull til felledeler.
+ways.trap.needRank,Krever Jegerens Vei rang {r}+.
+ways.arrow.venomApplied,Giftpilen forgifter målet.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Værharmoni kan bare kastes under åpen himmel.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Viltforms stemme
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Speiderbivuakk: ingen stivhet, -50% bakhold."
+ways.spell.badge,Vei-evne
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Bytte låst: {name} (120s) — spores på kompasset med kampbonuser.
+ways.quarry.noneNearby,Ingen fiende eller ferskt spor innen 45m.
+ways.ui.actLockQuarryTip,Markerer nærmeste fiende eller spor (45m) som bytte i 120s.
+ways.ui.reflectRequired,"Hvil ved en leir, helligdom, hjem eller vertshus (Reflekter over Veiene dine) for å endre eder."
+ways.ui.reflectActive,"Refleksjon aktiv — du kan endre eder, synergier og tilnavn."
+ways.rest.sacredGrove,"Den hellige lundens tilfluktssted er aktivt: leirvarme, -75 % bakholdsrisiko og Reflekter over dine veier låst opp."
+ways.druid.nature.spawned,Villmarken er urolig foran deg: {site}.
+ways.druid.nature.cursedSlain,"{site} falt i kamp; villmarken ble stille, men fordervelsen ble ikke renset."
+ways.druid.nature.failedHeader,HENDELSE MISLYKTES: {name}
+ways.druid.nature.consequencesHeading,Konsekvenser:
+ways.druid.nature.poacherBeastSaved,Det reddede dyret er fritt — gå nærmere for å knytte et Villbånd.
+ways.druid.nature.poacherBeastLost,Det fangede dyret døde før krypskytterne ble drevet bort.
+ways.druid.nature.sidedAgainst,Du tok parti med [{foe}] mot villmarken.
+ways.druid.nature.abandoned,Du forlot lysningen før balansen kunne gjenopprettes.
+ways.druid.nature.leftAlone,Du lot lysningen være i fred.
+ways.druid.nature.deedsGain,+{n} druidegjerninger
+ways.druid.nature.harmonyChange,{delta} druideharmoni
+ways.druid.nature.kynarethRep,{delta} Kynareth-rykte
+ways.druid.nature.noDeeds,Ingen druidemilepælsgjerninger opptjent
+ways.druid.nature.blightUnpurged,Fordervelsen forble urenset

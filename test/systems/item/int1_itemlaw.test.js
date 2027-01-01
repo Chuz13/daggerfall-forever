@@ -319,3 +319,15 @@ test('HACKED-GOLD PRICE-CAP: the cap never moves an honest price - every piece e
   assert.ok(deeds.length > 0, 'the sweep mints a deed priced past the ceiling - the cap\'s one exemption is asked');
   assert.ok(deeds.every(({ item }) => price(item) === item.value), 'and each comes off the projection at its own price');
 });
+
+test('WAYS W3: Druid Field Wildcraft items (#760..#764) are lawful in MiscItems with zero findings', async () => {
+  const { DRUID_WILDCRAFT_LIST, createWildcraftItem } = await import('../../../src/systems/ways/druidWildcraft.js');
+  for (const def of DRUID_WILDCRAFT_LIST) {
+    const item = createWildcraftItem(def.index, 2, { ensureArt: false });
+    assert.ok(item, `minted #${def.index}`);
+    assert.equal(item.group, 'MiscItems');
+    assert.deepEqual(itemFindings(item), [], `#${def.index} ${def.name} has zero Item Law findings`);
+    assert.equal(lawfulItem(item), true, `#${def.index} ${def.name} is lawful`);
+    assert.ok(itemWorth(item) > 0, `#${def.index} ${def.name} has positive worth`);
+  }
+});

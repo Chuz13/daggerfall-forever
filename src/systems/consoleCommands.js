@@ -290,6 +290,83 @@ import { LOOK_KIND_ORDER } from '../net/appearanceLaw.js';
 import { looksCount, lookGroups, unlockAllAppearances, resetAppearances } from './appearances.js';
 import { bloodAtlas } from '../combat/blood/bloodArt.js';
 import {
+  WAY_IDS,
+  waysMasterOn,
+  waysOathLimitMode,
+  waysDiscoveryMode,
+  waysTenetsMode,
+  waysOverworldTrackingMode,
+  getWaysState,
+  getWayEntry,
+  resetWaysState,
+  reconcileWaysOathLimit,
+} from './ways/waysStore.js';
+import {
+  wayDef,
+  wayStatus,
+  activeWayIds,
+  activeSynergyDef,
+  availableSynergies,
+  harmonyTier,
+  discoverWay,
+  swearWay,
+  releaseWay,
+  recordWayDeed,
+  setWayRankDirect,
+  setActiveSynergy,
+  shiftWayHarmony,
+} from './ways/waysCore.js';
+import { mintWayPrimer } from './ways/wayPrimers.js';
+import {
+  RANGER_ARROW_TEMPLATES,
+  createRangerArrow,
+  cycleSelectedArrow,
+  getSelectedArrowTemplate,
+  arrowDisplayName,
+} from './ways/rangerArrows.js';
+import {
+  RANGER_TRAP_TEMPLATES,
+  createRangerTrap,
+  trapDisplayName,
+} from './ways/rangerTraps.js';
+import {
+  getActiveQuarry,
+  setActiveQuarry,
+  clearActiveQuarry,
+  rangerAvoidEncounterBonus,
+  ensureRangerInnateAbilities,
+} from './ways/rangerTracking.js';
+import {
+  DRUID_FORM_IDS,
+  activeDruidFormId,
+  shiftDruidForm,
+  revertDruidForm,
+  ensureDruidInnateAbilities,
+} from './ways/druidForms.js';
+import {
+  getWildBondBeasts,
+  wildBondCap,
+  wildBondDisplayName,
+  isEligibleWildBondBeast,
+  bondWildBeast,
+  petWildBeast,
+  feedWildBeast,
+  renameWildBeast,
+  dismissWildBeast,
+  triggerBeastWhistle,
+  ensureWildBondInnateAbilities,
+} from './ways/wildBond.js';
+import {
+  DRUID_WILDCRAFT_TEMPLATES,
+  createWildcraftItem,
+  wildcraftDisplayName,
+  craftWildcraftItem,
+  useWildcraftItem,
+  activeSacredGroveWaystone,
+  clearSacredGroveLight,
+  forageFloraStandalone,
+} from './ways/druidWildcraft.js';
+import {
   COMBAT_LETHALITY_ORDER,
   COMBAT_LETHALITY_PREF,
   COMBAT_LETHALITY_PRESETS,
@@ -852,9 +929,10 @@ export function resolveMobileType(arg) {
   }
   const clean = String(arg).toLowerCase().replace(/[\s_'-]/g, '');
   if (clean === 'skeleton') return { id: 15, name: 'SkeletalWarrior' };
-  if (clean === 'bear') return { id: 4, name: 'GrizzlyBear' };
-  if (clean === 'bat') return { id: 3, name: 'GiantBat' };
-  if (clean === 'tiger') return { id: 5, name: 'SabertoothTiger' };
+  if (clean === 'bear' || clean === 'grizzly') return { id: 4, name: 'GrizzlyBear' };
+  if (clean === 'bat' || clean === 'giantbat') return { id: 3, name: 'GiantBat' };
+  if (clean === 'tiger' || clean === 'sabertooth' || clean === 'sabretooth') return { id: 5, name: 'SabertoothTiger' };
+  if (clean === 'spriggan') return { id: 6, name: 'Spriggan' };
   if (clean === 'scorpion') return { id: 20, name: 'GiantScorpion' };
   if (clean === 'guard') return { id: 146, name: 'Knight_CityWatch' };
   for (const [name, id] of Object.entries(MOBILE_TYPES)) {
@@ -8200,6 +8278,546 @@ registerCommand(
     }
     if (sub !== 'status') return 'Usage: mw2d [on|off|status]';
     return `mw2d status: ${keys.map((k) => `${k}=${getPref(k)}`).join(', ')}`;
+  },
+);
+
+let _consoleWaysHost = null;
+
+/** Registers live waysHost facade for QA console subcommands (`ways track/blaze/trap/quarry`). */
+export function setConsoleWaysHost(host) {
+  _consoleWaysHost = host ?? null;
+}
+
+registerCommand(
+  'ways',
+  'Inspect or test Ways of Tamriel: ways <status|unlock|swear|release|rank|deeds|synergy|harmony|oathlimit|primer|arrow|trap|track|quarry|blaze|bivouac|form|tame|wildcraft|grove|nature|sonar|commune|weather|reset>',
+  'ways <status|unlock|swear|release|rank|deeds|synergy|harmony|oathlimit|primer|arrow|trap|track|quarry|blaze|bivouac|form|tame|wildcraft|grove|nature|sonar|commune|weather|reset>',
+  (args = []) => {
+    const sub = String(args[0] ?? 'status').trim().toLowerCase();
+    const parseWay = (raw) => {
+      const id = String(raw ?? '').trim().toLowerCase();
+      return WAY_IDS.includes(id) ? id : null;
+    };
+
+    if (sub === 'status') {
+      const st = getWaysState();
+      const active = activeWayIds();
+      const syn = activeSynergyDef();
+      const rows = WAY_IDS.map((id) => {
+        const e = getWayEntry(id);
+        const status = wayStatus(id);
+        return e
+          ? `${id}=${status}(R${e.rank}, deeds=${e.deeds}, harm=${e.harmony}/${harmonyTier(e.harmony)}, ord=${e.order})`
+          : `${id}=${status}`;
+      });
+      return [
+        `Ways: master=${waysMasterOn() ? 'ON' : 'OFF'} | limit=${waysOathLimitMode()} | discovery=${waysDiscoveryMode()} | tenets=${waysTenetsMode()} | owTrack=${waysOverworldTrackingMode()}`,
+        `Active(${active.length}): ${active.join(', ') || 'none'} | ActiveSynergy: ${syn?.id ?? 'none'} | EarnedSynergies: ${st.earnedSynergies.join(', ') || 'none'}`,
+        rows.join(' | '),
+      ].join('\n');
+    }
+
+    if (sub === 'unlock') {
+      const target = String(args[1] ?? '').trim().toLowerCase();
+      if (target === 'all') {
+        const added = WAY_IDS.filter((id) => discoverWay(id, { source: 'console', silent: true }));
+        return `Unlocked Ways: ${added.length ? added.join(', ') : 'all already discovered'}.`;
+      }
+      const id = parseWay(target);
+      if (!id) return `Unknown Way "${args[1] ?? ''}". Valid: ${WAY_IDS.join(', ')}, all`;
+      discoverWay(id, { source: 'console' });
+      return `Discovered Way: ${id} (status=${wayStatus(id)}).`;
+    }
+
+    if (sub === 'swear') {
+      const id = parseWay(args[1]);
+      if (!id) return `Unknown Way "${args[1] ?? ''}". Valid: ${WAY_IDS.join(', ')}`;
+      const res = swearWay(id, { entity: playerEntity, force: true });
+      if (!res.ok) return `Could not swear ${id}: ${res.reason}`;
+      surfacePlayer?.();
+      return `Sworn Way: ${id} (rank=${res.entry.rank}, order=${res.entry.order}).`;
+    }
+
+    if (sub === 'release') {
+      const id = parseWay(args[1]);
+      if (!id) return `Unknown Way "${args[1] ?? ''}". Valid: ${WAY_IDS.join(', ')}`;
+      const res = releaseWay(id, { entity: playerEntity });
+      if (!res.ok) return `Could not release ${id}: ${res.reason}`;
+      surfacePlayer?.();
+      return `Released Way: ${id} (progress preserved).`;
+    }
+
+    if (sub === 'rank') {
+      const id = parseWay(args[1]);
+      const rank = Number.parseInt(String(args[2] ?? ''), 10);
+      if (!id || !Number.isFinite(rank)) return 'Usage: ways rank <wayId> <1..5>';
+      const res = setWayRankDirect(id, rank, { entity: playerEntity });
+      if (!res.ok) return `Could not set rank for ${id}: ${res.reason}`;
+      surfacePlayer?.();
+      return `Set ${id} to Rank ${res.rank}.`;
+    }
+
+    if (sub === 'deeds') {
+      const id = parseWay(args[1]);
+      const amt = Number.parseInt(String(args[2] ?? ''), 10);
+      const bucket = String(args[3] ?? 'milestone').toLowerCase();
+      if (!id || !Number.isFinite(amt)) return 'Usage: ways deeds <wayId> <amount> [craft|field|milestone]';
+      const validBucket = bucket === 'craft' || bucket === 'field' || bucket === 'milestone' ? bucket : 'milestone';
+      const res = recordWayDeed(id, { bucket: validBucket, amount: amt, entity: playerEntity, skipGate: true });
+      surfacePlayer?.();
+      return `${id} (${validBucket}): +${res.awarded} deeds -> total=${res.totalDeeds}, rank=${res.newRank}${res.rankedUp ? ' [RANK UP]' : ''}`;
+    }
+
+    if (sub === 'synergy') {
+      const synId = String(args[1] ?? '').trim().toLowerCase();
+      if (!synId || synId === 'list') {
+        const avail = availableSynergies().map((s) => s.id);
+        return `Available synergies: ${avail.join(', ') || 'none'} | active=${activeSynergyDef()?.id ?? 'none'}`;
+      }
+      if (synId === 'none' || synId === 'clear') {
+        setActiveSynergy(null, { entity: playerEntity });
+        surfacePlayer?.();
+        return 'Cleared active Way synergy.';
+      }
+      const res = setActiveSynergy(synId, { entity: playerEntity });
+      if (!res.ok) return `Could not set synergy "${synId}": ${res.reason}. Available: ${availableSynergies().map((s) => s.id).join(', ') || 'none'}`;
+      surfacePlayer?.();
+      return `Active Way synergy set to: ${synId}.`;
+    }
+
+    if (sub === 'harmony') {
+      const id = parseWay(args[1]);
+      const delta = Number.parseInt(String(args[2] ?? ''), 10);
+      if (!id || !Number.isFinite(delta)) return 'Usage: ways harmony <wayId> <delta>';
+      const res = shiftWayHarmony(id, delta, { entity: playerEntity });
+      surfacePlayer?.();
+      return `${id} harmony: ${res.harmony} (${res.tier}).`;
+    }
+
+    if (sub === 'oathlimit') {
+      const mode = String(args[1] ?? '').trim().toLowerCase();
+      if (!['unbound', 'dual', 'single'].includes(mode)) return `Current oathlimit=${waysOathLimitMode()}. Usage: ways oathlimit <unbound|dual|single>`;
+      setPref('dffWaysOathLimit', mode);
+      const rec = reconcileWaysOathLimit();
+      surfacePlayer?.();
+      return `Set dffWaysOathLimit=${mode} (demoted=[${rec.demoted.join(',')}], restored=[${rec.restored.join(',')}]).`;
+    }
+
+    if (sub === 'primer') {
+      const target = String(args[1] ?? 'all').trim().toLowerCase();
+      const ids = target === 'all' ? WAY_IDS : (wayDef(target) ? [target] : []);
+      if (!ids.length) return `Usage: ways primer <${WAY_IDS.join('|')}|all>`;
+      if (!Array.isArray(playerEntity.items)) playerEntity.items = [];
+      let added = 0;
+      for (const id of ids) {
+        const it = mintWayPrimer(id);
+        if (it) {
+          addItem(playerEntity.items, it);
+          added++;
+        }
+      }
+      surfacePlayer?.();
+      return `Added ${added} Way Primer(s) to inventory.`;
+    }
+
+    if (sub === 'arrow') {
+      const arg = String(args[1] ?? 'all').trim().toLowerCase();
+      const count = Math.max(1, Math.min(200, Number.parseInt(String(args[2] ?? '20'), 10) || 20));
+      if (arg === 'cycle') {
+        const res = _consoleWaysHost
+          ? _consoleWaysHost.cycleArrow(1)
+          : cycleSelectedArrow(playerEntity, 1);
+        surfacePlayer?.();
+        return res?.message ?? `Selected arrow: ${arrowDisplayName(getSelectedArrowTemplate())}.`;
+      }
+      const map = {
+        broadhead: RANGER_ARROW_TEMPLATES.broadhead,
+        silver: RANGER_ARROW_TEMPLATES.silverBodkin,
+        bodkin: RANGER_ARROW_TEMPLATES.silverBodkin,
+        venom: RANGER_ARROW_TEMPLATES.venomBarbed,
+        fire: RANGER_ARROW_TEMPLATES.pitchFire,
+        pitch: RANGER_ARROW_TEMPLATES.pitchFire,
+        frost: RANGER_ARROW_TEMPLATES.hoarfrost,
+        hoarfrost: RANGER_ARROW_TEMPLATES.hoarfrost,
+        flare: RANGER_ARROW_TEMPLATES.aetherFlare,
+      };
+      const tpls = arg === 'all' ? Object.values(RANGER_ARROW_TEMPLATES) : (map[arg] ? [map[arg]] : []);
+      if (!tpls.length) {
+        return 'Usage: ways arrow <broadhead|silver|venom|fire|frost|flare|all|cycle> [count]';
+      }
+      if (!Array.isArray(playerEntity.items)) playerEntity.items = [];
+      for (const tpl of tpls) {
+        const it = createRangerArrow(tpl, count);
+        if (it) addItem(playerEntity.items, it);
+      }
+      surfacePlayer?.();
+      return `Added ${tpls.length} Ranger arrow stack(s) x${count} (selected=${arrowDisplayName(getSelectedArrowTemplate())}).`;
+    }
+
+    if (sub === 'trap') {
+      const arg = String(args[1] ?? 'all').trim().toLowerCase();
+      if (arg === 'clear') {
+        _consoleWaysHost?.trapHost?.clear?.();
+        return 'Cleared active deployed Ranger traps.';
+      }
+      if (arg === 'list') {
+        const n = _consoleWaysHost?.trapHost?.activeTrapCount?.() ?? 0;
+        return `Active deployed Ranger traps: ${n}.`;
+      }
+      const count = Math.max(1, Math.min(20, Number.parseInt(String(args[2] ?? '3'), 10) || 3));
+      const map = {
+        jaw: RANGER_TRAP_TEMPLATES.ironJaw,
+        bear: RANGER_TRAP_TEMPLATES.ironJaw,
+        caltrops: RANGER_TRAP_TEMPLATES.briarCaltrops,
+        firepot: RANGER_TRAP_TEMPLATES.pitchFirepot,
+        lure: RANGER_TRAP_TEMPLATES.huntersLure,
+        snare: RANGER_TRAP_TEMPLATES.frostVenomSnare,
+      };
+      const tpls = arg === 'all' ? Object.values(RANGER_TRAP_TEMPLATES) : (map[arg] ? [map[arg]] : []);
+      if (!tpls.length) {
+        return 'Usage: ways trap <jaw|caltrops|firepot|lure|snare|all|list|clear> [count]';
+      }
+      if (!Array.isArray(playerEntity.items)) playerEntity.items = [];
+      for (const tpl of tpls) {
+        const it = createRangerTrap(tpl, count);
+        if (it) addItem(playerEntity.items, it);
+      }
+      surfacePlayer?.();
+      return `Added ${tpls.map((i) => `${trapDisplayName(i)} x${count}`).join(', ')}.`;
+    }
+
+    if (sub === 'track') {
+      const arg = String(args[1] ?? 'status').trim().toLowerCase();
+      const th = _consoleWaysHost?.trackingHost ?? null;
+      if (arg === 'sonar') {
+        const sc = _consoleWaysHost?.getSceneInfo?.() ?? null;
+        const ctx = getDebugSceneContext?.();
+        const pos = sc?.playerPos ?? ctx?.getPlayerPos?.() ?? ctx?.playerPos ?? [0, 0, 0];
+        const res = th?.onAerialSonarPulse?.(pos, 45, { isWyrdWarden: activeSynergyDef()?.id === 'wyrd_warden' });
+        return res
+          ? `Aerial sonar pulse: detected=${res.detected}, cards=${res.cards}, quarryLocked=${res.quarryLocked}.`
+          : 'Tracking host unavailable for sonar pulse.';
+      }
+      return `Tracking: owMode=${waysOverworldTrackingMode()} | avoidBonus=+${rangerAvoidEncounterBonus()}% | extDecals=${th?.exteriorCount ?? 0} | dunDecals=${th?.dungeonCount ?? 0} | blazes=${th?.blazeCount ?? 0}.`;
+    }
+
+    if (sub === 'quarry') {
+      const arg = String(args[1] ?? 'status').trim().toLowerCase();
+      if (arg === 'elusive' || arg === 'prey') {
+        const hunt = _consoleWaysHost?.acceptElusivePreyHere?.();
+        if (hunt) return `Elusive Prey accepted: ${hunt.name} in ${hunt.regionName} at (${hunt.px}, ${hunt.py}) [${hunt.direction}], reward=${hunt.rewardGold}g.`;
+        return 'No Elusive Prey available (requires Ranger R-I+ or Druid R-II+, or already slain this week).';
+      }
+      if (arg === 'clear') {
+        clearActiveQuarry();
+        surfacePlayer?.();
+        return 'Active Quarry cleared.';
+      }
+      if (arg === 'nearest' || arg === 'lock') {
+        const res = _consoleWaysHost?.examineOrLock?.({ allowDirectSight: true });
+        if (res?.locked) return `Quarry locked (${res.via}): ${res.quarry?.label ?? 'Quarry'}.`;
+        const sc = _consoleWaysHost?.getSceneInfo?.() ?? null;
+        const ctx = getDebugSceneContext?.();
+        const foes = sc?.foes ?? ctx?.getFoes?.() ?? ctx?.foes ?? [];
+        const target = Array.isArray(foes) ? foes.find((f) => f && !f.dead && !f.allied) : null;
+        if (target) {
+          const q = setActiveQuarry(target);
+          surfacePlayer?.();
+          return `Quarry locked: ${q?.label ?? 'Quarry'}.`;
+        }
+        return 'No eligible foe or track found to mark as Quarry.';
+      }
+      const q = getActiveQuarry();
+      return q
+        ? `Active Quarry: ${q.label} (${Math.max(0, Math.ceil((q.expiresAtMs - Date.now()) / 1000))}s remaining).`
+        : 'Active Quarry: none.';
+    }
+
+    if (sub === 'blaze') {
+      ensureRangerInnateAbilities(playerEntity);
+      const label = args.slice(1).join(' ').trim();
+      if (!_consoleWaysHost?.blazeTrail) {
+        return 'Blaze Trail ability ensured on player; enter world/dungeon to stamp chalk blaze.';
+      }
+      const res = _consoleWaysHost.blazeTrail({ label });
+      return res?.ok
+        ? `Trail blazed (count=${res.blazeCount}, automapNote=${res.note?.ok ? `#${res.note.id}` : 'n/a'}).`
+        : `Blaze Trail failed: ${res?.reason ?? 'no ground surface'}.`;
+    }
+
+    if (sub === 'bivouac') {
+      const e = getWayEntry('ranger');
+      const rank = e?.active ? e.rank : 0;
+      const hasCampcraft = Boolean(e?.active && (e.boons?.includes('rn3b') || e.boons?.some((b) => b.endsWith('_bivouac'))));
+      return `Ranger Bivouac: rangerRank=${rank} | active=${rank >= 2 ? 'YES (clears stiffHours, 0.5x rest ambush, temperate wild sleep)' : 'NO (requires Way of the Ranger Rank II+)'} | campcraftBoon=${hasCampcraft ? 'YES' : 'NO'}.`;
+    }
+
+    if (sub === 'form') {
+      const arg = String(args[1] ?? 'status').trim().toLowerCase();
+      ensureDruidInnateAbilities(playerEntity);
+      if (arg === 'status') {
+        const cur = activeDruidFormId(playerEntity);
+        return `Druid Wild Form: ${cur ?? 'mortal'} | available: ${DRUID_FORM_IDS.join(', ')}, off`;
+      }
+      if (arg === 'off' || arg === 'revert' || arg === 'human' || arg === 'mortal') {
+        const res = _consoleWaysHost?.revertForm
+          ? _consoleWaysHost.revertForm()
+          : revertDruidForm(playerEntity);
+        surfacePlayer?.();
+        return res?.wasForm
+          ? `Reverted from ${res.wasForm}${res.featherGrace ? ' (4s Wind-Grace active)' : ''}.`
+          : 'Already in mortal form.';
+      }
+      if (!DRUID_FORM_IDS.includes(arg)) {
+        return `Usage: ways form <${DRUID_FORM_IDS.join('|')}|off|status>`;
+      }
+      const res = _consoleWaysHost?.shiftForm
+        ? _consoleWaysHost.shiftForm(arg, { noToggle: true })
+        : shiftDruidForm(playerEntity, arg, { noToggle: true });
+      surfacePlayer?.();
+      return res?.ok
+        ? `Shifted into Druid form: ${arg}.`
+        : `Could not shift into ${arg}: ${res?.reason ?? res?.message ?? 'blocked'}.`;
+    }
+
+    if (sub === 'tame') {
+      const arg = String(args[1] ?? 'nearest').trim().toLowerCase();
+      ensureWildBondInnateAbilities(playerEntity);
+      const beasts = getWildBondBeasts();
+      if (arg === 'status' || arg === 'list') {
+        const rows = beasts.map((b) => `${b.id}:${wildBondDisplayName(b)}(Lv.${b.level},trust=${b.trust}%,${b.stance},${b.state})`);
+        return `Wild-Bond (${beasts.length}/${wildBondCap()}): ${rows.join(' | ') || 'none'}`;
+      }
+      if (arg === 'whistle') {
+        const res = _consoleWaysHost?.triggerBeastWhistle
+          ? _consoleWaysHost.triggerBeastWhistle()
+          : triggerBeastWhistle(playerEntity);
+        return res?.message ?? 'Whistled for Wild-Bond companions.';
+      }
+      if (arg === 'pet') {
+        const target = beasts[0];
+        if (!target) return 'No bonded beast to pet.';
+        const res = petWildBeast(target.id, Date.now());
+        surfacePlayer?.();
+        return res.message || `Petted ${wildBondDisplayName(target)} (trust=${res.trust}%).`;
+      }
+      if (arg === 'feed') {
+        const target = beasts[0];
+        if (!target) return 'No bonded beast to feed.';
+        const res = feedWildBeast(target.id, playerEntity);
+        surfacePlayer?.();
+        return res.message || `Fed ${wildBondDisplayName(target)}.`;
+      }
+      if (arg === 'rename') {
+        const target = beasts[0];
+        const nextName = args.slice(2).join(' ').trim();
+        if (!target || !nextName) return 'Usage: ways tame rename <NewName>';
+        const full = renameWildBeast(target.id, nextName);
+        surfacePlayer?.();
+        return `Renamed Wild-Bond companion to: ${full}.`;
+      }
+      if (arg === 'dismiss') {
+        const target = beasts[beasts.length - 1];
+        if (!target) return 'No bonded beast to dismiss.';
+        const res = dismissWildBeast(target.id, playerEntity);
+        surfacePlayer?.();
+        return `Dismissed ${res.name} (returned ${res.returnedCount} item(s) to pack).`;
+      }
+      const sc = _consoleWaysHost?.getSceneInfo?.() ?? null;
+      const ctx = getDebugSceneContext?.();
+      const rawFoes = sc?.foes ?? ctx?.getFoes?.() ?? ctx?.foes ?? [];
+      const foes = Array.isArray(rawFoes) ? rawFoes : [];
+      const pPos = sc?.playerPos ?? ctx?.getPlayerPos?.() ?? ctx?.playerPos ?? null;
+      const distSqTo = (f) => {
+        const fp = f?.ai?.feet ?? f?.pos ?? null;
+        if (!pPos || !fp || pPos.length < 3 || fp.length < 3) return Infinity;
+        const dx = fp[0] - pPos[0];
+        const dy = fp[1] - pPos[1];
+        const dz = fp[2] - pPos[2];
+        return dx * dx + dy * dy + dz * dz;
+      };
+      const eligible = foes.filter((f) => isEligibleWildBondBeast(f)).sort((a, b) => distSqTo(a) - distSqTo(b));
+      const speciesWanted =
+        arg === 'spriggan' ? MOBILE_TYPES.Spriggan
+          : arg === 'wolf' ? 256
+            : arg === 'tiger' ? MOBILE_TYPES.SabertoothTiger
+              : (arg === 'bear' || arg === 'grizzly') ? MOBILE_TYPES.GrizzlyBear
+                : null;
+      const nearFoe = speciesWanted != null
+        ? (eligible.find((f) => (f.mobileType ?? f.entity?.mobileType) === speciesWanted) ?? null)
+        : (eligible[0] ?? null);
+      const syntheticMob = speciesWanted ?? MOBILE_TYPES.GrizzlyBear;
+      const target = nearFoe ?? {
+        mobileType: syntheticMob,
+        entity: {
+          name: syntheticMob === MOBILE_TYPES.Spriggan ? 'Spriggan' : syntheticMob === 256 ? 'Timber Wolf' : syntheticMob === MOBILE_TYPES.SabertoothTiger ? 'Sabertooth Tiger' : 'Grizzly Bear',
+          level: Math.max(1, Number(playerEntity?.level) || 1),
+          health: 60,
+          maxHealth: 60,
+          mobileType: syntheticMob,
+        },
+      };
+      const res = bondWildBeast(target, playerEntity, { calmed: true, usedLure: true });
+      if (res.ok && nearFoe) {
+        _consoleWaysHost?.removeFoe?.(nearFoe);
+        _consoleWaysHost?.tickWildBond?.();
+      }
+      surfacePlayer?.();
+      return res.ok
+        ? `Bonded ${wildBondDisplayName(res.beast)}${nearFoe ? ' (from live beast)' : ''} (${getWildBondBeasts().length}/${wildBondCap()}).`
+        : `Could not bond: ${res.message}`;
+    }
+
+    if (sub === 'wildcraft') {
+      const arg = String(args[1] ?? 'all').trim().toLowerCase();
+      const count = Math.max(1, Math.min(20, Number.parseInt(String(args[2] ?? '3'), 10) || 3));
+      if (arg === 'forage') {
+        const sc = _consoleWaysHost?.getSceneInfo?.() ?? null;
+        const ctx = getDebugSceneContext?.();
+        const res = _consoleWaysHost?.forageFlora
+          ? _consoleWaysHost.forageFlora({})
+          : forageFloraStandalone(playerEntity, {
+              px: sc?.px ?? ctx?.px ?? 100,
+              py: sc?.py ?? ctx?.py ?? 100,
+              day: Math.floor((sc?.nowMin ?? Math.floor(Date.now() / 60000)) / 1440),
+              climate: sc?.climate ?? ctx?.climate ?? 231,
+            });
+        surfacePlayer?.();
+        return res.ok ? `Foraged ${res.count}x herb #${res.templateIndex}.` : (res.message || `Forage failed: ${res.reason}`);
+      }
+      const map = {
+        poultice: DRUID_WILDCRAFT_TEMPLATES.livingPoultice,
+        lure: DRUID_WILDCRAFT_TEMPLATES.wildheartLure,
+        grove: DRUID_WILDCRAFT_TEMPLATES.sacredGroveSeed,
+        seed: DRUID_WILDCRAFT_TEMPLATES.sacredGroveSeed,
+        hearthbloom: DRUID_WILDCRAFT_TEMPLATES.hearthbloomSteep,
+        steep: DRUID_WILDCRAFT_TEMPLATES.hearthbloomSteep,
+        pitch: DRUID_WILDCRAFT_TEMPLATES.wyrdPitchResin,
+        resin: DRUID_WILDCRAFT_TEMPLATES.wyrdPitchResin,
+      };
+      if (arg === 'craft') {
+        const key = String(args[2] ?? 'poultice').trim().toLowerCase();
+        const tpl = map[key];
+        if (!tpl) return 'Usage: ways wildcraft craft <poultice|lure|grove|hearthbloom|pitch>';
+        const res = craftWildcraftItem(tpl, playerEntity, { free: false });
+        surfacePlayer?.();
+        return res.ok ? res.message : `Craft failed: ${res.message}`;
+      }
+      const tpls = arg === 'all' ? Object.values(DRUID_WILDCRAFT_TEMPLATES) : (map[arg] ? [map[arg]] : []);
+      if (!tpls.length) {
+        return 'Usage: ways wildcraft <poultice|lure|grove|hearthbloom|pitch|all|craft <key>|forage> [count]';
+      }
+      if (!Array.isArray(playerEntity.items)) playerEntity.items = [];
+      for (const tpl of tpls) {
+        const it = createWildcraftItem(tpl, count);
+        if (it) addItem(playerEntity.items, it);
+      }
+      surfacePlayer?.();
+      return `Added ${tpls.map((i) => `${wildcraftDisplayName(i)} x${count}`).join(', ')}.`;
+    }
+
+    if (sub === 'grove') {
+      const arg = String(args[1] ?? 'plant').trim().toLowerCase();
+      if (arg === 'status') {
+        const ws = activeSacredGroveWaystone();
+        return ws
+          ? `Sacred Grove Waystone: px=${ws.px}, py=${ws.py}, region=${ws.region}, expiresMin=${ws.expiresMin}.`
+          : 'Active Sacred Grove: none.';
+      }
+      if (arg === 'clear') {
+        const st = getWaysState();
+        if (st?.wayData?.druid) st.wayData.druid.waystone = null;
+        clearSacredGroveLight();
+        return 'Cleared active Sacred Grove Waystone.';
+      }
+      const seed = createWildcraftItem(DRUID_WILDCRAFT_TEMPLATES.sacredGroveSeed, 1);
+      if (!Array.isArray(playerEntity.items)) playerEntity.items = [];
+      if (seed) addItem(playerEntity.items, seed);
+      const sc = _consoleWaysHost?.getSceneInfo?.() ?? null;
+      const ctx = getDebugSceneContext?.();
+      const res = _consoleWaysHost?.useWildcraft
+        ? _consoleWaysHost.useWildcraft(seed, {})
+        : useWildcraftItem(seed, playerEntity, {
+          px: sc?.px ?? ctx?.px ?? 100,
+          py: sc?.py ?? ctx?.py ?? 100,
+          region: sc?.regionIndex ?? ctx?.regionIndex ?? 0,
+          pos: sc?.playerPos ?? ctx?.getPlayerPos?.() ?? ctx?.playerPos ?? [0, 0, 0],
+        });
+      surfacePlayer?.();
+      return res?.ok ? res.message : `Could not plant Sacred Grove: ${res?.message ?? res?.reason ?? 'blocked'}`;
+    }
+
+    if (sub === 'nature') {
+      const arg = String(args[1] ?? 'status').trim().toLowerCase();
+      const nh = _consoleWaysHost?.druidNatureHost ?? null;
+      if (!nh) return 'Druid Nature Defense host is only available inside the live world.';
+      if (arg === 'status') {
+        const sites = nh.activeSites();
+        return sites.length
+          ? `Nature Defense sites (${sites.length}): ${sites.map((s) => `${s.id}[${s.resolved ? 'resolved' : 'active'}]`).join(' | ')}`
+          : 'Nature Defense sites: none active in current sector.';
+      }
+      if (arg === 'resolve') {
+        const active = nh.activeSites().find((s) => !s.resolved);
+        if (!active) return 'No active Nature Defense site to resolve.';
+        nh.resolveSite(active.id, playerEntity);
+        surfacePlayer?.();
+        return `Resolved Nature Defense site: ${active.id}.`;
+      }
+      const evtMap = {
+        blight: 'EVT_DRUID_BLIGHTED_GROVE',
+        grove: 'EVT_DRUID_BLIGHTED_GROVE',
+        poacher: 'EVT_DRUID_POACHER_CAMP',
+        cursed: 'EVT_DRUID_CURSED_BEAST',
+        beast: 'EVT_DRUID_CURSED_BEAST',
+        encroachment: 'EVT_DRUID_ENCROACHMENT',
+      };
+      const sc = _consoleWaysHost?.getSceneInfo?.() ?? null;
+      const ctx = getDebugSceneContext?.();
+      const site = nh.ensureSectorSite({
+        px: sc?.px ?? ctx?.px ?? 100,
+        py: sc?.py ?? ctx?.py ?? 100,
+        region: sc?.regionIndex ?? ctx?.regionIndex ?? 0,
+        pos: sc?.playerPos ?? ctx?.getPlayerPos?.() ?? ctx?.playerPos ?? [0, 0, 0],
+        forceEventId: evtMap[arg] ?? null,
+        force: true,
+      });
+      return site
+        ? `Nature Defense site active: ${site.id} (${site.title}) at px=${site.px}, py=${site.py}.`
+        : 'Could not place Nature Defense site on current pixel (water or Frontier footprint).';
+    }
+
+    if (sub === 'sonar' || sub === 'howl' || sub === 'roar' || sub === 'voice') {
+      if (!_consoleWaysHost) return 'Druid form voices require a live world session.';
+      const res =
+        sub === 'sonar' ? _consoleWaysHost.triggerSonar()
+          : sub === 'howl' ? _consoleWaysHost.triggerPackHowl()
+            : sub === 'roar' ? _consoleWaysHost.triggerBearRoar()
+              : _consoleWaysHost.triggerFormAbility();
+      return res?.message ?? `Triggered ${sub}: ok=${Boolean(res?.ok)}.`;
+    }
+
+    if (sub === 'commune') {
+      if (!_consoleWaysHost?.communeWithLand) return 'Commune with the Land requires a live world session.';
+      const res = _consoleWaysHost.communeWithLand({ instant: true });
+      return res?.message ?? `Commune: ok=${Boolean(res?.ok)}.`;
+    }
+
+    if (sub === 'weather') {
+      if (!_consoleWaysHost?.weatherHarmony) return 'Weather Harmony requires a live world session.';
+      const res = _consoleWaysHost.weatherHarmony();
+      return res?.ok
+        ? `Weather Harmony: ${res.from} -> ${res.to}.`
+        : (res?.message ?? `Weather Harmony failed: ${res?.reason}.`);
+    }
+
+    if (sub === 'reset') {
+      resetWaysState();
+      surfacePlayer?.();
+      return 'Ways of Tamriel state reset.';
+    }
+
+    return 'Usage: ways <status|unlock|swear|release|rank|deeds|synergy|harmony|oathlimit|primer|arrow|trap|track|quarry|blaze|bivouac|form|tame|wildcraft|grove|nature|sonar|commune|weather|reset>';
   },
 );
 

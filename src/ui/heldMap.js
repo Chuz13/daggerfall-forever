@@ -222,6 +222,10 @@ import {
 } from '../systems/map/mapWaypoints.js';   // WAYPOINTS: the flags on the sheet, and their key row
 import { openWaypointMenu, closeWaypointMenu } from './waypointMenu.js';   // WAYPOINTS: the right-click menu
 import { wildInk, paintWildZone, paintWildRemains, paintWildKeyChip, paintWildCrows, paintWildFlames, paintWildLocks, paintWildGiants } from './wild/wildMapInk.js';   // WILD1: the open zone's fog, red line and my remains
+import { shouldHideWildGiantOnMap } from '../systems/ways/rangerTracking.js';
+import { activeSacredGroveWaystone } from '../systems/ways/druidWildcraft.js';
+import { getActiveElusivePrey } from '../systems/ways/elusivePrey.js';
+import { worldMinutes } from '../systems/worldTick.js';
 import { WILD_TEXT, wildInside, wildRingAt } from '../systems/wild/wildZone.js';   // WILD1: the zone's words on the map
 import { ZONE_SAFE_TEXT } from '../systems/wild/zoneSafe.js';   // ZONE-SAFE: its settlements' peace, on the zone's key
 import { zoneMapInk, paintWildRings, paintZoneMapStatic, zoneMapView, zoneMapLimits, buildZoneLegend, ZONE_MAP_TEXT } from './wild/wildZoneMap.js';   // WILD2: the rings, and the zone's own map
@@ -1606,8 +1610,79 @@ export class HeldMapWindow {
         });
         // ZONE-GIANTS: the zone's giants where they walk, on both maps - UNDER the waypoints (the owner: "when you mark the
         // map there the mark is behind the symbol"), so a flag set on a giant stands over it
-        { const giants = this.deps.wildGiants?.() ?? []; if (giants.length) paintWildGiants(ctx, env.view, giants, { paperW: env.paperW, paperH: env.paperH, t: this._clock }); }
+        {
+          const rawGiants = this.deps.wildGiants?.() ?? [];
+          const px = this._player;
+          const giants = rawGiants.filter((g) => {
+            const distM = px && Number.isFinite(g?.x) && Number.isFinite(g?.y)
+              ? Math.hypot(g.x - px.x, g.y - px.y) * 819.2
+              : Infinity;
+            return !shouldHideWildGiantOnMap(distM, { spotted: Boolean(g?.spotted) });
+          });
+          if (giants.length) paintWildGiants(ctx, env.view, giants, { paperW: env.paperW, paperH: env.paperH, t: this._clock });
+        }
         this._paintWaypoints(ctx, env);   // WAYPOINTS: the flags over everything the sheet breathes
+        // WAYS-W3: Druid #762 Sacred Grove emerald Waystone marker on Held Map
+        {
+          const ws = activeSacredGroveWaystone(worldMinutes());
+          if (ws && Number.isFinite(ws.px) && Number.isFinite(ws.py)) {
+            const [gx, gy] = toPaper(env.view, ws.px, ws.py);
+            if (gx >= -24 && gy >= -24 && gx <= env.paperW + 24 && gy <= env.paperH + 24) {
+              ctx.save();
+              ctx.fillStyle = '#38c97a';
+              ctx.strokeStyle = 'rgba(20, 48, 30, 0.92)';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(gx, gy - 7);
+              ctx.lineTo(gx + 6, gy);
+              ctx.lineTo(gx, gy + 7);
+              ctx.lineTo(gx - 6, gy);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+              ctx.font = "600 11px 'Cormorant', Georgia, serif";
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'top';
+              ctx.lineWidth = 3;
+              ctx.strokeStyle = 'rgba(244,234,210,0.88)';
+              const gLabel = t('ways.wildcraft.groveMapLabel', 'Sacred Grove');
+              ctx.strokeText(gLabel, gx, gy + 9);
+              ctx.fillStyle = '#1f6f42';
+              ctx.fillText(gLabel, gx, gy + 9);
+              ctx.restore();
+            }
+          }
+        }
+        // WAYS: Active Elusive Prey amber hunter diamond on Held Map
+        {
+          const ep = getActiveElusivePrey();
+          if (ep && Number.isFinite(ep.px) && Number.isFinite(ep.py)) {
+            const [ex, ey] = toPaper(env.view, ep.px, ep.py);
+            if (ex >= -24 && ey >= -24 && ex <= env.paperW + 24 && ey <= env.paperH + 24) {
+              ctx.save();
+              ctx.fillStyle = '#e8a238';
+              ctx.strokeStyle = 'rgba(40, 22, 6, 0.92)';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(ex, ey - 7);
+              ctx.lineTo(ex + 6, ey);
+              ctx.lineTo(ex, ey + 7);
+              ctx.lineTo(ex - 6, ey);
+              ctx.closePath();
+              ctx.fill();
+              ctx.stroke();
+              ctx.font = "600 11px 'Cormorant', Georgia, serif";
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'top';
+              ctx.lineWidth = 3;
+              ctx.strokeStyle = 'rgba(244,234,210,0.88)';
+              ctx.strokeText(ep.name, ex, ey + 9);
+              ctx.fillStyle = '#7a4508';
+              ctx.fillText(ep.name, ex, ey + 9);
+              ctx.restore();
+            }
+          }
+        }
         // WILD1: my remains in the open zone, where they lie and for how long (net/wild/wildRemains.js, the host's word)
         const remains = this.deps.wildRemains?.() ?? [];
         if (remains.length) paintWildRemains(ctx, env.view, remains, { pulse: env.pulse, label: WILD_TEXT.mine });

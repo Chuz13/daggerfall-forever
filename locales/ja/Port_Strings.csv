@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,海辺から嵐がすぐ押し寄せてくる。暗く
 merchant.wayfaring.rumor4,大都市同士の交易は盛んだ。上等な鋼と錬金術の薬草はいい値で売れるよ。
 merchant.wayfaring.noCoin,商人はその品すべてを買い取るだけの所持金がない。
 frontier.door.barredTag,かんぬき固定
+settings.sec.ways,タムリエルの道
+menu.dep.needWays,「タムリエルの道」が必要
+menu.dep.needWayRanger,「レンジャーの道」が必要
+menu.dep.needWayDruid,「ドルイドの道」が必要
+features.dffWays.title,タムリエルの道
+features.dffWays.note,タムリエル全71地域で生きた生き方（道）を有効にします。ポーズ > 成長 > 道で発見・誓約・熟達し、実績とシナジーを育てられます。いつでも安全に切替可能です。
+features.dffWaysOathLimit.title,有効な道の誓約上限
+features.dffWaysOathLimit.note,同時に有効化できる道の数を選びます：無制限（すべて）、二重誓約（2）、単一誓約（1）。上限を下げても超過分は進行を保ったまま休眠します。
+features.dffWaysOathLimit.unbound,無制限
+features.dffWaysOathLimit.dual,二重誓約 (2)
+features.dffWaysOathLimit.single,単一誓約 (1)
+features.dffWaysDiscovery.title,道の発見方式
+features.dffWaysDiscovery.note,自然発見では行動・世界の兆し・指南書を通じて道を見出します。開放ではレベル1から有効なすべての道がポーズ > 成長 > 道で開かれます。
+features.dffWaysDiscovery.organic,自然発見
+features.dffWaysDiscovery.open,開放
+features.dffWaysTenets.title,戒律と調和
+features.dffWaysTenets.note,誓った道の戒律との調和を記録します：調和で実績ボーナス、不和では償うまで儀式が弱まります。オフで調和変動を無効化します。
+features.dffWaysTenets.gentle,穏やか
+features.dffWaysTenets.strict,厳格
+features.dffWaysOverworldTracking.title,広域マップ：痕跡と霧
+features.dffWaysOverworldTracking.note,遠方の敵アイコンを新たな足跡・焚き火の煙・視界内の発見に置き換えます。没入は足跡も隠し、クラシックアイコンは全アイコンを復元します。
+features.dffWaysOverworldTracking.tracks,痕跡と霧
+features.dffWaysOverworldTracking.immersive,没入
+features.dffWaysOverworldTracking.classic,クラシックアイコン
+features.dffWays3dTracks.title,3Dフィールド痕跡
+features.dffWays3dTracks.note,地形やダンジョン床に獣の足跡・靴跡・血痕・道標の刻みを表示します。控えめで密度を下げ、オフで3D痕跡を隠します。
+features.dffWays3dTracks.on,オン
+features.dffWays3dTracks.subtle,控えめ
+features.dffWayRanger.title,レンジャーの道
+features.dffWayRanger.note,レンジャーの生き方を有効にします：特殊矢、獲物の印による追跡、野営術、奇襲回避、狩人の恩恵。
+features.dffWayRangerBow.title,レンジャーの弓リズム
+features.dffWayRangerBow.note,弓の引き絞りに黄金の好機を加え、高精度・高速な矢・戦術射撃をもたらします。控えめで効果を和らげ、オフで標準タイミングにします。
+features.dffWayRangerBow.full,フル
+features.dffWayRangerBow.subtle,控えめ
+features.dffWayRangerTraps.title,レンジャーの罠と仕掛け
+features.dffWayRangerTraps.note,再利用可能な熊罠、茨の撒菱、瀝青火壺、狩猟の誘い餌、霜胞子の罠を製作・設置できます。
+features.dffWayDruid.title,ドルイドの道
+features.dffWayDruid.note,ドルイドの生き方を有効にします：三人称の獣変身、野草の湿布、動物仲間、タムリエル各地の聖林守護。
+features.dffWayDruidShapeshift.title,ドルイドの獣変身
+features.dffWayDruidShapeshift.note,三人称視点で森林オオカミ・大熊・巨大コウモリ・茨のスプリガンへ変身し、完全なクリーチャー動作で戦えます。
+features.dffWayDruidWildbond.title,野性の絆の仲間
+features.dffWayDruidWildbond.note,忠実な野獣と絆を結び、共に旅をして野営の見張りや軽い荷運びを任せられます。
+features.dffWayDruidHerbalism.title,ドルイドの野草術
+features.dffWayDruidHerbalism.note,植物感知、丁寧な採取、そして生薬湿布・誘い餌・炉端煎じ・聖林の種の現地調合を有効にします。
+features.dffWayDruidNatureEvents.title,ドルイドの自然防衛イベント
+features.dffWayDruidNatureEvents.note,全71地域に穢れた聖林の浄化、密猟者の野営、呪われた群れの長、聖なる森の紛争を追加します。
+growth.rail.ways,道
+growth.rail.waysSub,タムリエルの生き方
+ways.ui.title,タムリエルの道
+ways.ui.masterOff,「タムリエルの道」は現在オフです。設定 › DFF › タムリエルの道から再び有効にするまで、誓約の進行は安全に保管されます。
+ways.ui.oathSummaryUnbound,有効な誓約: {count}（無制限）
+ways.ui.oathSummaryLimited,有効な誓約: {count} / {max}
+ways.ui.noActiveOaths,まだ誓約はありません
+ways.ui.activeSynergy,有効なシナジー
+ways.ui.synergyNone,なし
+ways.ui.synergyNeedTwo,有効な道を2つ誓約
+ways.ui.sheetEpithet,キャラクター称号
+ways.ui.epithetNone,なし
+ways.ui.statusActive,有効 · 階位{roman}
+ways.ui.statusDormantLimit,休眠（上限） · 階位{roman}
+ways.ui.statusDormant,休眠 · 階位{roman}
+ways.ui.statusDiscovered,発見済み
+ways.ui.statusRumor,噂
+ways.ui.statusDisabled,無効
+ways.ui.comingSoon,来たる年代記にて
+ways.ui.comingSoonDesc,この生き方の噂はすでにタムリエルの街道を巡っていますが、その儀式・道具・試練はこれからの章で解き明かされます。
+ways.ui.btnSwear,誓いを立てる
+ways.ui.btnReaffirm,誓いを再確認
+ways.ui.btnMakePrimary,主たる道にする
+ways.ui.btnRelease,解放の儀
+ways.ui.oathBlocked,現在この誓いは立てられません。
+ways.ui.releaseAsk,{way}への誓いを解きますか？
+ways.ui.releaseNote,階位・実績・恩恵は安全に休眠状態で保たれ、後から再び誓い直せます。
+ways.ui.rumorHint,野外での実績、世界の兆し、あるいはタムリエル各地の指南書を通じてこの生き方を見出してください。
+ways.ui.disabledHint,この道は設定 › DFF › タムリエルの道でオフになっています。
+ways.ui.rankLadder,階位 I – V
+ways.ui.rankGateInit,Lv.{lv}
+ways.ui.rankGate,実績 {deeds} · Lv.{lv} / スキル {sk}
+ways.ui.deedsTitle,実績と進行
+ways.ui.maxRankReached,階位V 達人（実績 {deeds}）
+ways.ui.deedProgress,実績 {deeds} / {next}（{pct}%）
+ways.ui.bucketCraft,工芸と鍛錬
+ways.ui.dailyCraft,本日: {day} / {cap}
+ways.ui.bucketField,実地の実績
+ways.ui.bucketFieldNote,手強い敵と野外の行動
+ways.ui.bucketMilestone,世界の節目
+ways.ui.bucketMilestoneNote,上限なし · 聖林・賞金首・危険地帯
+ways.ui.tenetsTitle,戒律と調和
+ways.ui.harmonyAttuned,調和
+ways.ui.harmonyBalanced,均衡
+ways.ui.harmonyDiscordant,不和
+ways.ui.boonsTitle,階位ごとの恩恵
+ways.rest.reflect,自らの道を省みる
+ways.hud.meta,タムリエルの道
+ways.hud.quarry,獲物を捕捉
+ways.hud.traps,設置済みの罠
+ways.overworld.hintTitle,痕跡と霧
+ways.overworld.hintBody,遠方の敵対集団は遠くから見えなくなりました。荒野で新しい足跡や焚き火の煙を辿るか、設定 › DFF › タムリエルの道でクラシックアイコンに戻せます。
+ways.overworld.hintDismiss,了解
+ways.overworld.trackLabel,新しい足跡
+ways.overworld.dangerTrackLabel,近くに新しい足跡
+ways.overworld.smokeLabel,遠くの焚き火の煙
+ways.log.discovered,{way}を見出しました。ポーズ › 成長 › 道を開いて戒律を学んでください。
+ways.log.sworn,{way}の誓いを立てました。
+ways.log.released,{way}の解放の儀を執り行いました。進行は休眠状態で保たれます。
+ways.log.rankUp,あなたの実績により、{way}の階位が{rank}に上がりました。
+ways.log.limitDormant,誓約上限の低下により、{way}は進行を保ったまま休眠しました。
+ways.log.limitRestored,誓約上限の上昇により、{way}が再び目覚めました。
+ways.primer.druid.title,ウィルドの囁き
+ways.primer.ranger.title,追跡者の暦書
+ways.primer.corsair.title,イリアックの潮流書簡
+ways.primer.artificer.title,工匠の台帳
+ways.primer.vigilant.title,白銀の番人の年代記
+ways.primer.ansei.title,輪の書・抜粋
+ways.ui.oathLimitReached,有効な誓約の上限に達しています。別の道を解放するか、設定で上限を上げてください。
+ways.druid.name,ドルイドの道
+ways.druid.short,ドルイド
+ways.druid.desc,獣変身、野草術、絆を結んだ獣、そしてタムリエルの生きた聖林の守護。
+ways.druid.rank.1,若芽
+ways.druid.rank.2,聖林を歩む者
+ways.druid.rank.3,ウィルドの守り手
+ways.druid.rank.4,心材の番人
+ways.druid.rank.5,大ドルイド
+ways.druid.tenet.1,+ 調和：自然の異変を浄化し、聖なる林を植え、薬草を採取し、祠や天候と交感する。
+ways.druid.tenet.2,+ Harmony: Tame and care for wild beasts.
+ways.druid.tenet.3,− Harmony: Kill pacified wild beasts.
+ways.druid.boon.r1a.name,群れの歩み
+ways.druid.boon.r1a.desc,疲労消費−6%、走行+5。
+ways.druid.boon.r1b.name,優しき採取
+ways.druid.boon.r1b.desc,防水保護+15%、採取時薬草+1。
+ways.druid.boon.r2a.name,鉄樹皮の肌
+ways.druid.boon.r2a.desc,被ダメージ−4%（道上限20%）。
+ways.druid.boon.r2b.name,巣穴の声
+ways.druid.boon.r2b.desc,獣の信頼+15、遠吠え回復+10%。
+ways.druid.boon.r3a.name,月光の牙
+ways.druid.boon.r3a.desc,素手/爪ダメージ+5%（道上限45%）。
+ways.druid.boon.r3b.name,再生の樹液
+ways.druid.boon.r3b.desc,湿布回復+20%、疲労消費−4%。
+ways.druid.boon.r4a.name,茨の守護者
+ways.druid.boon.r4a.desc,被ダメージ−3%、魔法耐性+10%。
+ways.druid.boon.r4b.name,夜翼の視界
+ways.druid.boon.r4b.desc,落下ダメージ−15%、暗視+0.06。
+ways.druid.boon.r5a.name,原初の頂点
+ways.druid.boon.r5a.desc,武器/爪ダメージ+6%（道上限45%）。
+ways.druid.boon.r5b.name,ウィルドの長老
+ways.druid.boon.r5b.desc,耐寒/耐熱+8°、毒耐性+15%。
+ways.ranger.name,レンジャーの道
+ways.ranger.short,レンジャー
+ways.ranger.desc,特殊矢、弓リズム、野外罠、獲物追跡、そして荒野の野営術の極意。
+ways.ranger.rank.1,先駆け
+ways.ranger.rank.2,道標
+ways.ranger.rank.3,忍び寄る者
+ways.ranger.rank.4,荒野の番人
+ways.ranger.rank.5,狩りの達人
+ways.ranger.tenet.1,+ 調和：標記した獲物を追跡して倒す。街道の待ち伏せを回避または側面から突く。
+ways.ranger.tenet.2,+ 調和：野外の罠で敵を捕らえ、野生の獣と絆を結ぶ。
+ways.ranger.tenet.3,− Harmony: Kill pacified wild beasts.
+ways.ranger.boon.r1a.name,遠見の目
+ways.ranger.boon.r1a.desc,痕跡距離+120 m、発見距離+40 m、弓術+5。
+ways.ranger.boon.r1b.name,柔らかな足裏
+ways.ranger.boon.r1b.desc,疲労消費−6%、隠密+5。
+ways.ranger.boon.r2a.name,矢師の技
+ways.ranger.boon.r2a.desc,弓ダメージ+4%（道上限45%）。
+ways.ranger.boon.r2b.name,罠師の手
+ways.ranger.boon.r2b.desc,罠設置時間−25%、罠威力+15%。
+ways.ranger.boon.r3a.name,狩人の集中
+ways.ranger.boon.r3a.desc,標記獲物へ命中+10、奇襲+10%（上限2.25×）。
+ways.ranger.boon.r3b.name,野営の知恵
+ways.ranger.boon.r3b.desc,耐寒+8°、防水保護+15%。
+ways.ranger.boon.r4a.name,散兵の歩法
+ways.ranger.boon.r4a.desc,被ダメージ−4%（道上限20%）。
+ways.ranger.boon.r4b.name,風読み
+ways.ranger.boon.r4b.desc,耐寒+4°、遭遇回避+8%。
+ways.ranger.boon.r5a.name,心穿つ者
+ways.ranger.boon.r5a.desc,弓ダメージ+6%（道上限45%）。
+ways.ranger.boon.r5b.name,獣道の覇者
+ways.ranger.boon.r5b.desc,疲労消費−6%、隠密+5、痕跡距離+80 m。
+ways.corsair.name,コルセアの道
+ways.corsair.short,コルセア
+ways.corsair.desc,カトラスと短銃の連撃、船乗りの足腰、沿岸海図、そして各地の私掠免許。
+ways.corsair.rank.1,甲板員
+ways.corsair.rank.2,自由海賊
+ways.corsair.rank.3,私掠船乗り
+ways.corsair.rank.4,潮流の船長
+ways.corsair.rank.5,海の覇王
+ways.corsair.tenet.1,嵐も敵の刃も正面から受けよ。甲板を譲るな。
+ways.corsair.tenet.2,誓いの船員を敬い、船を常に航海可能に保て。
+ways.corsair.tenet.3,湾の外の未踏の海と財宝を求めよ。
+ways.artificer.name,工匠の道
+ways.artificer.short,工匠
+ways.artificer.desc,携帯砥石、ルーン刻み、ドゥーマー動力、装備解体、そして達人の整備術。
+ways.artificer.rank.1,鋳掛け屋
+ways.artificer.rank.2,歯車職人
+ways.artificer.rank.3,ルーン鍛冶
+ways.artificer.rank.4,音調の賢者
+ways.artificer.rank.5,大工匠
+ways.artificer.tenet.1,刃と鎧と道具を常に忠実に手入れせよ。
+ways.artificer.tenet.2,失われたドゥーマー機構と希少な遺物を掘り起こせ。
+ways.artificer.tenet.3,廃材を無駄にするな。くず鉄を力に変えよ。
+ways.vigilant.name,番人の道
+ways.vigilant.short,番人
+ways.vigilant.desc,銀油、輝く護り、魔物知識、そしてデイドラや不死者からの集落防衛。
+ways.vigilant.rank.1,見張り
+ways.vigilant.rank.2,灯火を掲げる者
+ways.vigilant.rank.3,審問官
+ways.vigilant.rank.4,白銀の騎士
+ways.vigilant.rank.5,大番人
+ways.vigilant.tenet.1,民衆と押し寄せる軍勢の間に立て。
+ways.vigilant.tenet.2,安らぎなき不死者、デイドラ、貪欲な怪異を狩れ。
+ways.vigilant.tenet.3,倒れた者に安息を与え、定命の法を守れ。
+ways.ansei.name,アンセイの道
+ways.ansei.short,アンセイ
+ways.ansei.desc,ヨクダの剣歌い修練：魂の刃、静水の受け流し、そして流れる砂漠の歩法。
+ways.ansei.rank.1,輪の入門者
+ways.ansei.rank.2,剣の学び手
+ways.ansei.rank.3,砂漠の決闘者
+ways.ansei.rank.4,鋼の歌い手
+ways.ansei.rank.5,第一位アンセイ
+ways.ansei.tenet.1,相応しき好敵手には卑怯を用いず、正々堂々の鋼で応えよ。
+ways.ansei.tenet.2,日々の瞑想と構えにより心身を研ぎ澄ませ。
+ways.ansei.tenet.3,ヨクダの記憶を静かな誇りとともにすべての地へ運べ。
+ways.synergy.wyrd_warden.name,ウィルドの守護者
+ways.synergy.wyrd_warden.epithet,ウィルドの守護者
+ways.synergy.wyrd_warden.desc,ドルイドの野草術とレンジャーの追跡術を統合：獣との深い絆と豊かな採取をもたらす。
+ways.synergy.corsair_scout.name,海賊斥候
+ways.synergy.corsair_scout.epithet,海賊斥候
+ways.synergy.corsair_scout.desc,沿岸航海と荒野追跡を融合し、陸でも浜辺でも素早い遊撃戦を展開する。
+ways.synergy.sapper.name,工兵
+ways.synergy.sapper.epithet,野戦工兵
+ways.synergy.sapper.desc,精密な罠と特殊矢をルーン工学と重荷への持久力と結びつける。
+ways.synergy.witch_hunter.name,魔女狩り
+ways.synergy.witch_hunter.epithet,魔女狩り
+ways.synergy.witch_hunter.desc,銀の矢尻と獲物追跡を、闇の敵への容赦なき知識と組み合わせる。
+ways.synergy.dawn_warden.name,暁の守護者
+ways.synergy.dawn_warden.epithet,暁の守護者
+ways.synergy.dawn_warden.desc,生きた聖林を浄化し、陽光の強靭さで定命の集落を守る。
+ways.synergy.desert_strider.name,砂漠を歩む者
+ways.synergy.desert_strider.epithet,砂漠を歩む者
+ways.synergy.desert_strider.desc,ヨクダの歩法と不屈の偵察を合わせ、砂丘と険しい辺境を駆け抜ける。
+ways.synergy.dawn_singer.name,暁の歌い手
+ways.synergy.dawn_singer.epithet,暁の歌い手
+ways.synergy.dawn_singer.desc,剣歌いの修練を、番人の輝く見張りまたはコルセアの大胆な剣技と融合させる。
+ways.synergy.resonance.name,二つの道の共鳴
+ways.synergy.resonance.epithet,二道を歩む者
+ways.synergy.resonance.desc,任意の2つの有効な道が共鳴し、実績の進行速度が+5%速まり二重称号を得る。
+input.action.cycleArrow,矢の種類を切替
+ways.arrow.standard,矢
+ways.arrow.broadhead,狩猟用の広刃矢
+ways.arrow.silverBodkin,銀の徹甲矢
+ways.arrow.venomBarbed,毒の返し矢
+ways.arrow.pitchFire,松脂の火矢
+ways.arrow.hoarfrost,白霜の矢
+ways.arrow.aetherFlare,エーテル信号矢
+ways.arrow.tag.std,通常
+ways.arrow.tag.brd,狩猟
+ways.arrow.tag.slv,銀徹
+ways.arrow.tag.vnm,毒矢
+ways.arrow.tag.fir,火矢
+ways.arrow.tag.frs,霜矢
+ways.arrow.tag.flr,信号
+ways.arrow.cycled,矢筒を {name} ({count}) に合わせた。
+ways.arrow.fallback,最後の {name} を撃ち尽くした。通常の矢に持ち替える。
+ways.arrow.noneCarried,荷物の中に他の種類の矢がない。
+ways.arrow.campfireRelit,松脂の火矢が消えた焚き火に火を灯した。
+ways.arrow.flareLit,エーテルの閃光が明るく燃え、周囲の目を引く。
+ways.fletch.batch5,5束作る
+ways.bow.sweetSpot,完璧な引き絞り！
+ways.bow.overHoldCancel,腕の力が尽き、弓弦が緩んだ。
+ways.bow.pinningShot,脚狙いの矢が {target} の動きを鈍らせた！
+ways.bow.interruptShot,一矢が {target} の振りかぶりを崩した！
+ways.bow.ambushShot,奇襲射撃！（{mult}x）
+ways.trap.ironJaw,鉄顎の罠
+ways.trap.briarCaltrops,茨の撒菱
+ways.trap.pitchFirepot,松脂の火壺
+ways.trap.huntersLure,狩人の誘い具
+ways.trap.frostVenomSnare,霜毒の括り罠
+ways.trap.arming,{name} を仕掛けている…
+ways.trap.tossing,{name} を投げている…
+ways.trap.placed,{name} を仕掛けた。
+ways.trap.reclaimed,{name} を回収した。
+ways.trap.reclaimHint,[E] {name} を回収
+ways.trap.capReached,すでに {cap} 個の罠を仕掛けている。最も古い罠が無害に外れた。
+ways.trap.busy,今は罠を仕掛けられない。
+ways.trap.winded,息が切れて罠を仕掛けられない。
+ways.trap.cancelled,罠の設置が中断された。
+ways.trap.triggered,{name} が {target} に発動した！
+ways.trap.detonated,矢が {name} を起爆させた！
+ways.trap.lureActive,誘い具の香りと音色が近くの敵を引き寄せる。
+ways.trap.coopDisabled,オンラインプレイ中は野外罠を使用できない。
+ways.hud.trapsChip,罠
+ways.bushcraft.fieldDress,解体する
+ways.bushcraft.fieldDressDone,{target} を解体した：{loot}。
+ways.bushcraft.fieldDressNothing,使える部位はもう残っていない。
+ways.bushcraft.bivouacSet,斥候の野営を張った — 荒野でも安らかに休めた。
+ways.bushcraft.bivouacGuarded,絆を結んだ獣が野営を見張っている。
+ways.ranger.blaze.name,道標を刻む
+ways.ranger.blaze.automapNote,道標
+ways.ranger.blaze.marked,床にチョークの道標を記し、地図に印を付けた。
+ways.track.wildTrail,新しい足跡
+ways.track.campTrail,採集の足跡
+ways.track.woundedPrey,負傷した獲物
+ways.track.whisperBlood,新しい血痕が負傷した獲物の進路を先へ示している。
+ways.track.whisperPaw,深い獣の足跡が土に刻まれている — 捕食者が最近通ったようだ。
+ways.track.whisperClaw,鋭い爪痕が前方の地面を裂いている。
+ways.track.whisperHoof,重い蹄の跡が小道を横切っている。
+ways.track.whisperDrag,重く遅い引きずり跡が地面に残っている。
+ways.track.whisperBoot,新しい靴跡が続いている — 盗賊か斥候が近くにいるようだ。
+ways.track.quarryLocked,獲物を捕捉：{name}。
+ways.track.listenHeard,扉の向こうで足音が動いている（{count}）。
+ways.track.coldDraft,近くの石壁からかすかな冷気が漏れている。
+ways.track.intelTopicLabel,街道の足跡情報を交換する
+ways.track.intelQuestion,斥候や旅人たちは街道からどんな知らせを持ってきた？
+ways.track.intelHudGranted,地元の追跡情報から街道情報を得た（24時間）。
+ways.track.intelAlreadyDone,この地方では今日すでに足跡情報を交換した。夜明け後にまた来よう。
+ways.track.intelReplyHotspot,街道の目印と警戒情報を交わし、{place} 付近の新しい足跡を知った。
+ways.track.intelReplyTavern,常連客と街道の印や噂を照らし合わせ、今日の安全な道筋を得た。
+ways.track.intelReplyTraveler,炉端の旅人と街道の印を照らし合わせ、明日の安全な道筋を描いた。
+ways.track.travelerIntelOpt,[道標メモ] 街道の印と足跡を照らし合わせる
+ways.druid.form.wolf,シンリンオオカミ
+ways.druid.form.bear,大熊
+ways.druid.form.bat,巨大コウモリ
+ways.druid.form.spriggan,茨のスプリガン
+ways.druid.shift.enter,骨が野生に委ねられ、あなたは{form}の姿を取る。
+ways.druid.shift.revert,野生の姿が引き、再び定命の身へと戻る。
+ways.druid.shift.lockedRank,ドルイドの道はまだ浅く、{form}の姿を取ることはできない。
+ways.druid.shift.lockedLycan,ハーシーンの血が支配している。獣に呑まれている間、ドルイドの姿は応えない。
+ways.druid.shift.lockedOnline,他の旅人と並んで歩いている間は野生の姿を織れない。
+ways.druid.shift.lockedDisabled,ドルイドの変身は現在設定で無効になっている。
+ways.druid.shift.noCast,野生の姿で呪文を織れるのは茨のスプリガンのみだ。
+ways.druid.shift.noSpyglass,獣の目では望遠鏡を覗き込めない。
+ways.druid.bat.featherGrace,森の風の気流が降下を和らげる。
+ways.druid.bat.winded,翼が疲れて揚力を失った――止まり木を探せ！
+ways.druid.bat.warded,秘術の結界が翼を地面へと押し付ける。
+ways.druid.ability.howl.name,群れの遠吠え
+ways.druid.ability.howl.cast,遠吠えが荒野に響き渡り、同胞に応えて{count}体の生気を感じ取る。
+ways.druid.ability.roar.name,熊の咆哮
+ways.druid.ability.roar.cast,雷鳴のような咆哮が眼前の大地を揺るがす。
+ways.druid.ability.sonar.name,反響定位
+ways.druid.ability.sonar.cast,鋭い鳴き声が闇の中の{count}つの影から反響して返る。
+ways.druid.ability.cooldown,{ability}を再び呼ぶにはあと{secs}秒必要だ。
+ways.druid.ability.needForm,その声を呼ぶ前に野生の姿を取らねばならない。
+ways.druid.commune.name,大地との交感
+ways.druid.commune.start,膝をつき、根と風と石の声に耳を澄ませる……
+ways.druid.commune.combat,刃を抜いたままでは大地と交感できない。
+ways.druid.commune.cooldown,大地はつい先ほど語ったばかりだ。再び交感するまで待て。
+ways.druid.commune.result,大地が応える：{summary}
+ways.druid.weather.name,天候の調和
+ways.druid.weather.cast,キナレスへ静かな祈りを捧げると、空が和らぎ始める。
+ways.druid.weather.cooldown,空への祈願は一日に一度しか行えない。
+ways.druid.weather.lockedRank,天候の調和はウィルドの守り手の階梯で開かれる。
+ways.druid.town.warn,町の民が野生の姿に怯えている――衛兵が動く前に元の姿へ戻れ。
+ways.druid.town.guard,町の衛兵が野生の獣を通りから追い払おうと動き出した！
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,風の恵み
+ways.druid.hud.tideSkin,潮の肌
+ways.druid.lich.taintConsecrate,不死の穢れが生きた木立を拒む。正体を隠すか、先に穢れを清めよ。
+ways.wildbond.defaultName,野生の相棒
+ways.wildbond.stance.wait,待機
+ways.wildbond.stance.defensive,護衛
+ways.wildbond.stance.aggressive,狩猟
+ways.wildbond.stance.follow,追従
+ways.wildbond.trust.kin,同胞
+ways.wildbond.trust.loyal,忠実
+ways.wildbond.trust.wary,穏やか
+ways.wildbond.trust.skittish,臆病
+ways.wildbond.needWay,野生の絆を結ぶにはドルイドの道またはレンジャーの道を誓え。
+ways.wildbond.notBeast,野生の絆に応えられるのは荒野の野獣のみだ。
+ways.wildbond.needSprigganRank,スプリガンと絆を結べるのはドルイドの道の心木守りのみだ。
+ways.wildbond.capFull,野生の絆はすでに上限に達している（{cur}/{max}）。
+ways.wildbond.tooFierce,この獣はまだ気性が荒すぎて呼びかけに応じない。
+ways.wildbond.needCalmOrLure,絆を結ぶ前に獣を鎮めるか、野心の誘い餌を差し出せ。
+ways.wildbond.bonded,{name}は呼びかけに応え、あなたの傍らを歩む。
+ways.wildbond.packFull,{name}は{max}個を超えて持ち運べない。
+ways.wildbond.epithetEarned,深い信頼が花開き、相棒は今後{name}と呼ばれる。
+ways.wildbond.petted,{name}が温かくあなたの手に寄り添う。
+ways.wildbond.needPoultice,相棒を癒やす生きた湿布を持っていない。
+ways.wildbond.fed,{name}は生きた湿布を受け入れ、体力と信頼が回復した。
+ways.wildbond.epithetLocked,通り名を選ぶ前に{name}との信頼をさらに深めよ。
+ways.wildbond.renamed,相棒は今後{name}と呼ばれる。
+ways.wildbond.whistle.name,獣呼びの笛
+ways.wildbond.whistle.none,口笛は荒野へ響くが、絆を結んだ獣は応えない。
+ways.wildbond.whistle.called,鋭い口笛が野生の相棒たちを足元へ呼び戻す。
+ways.wildbond.rescuedItems,野生の絆が静まった：運んでいた{count}個の品が荷物へ戻った。
+ways.wildbond.tameTitle,野生の絆：{name}
+ways.wildbond.tamePrompt,獣は落ち着いた目でこちらを見ている。野生の絆を結ぶか？
+ways.wildbond.opt.bond,野生の相棒として絆を結ぶ
+ways.wildbond.statusLine,体力: {hp}/{maxHp}  ·  信頼: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,撫でて褒める
+ways.wildbond.opt.feed,生きた湿布で手当てする
+ways.wildbond.opt.pack,荷袋を開く（{cur}/{max}）
+ways.wildbond.opt.stance,行動方針を切替（{stance}）
+ways.wildbond.stanceSet,{name}の行動方針：{stance}。
+ways.wildbond.opt.epithet,通り名を選ぶ
+ways.wildbond.opt.dismiss,荒野へ還す
+ways.wildbond.dismissedItems,{name}は荒野へ還った。{count}個の品が荷物へ戻った。
+ways.wildbond.dismissed,{name}は安らかに荒野へ還った。
+ways.wildbond.recovered,{name}は回復し、再びあなたの傍らへ駆け寄る。
+ways.wildbond.townWait,{name}は城壁の外で静かに待っている。
+ways.wildbond.knockedOut,{name}は傷を癒やすため退き、回復すれば戻ってくる。
+ways.wildbond.levelUp,{name}はより獰猛に育った（Lv.{lvl}）！
+ways.wildbond.roster.head,野生の絆の相棒（{used} / {cap}）
+ways.wildbond.roster.trust,信頼 {n}%（{tier}）
+ways.wildbond.epithet.1,影毛
+ways.wildbond.epithet.2,茨顎
+ways.wildbond.epithet.3,風駆け
+ways.wildbond.epithet.4,森守り
+ways.wildbond.epithet.5,灰牙
+ways.wildbond.epithet.6,月追い
+ways.wildcraft.disabled,ドルイドの野外薬草術は現在無効になっている。
+ways.wildcraft.needRank,{name}を調合するにはドルイドの道をさらに深めよ。
+ways.wildcraft.needHerbs,{name}を調合するにはさらに薬草（{family}）が必要だ。
+ways.wildcraft.crafted,{name}を{count}個調合した。
+ways.wildcraft.grove.combat,刃を抜いたままでは聖なる木立を植えられない。
+ways.wildcraft.grove.wildOnly,聖なる木立の種は開けた荒野の土にのみ根付く。
+ways.wildcraft.grove.water,種は水の上には根を張れない。
+ways.wildcraft.grove.occupied,切り石や見張り所が土を塞いでいる。手つかずの荒野を探せ。
+ways.wildcraft.poulticeUsed,生きた湿布が傷を塞ぎ、旅の疲れを和らげる。
+ways.wildcraft.grovePlanted,翠の芽が生きた聖域を築き、{days}日間この地を庇護する。
+ways.wildcraft.hearthbloomUsed,炉端花の煎じ茶の温もりが広がり、呼吸と四肢を整える。
+ways.wildcraft.wyrdPitchUsed,樹脂と野の毒が90秒間あなたの攻撃を覆う。
+ways.wildcraft.lureReady,野心の誘い餌を野獣の近くで使うか、狩人の誘い餌と組み合わせよ。
+ways.wildcraft.forage.doneToday,今日ここに自生していた草はすでに採り尽くした。
+ways.wildcraft.forage.found,下草から野生の薬草を{count}本採集した。
+ways.wildcraft.livingPoultice,生きた湿布
+ways.wildcraft.livingPoultice.desc,25秒かけて体力を35%回復し、出血と強張りを癒やすか、絆の獣を回復する。
+ways.wildcraft.wildheartLure,野心の誘い餌
+ways.wildcraft.wildheartLure.desc,野獣を引き寄せて鎮め（絆締結時に信頼+15）、狩人の誘い餌を強化する。
+ways.wildcraft.sacredGroveSeed,聖なる木立の種
+ways.wildcraft.sacredGroveSeed.desc,非戦闘時に地図へ記される生きた聖域を植え、休息を護る（奇襲-75%）。
+ways.wildcraft.hearthbloomSteep,炉端花の煎じ茶
+ways.wildcraft.hearthbloomSteep.desc,スタミナ回復を安定させ、寒さや疲労を和らげる温かな煎じ薬。
+ways.wildcraft.wyrdPitchResin,ウィルドの松脂と毒樹脂
+ways.wildcraft.wyrdPitchResin.desc,爪を90秒間覆い、武器毒の持続を延ばし（+20%）、レンジャーの特殊矢と罠の生産量を1.5倍にする。
+ways.wildcraft.hud.meta,野外薬草術
+ways.wildcraft.wyrdPitchActive,ウィルドの松脂 効果中（{secs}秒）
+ways.wildcraft.poulticeActive,生きた湿布 回復中（{secs}秒）
+ways.wildcraft.groveMapLabel,聖なる木立
+ways.wildcraft.family.leaf,任意の葉または花
+ways.wildcraft.family.berry,任意の果実または木の実
+ways.wildcraft.family.root,任意の根・樹皮・苔
+ways.wildcraft.family.rare,任意の野生キノコまたは希少薬草
+ways.druid.notice.title,荒野の囁き
+ways.druid.notice.activeBody,木こりやキナレスの巡礼者が近くの荒野の異変を語っている：{event}。緑の風を追い、大地を癒やせ。
+ways.druid.notice.ambientBody,キナレスの司祭たちは、この地方の未開の縁で落ち着かぬ獣と枯れた根を案じている。自然の呼び声に応え荒野へ歩め。
+ways.druid.nature.resolved,{site}に均衡が戻り、荒野が安らかに息づく。
+ways.druid.nature.groveKeepers,木立の守り手
+ways.druid.nature.blightCult,疫病蒔き
+ways.druid.nature.blightedGrove.c1,1. [{f2}]を追い払い、穢れた祭壇を浄化する
+ways.druid.nature.blightedGrove.c2,2. スプリガンの儀または聖なる木立の種で穏やかに根を清める（回復 / 変性）
+ways.druid.nature.blightedGrove.c3,3. 木立を運命に任せる
+ways.druid.nature.cagedBeast,檻の獣
+ways.druid.nature.poachers,密猟者
+ways.druid.nature.poacherCamp.c1,1. 罠を壊し[{f2}]を追い払う（野生の絆ボーナス）
+ways.druid.nature.poacherCamp.c2,2. 大熊の姿か冷徹な威厳で密猟者を威嚇する（裏社会知識）
+ways.druid.nature.poacherCamp.c3,3. 獣の自由を買い取る（150ゴールド）
+ways.druid.nature.poacherCamp.c4,4. 関わらずに通り過ぎる
+ways.druid.nature.wilds,荒野
+ways.druid.nature.cursedAlpha,苛まれし群れ長
+ways.druid.nature.cursedBeast.c1,1. 獣を慎重に制圧する（浄化のためHP35%未満で5秒間の停戦）
+ways.druid.nature.cursedBeast.c2,2. 遠くから呪いを鎮める（回復 / 変性）
+ways.druid.nature.cursedBeast.c3,3. 獣を大きく避けて通る
+ways.druid.nature.loggers,伐採隊
+ways.druid.nature.encroachment.c1,1. 村と木立の間に均衡の境界を刻む（礼儀作法 / スプリガン / 聖なる木立の種）
+ways.druid.nature.encroachment.c2,2. [{f2}]を聖なる森から追い出す
+ways.druid.nature.encroachment.c3,3. 木こりと森の争いに任せる
+ways.druid.nature.ceasefire,苛まれし群れ長が怯んだ――呪いを清めるため、仲間たちが5秒間手を止める！
+ways.druid.nature.blightedGrove.c4,2. [{f2}]に味方して穢れた樹液を採取する
+ways.druid.nature.poacherCamp.c2atk,2. 毛皮の分け前のため[{f2}]の獲物確保を手伝う
+ways.druid.nature.cursedBeast.c4,2. 苛まれし獣をそのまま討ち取り毛皮を得る
+ways.druid.nature.encroachment.c4,2. [{f2}]に味方して村のための木材を伐り出す
+ways.wildcraft.ui.satchel,野生薬草の携帯袋
+ways.wildcraft.ui.forage,野生植物を採取
+ways.wildcraft.ui.prepare,調合
+ways.trap.disabled,レンジャーの罠は現在無効です。
+ways.trap.blocked,今は罠を仕掛けられません。
+ways.druid.form.noCast,獣の姿では呪文を唱えられません。
+ways.fletch.title,野外での矢作り
+ways.arrow.selectStandard,通常の矢を選ぶ
+ways.holdup.trailSensePrompt,前方の新しい足跡と押し殺した囁きが、道沿いに潜む待ち伏せを知らせている。
+ways.holdup.trailSenseSlip,[追跡の勘] 大きく迂回して気づかれずに通り抜ける
+ways.holdup.trailSenseFlank,[忍びの狩人] 風上へ回り込み、頭目の側面を密かに突く
+ways.holdup.trailSenseWalkIn,堂々と前へ進み出て対峙する
+ways.holdup.trailSenseEvaded,あなたは音もなく尾根を迂回し、追い剥ぎたちを無人の道に置き去りにした。
+ways.holdup.trailSenseFlanked,あなたは気づかれずに高台の側面へ滑り込み、頭目をしっかりと射程に収めた。
+ways.travel.turnTablesOpt,[忍びの狩人] 形勢逆転 — 密かに側面へ回り込む
+ways.travel.turnTablesDone,襲撃者たちが街道を見張る間に側面へ静かに回り込んだ。頭目を獲物として見定めた。
+ways.druid.nature.seedSpent,聖なる森の種を1個植えた
+ways.druid.cursedBeast.title,膝をつく{name}
+ways.druid.cursedBeast.prompt,苦悶する群れの長が黒い穢れに震えながら膝をついている。狂気が戻る前に素早く行動せよ。
+ways.druid.cursedBeast.optCleansePoultice,浄化して解き放つ（生きた湿布×1を消費）
+ways.druid.cursedBeast.optCleanseSpriggan,浄化して解き放つ（茨のスプリガンの儀式）
+ways.druid.cursedBeast.optCleanseRoll,浄化して解き放つ（回復 / 変性）
+ways.druid.cursedBeast.optBond,野生の相棒として結ぶ（野生の絆）
+ways.druid.cursedBeast.optLeave,そっとしておく
+ways.druid.cursedBeast.cleanseFail,穢れが儀式に抗い、獣は再び戦いへと飛びかかってきた！
+ways.druid.cursedBeast.cleansedPoultice,生きた湿布が穢れを吸い出した。ついに解放された{name}は{herb}を残して荒野へ駆けていった。
+ways.druid.cursedBeast.cleansed,翠の光の中で呪いが砕け散った。ついに解放された{name}は{herb}を残して荒野へ駆けていった。
+ways.wildcraft.lureCalmed,野心の誘いが周囲の野生獣{count}体を鎮めた。近づいて野生の絆を結ぼう。
+ways.wildbond.opt.rename,名前を変更
+ways.wildbond.opt.saveName,保存
+ways.ui.harmonyExplain,+30 調和：道の偉業+10% · −30 不調和：道の常時ボーナス半減。
+ways.dialogue.epithetGreet,ようこそ、{epithet}。{greeting}
+hotspots.hud.dangerZone,危険地帯
+ways.overworld.windLabel,風: {dir}
+ways.overworld.windCalm,風: 無風
+ways.ui.unlocksTitle,ランク別解放
+ways.ui.howToUseTitle,アビリティの使い方
+ways.druid.tenet.4,− 調和：密猟者や穢れに加担する、または獣の姿で街の警報を鳴らす。
+ways.ranger.tenet.4,− 調和：罠で市民を傷つける、または守り手や旅人に対して襲撃側につく。
+ways.druid.unlock.r1,森狼の姿（速度+30%、暗視）、群れの遠吠え、大地の交感、野性の絆（1体）、湿布と野心の誘い餌。
+ways.druid.unlock.r2,大熊の姿（HP+35%、熊の咆哮）、優しき採取（薬草+1）、聖なる森の種、炉端花の煎じ薬。
+ways.druid.unlock.r3,大コウモリの姿（飛行、空中ソナー、4秒フェザーフォール）、天候の調和、ウィルド松脂。
+ways.druid.unlock.r4,棘スプリガンの姿（MP-25%、詠唱速度+20%、獣の平和）、潮肌（水中呼吸、水泳+60%、アルゴニアンR-III）、野性の絆2体目。
+ways.druid.unlock.r5,原初の進化（変身能力最大化とデイドラ級の爪；素手/爪補正+20%）。
+ways.ranger.unlock.r1,矢：ブロードヘッド、銀鏃（銀）、毒、エーテルフレア；鉄トラバサミ、茨の撒菱、狩人の誘い餌；野性の絆（1体）；痕跡660 m；風下隠密（-15%）。
+ways.ranger.unlock.r2,松脂火矢と樹氷矢；火炎壺と氷毒罠；縫い止め射撃；斥候の野営；冷気すきま風探知；痕跡720 m。
+ways.ranger.unlock.r3,銀鏃→ミスリル；獲物に防御貫通+10%と側面奇襲；風下（-22%）；痕跡780 m。
+ways.ranger.unlock.r4,最大設置罠 4→5；痕跡840 m。
+ways.ranger.unlock.r5,銀鏃→デイドラ；獲物に命中+20・奇襲+35%；風下（-30%）；痕跡900 m。
+ways.druid.howto.1,変身、遠吠え/咆哮/ソナー、交感、天候の調和、獣笛は自動的に呪文帳に追加されます — ホットバー1〜0に配置してください。
+ways.druid.howto.2,変身呪文を一度唱えると変身（三人称）；同じ変身をもう一度唱えると人の姿に戻ります。
+ways.druid.howto.3,下の野草袋で薬草を集めて調合し、持ち物またはホットバーから使用してください。
+ways.ranger.howto.1,特殊矢は持ち物→使用、ホットバー、CycleArrowキー（設定›操作）、またはHUD矢数表示クリックで選択できます。
+ways.ranger.howto.2,罠は持ち物→使用かホットバーで設置；作動した鉄トラバサミはEで回収、火炎壺や氷毒罠は射って起爆できます。
+ways.ranger.howto.3,3Dの足跡でEまたはInfoを押して獲物をロック；道標と獣笛は自動的に呪文帳に追加されます。
+ways.ui.quickActionsTitle,クイック操作
+ways.ui.hotbarSlotted,{ability}をスロット{slot}に配置しました。
+ways.ui.actRevertForm,元の姿に戻る
+ways.ui.actCycleArrow,矢：{name}
+ways.ui.actLockQuarry,獲物を標記
+ways.ui.actBlazeTrail,道の印
+ways.ui.actWhistle,獣の笛
+ways.ui.actWorldOnly,プレイ中に使用可能。
+ways.prey.boardTitle,幻の獲物：{name}
+ways.prey.boardBody,地元の狩人たちが{region}の{dir}で{name}を目撃した。追跡して仕留めれば{gold}ゴールドと狩人の名声が得られる。
+ways.prey.boardFrom,地元の追跡者
+ways.prey.accepted,幻の獲物を記録：{name}（{dir}）。
+ways.prey.spotted,前方に新しい足跡 — {name}が近くをうろついている！
+ways.prey.slain,幻の獲物を討伐：{name}！{gold}ゴールドと節目功績{deeds}を獲得。
+ways.druid.holdup.optBearRoar,［熊の姿］山賊に咆哮して威嚇する
+ways.druid.holdup.bearTriumph,轟く熊の咆哮が連中の胆を砕いた——{gold}ゴールドを落として藪へ逃げ去った！
+ways.druid.holdup.bearFled,太古の咆哮が街道を震わせる。山賊は青ざめ、一戦も交えず散り散りに逃げ出した。
+ways.druid.holdup.bearFail,追いつめられた山賊は咆哮に耐え、刃を抜いて飛びかかってきた！
+ways.rumor.topicLabel,荒野の噂
+ways.rumor.question,旅人たちはこの地で奇妙な足跡や異変について話していたか？
+ways.rumor.replyHotspot,歴戦の斥候が囁く。「{region}の{place}の近くに影が集まっている。道を印しておいた。」
+ways.rumor.replyNature,薬草師たちは{region}の{site}付近で自然がざわめいていると囁いている。
+ways.rumor.replyPrey,炉端の狩人たちは{region}の荒野を徘徊する{prey}について声を潜めて話している。
+ways.rumor.replyFallback,熟練の旅人たちが{region}の隠し道の知恵を分けてくれ、旅路が軽くなった。
+ways.rumor.alreadyHeard,今日この地方の荒野の噂はすでに聞いた。夜明け後にまた来い。
+ways.rumor.hudReward,荒野の知見を得た（道の功績+10）。
+ways.track.class.boot,靴跡
+ways.track.class.paw,獣の足跡
+ways.track.class.claw,爪痕
+ways.track.class.hoof,蹄の跡
+ways.track.class.drag,引きずった跡
+ways.track.size.lone,単独
+ways.track.size.few,数体
+ways.track.size.many,多数
+ways.track.owWho,足跡：{name}
+ways.track.owWhoSize,{name}（{count}）
+ways.track.campClass,焚き火の煙（{cls}）
+ways.track.campWho,野営：{name}
+ways.track.campWhoSize,野営：{name}（{count}）
+ways.track.whisperWho,前方に{name}の新しい足跡がある。
+ways.track.whisperWhoSize,前方に{name}（{count}）の新しい足跡が続いている。
+ways.wildcraft.forageOutdoorsOnly,採集するには屋外の乾いた地面にいる必要があります。
+ways.druid.ability.spriggan.name,自然感知
+ways.spell.innateDesc,タムリエルの道の固有能力（消費MP 0）。ホットバーに配置するか直接発動。
+ways.spell.cannotDelete,固有の道能力は削除できません。
+ways.trap.craftJaw,トラバサミ (20g)
+ways.trap.craftCaltrops,撒菱 (20g)
+ways.trap.craftLure,誘い餌 (20g)
+ways.trap.craftFirepot,火炎壺 (35g)
+ways.trap.craftSnare,氷毒罠 (35g)
+ways.trap.crafted,{name}を{count}個作製（部品{cost}g）。
+ways.trap.needGold,罠の部品に{cost}ゴールド必要です。
+ways.trap.needRank,レンジャーの道ランク{r}+が必要です。
+ways.arrow.venomApplied,毒矢が対象を毒状態にする。
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,天候調和は屋外でのみ発動可能。
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,獣姿の声
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,斥候の野営：硬直なし、奇襲率-50%。
+ways.spell.badge,道の能力
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,獲物をロック：{name}（120秒）— コンパス追跡＋戦闘ボーナス。
+ways.quarry.noneNearby,45m以内に敵や新しい痕跡がありません。
+ways.ui.actLockQuarryTip,45m以内の最寄りの敵や痕跡を120秒間獲物に指定します。
+ways.ui.reflectRequired,誓い・シナジー・称号の変更はキャンプ・聖域・自宅・宿屋で休憩（道を省みる）中のみ可能です。
+ways.ui.reflectActive,瞑想中 — 誓い、シナジー、称号を変更できます。
+ways.rest.sacredGrove,聖なる木立の聖域が有効：野営の暖かさ、奇襲リスク-75%、「道を省みる」が解放されました。
+ways.druid.nature.spawned,前方の荒野が乱れています：{site}。
+ways.druid.nature.cursedSlain,{site}は戦いで倒れた。荒野は静まったが、瘴気は浄化されなかった。
+ways.druid.nature.failedHeader,イベント失敗：{name}
+ways.druid.nature.consequencesHeading,結果：
+ways.druid.nature.poacherBeastSaved,救われた獣は自由になった — 近づいて野性の絆を結べます。
+ways.druid.nature.poacherBeastLost,密猟者を追い払う前に、捕らわれた獣が倒れてしまった。
+ways.druid.nature.sidedAgainst,あなたは自然ではなく[{foe}]側に味方した。
+ways.druid.nature.abandoned,均衡を取り戻す前に空き地を去った。
+ways.druid.nature.leftAlone,あなたは空き地に手を出さずに立ち去った。
+ways.druid.nature.deedsGain,ドルイドの功績 +{n}
+ways.druid.nature.harmonyChange,ドルイドの調和 {delta}
+ways.druid.nature.kynarethRep,キナレスの評判 {delta}
+ways.druid.nature.noDeeds,ドルイドの節目の功績は得られなかった
+ways.druid.nature.blightUnpurged,瘴気は浄化されないまま残った

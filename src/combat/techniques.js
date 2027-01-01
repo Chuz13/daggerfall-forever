@@ -829,6 +829,7 @@ function stepAct(dt, ctx) {
         sky: true,
         weapon: a.weapon,
         technique: { id: a.hand.id, mult: a.mult, pierce: 1, use: a.use },
+        ...(q.arrowTemplate != null ? { arrowTemplate: q.arrowTemplate } : {}),
         summoned: q.summoned,
       }); // AUDIT TECH1: the bow that loosed it, whatever is in hand now
     }
@@ -922,7 +923,7 @@ function loose(a, ctx) {
     items = ctx.entity?.items;
   const mult = techniqueMult(t.base, hand.value);
   if (t.mech === 'pierce') {
-    const shot = { summoned: false }; // STUCK-ARROWS: whether the round was conjured, for the shaft to carry
+    const shot = { summoned: false, arrowTemplate: 131 }; // STUCK-ARROWS & WAYS-W2 custom arrow
     if (!spendAmmoFor(items, weapon, shot)) {
       _s.act = null;
       return;
@@ -933,6 +934,7 @@ function loose(a, ctx) {
       sky: false,
       weapon,
       technique: { id: hand.id, mult, pierce: t.through, use: a.use },
+      arrowTemplate: shot.arrowTemplate,
       speedScale: t.speed,
       summoned: shot.summoned,
     });
@@ -947,10 +949,12 @@ function loose(a, ctx) {
   // the Volley: as many shafts as the quiver gives, each spent, each a shot's tally, falling on the disc from above
   let n = 0;
   const conjured = []; // STUCK-ARROWS: each shaft's round, conjured or not, in the order they were spent
+  const arrowTpls = [];
   for (; n < t.arrows; n++) {
-    const shot = { summoned: false };
+    const shot = { summoned: false, arrowTemplate: 131 };
     if (!spendAmmoFor(items, weapon, shot)) break;
     conjured.push(shot.summoned);
+    arrowTpls.push(shot.arrowTemplate);
     tallySwingSkills(ctx.entity, weapon);
   }
   if (!n || !a.target?.point) {
@@ -989,6 +993,7 @@ function loose(a, ctx) {
       dir: [d[0] / l, d[1] / l, d[2] / l],
       to: p,
       summoned: !!conjured[i],
+      arrowTemplate: arrowTpls[i] ?? 131,
     };
   });
   _s.act = {

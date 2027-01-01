@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Stormar drar snabbt in från kusten. Bäst att hitta e
 merchant.wayfaring.rumor4,Handeln är livlig mellan de stora städerna — fint stål och alkemiska örter ger gott mynt.
 merchant.wayfaring.noCoin,Köpmanen har inte tillräckligt med mynt för alla dessa varor.
 frontier.door.barredTag,Reglad
+settings.sec.ways,Tamriels Vägar
+menu.dep.needWays,Kräver Tamriels Vägar
+menu.dep.needWayRanger,Kräver Utbygdsjägarens Väg
+menu.dep.needWayDruid,Kräver Druidens Väg
+features.dffWays.title,Tamriels Vägar
+features.dffWays.note,"Aktiverar levande kall i alla 71 regioner i Tamriel: upptäck, svär och bemästra Vägar genom dåd och synergier i Paus > Tillväxt > Vägar. Säkert att slå om när som helst."
+features.dffWaysOathLimit.title,Gräns för aktiva Vägar
+features.dffWaysOathLimit.note,"Välj hur många Vägar som får vara aktiva samtidigt: Obunden (alla), Dubbeled (2) eller Enkeled (1). Sänks gränsen slumrar överflödiga Vägar utan att framsteg förloras."
+features.dffWaysOathLimit.unbound,Obunden
+features.dffWaysOathLimit.dual,Dubbeled (2)
+features.dffWaysOathLimit.single,Enkeled (1)
+features.dffWaysDiscovery.title,Upptäckt av Vägar
+features.dffWaysDiscovery.note,"Organisk avslöjar Vägar genom dåd, världstecken och skrifter. Öppen låser upp alla aktiverade Vägar från nivå 1 i Paus > Tillväxt > Vägar."
+features.dffWaysDiscovery.organic,Organisk
+features.dffWaysDiscovery.open,Öppen
+features.dffWaysTenets.title,Grundsatser & Harmoni
+features.dffWaysTenets.note,Följer rollspelsklang med varje svuren Vägs grundsatser: Samklang ger bonusdåd medan Missklang dämpar riter tills botgöring. Av stänger av Harmoniskiften.
+features.dffWaysTenets.gentle,Mild
+features.dffWaysTenets.strict,Strikt
+features.dffWaysOverworldTracking.title,Övervärld: spår & dimma
+features.dffWaysOverworldTracking.note,"Ersätter allvetande avlägsna fiendeikoner på kartan med färska spår, lägereldsrök och ärlig siktlinje. Fördjupande döljer även spår; Klassiska ikoner återställer alla ikoner."
+features.dffWaysOverworldTracking.tracks,Spår & dimma
+features.dffWaysOverworldTracking.immersive,Fördjupande
+features.dffWaysOverworldTracking.classic,Klassiska ikoner
+features.dffWays3dTracks.title,3D-världsspår
+features.dffWays3dTracks.note,"Projicerar djurspår, stövelavtryck, blodspår och stigmarkeringar på mark och kryptgolv. Diskret minskar tätheten; Av döljer 3D-spår."
+features.dffWays3dTracks.on,På
+features.dffWays3dTracks.subtle,Diskret
+features.dffWayRanger.title,Utbygdsjägarens Väg
+features.dffWayRanger.note,"Aktiverar Utbygdsjägarens kall: specialpilar, Bytesmarkering, vildmarkskunskap, undvikande av bakhåll och jägargåvor."
+features.dffWayRangerBow.title,Utbygdsjägarens bågkadens
+features.dffWayRangerBow.note,"Lägger till ett gyllene dragfönster för bågar med högre precision, snabbare pilar och taktiska skott. Diskret mildrar bonusar; Av använder standardtakt."
+features.dffWayRangerBow.full,Full
+features.dffWayRangerBow.subtle,Diskret
+features.dffWayRangerTraps.title,Utbygdsjägarens fällor & snaror
+features.dffWayRangerTraps.note,"Låter dig tillverka och gillra återanvändbara björnsaxar, törnefotanglar, beckeldskrukor, lockbeten och frostsporsnaror."
+features.dffWayDruid.title,Druidens Väg
+features.dffWayDruid.note,"Aktiverar Druidens kall: vilda skepnader i tredjeperson, örtomslag, djurföljeslagare och skötsel av heliga lundar i hela Tamriel."
+features.dffWayDruidShapeshift.title,Druidens vilda skepnader
+features.dffWayDruidShapeshift.note,"Låter dig skifta hamn till Skogsvarg, Storbjörn, Jättefladdermus och Törnspriggan i tredjeperson med fulla varelsers animationer."
+features.dffWayDruidWildbond.title,Vildbands-djurföljeslagare
+features.dffWayDruidWildbond.note,"Låter dig binda trogna vilda djur som färdas vid din sida, vaktar lägret vid vila och bär lätta sadelväskor."
+features.dffWayDruidHerbalism.title,Druidens örtkonst
+features.dffWayDruidHerbalism.note,"Aktiverar växtsyn, varsam skörd och fälttillverkning av levande omslag, lockbeten, härdavkok och lundfrön."
+features.dffWayDruidNatureEvents.title,Naturförsvars-händelser
+features.dffWayDruidNatureEvents.note,"Lägger till fördärvade lundar, tjuvjägarläger, förbannade alfabestar och tvister om heliga skogar i alla 71 regioner."
+growth.rail.ways,Vägar
+growth.rail.waysSub,Tamriels kall
+ways.ui.title,Tamriels Vägar
+ways.ui.masterOff,Tamriels Vägar är för närvarande avstängt. Dina framsteg vilar tryggt tills du slår på det igen under Inställningar › DFF › Tamriels Vägar.
+ways.ui.oathSummaryUnbound,Aktiva eder: {count} (Obunden)
+ways.ui.oathSummaryLimited,Aktiva eder: {count} / {max}
+ways.ui.noActiveOaths,Inga eder svurna ännu
+ways.ui.activeSynergy,Aktiv synergi
+ways.ui.synergyNone,Ingen
+ways.ui.synergyNeedTwo,Svär 2 aktiva Vägar
+ways.ui.sheetEpithet,Karaktärsepitet
+ways.ui.epithetNone,Inget
+ways.ui.statusActive,Aktiv · R-{roman}
+ways.ui.statusDormantLimit,Vilande (gräns) · R-{roman}
+ways.ui.statusDormant,Vilande · R-{roman}
+ways.ui.statusDiscovered,Upptäckt
+ways.ui.statusRumor,Rykte
+ways.ui.statusDisabled,Avstängd
+ways.ui.comingSoon,I kommande krönikor
+ways.ui.comingSoonDesc,"Viskningar om detta kall färdas längs Tamriels vägar, men dess riter, redskap och prövningar har ännu inte vecklat ut sig helt."
+ways.ui.btnSwear,Svär ed
+ways.ui.btnReaffirm,Bekräfta ed
+ways.ui.btnMakePrimary,Gör primär
+ways.ui.btnRelease,Lösningens rit
+ways.ui.oathBlocked,Denna ed kan inte sväras just nu.
+ways.ui.releaseAsk,Lösa din ed till {way}?
+ways.ui.releaseNote,"Din rang, dina dåd och gåvor förblir tryggt vilande och kan bekräftas senare."
+ways.ui.rumorHint,"Upptäck detta kall genom fältdåd, världstecken eller skrifter funna i Tamriel."
+ways.ui.disabledHint,Denna Väg är avstängd under Inställningar › DFF › Tamriels Vägar.
+ways.ui.rankLadder,Ranger I – V
+ways.ui.rankGateInit,Nivå {lv}
+ways.ui.rankGate,{deeds} dåd · Nivå {lv} / Färd. {sk}
+ways.ui.deedsTitle,Dåd & framsteg
+ways.ui.maxRankReached,Rang V-mästerskap ({deeds} dåd)
+ways.ui.deedProgress,{deeds} / {next} dåd ({pct}%)
+ways.ui.bucketCraft,Hantverk & övning
+ways.ui.dailyCraft,Idag: {day} / {cap}
+ways.ui.bucketField,Fältdåd
+ways.ui.bucketFieldNote,Värdiga fiender & fälthandlingar
+ways.ui.bucketMilestone,Världsmilstolpar
+ways.ui.bucketMilestoneNote,"Obegränsat · Lundar, belöningar, härdar"
+ways.ui.tenetsTitle,Grundsatser & Harmoni
+ways.ui.harmonyAttuned,Samklang
+ways.ui.harmonyBalanced,Balanserad
+ways.ui.harmonyDiscordant,Missklang
+ways.ui.boonsTitle,Gåvor efter rang
+ways.rest.reflect,Begrunda dina Vägar
+ways.hud.meta,Tamriels Väg
+ways.hud.quarry,Byte markerat
+ways.hud.traps,Gillrade fällor
+ways.overworld.hintTitle,Spår & dimma
+ways.overworld.hintBody,"Avlägsna fientliga följen syns inte längre på håll. Följ färska spår och lägereldsrök i vildmarken, eller byt till Klassiska ikoner i Inställningar › DFF › Tamriels Vägar."
+ways.overworld.hintDismiss,Uppfattat
+ways.overworld.trackLabel,Färska spår
+ways.overworld.dangerTrackLabel,Färska spår i närheten
+ways.overworld.smokeLabel,Avlägsen lägereldsrök
+ways.log.discovered,Du har upptäckt {way}. Öppna Paus › Tillväxt › Vägar för att studera dess grundsatser.
+ways.log.sworn,Du har svurit eden för {way}.
+ways.log.released,Du har utfört Lösningens rit för {way}. Dina framsteg vilar tryggt.
+ways.log.rankUp,Dina dåd har lyft dig till rang {rank} i {way}.
+ways.log.limitDormant,Edgränsen sänktes: {way} vilar nu med alla framsteg bevarade.
+ways.log.limitRestored,Edgränsen höjdes: {way} har åter vaknat.
+ways.primer.druid.title,Wyrdens Viskningar
+ways.primer.ranger.title,Spårarens Almanacka
+ways.primer.corsair.title,Brev från Iliac-tidvattnet
+ways.primer.artificer.title,Konsthantverkarens Bok
+ways.primer.vigilant.title,Silvervaktens Krönikor
+ways.primer.ansei.title,Utdrag ur Cirklarnas Bok
+ways.ui.oathLimitReached,Din gräns för aktiva eder är full. Lös en aktiv Väg eller höj gränsen i Inställningar.
+ways.druid.name,Druidens Väg
+ways.druid.short,Druid
+ways.druid.desc,"Hamnskifte, örtkonst, bundna vilddjur och vård av Tamriels levande lundar."
+ways.druid.rank.1,Grodd
+ways.druid.rank.2,Lundvandrare
+ways.druid.rank.3,Wyrdvårdare
+ways.druid.rank.4,Kärnvedsväktare
+ways.druid.rank.5,Ärkedruid
+ways.druid.tenet.1,"+ Harmoni: rena naturhändelser, plantera Heliga Lundar, samla örter och kommunicera med helgedomar eller vädret."
+ways.druid.tenet.2,+ Harmoni: tämj och vårda vilda djur.
+ways.druid.tenet.3,− Harmoni: döda lugnade djur.
+ways.druid.boon.r1a.name,Flockens steg
+ways.druid.boon.r1a.desc,"−6 % trötthet, +5 Löpning."
+ways.druid.boon.r1b.name,Varsam skörd
+ways.druid.boon.r1b.desc,"+15 % torrt skydd, +1 ört."
+ways.druid.boon.r2a.name,Järnbarkshud
+ways.druid.boon.r2a.desc,−4 % inkommande skada (gräns 20 %).
+ways.druid.boon.r2b.name,Lyans röst
+ways.druid.boon.r2b.desc,"+15 djurförtroende, +10 % Yl-läkning."
+ways.druid.boon.r3a.name,Månskenshuggtand
+ways.druid.boon.r3a.desc,+5 % klo-/obeväpnad skada (gräns 45 %).
+ways.druid.boon.r3b.name,Förnyelsens sav
+ways.druid.boon.r3b.desc,"+20 % Omslag-läkning, −4 % trötthet."
+ways.druid.boon.r4a.name,Törneväktare
+ways.druid.boon.r4a.desc,"−3 % skada, +10 % magiresistens."
+ways.druid.boon.r4b.name,Nattvingesyn
+ways.druid.boon.r4b.desc,"−15 % fallskada, +0.06 mörkersyn."
+ways.druid.boon.r5a.name,Urvild topp
+ways.druid.boon.r5a.desc,+6 % vapen-/kloskada (gräns 45 %).
+ways.druid.boon.r5b.name,Wyrdens Äldste
+ways.druid.boon.r5b.desc,"+8° kyla/värme, +15 % giftresistens."
+ways.ranger.name,Utbygdsjägarens Väg
+ways.ranger.short,Utbygdsjägare
+ways.ranger.desc,"Mästerskap i specialpilar, bågkadens, fältfällor, bytesspårning och vildmarkskonst."
+ways.ranger.rank.1,Förryttare
+ways.ranger.rank.2,Stigfinnare
+ways.ranger.rank.3,Smygjägare
+ways.ranger.rank.4,Vildmarksväktare
+ways.ranger.rank.5,Mästerjägare
+ways.ranger.tenet.1,+ Harmoni: spåra och fäll markerat byte; undvik eller flankera bakhåll längs vägarna.
+ways.ranger.tenet.2,+ Harmoni: fånga fiender i fältfällor och knyt band till vilda djur.
+ways.ranger.tenet.3,− Harmoni: döda lugnade djur.
+ways.ranger.boon.r1a.name,Fjärrsyn
+ways.ranger.boon.r1a.desc,"+120 m spår, +40 m avslöjande, +5 Bågskytte."
+ways.ranger.boon.r1b.name,Mjuk sula
+ways.ranger.boon.r1b.desc,"−6 % trötthet, +5 Smygande."
+ways.ranger.boon.r2a.name,Pilmakarens konst
+ways.ranger.boon.r2a.desc,+4 % bågskada (gräns 45 %).
+ways.ranger.boon.r2b.name,Fällgillrarens händer
+ways.ranger.boon.r2b.desc,"−25 % fälltid, +15 % fällstyrka."
+ways.ranger.boon.r3a.name,Jägarfokus
+ways.ranger.boon.r3a.desc,"+10 träff, +10 % bakhåll byte (2.25×)."
+ways.ranger.boon.r3b.name,Lägerkonst
+ways.ranger.boon.r3b.desc,"+8° kyla, +15 % torrt skydd."
+ways.ranger.boon.r4a.name,Skärmytslarens steg
+ways.ranger.boon.r4a.desc,−4 % inkommande skada (gräns 20 %).
+ways.ranger.boon.r4b.name,Vindläsare
+ways.ranger.boon.r4b.desc,"+4° kyla, +8 % undvik möten."
+ways.ranger.boon.r5a.name,Hjärtsökare
+ways.ranger.boon.r5a.desc,+6 % bågskada (gräns 45 %).
+ways.ranger.boon.r5b.name,Stigens Herre
+ways.ranger.boon.r5b.desc,"−6 % trötthet, +5 Smygande, +80 m spår."
+ways.corsair.name,Korsarens Väg
+ways.corsair.short,Korsar
+ways.corsair.desc,"Sabel- och pistoltempo, sjöben, kustkort och djärva kaparbrev längs varje kust."
+ways.corsair.rank.1,Däcksman
+ways.corsair.rank.2,Fribytare
+ways.corsair.rank.3,Kapare
+ways.corsair.rank.4,Tidvattenskapten
+ways.corsair.rank.5,Sjöherre
+ways.corsair.tenet.1,Möt storm och fiendens klinga rakt på; ge aldrig upp däcket.
+ways.corsair.tenet.2,Ära din svurna besättning och håll skeppet sjövärdigt.
+ways.corsair.tenet.3,Sök okända vatten och skatter bortom Bukten.
+ways.artificer.name,Konsthantverkarens Väg
+ways.artificer.short,Konsthantverkare
+ways.artificer.desc,"Fältbrynstenar, runhack, Dwemer-laddningar, bärgning och mästerligt underhåll."
+ways.artificer.rank.1,Klurare
+ways.artificer.rank.2,Mekaniker
+ways.artificer.rank.3,Runesmed
+ways.artificer.rank.4,Tonal lärd
+ways.artificer.rank.5,Storkonsthantverkare
+ways.artificer.tenet.1,"Håll klinga, rustning och redskap i troget skick."
+ways.artificer.tenet.2,Avslöja förlorade Dwemer-mekanismer och sällsynta reliker.
+ways.artificer.tenet.3,Slösa inget skrot; gör spillror till styrka.
+ways.vigilant.name,Väktarens Väg
+ways.vigilant.short,Väktare
+ways.vigilant.desc,"Silveroljor, strålande skydd, odjurskunskap och försvar av bosättningar mot Daedra och odöda."
+ways.vigilant.rank.1,Vaktman
+ways.vigilant.rank.2,Lyktbärare
+ways.vigilant.rank.3,Inkvisitor
+ways.vigilant.rank.4,Silverriddare
+ways.vigilant.rank.5,Storväktare
+ways.vigilant.tenet.1,Stå mellan stadsborna och anstormande horder.
+ways.vigilant.tenet.2,"Jaga rastlösa odöda, Daedra och rovlystna fasor."
+ways.vigilant.tenet.3,Skänk de fallna fridfull vila och värna dödlig lag.
+ways.ansei.name,Ansei-Vägen
+ways.ansei.short,Ansei
+ways.ansei.desc,"Den yokudanska Svärdssångar-disciplinen: andeklinga, stillvattensparering och flödande ökenfotarbete."
+ways.ansei.rank.1,Cirklens Invigde
+ways.ansei.rank.2,Klinglärjunge
+ways.ansei.rank.3,Ökenduellant
+ways.ansei.rank.4,Stålets Sångare
+ways.ansei.rank.5,Försterangs Ansei
+ways.ansei.tenet.1,"Möt värdiga rivaler med ärligt stål, aldrig feghet."
+ways.ansei.tenet.2,Skärp kropp och ande dagligen genom meditation och ställning.
+ways.ansei.tenet.3,Bär minnet av Yokuda med stilla värdighet genom alla länder.
+ways.synergy.wyrd_warden.name,Wyrdväktare
+ways.synergy.wyrd_warden.epithet,Wyrdväktare
+ways.synergy.wyrd_warden.desc,"Förenar Druidens örtkonst och Utbygdsjägarens spår: djupare djurband, rikare skörd och skarpt vildmarkssinne."
+ways.synergy.corsair_scout.name,Korsar-Spejare
+ways.synergy.corsair_scout.epithet,Korsar-Spejare
+ways.synergy.corsair_scout.desc,Förenar kustnavigering med vildmarksspårning för snabba skärmytslingar på land och strand.
+ways.synergy.sapper.name,Sappör
+ways.synergy.sapper.epithet,Fältsappör
+ways.synergy.sapper.desc,Para samman precisa fällor och specialpilar med runteknik och uthållighet under tung börda.
+ways.synergy.witch_hunter.name,Häxjägare
+ways.synergy.witch_hunter.epithet,Häxjägare
+ways.synergy.witch_hunter.desc,Kombinerar silverpilar och bytesjakt med obeveklig kunskap mot mörka fiender.
+ways.synergy.dawn_warden.name,Gryningsväktare
+ways.synergy.dawn_warden.epithet,Gryningsväktare
+ways.synergy.dawn_warden.desc,Helgar levande lundar och skyddar dödliga bosättningar med solbelyst uthållighet.
+ways.synergy.desert_strider.name,Ökenvandrare
+ways.synergy.desert_strider.epithet,Ökenvandrare
+ways.synergy.desert_strider.desc,Förenar yokudanskt fotarbete med outtröttlig spejning över sanddyner och karga gränsmarker.
+ways.synergy.dawn_singer.name,Gryningssångare
+ways.synergy.dawn_singer.epithet,Gryningssångare
+ways.synergy.dawn_singer.desc,Sammansmälter Svärdssångarens konst med Väktarens lysande vakt eller Korsarens djärva klinga.
+ways.synergy.resonance.name,Dubbelkallets Klang
+ways.synergy.resonance.epithet,Vandrare på Två Vägar
+ways.synergy.resonance.desc,"Vilka två aktiva Vägar som helst harmonierar, ger +5 % snabbare dåd och ett dubbelt epitet."
+input.action.cycleArrow,Byt piltyp
+ways.arrow.standard,Pil
+ways.arrow.broadhead,Bredbladig pil
+ways.arrow.silverBodkin,Silver-bodkinpil
+ways.arrow.venomBarbed,Gift-hullingpil
+ways.arrow.pitchFire,Beck-eldpil
+ways.arrow.hoarfrost,Rimfrostpil
+ways.arrow.aetherFlare,Eter-blosspil
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,BRD
+ways.arrow.tag.slv,SLV
+ways.arrow.tag.vnm,GFT
+ways.arrow.tag.fir,ELD
+ways.arrow.tag.frs,FRS
+ways.arrow.tag.flr,BLS
+ways.arrow.cycled,Koger inställt på {name} ({count}).
+ways.arrow.fallback,Sista {name} slut; drar vanliga pilar.
+ways.arrow.noneCarried,Inga andra piltyper i din packning.
+ways.arrow.campfireRelit,Din beck-eldpil tänder den slocknade lägerelden på nytt.
+ways.arrow.flareLit,Eterblosset brinner klart och drar till sig nyfikna blickar.
+ways.fletch.batch5,Fjädring x5
+ways.bow.sweetSpot,Rent drag!
+ways.bow.overHoldCancel,Dina armar ger vika; bågsträngen slaknar.
+ways.bow.pinningShot,Hasskott saktar ner {target}!
+ways.bow.interruptShot,Skottet får {target} att vackla mitt i svingen!
+ways.bow.ambushShot,Bakhållsskott! ({mult}x)
+ways.trap.ironJaw,Järnkäftsfälla
+ways.trap.briarCaltrops,Törne-fotanglar
+ways.trap.pitchFirepot,Beck-eldkruka
+ways.trap.huntersLure,Jägarens lockbete
+ways.trap.frostVenomSnare,Frost-giftsnara
+ways.trap.arming,Gillrar {name}...
+ways.trap.tossing,Kastar {name}...
+ways.trap.placed,{name} gillrad.
+ways.trap.reclaimed,Tog tillbaka {name}.
+ways.trap.reclaimHint,[E] Plocka upp {name}
+ways.trap.capReached,Du har redan {cap} fällor utsatta; den äldsta slår igen ofarligt.
+ways.trap.busy,Kan inte gillra en fälla just nu.
+ways.trap.winded,För andfådd för att gillra en fälla.
+ways.trap.cancelled,Fällgillring avbruten.
+ways.trap.triggered,{name} slår igen om {target}!
+ways.trap.detonated,Din pil detonerar {name}!
+ways.trap.lureActive,Lockbetets doft och klang lockar närliggande fiender.
+ways.trap.coopDisabled,Fältfällor är inte tillgängliga i onlinespel.
+ways.hud.trapsChip,Fällor
+ways.bushcraft.fieldDress,Passa byte
+ways.bushcraft.fieldDressDone,Passade {target}: {loot}.
+ways.bushcraft.fieldDressNothing,Inget användbart kvar att ta tillvara.
+ways.bushcraft.bivouacSet,Spejarbivack rest — vilade gott trots vildmarken.
+ways.bushcraft.bivouacGuarded,Din bundna följeslagare håller vakt vid bivacken.
+ways.ranger.blaze.name,Märk stig
+ways.ranger.blaze.automapNote,Stigmärke
+ways.ranger.blaze.marked,Du ritar ett kritmärke på golvet och markerar det på kartan.
+ways.track.wildTrail,Färskt spår
+ways.track.campTrail,Födosöksspår
+ways.track.woundedPrey,Skadat byte
+ways.track.whisperBlood,Färska röda droppar märker ett skadat spår framåt.
+ways.track.whisperPaw,Djupa tassavtryck i jorden — rovdjur passerade nyligen.
+ways.track.whisperClaw,Vassa klomärken rispar marken framåt.
+ways.track.whisperHoof,Tunga hovavtryck korsar stigen.
+ways.track.whisperDrag,"Långsamma, tunga släpfåror skär i jorden."
+ways.track.whisperBoot,Färska stövelspår leder vidare — stråtrövare eller spejare i närheten.
+ways.track.quarryLocked,Byte markerat: {name}.
+ways.track.listenHeard,Fotsteg rör sig bortom dörren ({count}).
+ways.track.coldDraft,"Ett svagt, kallt drag viskar från stenen intill."
+ways.track.intelTopicLabel,Utbyt spårrapporter
+ways.track.intelQuestion,Vilka nyheter har spejare och resande fört med sig från vägarna?
+ways.track.intelHudGranted,Vägkännedom vunnen från lokala spårrapporter (24t).
+ways.track.intelAlreadyDone,Du har redan jämfört spåranteckningar i denna provins idag. Återkom efter gryningen.
+ways.track.intelReplyHotspot,Du utbyter spårmärken och varningar för vägarna och hör om färska spår nära {place}.
+ways.track.intelReplyTavern,Du jämför spårtecken och rykten med stamgästerna och tryggar färden idag.
+ways.track.intelReplyTraveler,Du jämför vägtecken med den resande vid härden och stakar ut tryggare stigar för morgondagen.
+ways.track.travelerIntelOpt,[Spåranteckningar] Jämför vägtecken och spår
+ways.druid.form.wolf,Skogsvarg
+ways.druid.form.bear,Stor björn
+ways.druid.form.bat,Jättefladdermus
+ways.druid.form.spriggan,Törnespriggan
+ways.druid.shift.enter,Dina ben ger vika för vildmarken — du antar skepnaden av {form}.
+ways.druid.shift.revert,Den vilda skepnaden klingar av och du står åter i dödlig gestalt.
+ways.druid.shift.lockedRank,Druidens Väg är ännu inte djup nog för att anta skepnaden av {form}.
+ways.druid.shift.lockedLycan,Hircines blod råder; ingen druidisk gestalt svarar medan odjuret styr dig.
+ways.druid.shift.lockedOnline,Vilda skepnader kan inte vävas medan du vandrar vid andra resenärers sida.
+ways.druid.shift.lockedDisabled,Druidisk hamnskiftning är för närvarande avstängd i dina inställningar.
+ways.druid.shift.noCast,Endast Törnespriggan får väva besvärjelser i vild skepnad.
+ways.druid.shift.noSpyglass,Ett vilddjurs ögon kan inte se genom en kikare.
+ways.druid.bat.featherGrace,En ström av skogsvind mildrar din nedstigning.
+ways.druid.bat.winded,Dina vingar tröttnar och förlorar lyftkraft — sök en viloplats!
+ways.druid.bat.warded,En arkan spärr pressar ner dina vingar.
+ways.druid.ability.howl.name,Flockens yl
+ways.druid.ability.howl.cast,"Ditt yl rullar över vildmarken, kallar på fränder och vädrar {count} levande varelser."
+ways.druid.ability.roar.name,Björnvrål
+ways.druid.ability.roar.cast,Ett åsklikt vrål skakar marken framför dig.
+ways.druid.ability.sonar.name,Ekolokalisering
+ways.druid.ability.sonar.cast,Ett skarpt skri ekar tillbaka från {count} gestalter i mörkret.
+ways.druid.ability.cooldown,{ability} behöver {secs} s innan det kan kallas igen.
+ways.druid.ability.needForm,Anta en vild skepnad innan du kallar på dess röst.
+ways.druid.commune.name,Gemenskap med landet
+ways.druid.commune.start,"Du faller på knä och lyssnar till rot, vind och sten..."
+ways.druid.commune.combat,Du kan inte samtala med landet medan klingor är dragna.
+ways.druid.commune.cooldown,Landet talade nyligen; vänta innan du söker gemenskap igen.
+ways.druid.commune.result,Landet svarar: {summary}
+ways.druid.weather.name,Väderharmoni
+ways.druid.weather.cast,Du ber en stilla bön till Kynareth; himlen börjar mildras.
+ways.druid.weather.cooldown,Himlen kan endast anropas en gång om dagen.
+ways.druid.weather.lockedRank,Väderharmoni öppnas vid rangen Wyrd-Vårdare.
+ways.druid.town.warn,Stadsbor ryggar tillbaka för din vilda skepnad — återta mänsklig form innan vakten ingriper.
+ways.druid.town.guard,Stadsvakten rycker ut för att driva bort vilddjuret från gatorna!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Vindens nåd
+ways.druid.hud.tideSkin,Tidvattenshud
+ways.druid.lich.taintConsecrate,Odödlighetens skamfläck stöter bort den levande lunden; dölj din natur eller rena skamfläcken först.
+ways.wildbond.defaultName,Vild följeslagare
+ways.wildbond.stance.wait,Stanna
+ways.wildbond.stance.defensive,Vakta
+ways.wildbond.stance.aggressive,Jaga
+ways.wildbond.stance.follow,Fot
+ways.wildbond.trust.kin,Själsfrände
+ways.wildbond.trust.loyal,Trogen
+ways.wildbond.trust.wary,Lugn
+ways.wildbond.trust.skittish,Skygg
+ways.wildbond.needWay,Svär Druidens Väg eller Utbygdsjägarens Väg för att knyta ett Vildband.
+ways.wildbond.notBeast,Endast otämjda djur i vildmarken kan besvara ett Vildband.
+ways.wildbond.needSprigganRank,Endast en Kärnvedsväktare av Druidens Väg kan binda sig till en spriggan.
+ways.wildbond.capFull,Ditt Vildband är redan fullt ({cur}/{max}).
+ways.wildbond.tooFierce,Detta djur är ännu för vildsint för att lyssna på ditt rop.
+ways.wildbond.needCalmOrLure,Lugna djuret eller erbjud ett Vildhjärtelockbete innan du knyter band.
+ways.wildbond.bonded,{name} svarar på ditt rop och går vid din sida.
+ways.wildbond.packFull,{name} kan inte bära fler än {max} föremål.
+ways.wildbond.epithetEarned,Djupt förtroende blommar — din följeslagare kallas nu {name}.
+ways.wildbond.petted,{name} lutar sig varmt mot din hand.
+ways.wildbond.needPoultice,Du har inget Levande Omslag för att vårda din följeslagare.
+ways.wildbond.fed,{name} tar emot det Levande Omslaget — kraft och tillit återställs.
+ways.wildbond.epithetLocked,Bygg djupare tillit med {name} innan du väljer ett tillnamn.
+ways.wildbond.renamed,Din följeslagare kallas nu {name}.
+ways.wildbond.whistle.name,Djurvisselpipa
+ways.wildbond.whistle.none,"Din vissling bär ut i vildmarken, men inget bundet djur svarar."
+ways.wildbond.whistle.called,En skarp vissling kallar dina vilda följeslagare tillbaka till din sida.
+ways.wildbond.rescuedItems,Vildband stillat: {count} buret/burna föremål återlämnat till din packning.
+ways.wildbond.tameTitle,Vildband: {name}
+ways.wildbond.tamePrompt,Varelsen betraktar dig stadigt. Knyt ett Vildband?
+ways.wildbond.opt.bond,Bind som vild följeslagare
+ways.wildbond.statusLine,HP: {hp}/{maxHp}  ·  Tillit: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Klappa och beröm
+ways.wildbond.opt.feed,Vårda med Levande Omslag
+ways.wildbond.opt.pack,Öppna packväska ({cur}/{max})
+ways.wildbond.opt.stance,Byt hållning ({stance})
+ways.wildbond.stanceSet,{name}s hållning: {stance}.
+ways.wildbond.opt.epithet,Välj tillnamn
+ways.wildbond.opt.dismiss,Släpp fri i vildmarken
+ways.wildbond.dismissedItems,{name} återvänder till vildmarken. {count} föremål återlämnat till din packning.
+ways.wildbond.dismissed,{name} återvänder till vildmarken i frid.
+ways.wildbond.recovered,{name} har återhämtat sig och tassar tillbaka till din sida.
+ways.wildbond.townWait,{name} väntar tålmodigt utanför stadsmurarna.
+ways.wildbond.knockedOut,{name} drar sig undan för att läka sina sår och återvänder när det är återställt.
+ways.wildbond.levelUp,{name} blir vildare (nivå {lvl})!
+ways.wildbond.roster.head,Vildband-följeslagare ({used} av {cap})
+ways.wildbond.roster.trust,Tillit {n}% ({tier})
+ways.wildbond.epithet.1,Skuggpäls
+ways.wildbond.epithet.2,Törnekäft
+ways.wildbond.epithet.3,Vindlöpare
+ways.wildbond.epithet.4,Lundväktare
+ways.wildbond.epithet.5,Askgadd
+ways.wildbond.epithet.6,Månspårare
+ways.wildcraft.disabled,Druidisk vildmarkskunskap är för närvarande avstängd.
+ways.wildcraft.needRank,Fördjupa Druidens Väg för att bereda {name}.
+ways.wildcraft.needHerbs,Samla fler örter ({family}) för att bereda {name}.
+ways.wildcraft.crafted,Berett: {count}× {name}.
+ways.wildcraft.grove.combat,Du kan inte plantera en Helig Lund medan klingor är dragna.
+ways.wildcraft.grove.wildOnly,Ett Frö av Helig Lund rotar sig endast i öppen vild jord.
+ways.wildcraft.grove.water,Fröet kan inte slå rot på vatten.
+ways.wildcraft.grove.occupied,Huggen sten och vaktposter kväver jorden här; finn orörd vildmark.
+ways.wildcraft.poulticeUsed,Det Levande Omslaget läker sår och lättar färdtrötthet.
+ways.wildcraft.grovePlanted,Smaragdskott reser en Levande Helgedom som skyddar platsen i {days} dag(ar).
+ways.wildcraft.hearthbloomUsed,Värme sprids från Härdblomsteet och stadgar andetag och lemmar.
+ways.wildcraft.wyrdPitchUsed,Kåda och vilt gift täcker dina hugg i 90 sekunder.
+ways.wildcraft.lureReady,Håll Vildhjärtelockbetet nära ett vilddjur eller para det med ett Jägarlockbete.
+ways.wildcraft.forage.doneToday,Du har redan samlat allt som växte fritt här idag.
+ways.wildcraft.forage.found,Du samlar {count} vilda örter ur undervegetationen.
+ways.wildcraft.livingPoultice,Levande Omslag
+ways.wildcraft.livingPoultice.desc,"Återställer 35 % hälsa under 25 s, tar bort blödning och stelhet eller helar ett bundet djur."
+ways.wildcraft.wildheartLure,Vildhjärtelockbete
+ways.wildcraft.wildheartLure.desc,Lockar och lugnar vilddjur (+15 tillit vid band) och stärker Jägarlockbeten.
+ways.wildcraft.sacredGroveSeed,Frö av Helig Lund
+ways.wildcraft.sacredGroveSeed.desc,Utanför strid planterar det en Levande Helgedom på kartan som skyddar vila (-75 % bakhåll).
+ways.wildcraft.hearthbloomSteep,Härdblomste
+ways.wildcraft.hearthbloomSteep.desc,Värmande brygd som stödjer uthållighetsåterhämtning och lindrar kyla eller trötthet.
+ways.wildcraft.wyrdPitchResin,Wyrd-Beck & Giftkåda
+ways.wildcraft.wyrdPitchResin.desc,"Täcker klor i 90 s, förlänger vapengifter (+20 %) och ger 1,5× särskilda Jägarpilar och snaror."
+ways.wildcraft.hud.meta,Örtkonst
+ways.wildcraft.wyrdPitchActive,Wyrd-Beck aktiv ({secs} s)
+ways.wildcraft.poulticeActive,Levande Omslag helar ({secs} s)
+ways.wildcraft.groveMapLabel,Helig Lund
+ways.wildcraft.family.leaf,Valfritt blad eller blomma
+ways.wildcraft.family.berry,Valfritt bär eller frukt
+ways.wildcraft.family.root,"Valfri rot, bark eller mossa"
+ways.wildcraft.family.rare,Valfri vildsvamp eller sällsynt ört
+ways.druid.notice.title,Vildmarkens Viskning
+ways.druid.notice.activeBody,Skogshuggare och Kynareth-pilgrimer talar om oro i vildmarken i närheten: {event}. Följ den gröna vinden för att läka landet.
+ways.druid.notice.ambientBody,Präster till Kynareth märker oroliga djur och fördärvade rötter längs provinsens vilda utkanter. Gå ut i vildmarken på naturens kall.
+ways.druid.nature.resolved,Balansen återvänder till {site}; vildmarken andas lättare.
+ways.druid.nature.groveKeepers,Lundväktare
+ways.druid.nature.blightCult,Fördärvssåare
+ways.druid.nature.blightedGrove.c1,1. Driv bort [{f2}] och rena det besudlade altaret
+ways.druid.nature.blightedGrove.c2,2. Rena rötterna fredligt med sprigganrit eller Frö av Helig Lund (Återställning / Förändring)
+ways.druid.nature.blightedGrove.c3,3. Lämna lunden åt sitt öde
+ways.druid.nature.cagedBeast,Fängslat djur
+ways.druid.nature.poachers,Tjuvjägare
+ways.druid.nature.poacherCamp.c1,1. Bryt snaran och driv bort [{f2}] (Vildband-bonus)
+ways.druid.nature.poacherCamp.c2,2. Skräm fångstmännen i skepnad av Stor björn eller med kall myndighet (Gatuvana)
+ways.druid.nature.poacherCamp.c3,3. Köp djurets frihet (150 guld)
+ways.druid.nature.poacherCamp.c4,4. Gå förbi utan att ingripa
+ways.druid.nature.wilds,Vildmarken
+ways.druid.nature.cursedAlpha,Plågad alfa
+ways.druid.nature.cursedBeast.c1,1. Betvinga djuret varsamt (5 s vapenvila under 35 % HP för att rena)
+ways.druid.nature.cursedBeast.c2,2. Stilla förbannelsen på avstånd (Återställning / Förändring)
+ways.druid.nature.cursedBeast.c3,3. Gå i vid båge runt djuret
+ways.druid.nature.loggers,Timmerlag
+ways.druid.nature.encroachment.c1,1. Dra en Balansgräns mellan by och lund (Etikett / Spriggan / Frö av Helig Lund)
+ways.druid.nature.encroachment.c2,2. Driv ut [{f2}] ur den heliga skogen
+ways.druid.nature.encroachment.c3,3. Låt skogshuggare och skog lösa sin egen tvist
+ways.druid.nature.ceasefire,Den plågade alfan vacklar — allierade håller inne i 5 sekunder så att du kan häva förbannelsen!
+ways.druid.nature.blightedGrove.c4,2. Ställ dig med [{f2}] för att skörda den fördärvade saven
+ways.druid.nature.poacherCamp.c2atk,2. Hjälp [{f2}] säkra bytet mot en andel av skinnen
+ways.druid.nature.cursedBeast.c4,2. Fäll det plågade djuret direkt och ta dess päls
+ways.druid.nature.encroachment.c4,2. Ställ dig med [{f2}] för att fälla timmer åt byn
+ways.wildcraft.ui.satchel,Fältväska för vildörtlära
+ways.wildcraft.ui.forage,Samla vild flora
+ways.wildcraft.ui.prepare,Bered
+ways.trap.disabled,Utbygdsjägarfällor är för närvarande avstängda.
+ways.trap.blocked,Kan inte gillra fällan just nu.
+ways.druid.form.noCast,Du kan inte kasta besvärjelser i djurhamn.
+ways.fletch.title,Fältpiltillverkning
+ways.arrow.selectStandard,Välj vanliga pilar
+ways.holdup.trailSensePrompt,Färska spår och dämpade viskningar framöver avslöjar ett bakhåll längs vägen.
+ways.holdup.trailSenseSlip,[Spårsinne] Gå i en vid båge och smyg osedd förbi
+ways.holdup.trailSenseFlank,[Spårare] Gå mot vinden och flankera deras ledare osedd
+ways.holdup.trailSenseWalkIn,Kliv öppet fram och möt dem
+ways.holdup.trailSenseEvaded,Du följer åsen i tystnad och lämnar stråtrövarna väntande vid en tom väg.
+ways.holdup.trailSenseFlanked,Du glider osedd ut på den höga flanken med deras ledare rakt i siktet.
+ways.travel.turnTablesOpt,[Spårare] Vänd på steken — smyg osedd ut i deras flank
+ways.travel.turnTablesDone,Du smyger ljudlöst ut i flanken medan rövarna bevakar vägen; deras ledare är märkt som ditt byte.
+ways.druid.nature.seedSpent,Planterade 1× Helig Lund-frö
+ways.druid.cursedBeast.title,Knäböjande {name}
+ways.druid.cursedBeast.prompt,Den plågade alfan knäböjer och skälver under mörk fördärvelse. Handla snabbt innan vansinnet återvänder.
+ways.druid.cursedBeast.optCleansePoultice,Rena och släpp fri (förbrukar 1× Levande Omslag)
+ways.druid.cursedBeast.optCleanseSpriggan,Rena och släpp fri (Törnespriggan-rit)
+ways.druid.cursedBeast.optCleanseRoll,Rena och släpp fri (Helande / Förändring)
+ways.druid.cursedBeast.optBond,Bind som vild följeslagare (Vildband)
+ways.druid.cursedBeast.optLeave,Lämna i fred
+ways.druid.cursedBeast.cleanseFail,Fördärvet spjärnar emot din rit; besten kastar sig tillbaka in i striden!
+ways.druid.cursedBeast.cleansedPoultice,Det Levande Omslaget drar ut fördärvet. Äntligen fri spränger {name} ut i vildmarken och lämnar {herb}.
+ways.druid.cursedBeast.cleansed,Förbannelsen brister i smaragdgrönt ljus. Äntligen fri spränger {name} ut i vildmarken och lämnar {herb}.
+ways.wildcraft.lureCalmed,Vildhjärta-lockbete lugnar {count} vilda djur i närheten; närma dig för att knyta ett Vildband.
+ways.wildbond.opt.rename,Byt namn
+ways.wildbond.opt.saveName,Spara
+ways.ui.harmonyExplain,+30 I samklang: +10 % Väggärningar · −30 Disharmoni: passiva Vägbonusar halveras.
+ways.dialogue.epithetGreet,"Väl mött, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Farozon
+ways.overworld.windLabel,Vind: {dir}
+ways.overworld.windCalm,Vind: stilla
+ways.ui.unlocksTitle,Upplåst per rang
+ways.ui.howToUseTitle,Hur man använder förmågor
+ways.druid.tenet.4,"− Harmoni: ta tjuvjägares eller röta sida, eller utlös stadslarm i djurform."
+ways.ranger.tenet.4,− Harmoni: skada stadsbor med fällor eller stöd plundrare mot försvarare och vägfarare.
+ways.druid.unlock.r1,"Skogsvargform (+30% fart, Mörkerseende), Flockyl, Samklang med landet, Vildband (1 djur), Omslag och Vildhjärte-lockbete."
+ways.druid.unlock.r2,"Storbjörnform (+35% hälsa, Björnvrål), Varsam skörd (+1 ört), Helig lunds frö och Härdblomster-avkok."
+ways.druid.unlock.r3,"Jättefladdermus-form (flygning, Luftsonar, 4 s Fjäderfall), Väderharmoni, Wyrd-beckharts."
+ways.druid.unlock.r4,"Törnspriggan-form (-25% mana, +20% besvärjelsefart, Djurfred), Tidvattenshud (andas under vatten, +60% simning; R-III Argonier), 2:a vilda följeslagare."
+ways.druid.unlock.r5,Urevolution (toppvärden i form och daedriska klor; +20% obeväpnat/klor).
+ways.ranger.unlock.r1,"Pilar: Bredspets, Silver (Silver), Gift och Eterbloss; Järnfälla, Törnfotanglar, Jägarlockbete; Vildband (1 djur); Spår 660 m; Smyg i lä (-15%)."
+ways.ranger.unlock.r2,Beckeld- och Rimfrostpilar; Eldkruka och Frostgift-snara; Fastnaglande skott; Spejarbivack; Kalldragshemligheter; Spår 720 m.
+ways.ranger.unlock.r3,Silver → Mithril; Byte +10% rustningsgenombrott och Flankbakhåll; I lä (-22%); Spår 780 m.
+ways.ranger.unlock.r4,Max. utlagda fällor 4 → 5; Spår 840 m.
+ways.ranger.unlock.r5,Silver → Daedrisk; Byte +20 träff och +35% bakhåll; I lä (-30%); Spår 900 m.
+ways.druid.howto.1,"Vilda former, Yl/Vrål/Sonar, Samklang, Väderharmoni och Djurvisselpipa visas automatiskt i Trollboken — dra dem till fält 1–0."
+ways.druid.howto.2,Kasta en Vild form en gång för att förvandlas (3:e person); kasta samma form igen för att återgå.
+ways.druid.howto.3,"Plocka örter och gör botemedel i fältväskan nedan, och använd dem från Packning eller snabbfält."
+ways.ranger.howto.1,"Välj specialpilar via Packning → Använd, snabbfält, CycleArrow-tangenten (Inställningar › Kontroller) eller klick på HUD-pilräknaren."
+ways.ranger.howto.2,"Lägg ut fällor via Packning → Använd eller snabbfält; tryck E på en utlöst järnfälla för att ta upp den, eller skjut eldkrukor/snaror."
+ways.ranger.howto.3,Tryck E eller Info på 3D-spår för att låsa Byte; Märk stig och Djurvisselpipa visas automatiskt i Trollboken.
+ways.ui.quickActionsTitle,Snabbåtgärder
+ways.ui.hotbarSlotted,{ability} placerad på plats {slot}.
+ways.ui.actRevertForm,Återgå till form
+ways.ui.actCycleArrow,Pil: {name}
+ways.ui.actLockQuarry,Markera byte
+ways.ui.actBlazeTrail,Märk stig
+ways.ui.actWhistle,Djurvisselpipa
+ways.ui.actWorldOnly,Tillgängligt i spel.
+ways.prey.boardTitle,Skygg villebråd: {name}
+ways.prey.boardBody,Lokala jägare såg {name} ströva mot {dir} i {region}. Spåra och fäll odjuret för {gold} guld och jägarrykte.
+ways.prey.boardFrom,Lokala spårare
+ways.prey.accepted,Skygg villebråd markerat: {name} ({dir}).
+ways.prey.spotted,Färska spår framför — {name} stryker nära!
+ways.prey.slain,Skygg villebråd fällt: {name}! Tjänade {gold} guld och {deeds} milstolpedåd.
+ways.druid.holdup.optBearRoar,[Björnform] Ryt mot banditerna — skräm bort dem
+ways.druid.holdup.bearTriumph,Ditt dundrande björnvrål knäcker deras nerver — de tappar {gold} guld och flyr in i snåren!
+ways.druid.holdup.bearFled,Ditt urvrål skakar vägen; banditerna bleknar och skingras utan strid.
+ways.druid.holdup.bearFail,De desperata rövarna står emot ditt vrål och anfaller med dragna klingor!
+ways.rumor.topicLabel,Rykten från vildmarken
+ways.rumor.question,Har resenärer talat om märkliga spår eller oro i dessa trakter?
+ways.rumor.replyHotspot,"En härdad spejare viskar: ""Skuggor samlas nära {place} i {region}. Jag har märkt ut stigen."""
+ways.rumor.replyNature,Örtkännare viskar att vildmarken är orolig nära {site} i {region}.
+ways.rumor.replyPrey,"Jägare vid härden talar lågt om {prey}, som stryker i {region}."
+ways.rumor.replyFallback,Erfarna vägfarare delar kunskap om dolda pass genom {region} och lättar din färd.
+ways.rumor.alreadyHeard,Du har redan samlat rykten i denna provins idag. Återvänd efter gryningen.
+ways.rumor.hudReward,Fick insikt om vildmarken (+10 Vägens dåd).
+ways.track.class.boot,Stövelspår
+ways.track.class.paw,Djurspår
+ways.track.class.claw,Klospår
+ways.track.class.hoof,Hovspår
+ways.track.class.drag,Släpspår
+ways.track.size.lone,ensam
+ways.track.size.few,få
+ways.track.size.many,många
+ways.track.owWho,Spår: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Lägereldssrök ({cls})
+ways.track.campWho,Läger: {name}
+ways.track.campWhoSize,Läger: {name} ({count})
+ways.track.whisperWho,Färska spår av {name} syns framför.
+ways.track.whisperWhoSize,Färska spår av {name} ({count}) leder vidare.
+ways.wildcraft.forageOutdoorsOnly,Du måste stå på torr vildmark utomhus för att plocka.
+ways.druid.ability.spriggan.name,Natursinne
+ways.spell.innateDesc,Medfödd förmåga från Tamriels Vägar (0 mana). Dra till fältet eller kasta direkt.
+ways.spell.cannotDelete,Medfödda Väg-förmågor kan inte tas bort.
+ways.trap.craftJaw,Järnfälla (20g)
+ways.trap.craftCaltrops,Fotanglar (20g)
+ways.trap.craftLure,Lockbete (20g)
+ways.trap.craftFirepot,Eldkruka (35g)
+ways.trap.craftSnare,Frostsnara (35g)
+ways.trap.crafted,Tillverkade {count}× {name} ({cost}g delar).
+ways.trap.needGold,Behöver {cost} guld för fälldelar.
+ways.trap.needRank,Kräver Jägarens Väg rang {r}+.
+ways.arrow.venomApplied,Giftpilen förgiftar målet.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Väderharmoni kan bara kastas under bar himmel.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Vildformens röst
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Spanarbivack: ingen stelhet, -50% bakhåll."
+ways.spell.badge,Väg-förmåga
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Byte låst: {name} (120s) — spåras på kompassen med stridsbonus.
+ways.quarry.noneNearby,Ingen fiende eller färskt spår inom 45m.
+ways.ui.actLockQuarryTip,Markerar närmaste fiende eller spår (45m) som byte i 120s.
+ways.ui.reflectRequired,"Vila vid läger, helgedom, hem eller värdshus (Reflektera över dina Vägar) för att ändra eder."
+ways.ui.reflectActive,"Reflektion aktiv — du kan ändra eder, synergier och tillnamn."
+ways.rest.sacredGrove,"Heliga lundens fristad aktiv: lägervärme, -75 % bakhållsrisk och Reflektera över dina Vägar upplåst."
+ways.druid.nature.spawned,Vildmarken är orolig framför dig: {site}.
+ways.druid.nature.cursedSlain,"{site} föll i strid; vildmarken tystnar, men fördärvet renades inte."
+ways.druid.nature.failedHeader,HÄNDELSE MISSLYCKADES: {name}
+ways.druid.nature.consequencesHeading,Konsekvenser:
+ways.druid.nature.poacherBeastSaved,Det räddade djuret är fritt — närma dig för att knyta ett Vildband.
+ways.druid.nature.poacherBeastLost,Det fångade djuret dog innan tjuvjägarna drevs bort.
+ways.druid.nature.sidedAgainst,Du ställde dig på [{foe}]s sida mot vildmarken.
+ways.druid.nature.abandoned,Du lämnade gläntan innan balansen kunde återställas.
+ways.druid.nature.leftAlone,Du lämnade gläntan ostörd.
+ways.druid.nature.deedsGain,+{n} druidgärningar
+ways.druid.nature.harmonyChange,{delta} druidharmoni
+ways.druid.nature.kynarethRep,{delta} Kynareth-rykte
+ways.druid.nature.noDeeds,Inga druidiska milstolpegärningar intjänade
+ways.druid.nature.blightUnpurged,Fördärvet förblev orenat

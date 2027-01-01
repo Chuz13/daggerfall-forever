@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,A part felől gyorsan betörnek a viharok. Jobb fogad�
 merchant.wayfaring.rumor4,Élénk a kereskedelem a nagyvárosok között — a finom acél és az alkímiai füvek jó pénzt hoznak.
 merchant.wayfaring.noCoin,A kereskedőnek nincs elég érméje ennyi áruhoz.
 frontier.door.barredTag,Elreteszelve
+settings.sec.ways,Tamriel Útjai
+menu.dep.needWays,Szükséges: Tamriel Útjai
+menu.dep.needWayRanger,Szükséges: A Kósza Útja
+menu.dep.needWayDruid,Szükséges: A Druida Útja
+features.dffWays.title,Tamriel Útjai
+features.dffWays.note,"Élő hivatásokat kapcsol be Tamriel mind a 71 régiójában: fedezz fel, esküdj fel és sajátíts el Utakat tettekkel és szinergiákkal a Szünet > Fejlődés > Utak alatt. Bármikor biztonságosan váltható."
+features.dffWaysOathLimit.title,Aktív Utak korlátja
+features.dffWaysOathLimit.note,"Válaszd meg, hány Út lehet egyszerre aktív: Korlátlan (mind), Kettős eskü (2) vagy Egyes eskü (1). Csökkentéskor a felesleg alvó állapotba kerül haladásvesztés nélkül."
+features.dffWaysOathLimit.unbound,Korlátlan
+features.dffWaysOathLimit.dual,Kettős eskü (2)
+features.dffWaysOathLimit.single,Egyes eskü (1)
+features.dffWaysDiscovery.title,Utak felfedezése
+features.dffWaysDiscovery.note,"Organikus: tettekkel, világjelekkel és iratokkal tárja fel az Utakat. Nyitott: 1. szinttől elérhetővé tesz minden bekapcsolt Utat a Szünet > Fejlődés > Utak fülön."
+features.dffWaysDiscovery.organic,Organikus
+features.dffWaysDiscovery.open,Nyitott
+features.dffWaysTenets.title,Tanok és Harmónia
+features.dffWaysTenets.note,"Követi a felesküdött Utak tanaihoz való összhangot: Összhang bónusz tetteket ad, a Disszonancia pedig elhalványítja a rítusokat jóvátételig. Ki kikapcsolja a Harmóniát."
+features.dffWaysTenets.gentle,Enyhe
+features.dffWaysTenets.strict,Szigorú
+features.dffWaysOverworldTracking.title,Világtérkép: nyomok és köd
+features.dffWaysOverworldTracking.note,"A távoli ellenségikonokat friss nyomokra, tábortűzfüstre és valódi látótávra cseréli. Elmélyült a nyomokat is elrejti; Klasszikus ikonok minden jelet visszaállít."
+features.dffWaysOverworldTracking.tracks,Nyomok és köd
+features.dffWaysOverworldTracking.immersive,Elmélyült
+features.dffWaysOverworldTracking.classic,Klasszikus ikonok
+features.dffWays3dTracks.title,3D világnyomok
+features.dffWays3dTracks.note,"Állatnyomokat, csizmanyomokat, vérnyomokat és ösvényjeleket vetít a talajra és a kazamaták padlójára. Finom csökkenti a sűrűséget; Ki elrejti a 3D nyomokat."
+features.dffWays3dTracks.on,Be
+features.dffWays3dTracks.subtle,Finom
+features.dffWayRanger.title,A Kósza Útja
+features.dffWayRanger.note,"Bekapcsolja a Kósza hivatást: különleges nyilak, Préda-jelölés, vadonjárás, lesből támadás elkerülése és vadászáldások."
+features.dffWayRangerBow.title,Kósza íjritmus
+features.dffWayRangerBow.note,"Arany feszítési ablakot ad íjakhoz pontosabb célzással, gyorsabb nyilakkal és taktikai lövésekkel. Finom enyhíti a bónuszokat; Ki a hagyományos időzítést használja."
+features.dffWayRangerBow.full,Teljes
+features.dffWayRangerBow.subtle,Finom
+features.dffWayRangerTraps.title,Kósza csapdák és hurkok
+features.dffWayRangerTraps.note,"Lehetővé teszi újrafelhasználható medvecsapdák, tövissulyom, szuroktűz-edények, vadászcsalik és fagy-spóra hurkok készítését és kihelyezését."
+features.dffWayDruid.title,A Druida Útja
+features.dffWayDruid.note,"Bekapcsolja a Druida hivatást: külső nézetes vad alakok, vadfüves borogatások, állattársak és szent ligetek őrzése Tamriel-szerte."
+features.dffWayDruidShapeshift.title,Druida vad alakok
+features.dffWayDruidShapeshift.note,"Lehetővé teszi az átváltozást Erdei Farkassá, Nagy Medvévé, Óriás Denevérré és Tövis-Sprigganná külső nézetben teljes lényanimációkkal."
+features.dffWayDruidWildbond.title,Vadkötés állattársak
+features.dffWayDruidWildbond.note,"Lehetővé teszi hűséges vadállatok megkötését, amelyek melletted utaznak, őrzik a tábort pihenéskor és könnyű nyeregtáskákat visznek."
+features.dffWayDruidHerbalism.title,Druida vadfüvészet
+features.dffWayDruidHerbalism.note,"Bekapcsolja a növénylátást, a kíméletes gyűjtést és élő borogatások, csalik, tűzhely-főzetek és ligetmagok terepi készítését."
+features.dffWayDruidNatureEvents.title,Természetvédelmi események
+features.dffWayDruidNatureEvents.note,"Megtisztítandó romlott ligeteket, orvvadásztáborokat, elátkozott alfa vadakat és szent erdővitákat ad hozzá mind a 71 régióban."
+growth.rail.ways,Utak
+growth.rail.waysSub,Tamriel hivatásai
+ways.ui.title,Tamriel Útjai
+ways.ui.masterOff,"Tamriel Útjai jelenleg ki van kapcsolva. Haladásod biztonságban pihen, amíg újra be nem kapcsolod a Beállítások › DFF › Tamriel Útjai menüben."
+ways.ui.oathSummaryUnbound,Aktív eskük: {count} (Korlátlan)
+ways.ui.oathSummaryLimited,Aktív eskük: {count} / {max}
+ways.ui.noActiveOaths,Még nincs tett eskü
+ways.ui.activeSynergy,Aktív szinergia
+ways.ui.synergyNone,Nincs
+ways.ui.synergyNeedTwo,Esküdj 2 aktív Útra
+ways.ui.sheetEpithet,Karakter jelzője
+ways.ui.epithetNone,Nincs
+ways.ui.statusActive,Aktív · R-{roman}
+ways.ui.statusDormantLimit,Alvó (korlát) · R-{roman}
+ways.ui.statusDormant,Alvó · R-{roman}
+ways.ui.statusDiscovered,Felfedezve
+ways.ui.statusRumor,Szóbeszéd
+ways.ui.statusDisabled,Kikapcsolva
+ways.ui.comingSoon,Eljövendő krónikákban
+ways.ui.comingSoonDesc,"Suttogások már járják Tamriel útjait erről a hivatásról, de rítusai, eszközei és próbái még nem bontakoztak ki teljesen."
+ways.ui.btnSwear,Eskütétel
+ways.ui.btnReaffirm,Eskü megújítása
+ways.ui.btnMakePrimary,Elsődlegessé tétel
+ways.ui.btnRelease,Feloldás rítusa
+ways.ui.oathBlocked,Ez az eskü most nem tehető le.
+ways.ui.releaseAsk,Feloldod az esküdet a(z) {way} iránt?
+ways.ui.releaseNote,"Rangod, tetteid és áldásaid biztonságban maradnak, később bármikor megújíthatók."
+ways.ui.rumorHint,"Fedd fel ezt a hivatást terepi tettekkel, világjelekkel vagy Tamrielben talált iratokkal."
+ways.ui.disabledHint,Ez az Út ki van kapcsolva a Beállítások › DFF › Tamriel Útjai menüben.
+ways.ui.rankLadder,I – V. rangok
+ways.ui.rankGateInit,{lv}. sz.
+ways.ui.rankGate,{deeds} tett · {lv}. sz. / Képz. {sk}
+ways.ui.deedsTitle,Tettek és haladás
+ways.ui.maxRankReached,V. rang mesterség ({deeds} tett)
+ways.ui.deedProgress,{deeds} / {next} tett ({pct}%)
+ways.ui.bucketCraft,Mesterség és gyakorlat
+ways.ui.dailyCraft,Ma: {day} / {cap}
+ways.ui.bucketField,Terepi tettek
+ways.ui.bucketFieldNote,Méltó ellenfelek és terepi tettek
+ways.ui.bucketMilestone,Világ-mérföldkövek
+ways.ui.bucketMilestoneNote,"Korlátlan · Ligetek, vérdíjak, gócpontok"
+ways.ui.tenetsTitle,Tanok és Harmónia
+ways.ui.harmonyAttuned,Összhang
+ways.ui.harmonyBalanced,Egyensúly
+ways.ui.harmonyDiscordant,Disszonancia
+ways.ui.boonsTitle,Áldások rang szerint
+ways.rest.reflect,Elmélkedés az Utakról
+ways.hud.meta,Tamriel Útja
+ways.hud.quarry,Megjelölt préda
+ways.hud.traps,Élesített csapdák
+ways.overworld.hintTitle,Nyomok és köd
+ways.overworld.hintBody,"A távoli ellenséges bandák többé nem látszanak messziről. Kövess friss nyomokat és tábortűzfüstöt a vadonban, vagy válts vissza Klasszikus ikonokra a Beállítások › DFF › Tamriel Útjai menüben."
+ways.overworld.hintDismiss,Értem
+ways.overworld.trackLabel,Friss nyomok
+ways.overworld.dangerTrackLabel,Friss nyomok a közelben
+ways.overworld.smokeLabel,Távoli tábortűz füstje
+ways.log.discovered,Felfedezted: {way}. Nyisd meg a Szünet › Fejlődés › Utak lapot a tanok megismeréséhez.
+ways.log.sworn,Felesküdtél erre: {way}.
+ways.log.released,Elvégezted a Feloldás rítusát ehhez: {way}. Haladásod alvó állapotban marad.
+ways.log.rankUp,Tetteid a(z) {rank}. rangra emeltek ebben: {way}.
+ways.log.limitDormant,"Eskükorlát csökkentve: {way} alvó állapotba került, minden haladás megmaradt."
+ways.log.limitRestored,Eskükorlát megemelve: {way} újra felébredt.
+ways.primer.druid.title,A Wyrd Suttogásai
+ways.primer.ranger.title,A Nyomkereső Almanachja
+ways.primer.corsair.title,Az Iliac-dagály Levelei
+ways.primer.artificer.title,A Műszerész Könyve
+ways.primer.vigilant.title,Az Ezüst Őrség Krónikái
+ways.primer.ansei.title,Szemelvények a Körök Könyvéből
+ways.ui.oathLimitReached,Elérted az aktív eskük korlátját. Oldj fel egy aktív Utat vagy növeld a korlátot a Beállításokban.
+ways.druid.name,A Druida Útja
+ways.druid.short,Druida
+ways.druid.desc,"Alakváltás, vadfüvészet, megkötött vadállatok és Tamriel élő ligeteinek őrzése."
+ways.druid.rank.1,Csemete
+ways.druid.rank.2,Ligetjáró
+ways.druid.rank.3,Wyrd-Őrző
+ways.druid.rank.4,Szívfa-Vigyázó
+ways.druid.rank.5,Fődruida
+ways.druid.tenet.1,"+ Harmónia: tisztíts meg természeti eseményeket, ültess Szent ligeteket, gyűjts gyógynövényt és kapcsolódj szentélyekhez vagy az időjáráshoz."
+ways.druid.tenet.2,+ Harmónia: szelídíts és gondozz vadállatokat.
+ways.druid.tenet.3,− Harmónia: ölj meg megnyugtatott állatokat.
+ways.druid.boon.r1a.name,Falka lépte
+ways.druid.boon.r1a.desc,"−6% fáradtság, +5 Futás."
+ways.druid.boon.r1b.name,Kíméletes szüret
+ways.druid.boon.r1b.desc,"+15% száraz védelem, +1 gyógynövény."
+ways.druid.boon.r2a.name,Vaskéreg bőr
+ways.druid.boon.r2a.desc,−4% kapott sebzés (limit 20%).
+ways.druid.boon.r2b.name,Odú hangja
+ways.druid.boon.r2b.desc,"+15 állatbizalom, +10% Üvöltés gyógyítás."
+ways.druid.boon.r3a.name,Holdfény-agyar
+ways.druid.boon.r3a.desc,+5% karom/fegyvertelen sebzés (limit 45%).
+ways.druid.boon.r3b.name,Megújulás nedve
+ways.druid.boon.r3b.desc,"+20% Borogatás gyógyítás, −4% fáradtság."
+ways.druid.boon.r4a.name,Tövis-őrző
+ways.druid.boon.r4a.desc,"−3% sebzés, +10% mágia-ellenállás."
+ways.druid.boon.r4b.name,Éjszárny látása
+ways.druid.boon.r4b.desc,"−15% zuhanási sebzés, +0.06 éjjellátás."
+ways.druid.boon.r5a.name,Ősi csúcs
+ways.druid.boon.r5a.desc,+6% fegyver/karom sebzés (limit 45%).
+ways.druid.boon.r5b.name,A Wyrd Vénje
+ways.druid.boon.r5b.desc,"+8° hideg/meleg, +15% méreg-ellenállás."
+ways.ranger.name,A Kósza Útja
+ways.ranger.short,Kósza
+ways.ranger.desc,"Különleges nyilak, íjritmus, terepcsapdák, préda-nyomkövetés és vadonjárás mestersége."
+ways.ranger.rank.1,Előörs
+ways.ranger.rank.2,Nyomkereső
+ways.ranger.rank.3,Cserkész
+ways.ranger.rank.4,Vadon Őre
+ways.ranger.rank.5,Mestervadász
+ways.ranger.tenet.1,+ Harmónia: kövesd és ejtsd el a megjelölt zsákmányt; kerüld ki vagy támadd oldalba az úti lesállásokat.
+ways.ranger.tenet.2,+ Harmónia: kapd el az ellenséget csapdákkal és köss köteléket vadállatokkal.
+ways.ranger.tenet.3,− Harmónia: ölj meg megnyugtatott állatokat.
+ways.ranger.boon.r1a.name,Messzelátás
+ways.ranger.boon.r1a.desc,"+120 m nyomok, +40 m felfedés, +5 Íjászat."
+ways.ranger.boon.r1b.name,Puha talp
+ways.ranger.boon.r1b.desc,"−6% fáradtság, +5 Lopakodás."
+ways.ranger.boon.r2a.name,Nyílkészítő mesterség
+ways.ranger.boon.r2a.desc,+4% íjsebzés (limit 45%).
+ways.ranger.boon.r2b.name,Csapdász keze
+ways.ranger.boon.r2b.desc,"−25% csapdaidő, +15% csapdaerő."
+ways.ranger.boon.r3a.name,Vadász összpontosítása
+ways.ranger.boon.r3a.desc,"+10 találat, +10% lesállás zsákmányra (2.25×)."
+ways.ranger.boon.r3b.name,Tábori jártasság
+ways.ranger.boon.r3b.desc,"+8° hideg, +15% száraz védelem."
+ways.ranger.boon.r4a.name,Portyázó lépte
+ways.ranger.boon.r4a.desc,−4% kapott sebzés (limit 20%).
+ways.ranger.boon.r4b.name,Szélolvasó
+ways.ranger.boon.r4b.desc,"+4° hideg, +8% találkozás elkerülés."
+ways.ranger.boon.r5a.name,Szívkereső
+ways.ranger.boon.r5a.desc,+6% íjsebzés (limit 45%).
+ways.ranger.boon.r5b.name,Az Ösvény Ura
+ways.ranger.boon.r5b.desc,"−6% fáradtság, +5 Lopakodás, +80 m nyomok."
+ways.corsair.name,A Kalóz Útja
+ways.corsair.short,Kalóz
+ways.corsair.desc,"Szablya- és pisztolyritmus, tengerészláb, partvidéki térképek és merész kalózlevelek."
+ways.corsair.rank.1,Matróz
+ways.corsair.rank.2,Flibusztier
+ways.corsair.rank.3,Korsár
+ways.corsair.rank.4,Árapály-Kapitány
+ways.corsair.rank.5,Tengerek Ura
+ways.corsair.tenet.1,Nézz szembe viharral és ellenséges pengével; sose add fel a fedélzetet.
+ways.corsair.tenet.2,Tiszteld felesküdött legénységed és tartsd tengerállóan a hajód.
+ways.corsair.tenet.3,Keress feltérképezetlen vizeket és kincseket az Öblön túl.
+ways.artificer.name,A Műszerész Útja
+ways.artificer.short,Műszerész
+ways.artificer.desc,"Terepi fenőkövek, rúnakovácsolás, dwemer töltetek, bontás és mesteri karbantartás."
+ways.artificer.rank.1,Bütykölő
+ways.artificer.rank.2,Gépész
+ways.artificer.rank.3,Rúnakovács
+ways.artificer.rank.4,Tonális Tudós
+ways.artificer.rank.5,Főműszerész
+ways.artificer.tenet.1,"Tartsd pengéd, páncélod és eszközeid hű karbantartásban."
+ways.artificer.tenet.2,Tárj fel elveszett dwemer szerkezeteket és ritka ereklyéket.
+ways.artificer.tenet.3,Ne pazarolj hulladékot; formálj roncsból erőt.
+ways.vigilant.name,Az Őrző Útja
+ways.vigilant.short,Őrző
+ways.vigilant.desc,"Ezüstözött olajok, sugárzó pajzsok, rémismeret és települések védelme Daedrák és élőholtak ellen."
+ways.vigilant.rank.1,Őrszem
+ways.vigilant.rank.2,Lámpáshordozó
+ways.vigilant.rank.3,Inkvizítor
+ways.vigilant.rank.4,Ezüst Lovag
+ways.vigilant.rank.5,Főőrző
+ways.vigilant.tenet.1,Állj a városlakók és a támadó hordák közé.
+ways.vigilant.tenet.2,"Vadászd a nyugtalan élőholtakat, Daedrákat és ragadozó rémeket."
+ways.vigilant.tenet.3,Adj békés nyugodalmat az elesetteknek és védd a halandó törvényt.
+ways.ansei.name,Az Ansei Útja
+ways.ansei.short,Ansei
+ways.ansei.desc,"A yokudai Karddalnok fegyelem: szellempengék, csendesvíz-hárítások és gördülékeny sivatagi lábmunka."
+ways.ansei.rank.1,A Kör Beavatottja
+ways.ansei.rank.2,Pengetanítvány
+ways.ansei.rank.3,Sivatagi Párbajozó
+ways.ansei.rank.4,Az Acél Dalnoka
+ways.ansei.rank.5,Első Rangú Ansei
+ways.ansei.tenet.1,"Méltó riválisokkal tiszta acéllal találkozz, soha gyáván."
+ways.ansei.tenet.2,Élesítsd tested és szellemed naponta elmélkedéssel és tartással.
+ways.ansei.tenet.3,Vidd Yokuda emlékét csendes méltósággal minden földre.
+ways.synergy.wyrd_warden.name,Wyrd-Őrző
+ways.synergy.wyrd_warden.epithet,Wyrd-Őrző
+ways.synergy.wyrd_warden.desc,Egyesíti a Druida füvészetét és a Kósza ösvényismeretét: mélyebb vadkötés és gazdagabb gyűjtés.
+ways.synergy.corsair_scout.name,Kalóz-Felderítő
+ways.synergy.corsair_scout.epithet,Kalóz-Felderítő
+ways.synergy.corsair_scout.desc,Ötvözi a parti hajózást a vadonbeli nyomkövetéssel gyors szárazföldi és parti csatákhoz.
+ways.synergy.sapper.name,Utász
+ways.synergy.sapper.epithet,Tereputász
+ways.synergy.sapper.desc,Párosítja a pontos csapdákat és különleges nyilakat a rúnatechnikával és teherbírással.
+ways.synergy.witch_hunter.name,Boszorkányvadász
+ways.synergy.witch_hunter.epithet,Boszorkányvadász
+ways.synergy.witch_hunter.desc,Összekapcsolja az ezüstnyilakat és a prédaüldözést a sötét ellenségek elleni könyörtelen tudással.
+ways.synergy.dawn_warden.name,Hajnal-Őrző
+ways.synergy.dawn_warden.epithet,Hajnal-Őrző
+ways.synergy.dawn_warden.desc,Megszenteli az élő ligeteket és napfényes szilárdsággal védi a halandó településeket.
+ways.synergy.desert_strider.name,Sivatagi Járó
+ways.synergy.desert_strider.epithet,Sivatagi Járó
+ways.synergy.desert_strider.desc,Ötvözi a yokudai lábmunkát a fáradhatatlan felderítéssel dűnéken és zord határvidékeken.
+ways.synergy.dawn_singer.name,Hajnaldalnok
+ways.synergy.dawn_singer.epithet,Hajnaldalnok
+ways.synergy.dawn_singer.desc,Összeolvasztja a Karddalnok fegyelmét az Őrző fénylő őrségével vagy a Kalóz merész pengéjével.
+ways.synergy.resonance.name,Hivatások Összhangja
+ways.synergy.resonance.epithet,Két Út Járója
+ways.synergy.resonance.desc,"Bármely két aktív Út összecseng, +5% gyorsabb tett-haladást és kettős jelzőt adva."
+input.action.cycleArrow,Nyíltípus váltása
+ways.arrow.standard,Nyílvessző
+ways.arrow.broadhead,Vadásznyíl
+ways.arrow.silverBodkin,Ezüst páncéltörő nyíl
+ways.arrow.venomBarbed,Mérgezett szakállas nyíl
+ways.arrow.pitchFire,Szurkos tűznyíl
+ways.arrow.hoarfrost,Zúzmaranyíl
+ways.arrow.aetherFlare,Éterjelző nyíl
+ways.arrow.tag.std,ÁLT
+ways.arrow.tag.brd,VAD
+ways.arrow.tag.slv,EZÜ
+ways.arrow.tag.vnm,MRG
+ways.arrow.tag.fir,TŰZ
+ways.arrow.tag.frs,ZÚZ
+ways.arrow.tag.flr,JEL
+ways.arrow.cycled,Tegez beállítva: {name} ({count}).
+ways.arrow.fallback,Elfogyott a(z) {name}; közönséges nyilakat húzol elő.
+ways.arrow.noneCarried,Nincs másfajta nyíl a zsákodban.
+ways.arrow.campfireRelit,A szurkos tűznyilad újra lángra lobbantja a kihűlt tábortüzet.
+ways.arrow.flareLit,"Az éterjelző fényesen lobog, kíváncsi tekinteteket vonzva."
+ways.fletch.batch5,Tollazás x5
+ways.bow.sweetSpot,Tökéletes feszítés!
+ways.bow.overHoldCancel,"Karod elfárad, az íjhúr meglazul."
+ways.bow.pinningShot,Az ínlövés lelassítja a célpontot: {target}!
+ways.bow.interruptShot,A lövés megbillenti {target} ellenfelet lendítés közben!
+ways.bow.ambushShot,Lesből leadott lövés! ({mult}x)
+ways.trap.ironJaw,Vasállkapocs csapda
+ways.trap.briarCaltrops,Töviskalács
+ways.trap.pitchFirepot,Szurkos tűzfazék
+ways.trap.huntersLure,Vadászcsali
+ways.trap.frostVenomSnare,Fagy-méreghurok
+ways.trap.arming,{name} élesítése...
+ways.trap.tossing,{name} eldobása...
+ways.trap.placed,{name} élesítve.
+ways.trap.reclaimed,{name} felszedve.
+ways.trap.reclaimHint,[E] {name} felszedése
+ways.trap.capReached,Már {cap} csapdád van kint; a legrégebbi ártalmatlanul kiold.
+ways.trap.busy,Most nem állíthatsz csapdát.
+ways.trap.winded,Túl kifulladt vagy a csapdaállításához.
+ways.trap.cancelled,A csapda elhelyezése megszakadt.
+ways.trap.triggered,{name} rácsapódik: {target}!
+ways.trap.detonated,Nyilad felrobbantja: {name}!
+ways.trap.lureActive,A csali illata és csengése közel vonzza az ellenfeleket.
+ways.trap.coopDisabled,A terepcsapdák online játékban nem elérhetők.
+ways.hud.trapsChip,Csapdák
+ways.bushcraft.fieldDress,Zsákmány zsigerelése
+ways.bushcraft.fieldDressDone,Feldolgozva ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Nem maradt semmi hasznosítható.
+ways.bushcraft.bivouacSet,Felderítő bivak felverve — nyugodtan pihentél a vadon dacára.
+ways.bushcraft.bivouacGuarded,Kötött társad őrködik a bivak felett.
+ways.ranger.blaze.name,Ösvény jelölése
+ways.ranger.blaze.automapNote,Ösvényjel
+ways.ranger.blaze.marked,Krétajelet karcolsz a padlóra és bejelölöd a térképen.
+ways.track.wildTrail,Friss nyom
+ways.track.campTrail,Keresgélő nyomok
+ways.track.woundedPrey,Sebzett vad
+ways.track.whisperBlood,Friss bíbor cseppek jelölnek sebzett nyomot előtted.
+ways.track.whisperPaw,Mély mancsnyomok a földben — ragadozók jártak erre nemrég.
+ways.track.whisperClaw,Éles karomnyomok szántják a talajt előtted.
+ways.track.whisperHoof,Nehéz patanyomok keresztezik az ösvényt.
+ways.track.whisperDrag,"Lassú, mély vonszolásnyomok szabdalják a port."
+ways.track.whisperBoot,Friss csizmanyomok vezetnek előre — útonállók vagy felderítők a közelben.
+ways.track.quarryLocked,Zsákmány megjelölve: {name}.
+ways.track.listenHeard,Léptek hallatszanak az ajtó túloldaláról ({count}).
+ways.track.coldDraft,"Gyenge, hűvös huzat suttog a közeli kőből."
+ways.track.intelTopicLabel,Nyomjelentések cseréje
+ways.track.intelQuestion,Milyen híreket hoztak a felderítők és utazók az utakról?
+ways.track.intelHudGranted,Útismeret szerzése helyi nyomjelentésekből (24 óra).
+ways.track.intelAlreadyDone,Ma már cseréltél nyomjegyzeteket ebben a tartományban. Térj vissza napkelte után.
+ways.track.intelReplyHotspot,"Útjeleket és figyelmeztetéseket cserélsz, és friss nyomokról hallasz {place} közelében."
+ways.track.intelReplyTavern,Összeveted a nyomjeleket és szóbeszédeket a törzsvendégekkel a biztonságosabb úthoz ma.
+ways.track.intelReplyTraveler,"Összeveted az útjeleket a tűzhely melletti utazóval, biztonságosabb ösvényeket jelölve holnapra."
+ways.track.travelerIntelOpt,[Nyomjegyzetek] Útjelek és nyomok összehasonlítása
+ways.druid.form.wolf,Erdei farkas
+ways.druid.form.bear,Nagy medve
+ways.druid.form.bat,Óriás denevér
+ways.druid.form.spriggan,Tövises spriggan
+ways.druid.shift.enter,Csontjaid engednek a vadonnak — felveszed e formát: {form}.
+ways.druid.shift.revert,"A vad alak szertefoszlik, és újra halandó testben állsz."
+ways.druid.shift.lockedRank,"A Druida Útja még nem elég mély ahhoz, hogy felvedd e formát: {form}."
+ways.druid.shift.lockedLycan,"Hircine vére uralkodik; egyetlen druida alak sem felel, amíg a fenevad irányít."
+ways.druid.shift.lockedOnline,Vad alakok nem szőhetők más utazók oldalán járva.
+ways.druid.shift.lockedDisabled,A druida alakváltás jelenleg ki van kapcsolva a beállításokban.
+ways.druid.shift.noCast,Csak a Tövises spriggan képes varázsolni vad alakban.
+ways.druid.shift.noSpyglass,Fenevad szeme nem képes távcsőbe nézni.
+ways.druid.bat.featherGrace,Erdei szél fuvallata lágyítja az ereszkedésed.
+ways.druid.bat.winded,Szárnyaid elfáradnak és veszítenek a felhajtóerőből — keress pihenőhelyet!
+ways.druid.bat.warded,Titkos védővarázs szorítja lefelé a szárnyaidat.
+ways.druid.ability.howl.name,Falkavonyítás
+ways.druid.ability.howl.cast,"Vonyításod végiggördül a vadonon, rokonokat hív és {count} élő jelenlétet szimatol."
+ways.druid.ability.roar.name,Medvebőgés
+ways.druid.ability.roar.cast,Mennydörgő bőgés rázza meg előtted a földet.
+ways.druid.ability.sonar.name,Visszhang-tájékozódás
+ways.druid.ability.sonar.cast,Éles kiáltás verődik vissza {count} alakról a sötétben.
+ways.druid.ability.cooldown,A(z) {ability} még {secs} mp múlva hívható újra.
+ways.druid.ability.needForm,"Vegyél fel vad alakot, mielőtt a hangját hívnád."
+ways.druid.commune.name,Eggyéválás a földdel
+ways.druid.commune.start,"Letérdelsz, és figyeled a gyökeret, a szelet és a követ..."
+ways.druid.commune.combat,Kivont pengével nem egyesülhetsz a földdel.
+ways.druid.commune.cooldown,A föld nemrég szólt; várj az újabb eggyéválással.
+ways.druid.commune.result,A föld válasza: {summary}
+ways.druid.weather.name,Időjárás-harmónia
+ways.druid.weather.cast,Csendes imát mondasz Kynarethhez; az égbolt enyhülni kezd.
+ways.druid.weather.cooldown,Az eget naponta csak egyszer lehet kérlelni.
+ways.druid.weather.lockedRank,Az Időjárás-harmónia a Wyrd-Őrző fokozaton nyílik meg.
+ways.druid.town.warn,"A városlakók visszahőkölnek vad alakodtól — változz vissza, mielőtt az őrség közbelép."
+ways.druid.town.guard,"A városi őrség megindul, hogy elűzze a vadállatot az utcákról!"
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Szélkegy
+ways.druid.hud.tideSkin,Dagálybőr
+ways.druid.lich.taintConsecrate,Az élőholtság mocska taszítja az élő ligetet; leplezd valódat vagy előbb tisztítsd meg a mocskot.
+ways.wildbond.defaultName,Vad társ
+ways.wildbond.stance.wait,Marad
+ways.wildbond.stance.defensive,Őriz
+ways.wildbond.stance.aggressive,Vadász
+ways.wildbond.stance.follow,Lábhoz
+ways.wildbond.trust.kin,Rokonlélek
+ways.wildbond.trust.loyal,Hűséges
+ways.wildbond.trust.wary,Nyugodt
+ways.wildbond.trust.skittish,Félénk
+ways.wildbond.needWay,Tegyél esküt a Druida vagy a Kószák Útjára Vad-Kötelék létrehozásához.
+ways.wildbond.notBeast,Csak a vadon szelídítetlen állatai felelhetnek a Vad-Kötelékre.
+ways.wildbond.needSprigganRank,Csak a Druida Útjának Szívfa-Őrzője köthet szövetséget spriggan-nal.
+ways.wildbond.capFull,A Vad-Köteléked már megtelt ({cur}/{max}).
+ways.wildbond.tooFierce,"Ez a fenevad még túl vad ahhoz, hogy hallgasson a hívásodra."
+ways.wildbond.needCalmOrLure,Nyugtasd le a vadat vagy kínálj Vadszív-Csalit a kötés előtt.
+ways.wildbond.bonded,"{name} válaszol a hívásodra, és melletted lépdel."
+ways.wildbond.packFull,{name} nem vihet többet {max} tárgynál.
+ways.wildbond.epithetEarned,Mély bizalom bontakozik ki — társad neve mától {name}.
+ways.wildbond.petted,{name} melegen a kezedhez bújik.
+ways.wildbond.needPoultice,Nincs Élő Borogatásod társad ápolásához.
+ways.wildbond.fed,{name} elfogadja az Élő Borogatást — ereje és bizalma helyreáll.
+ways.wildbond.epithetLocked,"Építs mélyebb bizalmat {name} iránt, mielőtt melléknevet választasz."
+ways.wildbond.renamed,Társad új neve: {name}.
+ways.wildbond.whistle.name,Vadsíp
+ways.wildbond.whistle.none,"Füttyöd elszáll a vadonba, de egyetlen kötött állat sem felel."
+ways.wildbond.whistle.called,Éles fütty hívja vissza vad társaidat a lábadhoz.
+ways.wildbond.rescuedItems,Vad-Kötelék elcsendesült: {count} hordozott tárgy visszakerült a hátizsákodba.
+ways.wildbond.tameTitle,Vad-Kötelék: {name}
+ways.wildbond.tamePrompt,A lény nyugodtan figyel téged. Létrehozol Vad-Köteléket?
+ways.wildbond.opt.bond,Kötés vad társként
+ways.wildbond.statusLine,ÉP: {hp}/{maxHp}  ·  Bizalom: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Simogatás és dicséret
+ways.wildbond.opt.feed,Ápolás Élő Borogatással
+ways.wildbond.opt.pack,Málha megnyitása ({cur}/{max})
+ways.wildbond.opt.stance,Tartás váltása ({stance})
+ways.wildbond.stanceSet,{name} tartása: {stance}.
+ways.wildbond.opt.epithet,Melléknév választása
+ways.wildbond.opt.dismiss,Elengedés a vadonba
+ways.wildbond.dismissedItems,{name} visszatér a vadonba. {count} tárgy visszakerült a hátizsákodba.
+ways.wildbond.dismissed,{name} békében visszatér a vadonba.
+ways.wildbond.recovered,"{name} felépült, és újra melletted üget."
+ways.wildbond.townWait,{name} türelmesen vár a városfalakon kívül.
+ways.wildbond.knockedOut,"{name} visszavonul sebeit nyalogatni, és felépülve visszatér."
+ways.wildbond.levelUp,{name} vadabbá válik ({lvl}. szint)!
+ways.wildbond.roster.head,Vad-Kötelék társak ({used} / {cap})
+ways.wildbond.roster.trust,Bizalom {n}% ({tier})
+ways.wildbond.epithet.1,Árnybunda
+ways.wildbond.epithet.2,Tövisállkapocs
+ways.wildbond.epithet.3,Szélfutó
+ways.wildbond.epithet.4,Ligetőr
+ways.wildbond.epithet.5,Hamuagyar
+ways.wildbond.epithet.6,Holdleső
+ways.wildcraft.disabled,A druida vadfüvészet jelenleg ki van kapcsolva.
+ways.wildcraft.needRank,Mélyítsd el a Druida Útját e készítményhez: {name}.
+ways.wildcraft.needHerbs,Gyűjts több gyógynövényt ({family}) ehhez: {name}.
+ways.wildcraft.crafted,Elkészítve: {count}× {name}.
+ways.wildcraft.grove.combat,Kivont pengével nem ültethetsz Szent Ligetet.
+ways.wildcraft.grove.wildOnly,A Szent Liget Magja csak nyílt vad földben ver gyökeret.
+ways.wildcraft.grove.water,A mag nem verhet gyökeret a vízen.
+ways.wildcraft.grove.occupied,Faragott kő és őrhelyek fojtják itt a talajt; keress érintetlen vad földet.
+ways.wildcraft.poulticeUsed,Az Élő Borogatás összeforrasztja a sebeket és enyhíti az úti fáradtságot.
+ways.wildcraft.grovePlanted,"Smaragd hajtások emelnek Élő Szentélyt, amely {days} napig óvja e helyet."
+ways.wildcraft.hearthbloomUsed,"A Tűzhelyvirág Főzet melege szétárad, megnyugtatva a légzést és a tagokat."
+ways.wildcraft.wyrdPitchUsed,Gyanta és vad méreg vonja be csapásaidat 90 másodpercre.
+ways.wildcraft.lureReady,Tartsd a Vadszív-Csalit vadállat közelében vagy párosítsd Vadászcsalival.
+ways.wildcraft.forage.doneToday,"Ma már leszedtél mindent, ami itt szabadon nőtt."
+ways.wildcraft.forage.found,Összeszedtél {count} vad gyógynövényt az aljnövényzetből.
+ways.wildcraft.livingPoultice,Élő Borogatás
+ways.wildcraft.livingPoultice.desc,"25 mp alatt 35% életerőt tölt vissza, elmulasztja a vérzést és merevséget, vagy gyógyít egy kötött vadat."
+ways.wildcraft.wildheartLure,Vadszív-Csali
+ways.wildcraft.wildheartLure.desc,"Odavonzza és megnyugtatja a vadállatokat (+15 bizalom kötéskor), és felerősíti a Vadászcsalikat."
+ways.wildcraft.sacredGroveSeed,Szent Liget Magja
+ways.wildcraft.sacredGroveSeed.desc,"Harcon kívül térképen jelölt Élő Szentélyt növeszt, amely védi a pihenést (-75% rajtaütés)."
+ways.wildcraft.hearthbloomSteep,Tűzhelyvirág Főzet
+ways.wildcraft.hearthbloomSteep.desc,"Melegítő főzet, amely erősíti az állóképesség-visszatöltődést és enyhíti a hideget vagy fáradtságot."
+ways.wildcraft.wyrdPitchResin,Wyrd-Szurok és Méreggyanta
+ways.wildcraft.wyrdPitchResin.desc,"90 mp-re bevonja a karmokat, növeli a fegyvermérgek idejét (+20%), és 1,5× különleges Kósza nyilat és csapdát ad."
+ways.wildcraft.hud.meta,Vadfüvészet
+ways.wildcraft.wyrdPitchActive,Wyrd-Szurok aktív ({secs} mp)
+ways.wildcraft.poulticeActive,Élő Borogatás gyógyít ({secs} mp)
+ways.wildcraft.groveMapLabel,Szent Liget
+ways.wildcraft.family.leaf,Bármely levél vagy virág
+ways.wildcraft.family.berry,Bármely bogyó vagy gyümölcs
+ways.wildcraft.family.root,"Bármely gyökér, kéreg vagy moha"
+ways.wildcraft.family.rare,Bármely vadgomba vagy ritka gyógynövény
+ways.druid.notice.title,A Vadon Suttogása
+ways.druid.notice.activeBody,Favágók és Kynareth zarándokai zavarról beszélnek a közeli vadonban: {event}. Kövesd a zöld szelet a föld gyógyításáért.
+ways.druid.notice.ambientBody,Kynareth papjai nyugtalan vadakról és rothadó gyökerekről számolnak be a tartomány vad peremén. Lépj a nyílt vadonba a természet hívására.
+ways.druid.nature.resolved,Az egyensúly visszatér ide: {site}; a vadon fellélegzik.
+ways.druid.nature.groveKeepers,Ligetőrzők
+ways.druid.nature.blightCult,Rontásvetők
+ways.druid.nature.blightedGrove.c1,"1. Űzd el őket: [{f2}], és tisztítsd meg a meggyalázott oltárt"
+ways.druid.nature.blightedGrove.c2,2. Tisztítsd meg békésen a gyökereket spriggan rítussal vagy Szent Liget Magjával (Helyreállítás / Átváltoztatás)
+ways.druid.nature.blightedGrove.c3,3. Hagyd sorsára a ligetet
+ways.druid.nature.cagedBeast,Ketrecbe zárt vad
+ways.druid.nature.poachers,Orvvadászok
+ways.druid.nature.poacherCamp.c1,1. Törd szét a hurkot és űzd el őket: [{f2}] (Vad-Kötelék bónusz)
+ways.druid.nature.poacherCamp.c2,2. Félemlítsd meg a csapdázókat Nagy medve alakban vagy hideg tekintéllyel (Utcai jártasság)
+ways.druid.nature.poacherCamp.c3,3. Váltsd meg a vad szabadságát (150 arany)
+ways.druid.nature.poacherCamp.c4,4. Sétálj el beavatkozás nélkül
+ways.druid.nature.wilds,Vadon
+ways.druid.nature.cursedAlpha,Meggyötört alfa
+ways.druid.nature.cursedBeast.c1,1. Fékezd meg óvatosan a vadat (5 mp tűzszünet 35% ÉP alatt a tisztításhoz)
+ways.druid.nature.cursedBeast.c2,2. Csillapítsd az átkot távolról (Helyreállítás / Átváltoztatás)
+ways.druid.nature.cursedBeast.c3,3. Kerüld el messziről a vadat
+ways.druid.nature.loggers,Favágó csapat
+ways.druid.nature.encroachment.c1,1. Jelölj ki Egyensúly-határt falu és liget között (Illemtan / Spriggan / Szent Liget Magja)
+ways.druid.nature.encroachment.c2,2. Űzd ki őket [{f2}] a szent erdőből
+ways.druid.nature.encroachment.c3,3. Hagyd a favágókra és az erdőre a vitát
+ways.druid.nature.ceasefire,"A meggyötört alfa meginog — a szövetségesek 5 másodpercre visszafogják magukat, hogy megtisztíthasd az átkot!"
+ways.druid.nature.blightedGrove.c4,2. Állj [{f2}] oldalára a megrontott nedv begyűjtéséért
+ways.druid.nature.poacherCamp.c2atk,2. Segíts [{f2}] csapatának megtartani a zsákmányt a prémek részéért
+ways.druid.nature.cursedBeast.c4,2. Terítsd le azonnal a meggyötört vadat a prémjéért
+ways.druid.nature.encroachment.c4,2. Állj [{f2}] oldalára fát dönteni a falu számára
+ways.wildcraft.ui.satchel,Vadvilági füves táska
+ways.wildcraft.ui.forage,Vadon növő füvek gyűjtése
+ways.wildcraft.ui.prepare,Elkészítés
+ways.trap.disabled,A vándor csapdái jelenleg ki vannak kapcsolva.
+ways.trap.blocked,A csapda most nem élesíthető.
+ways.druid.form.noCast,Állati alakban nem varázsolhatsz.
+ways.fletch.title,Terepi nyílkészítés
+ways.arrow.selectStandard,Hagyományos nyilak választása
+ways.holdup.trailSensePrompt,Friss nyomok és elfojtott suttogás árulja el az út mentén leselkedő rajtaütést.
+ways.holdup.trailSenseSlip,[Nyomérzék] Kerüld meg nagy ívben és surranj el észrevétlenül
+ways.holdup.trailSenseFlank,[Cserkésző] Kerülj széllel szemben észrevétlenül a vezérük oldalába
+ways.holdup.trailSenseWalkIn,Lépj elő nyíltan és szállj szembe velük
+ways.holdup.trailSenseEvaded,"Hangtalanul megkerülöd a gerincet, az útonállókat egy üres útnál hagyva."
+ways.holdup.trailSenseFlanked,"Észrevétlenül a magaslat oldalába csúszol, a vezérük pontosan a célkeresztedben van."
+ways.travel.turnTablesOpt,[Cserkésző] Fordítsd meg a kockát — kerüld őket oldalba észrevétlenül
+ways.travel.turnTablesDone,"Hangtalanul az oldalukba kerülsz, míg a fosztogatók az utat figyelik; a vezérük zsákmányként meg van jelölve."
+ways.druid.nature.seedSpent,Elültetve 1× Szent Liget Magja
+ways.druid.cursedBeast.title,Térdelő {name}
+ways.druid.cursedBeast.prompt,"A meggyötört alfavad térdre rogy, sötét rontástól remegve. Cselekedj gyorsan, mielőtt visszatér az őrület."
+ways.druid.cursedBeast.optCleansePoultice,Tisztítsd meg és engedd szabadon (1× Élő borogatás)
+ways.druid.cursedBeast.optCleanseSpriggan,Tisztítsd meg és engedd szabadon (Tövises spriggan rítus)
+ways.druid.cursedBeast.optCleanseRoll,Tisztítsd meg és engedd szabadon (Helyreállítás / Átváltoztatás)
+ways.druid.cursedBeast.optBond,Kösd magadhoz vad társként (Vadkötelék)
+ways.druid.cursedBeast.optLeave,Hagyd békében
+ways.druid.cursedBeast.cleanseFail,A rontás ellenáll a rítusodnak; a fenevad újra a küzdelembe veti magát!
+ways.druid.cursedBeast.cleansedPoultice,"Az Élő borogatás kiszívja a rontást. Végre szabadon, {name} a vadonba ugrik, hátrahagyva: {herb}."
+ways.druid.cursedBeast.cleansed,"Az átok smaragdfényben megtörik. Végre szabadon, {name} a vadonba ugrik, hátrahagyva: {herb}."
+ways.wildcraft.lureCalmed,A Vadszív csali megnyugtat {count} közeli vadat; lépj közelebb a Vadkötelék megkötéséhez.
+ways.wildbond.opt.rename,Átnevezés
+ways.wildbond.opt.saveName,Mentés
+ways.ui.harmonyExplain,+30 Összhangban: +10% Út-tett · −30 Széthúzó: passzív Út-bónuszok felezve.
+ways.dialogue.epithetGreet,"Üdvözöllek, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Veszélyzóna
+ways.overworld.windLabel,Szél: {dir}
+ways.overworld.windCalm,Szél: szélcsend
+ways.ui.unlocksTitle,Rangonként feloldva
+ways.ui.howToUseTitle,Képességek használata
+ways.druid.tenet.4,"− Harmónia: állj orvvadászok vagy a rontás mellé, vagy válts ki városi riadót vad alakban."
+ways.ranger.tenet.4,"− Harmónia: sebesíts meg városlakókat csapdával, vagy állj fosztogatók mellé a védők és utazók ellen."
+ways.druid.unlock.r1,"Erdei farkas alak (+30% sebesség, Éjszakai látás), Falkavonyítás, Kapcsolódás a földhöz, Vad kötelék (1 állat), Borogatás és Vadszív-csali."
+ways.druid.unlock.r2,"Nagy medve alak (+35% életerő, Medveüvöltés), Kíméletes szüret (+1 gyógynövény), Szent liget magja és Tűzhelyvirág-főzet."
+ways.druid.unlock.r3,"Óriásdenevér alak (repülés, Légi szonár, 4 mp Tollesés), Időjárás-harmónia, Wyrd szurokgyanta."
+ways.druid.unlock.r4,"Tövises spriggan alak (-25% mana, +20% varázslási sebesség, Vad béke), Dagálybőr (víz alatti légzés, +60% úszás; R-III Argóniai), 2. vad társ."
+ways.druid.unlock.r5,Ősi fejlődés (csúcs alakértékek és daedrikus karmok; +20% fegyvertelen/karom skálázás).
+ways.ranger.unlock.r1,"Nyilak: Széleshegyű, Ezüst (Ezüst), Méreg és Éter-jelző; Vascsapda, Tövises tövis, Vadászcsali; Vad kötelék (1 állat); Nyomok 660 m; Szél alatti lopakodás (-15%)."
+ways.ranger.unlock.r2,Szuroktűz- és Dér-nyilak; Szurok-tűzedény és Fagy-méreg hurok; Szegező lövés; Felderítő bivak; Hideg huzat titkai; Nyomok 720 m.
+ways.ranger.unlock.r3,Ezüst → Mithril; Zsákmány +10% páncéltörés és Oldaltámadás; Szél alatt (-22%); Nyomok 780 m.
+ways.ranger.unlock.r4,Max. letett csapdák 4 → 5; Nyomok 840 m.
+ways.ranger.unlock.r5,Ezüst → Daedrikus; Zsákmány +20 találat és +35% rajtaütés; Szél alatt (-30%); Nyomok 900 m.
+ways.druid.howto.1,"A Vad alakok, Vonítás/Üvöltés/Szonár, Kapcsolódás, Időjárás-harmónia és a Vadászsíp automatikusan megjelennek a Varázskönyvedben — húzd őket az 1–0 gyorsgombokra."
+ways.druid.howto.2,Mondj ki egy Vad alakot egyszer az átváltozáshoz (3. nézet); mondd ki újra ugyanezt a visszatéréshez.
+ways.druid.howto.3,"Gyűjts gyógynövényeket és készíts orvosságokat az alábbi tarisznyában, majd használd a Leltárból vagy a gyorsgombokról."
+ways.ranger.howto.1,"Válassz különleges nyilakat a Leltár → Használat, gyorsgombok, CycleArrow billentyű (Beállítások › Irányítás) vagy a HUD nyílszámlálójára kattintva."
+ways.ranger.howto.2,"Helyezz csapdákat a Leltár → Használat vagy gyorsgombok segítségével; nyomj E-t a kioldott vascsapdán a visszaszedéshez, vagy lődd le a tűzedényeket/hurkokat."
+ways.ranger.howto.3,Nyomj E-t vagy Infót a 3D nyomokon a Zsákmány rögzítéséhez; Ösvényjelölés és Vadászsíp automatikusan megjelenik a Varázskönyvedben.
+ways.ui.quickActionsTitle,Gyors műveletek
+ways.ui.hotbarSlotted,{ability} elhelyezve a(z) {slot}. helyre.
+ways.ui.actRevertForm,Alak visszaállítása
+ways.ui.actCycleArrow,Nyíl: {name}
+ways.ui.actLockQuarry,Zsákmány jelölése
+ways.ui.actBlazeTrail,Ösvényjel
+ways.ui.actWhistle,Vad síp
+ways.ui.actWorldOnly,Élő játékban érhető el.
+ways.prey.boardTitle,Ritka zsákmány: {name}
+ways.prey.boardBody,Helyi vadászok {dir} irányban látták a(z) {name} fenevadat {region} földjén. Kövesd és ejtsd el {gold} aranyért és vadászhírnévért.
+ways.prey.boardFrom,Helyi nyomkeresők
+ways.prey.accepted,Ritka zsákmány megjelölve: {name} ({dir}).
+ways.prey.spotted,Friss nyomok elöl — {name} a közelben ólálkodik!
+ways.prey.slain,Ritka zsákmány elejtve: {name}! Jutalom: {gold} arany és {deeds} mérföldkőtett.
+ways.druid.holdup.optBearRoar,[Medve alak] Üvölts a banditákra — rémítsd meg őket
+ways.druid.holdup.bearTriumph,Mennydörgő medveüvöltésed megtöri őket — eldobnak {gold} aranyat és a bozótba menekülnek!
+ways.druid.holdup.bearFled,Ősi üvöltésed megrázza az utat; a banditák elsápadnak és harc nélkül szétszóródnak.
+ways.druid.holdup.bearFail,"A kétségbeesett haramiák dacolnak az üvöltéseddel, és kivont pengével rohannak rád!"
+ways.rumor.topicLabel,A vadon szóbeszédei
+ways.rumor.question,Beszéltek az utazók furcsa nyomokról vagy nyugtalanságról ezeken a vidékeken?
+ways.rumor.replyHotspot,"Egy edzett felderítő súgja: „Árnyak gyűlnek {place} közelében, {region} földjén. Megjelöltem az ösvényt.”"
+ways.rumor.replyNature,"A gyógyfüvesek suttogják, hogy a vadon nyugtalan {site} környékén, {region} területén."
+ways.rumor.replyPrey,A tűz melletti vadászok halkan beszélnek a {region} vadonjában ólálkodó {prey} fenevadról.
+ways.rumor.replyFallback,"Tapasztalt vándorok titkos átjárókról mesélnek {region} földjén, könnyítve az utadat."
+ways.rumor.alreadyHeard,Ma már gyűjtöttél szóbeszédet ebben a tartományban. Térj vissza napkelte után.
+ways.rumor.hudReward,Helyi vadonismeret szerzett (+10 Út-tett).
+ways.track.class.boot,Csizmanyomok
+ways.track.class.paw,Vadnyomok
+ways.track.class.claw,Karomnyomok
+ways.track.class.hoof,Patanyomok
+ways.track.class.drag,Vonszolásnyomok
+ways.track.size.lone,egy
+ways.track.size.few,néhány
+ways.track.size.many,sok
+ways.track.owWho,Nyomok: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Tábortűz füstje ({cls})
+ways.track.campWho,Tábor: {name}
+ways.track.campWhoSize,Tábor: {name} ({count})
+ways.track.whisperWho,Friss nyomok előtted: {name}.
+ways.track.whisperWhoSize,Friss nyomok vezetnek tovább: {name} ({count}).
+ways.wildcraft.forageOutdoorsOnly,"Gyűjtögetni csak száraz, szabadtéri talajon lehet."
+ways.druid.ability.spriggan.name,Természetérzék
+ways.spell.innateDesc,Tamriel Útjainak veleszületett képessége (0 mana). Húzd a sávra vagy használd közvetlenül.
+ways.spell.cannotDelete,A veleszületett Út-képességek nem törölhetők.
+ways.trap.craftJaw,Vascsapda (20a)
+ways.trap.craftCaltrops,Tövisek (20a)
+ways.trap.craftLure,Csali (20a)
+ways.trap.craftFirepot,Tűzedény (35a)
+ways.trap.craftSnare,Fagyhurok (35a)
+ways.trap.crafted,Elkészítve: {count}× {name} ({cost}a alkatrész).
+ways.trap.needGold,{cost} arany kell az alkatrészekhez.
+ways.trap.needRank,A Vadász Útja {r}+ rang szükséges.
+ways.arrow.venomApplied,A méregnyíl megmérgezi a célpontot.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Időjárás-harmónia csak a szabad ég alatt használható.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Vad alak hangja
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Felderítő bivak: nincs merevség, -50% leshely."
+ways.spell.badge,Út-képesség
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Zsákmány kijelölve: {name} (120s) — követve az iránytűn harci bónuszokkal.
+ways.quarry.noneNearby,Nincs ellenség vagy friss nyom 45m-en belül.
+ways.ui.actLockQuarryTip,A legközelebbi ellenséget vagy nyomot (45m) jelöli ki 120s-re.
+ways.ui.reflectRequired,"Pihenj táborban, szentélynél, otthon vagy fogadóban (Elmélkedés az Utakról) az eskük módosításához."
+ways.ui.reflectActive,"Elmélkedés — módosíthatod az esküidet, szinergiát és jelzőt."
+ways.rest.sacredGrove,"A Szent Liget menedék aktív: tábori meleg, -75% rajtaütés-esély és az Utad feletti elmélkedés feloldva."
+ways.druid.nature.spawned,A vadon nyugtalan előtted: {site}.
+ways.druid.nature.cursedSlain,"{site} elesett a harcban; a vadon elcsendesedett, de a rontás nem tisztult meg."
+ways.druid.nature.failedHeader,ESEMÉNY SIKERTELEN: {name}
+ways.druid.nature.consequencesHeading,Következmények:
+ways.druid.nature.poacherBeastSaved,A megmentett fenevad szabad — lépj közelebb a Vad Kötelék megkötéséhez.
+ways.druid.nature.poacherBeastLost,"A foglyul ejtett fenevad elpusztult, mielőtt az orvvadászokat elűzték."
+ways.druid.nature.sidedAgainst,A(z) [{foe}] oldalára álltál a vadon ellen.
+ways.druid.nature.abandoned,"Elhagytad a tisztást, mielőtt az egyensúly helyreállt volna."
+ways.druid.nature.leftAlone,Háborítatlanul hagytad a tisztást.
+ways.druid.nature.deedsGain,+{n} druida tett
+ways.druid.nature.harmonyChange,{delta} druida harmónia
+ways.druid.nature.kynarethRep,{delta} Kynareth hírnév
+ways.druid.nature.noDeeds,Nem szereztél druida mérföldkő-tettet
+ways.druid.nature.blightUnpurged,A rontás megtisztítatlan maradt

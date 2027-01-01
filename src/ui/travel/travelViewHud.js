@@ -54,6 +54,7 @@ import { appStorage } from '../../systems/appStorage.js';   // WAYPOINTS: the fi
 import { QUEST_MARK_CSS } from '../quest/questMarks.js';
 import { skullSrc } from '../pvpSkull.js';   // PVP-SKULL: a flagged player's skull over their Overworld name   // OW-QUEST: the journal's gold, the held map's diamond
 import { declutterBuildingMarks } from '../../systems/travel/overworldBuildings.js';
+import { shouldShowOverworldHint, dismissOverworldHint } from '../../systems/ways/rangerTracking.js';
 import { t } from '../../systems/textManager.js';
 
 export const TRAVEL_VIEW_HUD_ID = 'travel-view';
@@ -236,8 +237,14 @@ function build(doc, hooks) {
   const where = el('div', 'tview-where');
   const trip = el('div', 'tview-trip');   // TV2: the journey in words
   const sky = el('div', 'tview-sky');   // OW-FORECAST: the weather ahead (scenes/overworldForecastHost.js) - the way's, or here
+  const wind = el('div', 'tview-sky tview-wind');   // WAYS Variant C: compact wind vane for active Ranger
+  const windText = el('span', 'tview-wind-text');
+  const windArrow = el('span', 'tview-wind-arrow', '→');
+  windArrow.style.cssText = 'display:inline-block;margin-left:5px;color:#4cd4b0;font-weight:700;transform-origin:center;';
+  wind.append(windText, windArrow);
+  wind.style.display = 'none';
   const hint = el('div', 'tview-hint');
-  text.append(title, where, trip, sky, hint);
+  text.append(title, where, trip, sky, wind, hint);
   // TV2: the route line, under the marks - a casing and the line over it, one path's data for both
   let route = null, casing = null, line = null;
   if (typeof doc.createElementNS === 'function') {
@@ -375,6 +382,23 @@ function build(doc, hooks) {
   side.addEventListener?.('mouseup', (e) => e.stopPropagation?.());
   // SEAT-TIP: the card a hovered plate answers with (a seat's: who holds it, this week's battle) - the held map's look
   const tip = el('div', 'hmtip tview-tip');
+  // WAYS-W1: One-time dismissible Tracks & Fog orientation banner
+  const owHint = el('div', 'tview-ways-hint');
+  owHint.style.cssText = 'position:absolute;top:52px;left:50%;transform:translateX(-50%);max-width:440px;padding:10px 14px;background:rgba(16,18,22,0.88);border:1px solid rgba(192,138,62,0.55);color:#e9e4d9;font-size:12px;line-height:1.4;pointer-events:auto;display:none;z-index:5;text-align:center;';
+  const owHintTitle = el('div', 'tview-ways-hint-title', t('ways.overworld.hintTitle', 'Tracks & Fog'));
+  owHintTitle.style.cssText = 'font-weight:700;color:#e2a84b;margin-bottom:4px;';
+  const owHintBody = el('div', 'tview-ways-hint-body', t('ways.overworld.hintBody', 'Wilderness warbands now leave trails and campfire smoke rather than revealing themselves afar. Follow fresh spoor closely to spot them, or switch to Classic Icons in Options.'));
+  const owHintBtn = /** @type {HTMLButtonElement} */ (el('button', 'tview-mode on', t('ways.overworld.hintDismiss', 'Got it')));
+  owHintBtn.type = 'button';
+  owHintBtn.style.marginTop = '8px';
+  owHintBtn.onclick = (e) => {
+    e.preventDefault();
+    e.stopPropagation?.();
+    dismissOverworldHint();
+    owHint.style.display = 'none';
+  };
+  owHint.append(owHintTitle, owHintBody, owHintBtn);
+  owHint.addEventListener?.('mousedown', (e) => e.stopPropagation?.());
   bar.append(head, dock, pace.root, tools, foot);   // OW-BLOCK: top to bottom (FILTERS-LEFT: the filters their own block)
   // AUDIT TV B8: a press on the readout (Return, a plate) is the readout's - the host's window mousedown counts any
   // press as Mouse0 (the swing, the activation), so it stops here
@@ -385,9 +409,9 @@ function build(doc, hooks) {
   r.addEventListener?.('mousedown', own);
   r.addEventListener?.('mouseup', own);
   if (route) r.append(route);
-  r.append(canvas, you, bar, side, said, tip);
+  r.append(canvas, you, bar, side, said, tip, owHint);
   doc.body.append(r);
-  return { root: r, parts: { you, ring, chev, canvas, bar, where, trip, sky, hint, back, route, casing, line, said, modes, modeBtns, dock, idle, idleMap, filters, filterBtns, filterNums, whoBtns, renownBtn, nodeBtn, tip, pace, side, sideHead, sideFold, wpBtns, wpPick, wpPop, wpList } };
+  return { root: r, parts: { you, ring, chev, canvas, bar, where, trip, sky, wind, windText, windArrow, hint, back, route, casing, line, said, modes, modeBtns, dock, idle, idleMap, filters, filterBtns, filterNums, whoBtns, renownBtn, nodeBtn, tip, pace, side, sideHead, sideFold, wpBtns, wpPick, wpPop, wpList, owHint } };
 }
 
 /**
@@ -420,6 +444,7 @@ export function showTravelViewHud(hooks = {}, doc = globalThis.document) {
   if (pl !== plusFace) { plusFace = pl; dropSprites(); canvasSig = []; }
   const gr = isGrimoireDress(doc);
   if (gr !== grimoireFace) { grimoireFace = gr; dropSprites(); canvasSig = []; }
+  if (parts.owHint) parts.owHint.style.display = shouldShowOverworldHint() ? '' : 'none';
   root.style.display = '';
   listenPointer(doc.defaultView, true);
   return true;
@@ -744,6 +769,7 @@ function listenPointer(win, on) {
  * @param {{ feet: {x:number,y:number,front:boolean}|null, heading: number|null, yaw: number, where: string, keys?: {move?:string, out?:string}|null,
  *   touch?: boolean, fade?: number, trip?: string, sky?: string, route?: Array<{x:number,y:number,front:boolean}|null>, followDist?: Record<string,string>|null,
  *   routeDots?: Array<{x:number,y:number,c?:number}|null>|null, routeDotSizes?: readonly number[]|null,
+ *   windScreenAng?: number|null, windCompass?: string, rangerWindOn?: boolean,
  *   marks?: Array<{key:string, x:number, y:number, front:boolean, label?:string, sub?:string, kind?:string, pick?:boolean, edge?:boolean}> }} f
  *   `feet` the projected feet, `heading` the chevron's degrees (null keeps the last), `yaw` the camera's heading,
  *   `fade` 0..1 how far risen (the readout comes in with the camera and goes with it); TV2: `trip` the journey's line,
@@ -774,6 +800,20 @@ export function updateTravelViewHud(f) {
   style(parts.trip, 'trip-d', 'display', f.trip ? '' : 'none');
   put(parts.sky, 'sky', f.sky ?? '');   // OW-FORECAST
   style(parts.sky, 'sky-d', 'display', f.sky ? '' : 'none');
+  const rangerWindOn = !!f.rangerWindOn;
+  style(parts.wind, 'wind-d', 'display', rangerWindOn ? '' : 'none');
+  if (rangerWindOn) {
+    const wLabel = f.windCompass
+      ? t('ways.overworld.windLabel', 'Wind: {dir}', { dir: f.windCompass })
+      : t('ways.overworld.windCalm', 'Wind: Calm');
+    put(parts.windText, 'wind-t', wLabel);
+    const hasAng = Number.isFinite(f.windScreenAng);
+    style(parts.windArrow, 'wind-ad', 'display', hasAng ? 'inline-block' : 'none');
+    if (hasAng) {
+      const deg = Math.round((f.windScreenAng * 180) / Math.PI);
+      style(parts.windArrow, 'wind-at', 'transform', `rotate(${deg}deg)`);
+    }
+  }
   if (`${last.where}|${last.hint}|${last.trip}|${last.sky}` !== words) furniture.at = -Infinity;   // the bar's words changed: its height may have (a line wrapped, a journey's line came) - measured again next frame
   if (parts.line) {
     const d = routePath(f.route ?? [], vw, vh);   // FB0929: cut to the screen read above - a far journey's line dashed off it cost the frame
@@ -802,7 +842,7 @@ export function updateTravelViewHud(f) {
   for (const g of TV_FILTER_GROUPS) put(parts.filterNums?.[g], `fn-${g}`, String(counts[g]));
   const fl = travelViewFilters();
   if (f.followDist) paintWaypointDist(f.followDist);   // WAYPOINTS: how far each followed one is
-  drawMarks(all.filter((m) => markShown(m, fl)), vw, vh, dpr, f.feet?.front ? f.feet : null);   // OW-CROWD: my mark, the badges' nearness (off the picture, its middle)
+  drawMarks(all.filter((m) => markShown(m, fl)), vw, vh, dpr, f.feet?.front ? f.feet : null, { windScreenAng: f.windScreenAng, rangerWindOn: !!f.rangerWindOn });   // OW-CROWD + WAYS Variant C
 }
 
 /**
@@ -1105,6 +1145,8 @@ const lookOf = (m) => {
   if (k === 'yard') return k;   // YARDS-FOUND: a town's Stable or Wagon Yard
   if (k === 'building') return k;
   if (k === 'quest') return k;   // OW-QUEST: a quest's place
+  if (k === 'track') return k;   // WAYS-W1: Overworld Tracks & Fog spoor & campfire smoke
+  if (k === 'way_druid' || k === 'way_prey') return 'bounty';   // WAYS: distinct site/quarry icon
   return k === 'place' || k === 'far' || k === 'dest' || k === 'target' || k === 'party' || k === 'lair' || k === 'band' || k === 'raider' || k === 'camp' ? k : 'traveller';
 };
 /** OW-THEME (2026-09-28, Mac: "The overworld ui needs to follow enhanced ui theme"): the plates' stone - the Enhanced
@@ -1340,7 +1382,7 @@ function badgeSprite(doc, m, size, party, dpr, bk = badgeKey(m.badge)) {
 }
 /** The stroke a stroked glyph is drawn at over a name (ui/nameLayer.js's glyphSvgNode width). */
 const GLYPH_NAME_W = 1.6;
-function drawMarks(marks, vw, vh, dpr, feet = null) {
+function drawMarks(marks, vw, vh, dpr, feet = null, windCtx = null) {
   const cv = parts.canvas;
   drawnKeys = marks.map((m) => m.key);
   if (!cv || (!marks.length && !canvasDrew)) { hits = []; return; }
@@ -1427,8 +1469,12 @@ function drawMarks(marks, vw, vh, dpr, feet = null) {
   setHover(hover);
   showMarkTip(hover ? placed.find((q) => q.m.key === hover)?.m.tip ?? null : null, pointer, vw, vh);   // SEAT-TIP: a seat's card while its plate is under the pointer
   // the picture this frame would draw: unchanged (a camera at rest), the canvas already shows it
-  const sig = [bw, bh, hover ?? ''];
-  for (const q of placed) sig.push(q.m.key, q.x, q.y, q.held ? Math.round(q.held.angle) : 999, q.m.label ?? '', q.m.sub ?? '', q.m.kind ?? '', q.bk, q.fade ? 1 : 0, q.m.kin ?? '', q.m.hub ? 1 : 0, q.m.color ?? '', q.m.skull ?? '');   // OW-KIN, OW-HUBS; WAYPOINTS: a flag's colour; PVP-SKULL
+  const hasDangerTrack = placed.some((q) => q.look === 'track' && (q.m.danger || /\bdanger\b/.test(q.m.kind ?? '')));
+  const pulseTick = hasDangerTrack ? Math.floor(Date.now() / 160) : 0;
+  const rangerWindOn = !!windCtx?.rangerWindOn;
+  const windScreenAng = Number.isFinite(windCtx?.windScreenAng) ? windCtx.windScreenAng : NaN;
+  const sig = [bw, bh, hover ?? '', pulseTick, rangerWindOn ? 1 : 0, Number.isFinite(windScreenAng) ? Math.round(windScreenAng * 20) : 999];
+  for (const q of placed) sig.push(q.m.key, q.x, q.y, q.held ? Math.round(q.held.angle) : 999, q.m.label ?? '', q.m.sub ?? '', q.m.kind ?? '', q.bk, q.fade ? 1 : 0, q.m.kin ?? '', q.m.hub ? 1 : 0, q.m.color ?? '', q.m.skull ?? '', Math.round(q.m.arcPx ?? 0), Number.isFinite(q.m.headingScreenAng) ? Math.round(q.m.headingScreenAng * 20) : 999);   // OW-KIN, OW-HUBS; WAYPOINTS: a flag's colour; PVP-SKULL; WAYS: arc radius & heading
   for (const q of placed) if (q.m.pick) nextHits.push({ key: q.m.key, ...pickBox(q, vw) });   // BOUNTY-SNAP: a bounty's on its ring alone
   hits = nextHits;
   sayPlaces(placed);
@@ -1438,13 +1484,53 @@ function drawMarks(marks, vw, vh, dpr, feet = null) {
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, vw, vh);
   canvasDrew = false;
+  // WAYS-W1: Pre-pass — draw connected dashed spoor trail paths under individual track marks
+  const trackGroups = new Map();
+  const trackScreenHeading = new Map();
+  for (const q of placed) {
+    if (q.look !== 'track' || q.held || !q.m.trackGroup) continue;
+    let list = trackGroups.get(q.m.trackGroup);
+    if (!list) { list = []; trackGroups.set(q.m.trackGroup, list); }
+    list.push(q);
+  }
+  if (trackGroups.size > 0) {
+    g.save();
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    for (const [grpId, list] of trackGroups) {
+      if (list.length < 2) continue;
+      list.sort((a, b) => (a.m.trackIdx ?? 0) - (b.m.trackIdx ?? 0));
+      const tip = list[list.length - 1];
+      const prev = list[list.length - 2];
+      const dx = tip.x - prev.x, dy = tip.y - prev.y;
+      if (Math.hypot(dx, dy) > 1) {
+        trackScreenHeading.set(grpId, Math.atan2(dx, -dy));
+      }
+      const isDanger = list.some((p) => p.m.danger || /\bdanger\b/.test(p.m.kind ?? ''));
+      const baseAlpha = tip.fade ? TV_UNDER_HUD_ALPHA : 0.88;
+      g.beginPath();
+      g.moveTo(list[0].x, list[0].y);
+      for (let i = 1; i < list.length; i++) g.lineTo(list[i].x, list[i].y);
+      g.setLineDash([6, 5]);
+      g.globalAlpha = baseAlpha * 0.78;
+      g.strokeStyle = 'rgba(10, 12, 16, 0.78)';
+      g.lineWidth = 3.6;
+      g.stroke();
+      g.globalAlpha = baseAlpha;
+      g.strokeStyle = isDanger ? '#ee6c4a' : '#e8b258';
+      g.lineWidth = 1.9;
+      g.stroke();
+    }
+    g.setLineDash([]);
+    g.restore();
+  }
   const C = TRAVEL_VIEW_MARK_COLORS;
   const names = [];   // AUDIT NAMES N2-4: the players' names drawn in the picture so far this frame (px boxes)
   let unmade = false;   // N1-1: a badge not made this frame - its name alone, and the picture drawn again next frame
   for (const q of placed) {
     const { m, held, x, y, look } = q;
     g.globalAlpha = q.fade ? TV_UNDER_HUD_ALPHA : 1;   // OW-EDGES: faint where it would lie over the compass or the hotbar
-    const color = look === 'gather' ? (m.color ?? C.brass) : look === 'party' ? C.party : look === 'traveller' ? C.traveller : look === 'lair' ? C.lair : look === 'band' ? C.band : look === 'raider' ? C.raider : look === 'stranger' ? C.stranger : look === 'camp' ? C.camp : look === 'bounty' ? C.bounty : look === 'quest' ? QUEST_MARK_CSS : look === 'waypoint' ? waypointCss(m.color) : look === 'wayfarer' ? (/\b(fight|hideout)\b/.test(m.kind ?? '') ? C.band : C.wayfarer) : C.brass;   // OWS3: a raider in the cinnabar; OW6: a camp in the ember; LW3: a party on the road in its dust (LW4: beset, in the bands' red)
+    const color = look === 'gather' ? (m.color ?? C.brass) : look === 'party' ? C.party : look === 'traveller' ? C.traveller : look === 'lair' ? C.lair : look === 'band' ? C.band : look === 'raider' ? C.raider : look === 'stranger' ? C.stranger : look === 'camp' ? C.camp : look === 'bounty' ? C.bounty : look === 'quest' ? QUEST_MARK_CSS : look === 'waypoint' ? waypointCss(m.color) : look === 'track' ? ((m.smoke || /\bsmoke\b/.test(m.kind ?? '')) ? '#ebe4d6' : (m.danger || /\bdanger\b/.test(m.kind ?? '')) ? '#ee6c4a' : '#e8b258') : look === 'wayfarer' ? (/\b(fight|hideout)\b/.test(m.kind ?? '') ? C.band : C.wayfarer) : C.brass;   // OWS3: a raider in the cinnabar; OW6: a camp in the ember; LW3: a party on the road in its dust (LW4: beset, in the bands' red)
     g.fillStyle = color; g.strokeStyle = '#000'; g.lineWidth = 1;
     if (held) {   // the arrow, turned the way it lies (0 up, clockwise)
       g.save(); g.translate(x, y); g.rotate((held.angle * Math.PI) / 180);
@@ -1491,6 +1577,194 @@ function drawMarks(marks, vw, vh, dpr, feet = null) {
         g.beginPath(); g.rect(x - r - 1, y - r + 1, r * 2 + 2, r * 1.4); g.fill(); g.stroke();
         for (const wx of [x - r * 0.55, x + r * 0.55]) { g.beginPath(); g.arc(wx, y + r * 0.6, r * 0.42, 0, Math.PI * 2); g.fill(); g.stroke(); }
       } else packGlyph(g, x, y);   // OW-GLYPHS: pilgrims, a pedlar - their pack (LW3's square)
+    } else if (look === 'track') {   // WAYS-W1: Overworld Tracks & Fog — spoor dots, directional chevron, danger-tip pulse, camp smoke curl, and cartographic detection-envelope arcs
+      const baseAlpha = q.fade ? TV_UNDER_HUD_ALPHA : 1;
+      const isSmoke = Boolean(m.smoke || /\bsmoke\b/.test(m.kind ?? ''));
+      const isTip = Boolean(m.tipPoint || /\btip\b/.test(m.kind ?? ''));
+      const isDanger = Boolean(m.danger || /\bdanger\b/.test(m.kind ?? ''));
+      // World-anchored danger/vision arc (never rotates toward the player!) + Ranger Windward Safe-Approach Arc
+      if ((isTip || isSmoke) && Number.isFinite(m.arcPx) && m.arcPx >= 10) {
+        const arcR = Math.max(18, Math.min(170, m.arcPx));
+        const arcCol = isDanger ? '#ee6c4a' : '#e8b258';
+        g.save();
+        g.lineCap = 'round';
+        if (isSmoke) {
+          // Stationary camp: calm, even dashed danger perimeter
+          g.setLineDash([6, 6]);
+          g.globalAlpha = baseAlpha * 0.42;
+          g.strokeStyle = 'rgba(10, 12, 16, 0.8)';
+          g.lineWidth = 2.8;
+          g.beginPath();
+          g.arc(x, y, arcR, 0, Math.PI * 2);
+          g.stroke();
+          g.globalAlpha = baseAlpha * 0.56;
+          g.strokeStyle = arcCol;
+          g.lineWidth = 1.5;
+          g.beginPath();
+          g.arc(x, y, arcR, 0, Math.PI * 2);
+          g.stroke();
+        } else {
+          // Moving band: faint full perimeter + bright front cone anchored to real travel heading
+          const fwdAng = (m.trackGroup && trackScreenHeading.has(m.trackGroup))
+            ? (trackScreenHeading.get(m.trackGroup) - Math.PI / 2)
+            : (Number.isFinite(m.headingScreenAng) ? m.headingScreenAng : NaN);
+          g.globalAlpha = baseAlpha * 0.22;
+          g.setLineDash([4, 6]);
+          g.strokeStyle = arcCol;
+          g.lineWidth = 1.2;
+          g.beginPath();
+          g.arc(x, y, arcR, 0, Math.PI * 2);
+          g.stroke();
+          if (Number.isFinite(fwdAng)) {
+            const arcHalf = 1.15;
+            const a0 = fwdAng - arcHalf;
+            const a1 = fwdAng + arcHalf;
+            g.setLineDash([8, 5]);
+            g.globalAlpha = baseAlpha * 0.55;
+            g.strokeStyle = 'rgba(10, 12, 16, 0.8)';
+            g.lineWidth = 3.2;
+            g.beginPath();
+            g.arc(x, y, arcR, a0, a1);
+            g.stroke();
+            g.globalAlpha = baseAlpha * 0.72;
+            g.strokeStyle = arcCol;
+            g.lineWidth = 1.8;
+            g.beginPath();
+            g.arc(x, y, arcR, a0, a1);
+            g.stroke();
+            g.setLineDash([]);
+            for (const ang of [a0, a1]) {
+              const rIn = arcR - 4, rOut = arcR + 4;
+              g.beginPath();
+              g.moveTo(x + Math.cos(ang) * rIn, y + Math.sin(ang) * rIn);
+              g.lineTo(x + Math.cos(ang) * rOut, y + Math.sin(ang) * rOut);
+              g.stroke();
+            }
+          }
+        }
+        // Variant C: Teal-green Windward Safe-Approach Arc matching windwardSightMult (dot >= 0.25 => ±75.5°)
+        if (rangerWindOn && Number.isFinite(windScreenAng)) {
+          const wR = arcR + 3.5;
+          const wHalf = 1.31;
+          const w0 = windScreenAng - wHalf;
+          const w1 = windScreenAng + wHalf;
+          g.setLineDash([5, 4]);
+          g.globalAlpha = baseAlpha * 0.55;
+          g.strokeStyle = 'rgba(8, 16, 16, 0.82)';
+          g.lineWidth = 3.0;
+          g.beginPath();
+          g.arc(x, y, wR, w0, w1);
+          g.stroke();
+          g.globalAlpha = baseAlpha * 0.82;
+          g.strokeStyle = '#4cd4b0';
+          g.lineWidth = 1.8;
+          g.beginPath();
+          g.arc(x, y, wR, w0, w1);
+          g.stroke();
+          g.setLineDash([]);
+          for (const ang of [w0, w1]) {
+            g.beginPath();
+            g.moveTo(x + Math.cos(ang) * (wR - 3), y + Math.sin(ang) * (wR - 3));
+            g.lineTo(x + Math.cos(ang) * (wR + 3), y + Math.sin(ang) * (wR + 3));
+            g.stroke();
+          }
+        }
+        g.restore();
+      }
+      if (isSmoke) {
+        // Double rising campfire smoke curl with warm ember base (readable on snow & dark woods)
+        g.save();
+        g.lineCap = 'round';
+        g.globalAlpha = baseAlpha * 0.9;
+        // Ember glow at base
+        g.beginPath();
+        g.arc(x, y + 3.5, 3.2, 0, Math.PI * 2);
+        g.fillStyle = '#e88c38';
+        g.fill();
+        g.strokeStyle = '#000';
+        g.lineWidth = 1;
+        g.stroke();
+        // Primary curl
+        g.strokeStyle = 'rgba(10, 12, 16, 0.85)';
+        g.lineWidth = 3.8;
+        g.beginPath();
+        g.moveTo(x, y + 2);
+        g.bezierCurveTo(x - 6, y - 3, x + 6, y - 9, x - 2, y - 16);
+        g.stroke();
+        g.strokeStyle = '#ebe4d6';
+        g.lineWidth = 2.0;
+        g.stroke();
+        // Secondary lighter curl
+        g.strokeStyle = 'rgba(10, 12, 16, 0.65)';
+        g.lineWidth = 3.0;
+        g.beginPath();
+        g.moveTo(x + 2, y + 1);
+        g.bezierCurveTo(x + 8, y - 4, x + 1, y - 10, x + 6, y - 15);
+        g.stroke();
+        g.strokeStyle = '#ebe4d6';
+        g.lineWidth = 1.4;
+        g.stroke();
+        g.beginPath();
+        g.arc(x - 2, y - 17, 2.6, 0, Math.PI * 2);
+        g.fillStyle = '#ebe4d6';
+        g.fill();
+        g.strokeStyle = 'rgba(10, 12, 16, 0.75)';
+        g.lineWidth = 1;
+        g.stroke();
+        if (isDanger) {
+          const pulse = 0.5 + 0.5 * Math.sin(Date.now() * 0.008);
+          g.beginPath();
+          g.arc(x, y, 8 + pulse * 4, 0, Math.PI * 2);
+          g.strokeStyle = 'rgba(238, 108, 74, 0.8)';
+          g.lineWidth = 1.6;
+          g.stroke();
+        }
+        g.restore();
+      } else if (isTip) {
+        // Leading spoor chevron (screen-space trail heading when available) + optional <340m danger-tip pulse
+        const ang = (m.trackGroup && trackScreenHeading.has(m.trackGroup))
+          ? trackScreenHeading.get(m.trackGroup)
+          : (Number.isFinite(m.headingScreenAng)
+            ? m.headingScreenAng + Math.PI / 2
+            : (Number.isFinite(m.heading) ? m.heading : 0));
+        g.save();
+        g.globalAlpha = baseAlpha;
+        if (isDanger) {
+          const pulse = 0.5 + 0.5 * Math.sin(Date.now() * 0.009);
+          g.beginPath();
+          g.arc(x, y, 7 + pulse * 5, 0, Math.PI * 2);
+          g.strokeStyle = 'rgba(238, 108, 74, 0.88)';
+          g.lineWidth = 1.9;
+          g.stroke();
+        }
+        g.translate(x, y);
+        g.rotate(ang);
+        g.fillStyle = color;
+        g.strokeStyle = '#000';
+        g.lineWidth = 1.3;
+        g.beginPath();
+        g.moveTo(0, -7);
+        g.lineTo(5.5, 4.5);
+        g.lineTo(0, 1.2);
+        g.lineTo(-5.5, 4.5);
+        g.closePath();
+        g.fill();
+        g.stroke();
+        g.restore();
+      } else {
+        // Trailing spoor dot faded by age01 (0 oldest -> 1 newest), high contrast against snow & forest
+        const age = Number.isFinite(m.age01) ? Math.max(0.3, Math.min(1, m.age01)) : 0.65;
+        g.save();
+        g.globalAlpha = baseAlpha * (0.45 + age * 0.5);
+        g.fillStyle = color;
+        g.strokeStyle = '#000';
+        g.lineWidth = 1.3;
+        g.beginPath();
+        g.arc(x, y, 2.8 + age * 1.4, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+        g.restore();
+      }
     } else if (look === 'building') {
       // text-only building label over roof/gate (no dot)
     } else {

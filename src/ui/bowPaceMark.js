@@ -4,6 +4,7 @@
 // It shows only while a shot would lose damage. The bow's first shot starts it (bowBloomRing.js bowShotAim), so no
 // host wires it.
 import { BOW_FAST, bowFastPace } from '../combat/bowBloom.js';
+import { bowCadenceVisualState } from '../systems/ways/rangerBow.js';
 
 /** The ring's radius as a share of the view's height: the crosshair's arm is at most a fiftieth of it (hud.js scale). */
 export const PACE_MARK_RADIUS_SHARE = 0.03;
@@ -16,6 +17,8 @@ export const PACE_PIP = Object.freeze({ size: 4, gap: 3, below: 5 });
 /** The ring's colours: the crosshair's cream, its unfilled track fainter, and the pips a warning red. */
 export const PACE_MARK_COLOURS = Object.freeze({
   filled: 'rgba(240, 230, 210, 0.85)',
+  sweet: 'rgba(248, 206, 86, 0.96)',
+  sweetTrack: 'rgba(248, 206, 86, 0.35)',
   track: 'rgba(240, 230, 210, 0.25)',
   pip: 'rgba(225, 95, 70, 0.95)',
 });
@@ -31,14 +34,16 @@ const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 /**
  * What the mark shows for `pace` (bowBloom.js bowFastPace) on a view `height` CSS pixels tall: nothing for a whole
  * shot, else the ring's radius, the share of it filled and the number of pips.
- * @param {{ stacks: number, filled: number }} pace @param {number} height
- * @returns {{ shown: boolean, radius: number, filled: number, pips: number }}
+ * @param {{ stacks: number, filled: number }} pace @param {number} height @param {{ inSweetSpot?: boolean } | null} [cadence]
+ * @returns {{ shown: boolean, radius: number, filled: number, pips: number, sweet?: boolean }}
  */
-export function paceMarkLayout(pace, height) {
-  if (!(pace.stacks > 0) || !(pace.filled < 1)) return { shown: false, radius: 0, filled: 1, pips: 0 };
+export function paceMarkLayout(pace, height, cadence = null) {
+  const sweet = Boolean(cadence?.inSweetSpot);
+  if (!sweet && (!(pace.stacks > 0) || !(pace.filled < 1))) return { shown: false, radius: 0, filled: 1, pips: 0, sweet: false };
   const radius = Math.max(PACE_MARK_RADIUS_LEAST, Math.round(height * PACE_MARK_RADIUS_SHARE));
-  const pips = Math.min(BOW_FAST.most, Math.trunc(pace.stacks));
-  return { shown: true, radius, filled: Math.max(0, pace.filled), pips };
+  const pips = sweet && !(pace.stacks > 0) ? 0 : Math.min(BOW_FAST.most, Math.trunc(pace.stacks));
+  const filled = sweet ? 1 : Math.max(0, pace.filled);
+  return { shown: true, radius, filled, pips, sweet };
 }
 
 /** The side of the mark's square in CSS pixels for a ring of `radius`: room for the ring and the pips under it. */
@@ -47,7 +52,7 @@ export const paceMarkSide = (radius) => 2 * (radius + PACE_PIP.below + PACE_PIP.
 /**
  * Draws `layout` (paceMarkLayout) into `parts`: hidden when not shown, else the ring centred in its square with
  * `filled` of its length drawn from the top, and the first `pips` pips shown in a row under it.
- * @param {MarkParts} parts @param {{ shown: boolean, radius: number, filled: number, pips: number }} layout
+ * @param {MarkParts} parts @param {{ shown: boolean, radius: number, filled: number, pips: number, sweet?: boolean }} layout
  */
 export function paintBowPaceMark(parts, layout) {
   if (!layout.shown) {
@@ -67,6 +72,9 @@ export function paintBowPaceMark(parts, layout) {
   }
   parts.arc.setAttribute('stroke-dasharray', `${(layout.filled * length).toFixed(2)} ${length.toFixed(2)}`);
   parts.arc.setAttribute('transform', `rotate(-90 ${centre} ${centre})`);
+  parts.arc.setAttribute('stroke', layout.sweet ? PACE_MARK_COLOURS.sweet : PACE_MARK_COLOURS.filled);
+  parts.track.setAttribute('stroke', layout.sweet ? PACE_MARK_COLOURS.sweetTrack : PACE_MARK_COLOURS.track);
+  parts.arc.setAttribute('stroke-width', layout.sweet ? String(PACE_MARK_LINE + 1) : String(PACE_MARK_LINE));
   const rowWidth = layout.pips * PACE_PIP.size + (layout.pips - 1) * PACE_PIP.gap;
   const pipY = centre + layout.radius + PACE_PIP.below + PACE_PIP.size / 2;
   parts.pips.forEach((pip, index) => {
@@ -117,7 +125,7 @@ export function startBowPaceMark() {
   document.body.appendChild(root);
   const parts = /** @type {MarkParts} */ (/** @type {unknown} */ ({ root, track, arc, pips }));
   const frame = () => {
-    paintBowPaceMark(parts, paceMarkLayout(bowFastPace(), window.innerHeight));
+    paintBowPaceMark(parts, paceMarkLayout(bowFastPace(), window.innerHeight, bowCadenceVisualState()));
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);

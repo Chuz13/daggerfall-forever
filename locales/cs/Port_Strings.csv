@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Bouře se od pobřeží ženou rychle. Nejlépe najdi 
 merchant.wayfaring.rumor4,Obchod mezi velkými městy jen kvete — jemná ocel a alchymistické byliny vynášejí pěkný peníz.
 merchant.wayfaring.noCoin,Kupec nemá dost mincí na všechno to zboží.
 frontier.door.barredTag,Zataraseno
+settings.sec.ways,Cesty Tamrielu
+menu.dep.needWays,Vyžaduje Cesty Tamrielu
+menu.dep.needWayRanger,Vyžaduje Cestu hraničáře
+menu.dep.needWayDruid,Vyžaduje Cestu druida
+features.dffWays.title,Cesty Tamrielu
+features.dffWays.note,"Zapíná živá povolání ve všech 71 regionech Tamrielu: objevujte, přísahejte a ovládněte Cesty skutky a synergiemi v Pauza > Růst > Cesty. Lze bezpečně přepnout kdykoli."
+features.dffWaysOathLimit.title,Limit aktivních Cest
+features.dffWaysOathLimit.note,"Zvolte kolik Cest může být aktivních současně: Bez limitu (všechny), Dvojí přísaha (2) nebo Jedna přísaha (1). Snížení uspí přebytečné Cesty beze ztráty postupu."
+features.dffWaysOathLimit.unbound,Bez limitu
+features.dffWaysOathLimit.dual,Dvojí přísaha (2)
+features.dffWaysOathLimit.single,Jedna přísaha (1)
+features.dffWaysDiscovery.title,Objevování Cest
+features.dffWaysDiscovery.note,"Přirozené odhaluje Cesty skutky, znameními ve světě a spisy. Otevřené zpřístupní všechny zapnuté Cesty v Pauza > Růst > Cesty od 1. úrovně."
+features.dffWaysDiscovery.organic,Přirozené
+features.dffWaysDiscovery.open,Otevřené
+features.dffWaysTenets.title,Zásady a Harmonie
+features.dffWaysTenets.note,"Sleduje soulad se zásadami přijatých Cest: V souladu přidává bonusové skutky, Nesoulad tlumí obřady do nápravy. Vyp. ruší posuny Harmonie."
+features.dffWaysTenets.gentle,Mírný
+features.dffWaysTenets.strict,Přísný
+features.dffWaysOverworldTracking.title,Mapa světa: stopy a mlha
+features.dffWaysOverworldTracking.note,"Nahrazuje vševědoucí ikony vzdálených nepřátel čerstvými stopami, dýmem z ohnišť a poctivým dohledem. Pohlcující skryje i stopy; Klasické ikony vrátí všechny značky."
+features.dffWaysOverworldTracking.tracks,Stopy a mlha
+features.dffWaysOverworldTracking.immersive,Pohlcující
+features.dffWaysOverworldTracking.classic,Klasické ikony
+features.dffWays3dTracks.title,3D stopy ve světě
+features.dffWays3dTracks.note,"Vykresluje zvířecí stopy, šlápoty, krvavé stopy a záseky na terén a podlahy kobek. Jemné snižují hustotu; Vyp. skryje 3D stopy."
+features.dffWays3dTracks.on,Zap.
+features.dffWays3dTracks.subtle,Jemné
+features.dffWayRanger.title,Cesta hraničáře
+features.dffWayRanger.note,"Zapíná povolání hraničáře: speciální šípy, značení kořisti, zálesáctví, vyhýbání se léčkám a lovecké dary."
+features.dffWayRangerBow.title,Kadence luku hraničáře
+features.dffWayRangerBow.note,"Přidává zlaté okno nátahu luku s vyšší přesností, rychlejšími šípy a taktickými výstřely. Jemná zmírňuje bonusy; Vyp. používá běžné načasování."
+features.dffWayRangerBow.full,Plná
+features.dffWayRangerBow.subtle,Jemná
+features.dffWayRangerTraps.title,Pasti a oka hraničáře
+features.dffWayRangerTraps.note,"Umožňuje výrobu a kladení opakovaně použitelných medvědích pastí, trnových ježků, smolných nádob, návnad a mrazivo-spórových ok."
+features.dffWayDruid.title,Cesta druida
+features.dffWayDruid.note,"Zapíná povolání druida: divoké podoby z 3. osoby, bylinné obklady, zvířecí společníky a stráž hájů po celém Tamrielu."
+features.dffWayDruidShapeshift.title,Divoké podoby druida
+features.dffWayDruidShapeshift.note,"Umožňuje proměnu v Lesního vlka, Velkého medvěda, Obřího netopýra a Trnového spriggany v pohledu třetí osoby s plnými animacemi tvorů."
+features.dffWayDruidWildbond.title,Zvířecí společníci Divokého pouta
+features.dffWayDruidWildbond.note,"Umožňuje spřátelení s věrnými divokými šelmami, které cestují s vámi, hlídají tábor a nosí lehké brašny."
+features.dffWayDruidHerbalism.title,Bylinkářství druida
+features.dffWayDruidHerbalism.note,"Zapíná botanický zrak, šetrný sběr a polní výrobu živých obkladů, návnad, nálevů krbu a semen háje."
+features.dffWayDruidNatureEvents.title,Události ochrany přírody
+features.dffWayDruidNatureEvents.note,"Přidává zkažené háje k očištění, pytlácké tábory, prokleté alfy a spory o posvátné lesy ve všech 71 regionech."
+growth.rail.ways,Cesty
+growth.rail.waysSub,Povolání Tamrielu
+ways.ui.title,Cesty Tamrielu
+ways.ui.masterOff,"Cesty Tamrielu jsou nyní vypnuté. Váš postup zůstává bezpečně uložen, dokud je znovu nezapnete v Nastavení › DFF › Cesty Tamrielu."
+ways.ui.oathSummaryUnbound,Aktivní přísahy: {count} (Bez limitu)
+ways.ui.oathSummaryLimited,Aktivní přísahy: {count} / {max}
+ways.ui.noActiveOaths,Zatím žádné přísahy
+ways.ui.activeSynergy,Aktivní synergie
+ways.ui.synergyNone,Žádná
+ways.ui.synergyNeedTwo,Přijměte 2 aktivní Cesty
+ways.ui.sheetEpithet,Přízvisko postavy
+ways.ui.epithetNone,Žádné
+ways.ui.statusActive,Aktivní · St. {roman}
+ways.ui.statusDormantLimit,Spící (limit) · St. {roman}
+ways.ui.statusDormant,Spící · St. {roman}
+ways.ui.statusDiscovered,Objevená
+ways.ui.statusRumor,Zvěst
+ways.ui.statusDisabled,Vypnutá
+ways.ui.comingSoon,V příštích kronikách
+ways.ui.comingSoonDesc,"Zvěsti o tomto povolání už putují po cestách Tamrielu, avšak jeho obřady, nástroje a zkoušky se teprve rozvinou."
+ways.ui.btnSwear,Složit přísahu
+ways.ui.btnReaffirm,Obnovit přísahu
+ways.ui.btnMakePrimary,Určit za hlavní
+ways.ui.btnRelease,Obřad zproštění
+ways.ui.oathBlocked,Tuto přísahu nyní nelze složit.
+ways.ui.releaseAsk,Zprostit se přísahy k {way}?
+ways.ui.releaseNote,"Váš stupeň, skutky i dary zůstanou bezpečně uloženy a můžete je kdykoli obnovit."
+ways.ui.rumorHint,"Odhalte toto povolání polními skutky, znameními ve světě nebo spisy nalezenými v Tamrielu."
+ways.ui.disabledHint,Tato Cesta je vypnuta v Nastavení › DFF › Cesty Tamrielu.
+ways.ui.rankLadder,Stupně I – V
+ways.ui.rankGateInit,Úr. {lv}
+ways.ui.rankGate,{deeds} skutků · Úr. {lv} / Dovednost {sk}
+ways.ui.deedsTitle,Skutky a postup
+ways.ui.maxRankReached,Mistrovství stupně V ({deeds} skutků)
+ways.ui.deedProgress,{deeds} / {next} skutků ({pct}%)
+ways.ui.bucketCraft,Řemeslo a cvik
+ways.ui.dailyCraft,Dnes: {day} / {cap}
+ways.ui.bucketField,Polní skutky
+ways.ui.bucketFieldNote,Důstojní nepřátelé a činy v poli
+ways.ui.bucketMilestone,Světové milníky
+ways.ui.bucketMilestoneNote,"Bez limitu · Háje, zakázky, ohniska"
+ways.ui.tenetsTitle,Zásady a Harmonie
+ways.ui.harmonyAttuned,V souladu
+ways.ui.harmonyBalanced,Vyvážené
+ways.ui.harmonyDiscordant,Nesoulad
+ways.ui.boonsTitle,Dary podle stupně
+ways.rest.reflect,Rozjímat o svých Cestách
+ways.hud.meta,Cesta Tamrielu
+ways.hud.quarry,Označená kořist
+ways.hud.traps,Nastražené pasti
+ways.overworld.hintTitle,Stopy a mlha
+ways.overworld.hintBody,Vzdálené nepřátelské tlupy se už neukazují zdálky. Sledujte čerstvé stopy a dým z táborů v divočině nebo vraťte Klasické ikony v Nastavení › DFF › Cesty Tamrielu.
+ways.overworld.hintDismiss,Rozumím
+ways.overworld.trackLabel,Čerstvé stopy
+ways.overworld.dangerTrackLabel,Čerstvé stopy poblíž
+ways.overworld.smokeLabel,Dým dalekého ohniště
+ways.log.discovered,Odhalili jste {way}. Otevřete Pauza › Růst › Cesty a prostudujte její zásady.
+ways.log.sworn,Složili jste přísahu pro {way}.
+ways.log.released,Vykonali jste Obřad zproštění pro {way}. Postup zůstává spící.
+ways.log.rankUp,Vaše skutky vás povýšily na stupeň {rank} v {way}.
+ways.log.limitDormant,Limit přísah snížen: {way} nyní spí se zachovaným postupem.
+ways.log.limitRestored,Limit přísah zvýšen: {way} se znovu probudila.
+ways.primer.druid.title,Šepoty Wyrd
+ways.primer.ranger.title,Almanach stopaře
+ways.primer.corsair.title,Dopisy Iliackého přílivu
+ways.primer.artificer.title,Kniha řemeslného mistra
+ways.primer.vigilant.title,Kroniky Stříbrné stráže
+ways.primer.ansei.title,Výňatky z Knihy kruhů
+ways.ui.oathLimitReached,Limit aktivních přísah je naplněn. Zprostěte se jedné aktivní Cesty nebo zvyšte limit v Nastavení.
+ways.druid.name,Cesta druida
+ways.druid.short,Druid
+ways.druid.desc,"Proměny v divoké podoby, bylinkářství, spřátelené šelmy a stráž živých hájů Tamrielu."
+ways.druid.rank.1,Výhonek
+ways.druid.rank.2,Poutník hájů
+ways.druid.rank.3,Strážce Wyrd
+ways.druid.rank.4,Ochránce jádrového dřeva
+ways.druid.rank.5,Arcidruid
+ways.druid.tenet.1,"+ Harmonie: očišťuj přírodní události, saď Posvátné háje, sbírej byliny a rozmlouvej se svatyněmi či počasím."
+ways.druid.tenet.2,+ Harmonie: ochočuj divoká zvířata a pečuj o ně.
+ways.druid.tenet.3,− Harmonie: zabíjej uklidněná zvířata.
+ways.druid.boon.r1a.name,Krok smečky
+ways.druid.boon.r1a.desc,"−6 % únava, +5 Běh."
+ways.druid.boon.r1b.name,Šetrná sklizeň
+ways.druid.boon.r1b.desc,"+15 % ochrana proti mokru, +1 bylina."
+ways.druid.boon.r2a.name,Železná kůra
+ways.druid.boon.r2a.desc,−4 % utrpěné poškození (limit 20 %).
+ways.druid.boon.r2b.name,Hlas doupěte
+ways.druid.boon.r2b.desc,"+15 důvěra zvířete, +10 % léčení Vytím."
+ways.druid.boon.r3a.name,Měsíční tesák
+ways.druid.boon.r3a.desc,+5 % poškození drápy/beze zbraně (limit 45 %).
+ways.druid.boon.r3b.name,Míza obnovy
+ways.druid.boon.r3b.desc,"+20 % léčení Obkladu, −4 % únava."
+ways.druid.boon.r4a.name,Trnový strážce
+ways.druid.boon.r4a.desc,"−3 % poškození, +10 % odolnost magii."
+ways.druid.boon.r4b.name,Zrak nočního křídla
+ways.druid.boon.r4b.desc,"−15 % poškození pádem, +0.06 noční vidění."
+ways.druid.boon.r5a.name,Prvotní vrchol
+ways.druid.boon.r5a.desc,+6 % poškození zbraní/drápy (limit 45 %).
+ways.druid.boon.r5b.name,Stařešina Wyrd
+ways.druid.boon.r5b.desc,"+8° chlad/horko, +15 % odolnost jedu."
+ways.ranger.name,Cesta hraničáře
+ways.ranger.short,Hraničář
+ways.ranger.desc,"Mistrovství zvláštních šípů, kadence luku, polních pastí, stopování kořisti a zálesáctví."
+ways.ranger.rank.1,Předsunutý zvěd
+ways.ranger.rank.2,Stopař
+ways.ranger.rank.3,Slídič
+ways.ranger.rank.4,Strážce divočiny
+ways.ranger.rank.5,Mistr lovu
+ways.ranger.tenet.1,+ Harmonie: stopuj a zabíjej označenou kořist; vyhýbej se přepadům na cestách nebo je obcházej z boku.
+ways.ranger.tenet.2,+ Harmonie: lap nepřátele do polních pastí a navazuj pouto s divokými zvířaty.
+ways.ranger.tenet.3,− Harmonie: zabíjej uklidněná zvířata.
+ways.ranger.boon.r1a.name,Dalekozrakost
+ways.ranger.boon.r1a.desc,"+120 m stopy, +40 m odhalení, +5 Lukostřelba."
+ways.ranger.boon.r1b.name,Měkký došlap
+ways.ranger.boon.r1b.desc,"−6 % únava, +5 Plížení."
+ways.ranger.boon.r2a.name,Řemeslo šípaře
+ways.ranger.boon.r2a.desc,+4 % poškození lukem (limit 45 %).
+ways.ranger.boon.r2b.name,Ruce lovce pastí
+ways.ranger.boon.r2b.desc,"−25 % čas pasti, +15 % síla pastí."
+ways.ranger.boon.r3a.name,Lovcovo soustředění
+ways.ranger.boon.r3a.desc,"+10 zásah, +10 % přepad označené kořisti (2.25×)."
+ways.ranger.boon.r3b.name,Tábornictví
+ways.ranger.boon.r3b.desc,"+8° chlad, +15 % ochrana proti mokru."
+ways.ranger.boon.r4a.name,Krok harcovníka
+ways.ranger.boon.r4a.desc,−4 % utrpěné poškození (limit 20 %).
+ways.ranger.boon.r4b.name,Čtenář větrů
+ways.ranger.boon.r4b.desc,"+4° chlad, +8 % vyhnutí střetům."
+ways.ranger.boon.r5a.name,Hledač srdcí
+ways.ranger.boon.r5a.desc,+6 % poškození lukem (limit 45 %).
+ways.ranger.boon.r5b.name,Pán stezky
+ways.ranger.boon.r5b.desc,"−6 % únava, +5 Plížení, +80 m stopy."
+ways.corsair.name,Cesta korzára
+ways.corsair.short,Korzár
+ways.corsair.desc,"Tempo šavle a pistole, mořská rovnováha, pobřežní mapy a odvážné kaperské listy."
+ways.corsair.rank.1,Plavčík
+ways.corsair.rank.2,Flibustýr
+ways.corsair.rank.3,Kaper
+ways.corsair.rank.4,Kapitán přílivu
+ways.corsair.rank.5,Pán moří
+ways.corsair.tenet.1,Čel bouři i soupeřově čepeli zpříma; nikdy nevykliď palubu.
+ways.corsair.tenet.2,Cti věrnou posádku a udržuj loď schopnou plavby.
+ways.corsair.tenet.3,Vyhledávej nezmapované vody a poklady za hranicemi Zálivu.
+ways.artificer.name,Cesta řemeslného mistra
+ways.artificer.short,Mistr
+ways.artificer.desc,"Polní brousky, runové zářezy, dwemerské nálože, rozebírání výbavy a mistrovská údržba."
+ways.artificer.rank.1,Dráteník
+ways.artificer.rank.2,Strojník
+ways.artificer.rank.3,Runový kovář
+ways.artificer.rank.4,Tonální učenec
+ways.artificer.rank.5,Velmistr řemesla
+ways.artificer.tenet.1,"Udržuj čepel, zbroj i nástroje ve spolehlivém stavu."
+ways.artificer.tenet.2,Odhaluj ztracené dwemerské mechanismy a vzácné relikvie.
+ways.artificer.tenet.3,Neplýtvej kořistí; proměňuj šrot v sílu.
+ways.vigilant.name,Cesta strážce
+ways.vigilant.short,Strážce
+ways.vigilant.desc,"Stříbrné oleje, zářivé záštity, znalost netvorů a obrana osad proti daedrám a nemrtvým."
+ways.vigilant.rank.1,Hlídač
+ways.vigilant.rank.2,Světlonoš
+ways.vigilant.rank.3,Inkvizitor
+ways.vigilant.rank.4,Stříbrný rytíř
+ways.vigilant.rank.5,Velký strážce
+ways.vigilant.tenet.1,Stůj mezi měšťany a útočícími hordami.
+ways.vigilant.tenet.2,"Lov neklidné nemrtvé, daedry a dravé hrůzy."
+ways.vigilant.tenet.3,Dopřej padlým klidný odpočinek a háj smrtelný zákon.
+ways.ansei.name,Cesta Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"Yokudanská disciplína Pěvců meče: duchovní čepel, kryt tiché vody a plynulý pouštní krok."
+ways.ansei.rank.1,Zasvěcenec Kruhu
+ways.ansei.rank.2,Žák čepele
+ways.ansei.rank.3,Pouštní šermíř
+ways.ansei.rank.4,Pěvec oceli
+ways.ansei.rank.5,Ansei prvního řádu
+ways.ansei.tenet.1,"Čel důstojným soupeřům poctivou ocelí, nikdy zbabělostí."
+ways.ansei.tenet.2,Denně bruste tělo i ducha meditací a postojem.
+ways.ansei.tenet.3,Nes památku Yokudy s tichou důstojností napříč všemi zeměmi.
+ways.synergy.wyrd_warden.name,Strážce Wyrd
+ways.synergy.wyrd_warden.epithet,Strážce Wyrd
+ways.synergy.wyrd_warden.desc,Spojuje druidské bylinkářství s hraničářským stopováním: hlubší pouto se zvěří a bohatší sklizeň.
+ways.synergy.corsair_scout.name,Korzár-Zvěd
+ways.synergy.corsair_scout.epithet,Korzár-Zvěd
+ways.synergy.corsair_scout.desc,Snoubí pobřežní plavbu se stopováním pro rychlé potyčky na souši i u břehu.
+ways.synergy.sapper.name,Ženista
+ways.synergy.sapper.epithet,Polní ženista
+ways.synergy.sapper.desc,Spojuje přesné pasti a zvláštní šípy s runovým inženýrstvím a výdrží pod zátěží.
+ways.synergy.witch_hunter.name,Lovec čarodějnic
+ways.synergy.witch_hunter.epithet,Lovec čarodějnic
+ways.synergy.witch_hunter.desc,Kombinuje stříbrné šípy a lov kořisti s neúprosnou znalostí temných nepřátel.
+ways.synergy.dawn_warden.name,Strážce Úsvitu
+ways.synergy.dawn_warden.epithet,Strážce Úsvitu
+ways.synergy.dawn_warden.desc,Posvěcuje živé háje a chrání smrtelné osady sluneční odolností.
+ways.synergy.desert_strider.name,Pouštní chodec
+ways.synergy.desert_strider.epithet,Pouštní chodec
+ways.synergy.desert_strider.desc,Spojuje yokudanský krok s neúnavným průzkumem napříč dunami a drsnými pomezími.
+ways.synergy.dawn_singer.name,Pěvec Úsvitu
+ways.synergy.dawn_singer.epithet,Pěvec Úsvitu
+ways.synergy.dawn_singer.desc,Slévá umění Pěvce meče se zářivou stráží Strážce nebo smělou čepelí Korzára.
+ways.synergy.resonance.name,Souzvuk povolání
+ways.synergy.resonance.epithet,Poutník Dvou Cest
+ways.synergy.resonance.desc,"Jakékoli dvě aktivní Cesty ladí v souzvuku, dávají +5 % rychlejší postup skutků a dvojí přízvisko."
+input.action.cycleArrow,Přepnout typ šípů
+ways.arrow.standard,Šíp
+ways.arrow.broadhead,Lovecký šíp
+ways.arrow.silverBodkin,Stříbrný průrazný šíp
+ways.arrow.venomBarbed,Jedovatý ostnatý šíp
+ways.arrow.pitchFire,Smolný zápalný šíp
+ways.arrow.hoarfrost,Jinovatkový šíp
+ways.arrow.aetherFlare,Éterový světelný šíp
+ways.arrow.tag.std,BĚŽ
+ways.arrow.tag.brd,LOV
+ways.arrow.tag.slv,STŘ
+ways.arrow.tag.vnm,JED
+ways.arrow.tag.fir,OHŇ
+ways.arrow.tag.frs,MRZ
+ways.arrow.tag.flr,SVĚ
+ways.arrow.cycled,Toulec nastaven na {name} ({count}).
+ways.arrow.fallback,Poslední {name} došel; saháte po běžných šípech.
+ways.arrow.noneCarried,V batohu nemáte žádné jiné typy šípů.
+ways.arrow.campfireRelit,Smolný šíp znovu rozhoří vyhaslé ohniště.
+ways.arrow.flareLit,Éterová světlice jasně plane a láká zvědavé oči.
+ways.fletch.batch5,Vyrobit x5
+ways.bow.sweetSpot,Dokonalý nátah!
+ways.bow.overHoldCancel,Paže vám slábnou a tětiva povoluje.
+ways.bow.pinningShot,Podseknutí zpomaluje cíl {target}!
+ways.bow.interruptShot,Šíp vyvádí {target} z rovnováhy uprostřed nápřahu!
+ways.bow.ambushShot,Výstřel ze zálohy! ({mult}x)
+ways.trap.ironJaw,Železná past
+ways.trap.briarCaltrops,Trnové nášlapné ježky
+ways.trap.pitchFirepot,Smolný ohnivý hrnec
+ways.trap.huntersLure,Lovecká návnada
+ways.trap.frostVenomSnare,Mrazivě jedovatá léčka
+ways.trap.arming,Nastražování: {name}...
+ways.trap.tossing,Vrhání: {name}...
+ways.trap.placed,{name} nastražena.
+ways.trap.reclaimed,Získáno zpět: {name}.
+ways.trap.reclaimHint,[E] Sebrat {name}
+ways.trap.capReached,Máte již nastraženo {cap} pastí; nejstarší neškodně sklapne.
+ways.trap.busy,Teď nelze nastražit past.
+ways.trap.winded,Jste příliš zadýchaní na nastražení pasti.
+ways.trap.cancelled,Nastražování pasti bylo přerušeno.
+ways.trap.triggered,{name} sklapne na {target}!
+ways.trap.detonated,Váš šíp odpálí {name}!
+ways.trap.lureActive,Vůně a cinkot návnady lákají blízké nepřátele.
+ways.trap.coopDisabled,Polní pasti nejsou při hře online dostupné.
+ways.hud.trapsChip,Pasti
+ways.bushcraft.fieldDress,Stáhnout kořist
+ways.bushcraft.fieldDressDone,Zpracován úlovek ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Nezbylo nic použitelného ke zpracování.
+ways.bushcraft.bivouacSet,Rozbit zvědský bivak — navzdory divočině jste si dobře odpočinuli.
+ways.bushcraft.bivouacGuarded,Váš věrný společník drží stráž u bivaku.
+ways.ranger.blaze.name,Značení cesty
+ways.ranger.blaze.automapNote,Značka cesty
+ways.ranger.blaze.marked,Křídou vyryjete značku na podlahu a zanesete ji do mapy.
+ways.track.wildTrail,Čerstvá stopa
+ways.track.campTrail,Stopy po sběru
+ways.track.woundedPrey,Zraněná kořist
+ways.track.whisperBlood,Čerstvé karmínové kapky značí stopu raněné kořisti vpředu.
+ways.track.whisperPaw,Hluboké otisky tlap v hlíně — nedávno tu prošli predátoři.
+ways.track.whisperClaw,Ostré rýhy od drápů brázdí zemi vpředu.
+ways.track.whisperHoof,Těžké otisky kopyt protínají stezku.
+ways.track.whisperDrag,"Pomalé, těžké brázdy po vlečení zbrázdily půdu."
+ways.track.whisperBoot,Čerstvé stopy bot vedou po zemi — poblíž jsou lapkové nebo zvědové.
+ways.track.quarryLocked,Kořist označena: {name}.
+ways.track.listenHeard,Za dveřmi se ozývají kroky ({count}).
+ways.track.coldDraft,Z nedalekého kamene vane slabý chladný průvan.
+ways.track.intelTopicLabel,Vyměnit zprávy ze stezek
+ways.track.intelQuestion,Jaké zprávy přinesli zvědové a poutníci z cest?
+ways.track.intelHudGranted,Získány zprávy o cestách od místních stopařů (24 h).
+ways.track.intelAlreadyDone,Dnes jste si už v této provincii vyměnili poznámky o stezkách. Vraťte se po úsvitu.
+ways.track.intelReplyHotspot,Vyměníte si značky a varování pro cesty před vámi a dozvíte se o čerstvých stopách u {place}.
+ways.track.intelReplyTavern,Porovnáte stopařská znamení a zvěsti se štamgasty a zajistíte si dnes bezpečnější cestu.
+ways.track.intelReplyTraveler,Porovnáte cestovní znamení s poutníkem u krbu a vytyčíte si bezpečnější stezky na další den.
+ways.track.travelerIntelOpt,[Poznámky ze stezek] Porovnat cestovní znamení a stopy
+ways.druid.form.wolf,Lesní vlk
+ways.druid.form.bear,Velký medvěd
+ways.druid.form.bat,Obří netopýr
+ways.druid.form.spriggan,Trnitý spriggan
+ways.druid.shift.enter,Tvé kosti se poddávají divočině — bereš na sebe podobu: {form}.
+ways.druid.shift.revert,Divoká podoba opadá a znovu stojíš ve smrtelném těle.
+ways.druid.shift.lockedRank,"Cesta Druida ještě není dost hluboká, abys přijal podobu: {form}."
+ways.druid.shift.lockedLycan,"Hircinova krev má moc — žádná druidská podoba neodpoví, dokud tě ovládá bestie."
+ways.druid.shift.lockedOnline,"Divoké podoby nelze spřádat, když kráčíš bok po boku s jinými poutníky."
+ways.druid.shift.lockedDisabled,Druidská proměna je v tvém nastavení momentálně utišená.
+ways.druid.shift.noCast,Pouze Trnitý spriggan smí v divoké podobě spřádat kouzla.
+ways.druid.shift.noSpyglass,Zvířecí oči nedokážou hledět dalekohledem.
+ways.druid.bat.featherGrace,Poryv lesního větru zjemní tvůj sestup.
+ways.druid.bat.winded,Tvá křídla slábnou a ztrácejí vztlak — najdi oporu!
+ways.druid.bat.warded,Tajemná záštita tlačí tvá křídla k zemi.
+ways.druid.ability.howl.name,Vytí smečky
+ways.druid.ability.howl.cast,"Tvé vytí se nese divočinou, volá spřízněné a větří {count} živých bytostí."
+ways.druid.ability.roar.name,Medvědí řev
+ways.druid.ability.roar.cast,Hromový řev otřese zemí před tebou.
+ways.druid.ability.sonar.name,Echolokace
+ways.druid.ability.sonar.cast,Ostrý výkřik se odrazí zpět od {count} siluet ve tmě.
+ways.druid.ability.cooldown,"{ability} potřebuje {secs} s, než jej bude možné znovu vyvolat."
+ways.druid.ability.needForm,"Přijmi divokou podobu, než zavoláš její hlas."
+ways.druid.commune.name,Spojení se zemí
+ways.druid.commune.start,"Poklekáš a nasloucháš kořenům, větru a kameni..."
+ways.druid.commune.combat,"Nemůžeš se spojit se zemí, dokud jsou tasené čepele."
+ways.druid.commune.cooldown,Země nedávno promluvila; počkej před dalším spojením.
+ways.druid.commune.result,Země odpovídá: {summary}
+ways.druid.weather.name,Harmonie počasí
+ways.druid.weather.cast,Vyslovuješ tichou modlitbu ke Kynareth; obloha se začíná mírnit.
+ways.druid.weather.cooldown,Nebesa lze prosit jen jednou za den.
+ways.druid.weather.lockedRank,Harmonie počasí se otevírá na stupni Strážce Wyrdu.
+ways.druid.town.warn,"Měšťané couvají před tvou divokou podobou — vrať se do lidské podoby, než zasáhne stráž."
+ways.druid.town.guard,Městská stráž vyráží vyhnat divokou šelmu z ulic!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Přízeň větru
+ways.druid.hud.tideSkin,Kůže přílivu
+ways.druid.lich.taintConsecrate,Poskvrna nemrtvých odpuzuje živý háj; skryj svou povahu nebo ji nejprve očisti.
+ways.wildbond.defaultName,Divoký společník
+ways.wildbond.stance.wait,Zůstaň
+ways.wildbond.stance.defensive,Hlídka
+ways.wildbond.stance.aggressive,Lov
+ways.wildbond.stance.follow,K noze
+ways.wildbond.trust.kin,Spřízněný
+ways.wildbond.trust.loyal,Věrný
+ways.wildbond.trust.wary,Klidný
+ways.wildbond.trust.skittish,Plachý
+ways.wildbond.needWay,"Slož přísahu Cesty Druida nebo Cesty Hraničáře, abys vytvořil Divoké pouto."
+ways.wildbond.notBeast,Pouze nespoutaná zvířata divočiny mohou odpovědět na Divoké pouto.
+ways.wildbond.needSprigganRank,Pouze Strážce Srdcedřeva Cesty Druida smí navázat pouto se sprigganem.
+ways.wildbond.capFull,Tvé Divoké pouto je již plné ({cur}/{max}).
+ways.wildbond.tooFierce,"Toto zvíře je zatím příliš divoké, než aby uposlechlo tvé volání."
+ways.wildbond.needCalmOrLure,"Uklidni zvíře nebo nabídni Vábničku divokého srdce, než navážeš pouto."
+ways.wildbond.bonded,{name} odpovídá na tvé volání a kráčí po tvém boku.
+ways.wildbond.packFull,{name} neunese více než {max} předmětů.
+ways.wildbond.epithetEarned,Hluboká důvěra rozkvétá — tvůj společník je od nynějška znám jako {name}.
+ways.wildbond.petted,{name} se hřejivě přitulí k tvé dlani.
+ways.wildbond.needPoultice,"Nemáš žádný Živý obklad, kterým bys společníka ošetřil."
+ways.wildbond.fed,{name} přijímá Živý obklad — síla i důvěra jsou obnoveny.
+ways.wildbond.epithetLocked,"Vybuduj s {name} hlubší důvěru, než zvolíš přídomek."
+ways.wildbond.renamed,Tvůj společník je nyní znám jako {name}.
+ways.wildbond.whistle.name,Zvířecí píšťala
+ways.wildbond.whistle.none,"Tvůj hvizd se nese divočinou, ale žádné spjaté zvíře neodpovídá."
+ways.wildbond.whistle.called,Ostrý hvizd přivolá tvé divoké společníky zpět k noze.
+ways.wildbond.rescuedItems,Divoké pouto utichlo: {count} nesených předmětů se vrátilo do tvého batohu.
+ways.wildbond.tameTitle,Divoké pouto: {name}
+ways.wildbond.tamePrompt,Stvoření tě klidně pozoruje. Navázat Divoké pouto?
+ways.wildbond.opt.bond,Spoutat jako divokého společníka
+ways.wildbond.statusLine,ZB: {hp}/{maxHp}  ·  Důvěra: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Pohladit a pochválit
+ways.wildbond.opt.feed,Ošetřit Živým obkladem
+ways.wildbond.opt.pack,Otevřít brašnu ({cur}/{max})
+ways.wildbond.opt.stance,Přepnout postoj ({stance})
+ways.wildbond.stanceSet,Postoj {name}: {stance}.
+ways.wildbond.opt.epithet,Zvolit přídomek
+ways.wildbond.opt.dismiss,Propustit do divočiny
+ways.wildbond.dismissedItems,{name} se vrací do divočiny. {count} předmětů se vrátilo do tvého batohu.
+ways.wildbond.dismissed,{name} se v pokoji vrací do divočiny.
+ways.wildbond.recovered,{name} se zotavil a znovu běží po tvém boku.
+ways.wildbond.townWait,{name} trpělivě čeká za městskými hradbami.
+ways.wildbond.knockedOut,"{name} se stahuje vylízat si rány a vrátí se, až zesílí."
+ways.wildbond.levelUp,{name} sílí (úr. {lvl})!
+ways.wildbond.roster.head,Společníci Divokého pouta ({used} z {cap})
+ways.wildbond.roster.trust,Důvěra {n}% ({tier})
+ways.wildbond.epithet.1,Stínovlas
+ways.wildbond.epithet.2,Trnočelist
+ways.wildbond.epithet.3,Větroběh
+ways.wildbond.epithet.4,Strážce Háje
+ways.wildbond.epithet.5,Popelokel
+ways.wildbond.epithet.6,Lunostop
+ways.wildcraft.disabled,Druidské polní bylinkářství je momentálně vypnuté.
+ways.wildcraft.needRank,"Prohlub Cestu Druida, abys mohl připravit {name}."
+ways.wildcraft.needHerbs,"Nasbírej více bylin ({family}), abys mohl připravit {name}."
+ways.wildcraft.crafted,Připraveno: {count}× {name}.
+ways.wildcraft.grove.combat,"Nemůžeš zasadit Posvátný háj, dokud jsou tasené čepele."
+ways.wildcraft.grove.wildOnly,Semeno Posvátného háje zapustí kořeny jen v otevřené divoké půdě.
+ways.wildcraft.grove.water,Semeno nemůže zapustit kořeny na vodě.
+ways.wildcraft.grove.occupied,Otesaný kámen a hlídky zde dusí půdu; najdi nedotčenou divokou zem.
+ways.wildcraft.poulticeUsed,Živý obklad sceluje rány a ulevuje od cestovní únavy.
+ways.wildcraft.grovePlanted,Smaragdové výhonky tvoří Živou svatyni a chrání toto místo po {days} dní.
+ways.wildcraft.hearthbloomUsed,"Teplo Výluhu z krbu se rozlévá tělem, uklidňuje dech i údy."
+ways.wildcraft.wyrdPitchUsed,Pryskyřice a divoký jed pokrývají tvé údery na 90 sekund.
+ways.wildcraft.lureReady,Drž Vábničku divokého srdce poblíž divoké šelmy nebo ji spoj s Loveckou vábničkou.
+ways.wildcraft.forage.doneToday,"Dnes už jsi zde sesbíral vše, co rostlo volně."
+ways.wildcraft.forage.found,Sbíráš {count} divokých bylin z podrostu.
+ways.wildcraft.livingPoultice,Živý obklad
+ways.wildcraft.livingPoultice.desc,"Obnovuje 35 % zdraví během 25 s, léčí krvácení a ztuhlost nebo uzdraví spjaté zvíře."
+ways.wildcraft.wildheartLure,Vábnička divokého srdce
+ways.wildcraft.wildheartLure.desc,Vábí a zklidňuje divoká zvířata (+15 důvěry při poutu) a posiluje Lovecké vábničky.
+ways.wildcraft.sacredGroveSeed,Semeno Posvátného háje
+ways.wildcraft.sacredGroveSeed.desc,"Mimo boj zasadí Živou svatyni vyznačenou na mapě, která chrání odpočinek (-75 % přepadení)."
+ways.wildcraft.hearthbloomSteep,Výluh z krbokvětu
+ways.wildcraft.hearthbloomSteep.desc,Hřejivý nálev podporující obnovu výdrže a tlumící chlad či únavu.
+ways.wildcraft.wyrdPitchResin,Pryskyřice Wyrdu a jedomíza
+ways.wildcraft.wyrdPitchResin.desc,"Potírá drápy na 90 s, prodlužuje jedy na zbraních (+20 %) a dává 1,5× speciálních šípů a ok Hraničáře."
+ways.wildcraft.hud.meta,Bylinkářství
+ways.wildcraft.wyrdPitchActive,Pryskyřice Wyrdu aktivní ({secs} s)
+ways.wildcraft.poulticeActive,Živý obklad obnovuje zdraví ({secs} s)
+ways.wildcraft.groveMapLabel,Posvátný háj
+ways.wildcraft.family.leaf,Jakýkoli list či květ
+ways.wildcraft.family.berry,Jakákoli bobule či plod
+ways.wildcraft.family.root,"Jakýkoli kořen, kůra či mech"
+ways.wildcraft.family.rare,Jakákoli divoká houba či vzácná bylina
+ways.druid.notice.title,Šepot divočiny
+ways.druid.notice.activeBody,Dřevorubci a poutníci Kynareth hovoří o neklidu v blízké divočině: {event}. Následuj zelený vítr a uzdrav kraj.
+ways.druid.notice.ambientBody,Kněží Kynareth hlásí neklidnou zvěř a zkažené kořeny na divokých okrajích této provincie. Vydej se do divočiny na volání přírody.
+ways.druid.nature.resolved,Rovnováha se vrací do {site}; divočina dýchá snáze.
+ways.druid.nature.groveKeepers,Strážci háje
+ways.druid.nature.blightCult,Rozsévači nákazy
+ways.druid.nature.blightedGrove.c1,1. Vyhnat [{f2}] a očistit poskvrněný oltář
+ways.druid.nature.blightedGrove.c2,2. Mírumilovně očistit kořeny obřadem spriggana či Semenem Posvátného háje (Obnova / Proměna)
+ways.druid.nature.blightedGrove.c3,3. Ponechat háj svému osudu
+ways.druid.nature.cagedBeast,Uvězněná šelma
+ways.druid.nature.poachers,Pytláci
+ways.druid.nature.poacherCamp.c1,1. Rozbít oko a vyhnat [{f2}] (bonus Divokého pouta)
+ways.druid.nature.poacherCamp.c2,2. Zastrašit pytláky v podobě Velkého medvěda či chladnou autoritou (Znalost ulice)
+ways.druid.nature.poacherCamp.c3,3. Vykoupit svobodu zvířete (150 zlatých)
+ways.druid.nature.poacherCamp.c4,4. Projít kolem bez zasahování
+ways.druid.nature.wilds,Divočina
+ways.druid.nature.cursedAlpha,Trýzněný alfa
+ways.druid.nature.cursedBeast.c1,1. Opatrně šelmu zpacifikovat (5 s příměří pod 35 % ZB pro očistu)
+ways.druid.nature.cursedBeast.c2,2. Utišit kletbu z dálky (Obnova / Proměna)
+ways.druid.nature.cursedBeast.c3,3. Obejít šelmu obloukem
+ways.druid.nature.loggers,Dřevorubci
+ways.druid.nature.encroachment.c1,1. Vyznačit Hranici rovnováhy mezi vsí a hájem (Etiketa / Spriggan / Semeno Posvátného háje)
+ways.druid.nature.encroachment.c2,2. Vyhnat [{f2}] z posvátného lesa
+ways.druid.nature.encroachment.c3,3. Ponechat dřevorubce a les jejich vlastnímu sporu
+ways.druid.nature.ceasefire,"Trýzněný alfa klopýtá — spojenci na 5 sekund přestanou útočit, abys mohl sejmout kletbu!"
+ways.druid.nature.blightedGrove.c4,2. Postavit se na stranu [{f2}] a sklidit zkaženou mízu
+ways.druid.nature.poacherCamp.c2atk,2. Pomoci [{f2}] zajistit kořist za podíl z kožešin
+ways.druid.nature.cursedBeast.c4,2. Ulovit trýzněnou šelmu a vzít si její kožešinu
+ways.druid.nature.encroachment.c4,2. Postavit se na stranu [{f2}] a nakácet dřevo pro vesnici
+ways.wildcraft.ui.satchel,Polní brašna divokého bylinářství
+ways.wildcraft.ui.forage,Sbírat divoké byliny
+ways.wildcraft.ui.prepare,Připravit
+ways.trap.disabled,Hraničářské pasti jsou momentálně vypnuté.
+ways.trap.blocked,Past teď nelze nastražit.
+ways.druid.form.noCast,Ve zvířecí podobě nemůžete sesílat kouzla.
+ways.fletch.title,Polní výroba šípů
+ways.arrow.selectStandard,Zvolit obyčejné šípy
+ways.holdup.trailSensePrompt,Čerstvé stopy a tlumený šepot vpředu prozrazují léčku čekající u cesty.
+ways.holdup.trailSenseSlip,[Stopařův instinkt] Obejít obloukem a proklouznout nepozorovaně
+ways.holdup.trailSenseFlank,[Stopař] Obejít proti větru a nepozorovaně vpadnout jejich vůdci do boku
+ways.holdup.trailSenseWalkIn,Vykročit otevřeně a postavit se jim
+ways.holdup.trailSenseEvaded,Tiše obejdeš hřeben a necháš lapky číhat u prázdné cesty.
+ways.holdup.trailSenseFlanked,"Nepozorovaně se dostaneš na vyvýšený bok, jejich vůdce přímo na mušce."
+ways.travel.turnTablesOpt,[Stopař] Obrátit role — obejít je nepozorovaně do boku
+ways.travel.turnTablesDone,"Tiše se přesuneš do boku, zatímco nájezdníci hlídají cestu; jejich vůdce je označen jako tvá kořist."
+ways.druid.nature.seedSpent,Zasazeno 1× Semeno Posvátného háje
+ways.druid.cursedBeast.title,Klekající {name}
+ways.druid.cursedBeast.prompt,"Ztrápený vůdce smečky pokleká a chvěje se temnou nákazou. Jednej rychle, než se šílenství vrátí."
+ways.druid.cursedBeast.optCleansePoultice,Očistit a propustit (spotřebuje 1× Živý obklad)
+ways.druid.cursedBeast.optCleanseSpriggan,Očistit a propustit (Rituál trnového spriggany)
+ways.druid.cursedBeast.optCleanseRoll,Očistit a propustit (Obnova / Proměna)
+ways.druid.cursedBeast.optBond,Spoutat jako divokého společníka (Divoké pouto)
+ways.druid.cursedBeast.optLeave,Nechat v pokoji
+ways.druid.cursedBeast.cleanseFail,Nákaza se tvému rituálu vzepře; šelma se znovu vrhá do boje!
+ways.druid.cursedBeast.cleansedPoultice,Živý obklad vytáhne nákazu. Konečně svobodný {name} prchá do divočiny a zanechává {herb}.
+ways.druid.cursedBeast.cleansed,Kletba puká ve smaragdovém světle. Konečně svobodný {name} prchá do divočiny a zanechává {herb}.
+ways.wildcraft.lureCalmed,Vnadidlo divokého srdce zklidní {count} divoké zvěře poblíž; přistup a navaž Divoké pouto.
+ways.wildbond.opt.rename,Přejmenovat
+ways.wildbond.opt.saveName,Uložit
+ways.ui.harmonyExplain,+30 Soulad: +10 % skutků Cesty · −30 Nesoulad: pasivní bonusy Cesty poloviční.
+ways.dialogue.epithetGreet,"Buď zdráv, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Nebezpečná zóna
+ways.overworld.windLabel,Vítr: {dir}
+ways.overworld.windCalm,Vítr: bezvětří
+ways.ui.unlocksTitle,Odemčeno podle hodnosti
+ways.ui.howToUseTitle,Jak používat schopnosti
+ways.druid.tenet.4,"− Harmonie: postav se na stranu pytláků či nákazy, nebo vyvolej poplach ve městě ve zvířecí podobě."
+ways.ranger.tenet.4,− Harmonie: zraň měšťany pastmi nebo se přidej k nájezdníkům proti obráncům a pocestným.
+ways.druid.unlock.r1,"Podoba Lesního vlka (+30 % rychlost, Noční vidění), Smečkové vytí, Rozjímání se zemí, Divoké pouto (1 zvíře), Obklad a Návnada divokého srdce."
+ways.druid.unlock.r2,"Podoba Velkého medvěda (+35 % zdraví, Medvědí řev), Šetrná sklizeň (+1 bylina), Sémě posvátného háje a Výluh krbového květu."
+ways.druid.unlock.r3,"Podoba Obřího netopýra (let, Vzdušný sonar, 4 s Lehký pád), Harmonie počasí, Pryskyřice starohvozdu."
+ways.druid.unlock.r4,"Podoba Trnového spriggama (-25 % mana, +20 % rychlost sesílání, Mír se zvěří), Přílivová kůže (dýchání pod vodou, +60 % plavání; R-III Argonijec), 2. divoký společník."
+ways.druid.unlock.r5,Prvotní evoluce (vrcholné statistiky podob a drápy úrovně Daedra; +20 % boj beze zbraně/drápy).
+ways.ranger.unlock.r1,"Šípy: Širokohroté, Stříbrné, Jedovaté a Éter-světlice; Železná past, Trnové ježky, Lovecká návnada; Divoké pouto (1 zvíře); Stopy 660 m; Plížení po větru (-15 %)."
+ways.ranger.unlock.r2,Smolné ohnivé a Jinovatkové šípy; Smolný ohnivý hrnec a Mrazivě jedovatá léčka; Přibíjející výstřel; Zvědův bivak; Tajné průvany; Stopy 720 m.
+ways.ranger.unlock.r3,Stříbrné šípy → Mitril; Kořist +10 % průraz zbroje a Přepad z boku; Po větru (-22 %); Stopy 780 m.
+ways.ranger.unlock.r4,Max. položených pastí 4 → 5; Stopy 840 m.
+ways.ranger.unlock.r5,Stříbrné šípy → Daedrické; Kořist +20 zásah a +35 % přepad; Po větru (-30 %); Stopy 900 m.
+ways.druid.howto.1,"Divoké podoby, Vytí/Řev/Sonar, Rozjímání, Harmonie počasí a Píšťalka na zvěř se automaticky objeví v Knize kouzel — přetáhni je na rychlou lištu 1–0."
+ways.druid.howto.2,Sešli kouzlo Divoké podoby jednou pro proměnu (3. osoba); sešli tutéž podobu znovu pro návrat do smrtelného těla.
+ways.druid.howto.3,"Sbírej byliny a vyráběj léčiva v polní brašně níže, pak je použij z inventáře nebo rychlé lišty."
+ways.ranger.howto.1,"Vybírej speciální šípy přes Inventář → Použít, rychlou lištu, klávesu CycleArrow (Nastavení › Ovládání) nebo kliknutím na počítadlo v HUD; vyráběj dávky v Šípářství."
+ways.ranger.howto.2,"Klaď pasti přes Inventář → Použít nebo rychlou lištu; stiskni E u sklaplé železné pasti pro její sebrání, nebo střílej do ohnivých hrnců/léček pro odpálení."
+ways.ranger.howto.3,Stiskni E nebo Info na 3D stopách pro označení Kořisti; Značení cesty a Píšťalka na zvěř se automaticky objeví v Knize kouzel.
+ways.ui.quickActionsTitle,Rychlé akce
+ways.ui.hotbarSlotted,{ability} vloženo na slot {slot} lišty.
+ways.ui.actRevertForm,Vrátit podobu
+ways.ui.actCycleArrow,Šíp: {name}
+ways.ui.actLockQuarry,Označit kořist
+ways.ui.actBlazeTrail,Značka na cestě
+ways.ui.actWhistle,Píšťala na zvěř
+ways.ui.actWorldOnly,Dostupné ve hře.
+ways.prey.boardTitle,Polapitelná kořist: {name}
+ways.prey.boardBody,Místní lovci spatřili {name} směrem na {dir} v oblasti {region}. Vystopujte a sklte šelmu za {gold} zlatých a loveckou slávu.
+ways.prey.boardFrom,Místní stopaři
+ways.prey.accepted,Vzácná kořist označena: {name} ({dir}).
+ways.prey.spotted,Čerstvé stopy před tebou — {name} slídí poblíž!
+ways.prey.slain,Vzácná kořist skolena: {name}! Získáno {gold} zlatých a {deeds} milníkových skutků.
+ways.druid.holdup.optBearRoar,[Medvědí podoba] Zařvat na bandity — zastrašit je
+ways.druid.holdup.bearTriumph,Tvůj hromový medvědí řev zlomí jejich odvahu — upustí {gold} zlatých a prchnou do křoví!
+ways.druid.holdup.bearFled,Tvůj prvotní řev otřese cestou; bandité zblednou a rozprchnou se bez jediné rány.
+ways.druid.holdup.bearFail,Zoufalí lupiči se vzepřou tvému řevu a vrhnou se vpřed s tasenými čepelemi!
+ways.rumor.topicLabel,Zvěsti z divočiny
+ways.rumor.question,Mluvili cestovatelé o podivných stopách či neklidu v těchto krajích?
+ways.rumor.replyHotspot,Zkušený zvěd se nakloní: „U {place} v kraji {region} se stahují stíny. Označil jsem stezku.“
+ways.rumor.replyNature,"Bylinkáři šeptají, že divočina je neklidná poblíž {site} v {region}."
+ways.rumor.replyPrey,"Lovci u ohně tlumeně mluví o {prey}, jenž slídí divočinou {region}."
+ways.rumor.replyFallback,Zkušení pocestní sdílejí zprávy o skrytých stezkách v {region} a ulehčují ti cestu.
+ways.rumor.alreadyHeard,Dnes jsi již v této provincii zvěsti vyslechl. Vrať se po úsvitu.
+ways.rumor.hudReward,Získány místní zvěsti z divočiny (+10 skutků Cesty).
+ways.track.class.boot,Stopy bot
+ways.track.class.paw,Zvířecí stopy
+ways.track.class.claw,Stopy drápů
+ways.track.class.hoof,Stopy kopyt
+ways.track.class.drag,Stopy vlečení
+ways.track.size.lone,jeden
+ways.track.size.few,několik
+ways.track.size.many,mnoho
+ways.track.owWho,Stopy: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Kouř ohniště ({cls})
+ways.track.campWho,Tábor: {name}
+ways.track.campWhoSize,Tábor: {name} ({count})
+ways.track.whisperWho,Před tebou jsou čerstvé stopy: {name}.
+ways.track.whisperWhoSize,Vpřed vedou čerstvé stopy: {name} ({count}).
+ways.wildcraft.forageOutdoorsOnly,Byliny lze sbírat pouze na suché zemi pod širým nebem.
+ways.druid.ability.spriggan.name,Smysl přírody
+ways.spell.innateDesc,Vrozená schopnost Cest Tamrielu (0 many). Přetáhni na lištu nebo sešli přímo.
+ways.spell.cannotDelete,Vrozené schopnosti Cest nelze smazat.
+ways.trap.craftJaw,Železná past (20 zl.)
+ways.trap.craftCaltrops,Ježci (20 zl.)
+ways.trap.craftLure,Návnada (20 zl.)
+ways.trap.craftFirepot,Ohnivý hrnec (35 zl.)
+ways.trap.craftSnare,Mrazivá léčka (35 zl.)
+ways.trap.crafted,Vyrobeno {count}× {name} ({cost} zl. díly).
+ways.trap.needGold,Potřebuješ {cost} zl. na díly pasti.
+ways.trap.needRank,Vyžaduje Cestu Hraničáře hodnosti {r}+.
+ways.arrow.venomApplied,Jedovatý šíp otráví cíl.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Harmonii počasí lze seslat jen pod širým nebem.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Hlas divoké podoby
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Průzkumníkův bivak: bez ztuhlosti, -50 % přepadení."
+ways.spell.badge,Schopnost Cesty
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Kořist označena: {name} (120s) — sledována na kompasu s bojovými bonusy.
+ways.quarry.noneNearby,V dosahu 45m není žádný nepřítel ani stopa.
+ways.ui.actLockQuarryTip,Označí nejbližšího nepřítele nebo stopu (45m) jako kořist na 120s.
+ways.ui.reflectRequired,"Odpočiňte si u tábora, svatyně, doma nebo v hospodě (Rozjímání o Cestách) pro změnu přísah."
+ways.ui.reflectActive,"Rozjímání — můžete měnit přísahy, synergie i epiteton."
+ways.rest.sacredGrove,"Svatyně Posvátného háje je aktivní: teplo tábora, -75 % riziko přepadení a odemčené Rozjímání o svých cestách."
+ways.druid.nature.spawned,Divočina před tebou je neklidná: {site}.
+ways.druid.nature.cursedSlain,"{site} padl v boji; divočina utichla, ale nákaza nebyla očištěna."
+ways.druid.nature.failedHeader,UDÁLOST SELHALA: {name}
+ways.druid.nature.consequencesHeading,Důsledky:
+ways.druid.nature.poacherBeastSaved,Zachráněná šelma je volná — přibliž se pro navázání Divokého pouta.
+ways.druid.nature.poacherBeastLost,"Zajatá šelma zahynula dříve, než byli pytláci vyhnáni."
+ways.druid.nature.sidedAgainst,Postavil ses na stranu [{foe}] proti divočině.
+ways.druid.nature.abandoned,"Opustil jsi mýtinu dříve, než byla obnovena rovnováha."
+ways.druid.nature.leftAlone,Ponechal jsi mýtinu bez zásahu.
+ways.druid.nature.deedsGain,+{n} druidských skutků
+ways.druid.nature.harmonyChange,{delta} harmonie druida
+ways.druid.nature.kynarethRep,{delta} reputace u Kynareth
+ways.druid.nature.noDeeds,Žádné druidské skutky za milník nebyly získány
+ways.druid.nature.blightUnpurged,Nákaza zůstala neočištěna

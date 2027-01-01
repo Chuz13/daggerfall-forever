@@ -178,16 +178,17 @@ test('STUCK-ARROWS: THE FOUR HOSTS - the three flights pass their pool (the worl
   assert.match(ext, /new ArrowFlight\(\{ getGpuMesh, collider: \(\) => collider, effects: hitEffects, loot: droppedLoot \}\)/);
   assert.match(world, /new ArrowFlight\(\{ getGpuMesh, collider: \(\) => collider, effects: hitEffects, loot: droppedLoot, pixelKeyAt: \(\) => `\$\{playerTravelPixel\(\)\.x\},\$\{playerTravelPixel\(\)\.y\}` \}\)/);
   assert.match(modes, /new ArrowFlight\(\{ getGpuMesh: pipeline\.getGpuMesh, collider: \(\) => interiorCtx\?\.collider, effects: interiorHitEffects, loot: interiorDropped \}\)/);
-  assert.match(dun, /if \(m\.arrow && stickable\(m\)\) stickArrow\(droppedLoot, impact, _unit\);[^\n]*\n\s*retireMissile\(m\);/);
+  assert.match(dun, /if \(m\.arrow && stickable\(m\)\) stickArrow\(droppedLoot, impact, _unit(?:, \{ arrowTemplate: m\.arrowTemplate \?\? 131 \})?\);[^\n]*\n\s*retireMissile\(m\);/);
   assert.match(dun, /syncStuckArrowDraws\(droppedLoot, dynamicDraws, _stuckDraws, stuckArrowMesh\);[^\n]*\n\s*if \(!missiles\.length \|\| !playerFeet\) return;/, 'before the no-missile return');
   assert.match(dun, /droppedLoot: droppedLoot\._piles\.filter\(\(p\) => !p\.unsaved\)\.map/);
   for (const [name, s, fire] of [['exterior', ext, 'arrows.fire(eye, fwd'], ['world', world, 'arrows.fire(cam.pos, fwd'], ['worldModes', modes, 'interiorArrows.fire(player.eye, eyeDir()']]) {
-    assert.match(s, /const shot = \{ summoned: false \};[^\n]*\n\s*if \(spendAmmoFor\(playerEntity\.items, \w+\.playerWeapon\.weapon, shot\)\) \{/, `${name}: the loose asks whether the round was conjured`);
+    assert.match(s, /const shot = \{ summoned: false[^}]*\};[^\n]*\n\s*if \(spendAmmoFor\(playerEntity\.items, \w+\.playerWeapon\.weapon, shot\)\) \{/, `${name}: the loose asks whether the round was conjured`);
     const at = s.indexOf(fire);
-    assert.ok(at > 0 && s.slice(at, s.indexOf('\n', at)).includes('summoned: shot.summoned'), `${name}: the shaft carries it`);
+    const callEnd = at > 0 ? s.indexOf('});', at) : -1;
+    assert.ok(at > 0 && s.slice(at, callEnd > at ? callEnd : s.indexOf('\n', at)).includes('summoned: shot.summoned'), `${name}: the shaft carries it`);
     assert.match(s, /\.\.\.\(o\?\.summoned \? \{ summoned: true \} : \{\}\) \}\),/, `${name}: the technique door carries it`);
   }
-  assert.match(dun, /if \(!spendAmmoFor\(playerEntity\.items, playerWeapon\.weapon, shot\)\) continue;\n\s*fireArrow\([^\n]*bowShotExtra\([^\n]*shot\.summoned, playerWeapon\.weapon\)\);/);   // PIN MOVED (BOW-BLOOM, BOW-FAST): the conjured round rides bowShotExtra
+  assert.match(dun, /if \(!spendAmmoFor\(playerEntity\.items, playerWeapon\.weapon, shot\)\) continue;[\s\S]{0,450}bowShotExtra\([^\n]*shot\.summoned, playerWeapon\.weapon\)[\s\S]{0,650}fireArrow\(/);   // PIN MOVED (BOW-BLOOM, BOW-FAST, WAYS-W2): the conjured round rides bowShotExtra into extraShot
   assert.match(dun, /\.\.\.\(o\?\.summoned \? \{ summoned: true \} : \{\}\) \}\),/);
   assert.match(read('src/scenes/droppedLoot.js'), /p\.owner !== 'wild' && !p\.unsaved\)/);
 });
@@ -217,7 +218,7 @@ test('ARROW LODGE: a real shaft that strikes a foe lodges in its pack ARROW_LODG
   playerArrowHitFoe(shaft, f, { playerEntity: player, rolls: () => { n++; return n === 1 ? 0.99 : 0.3; } });
   assert.ok(n >= 2);
   assert.equal(arrowCount(f.entity.items), 1, 'the last draw (0.3) decided it, the first (0.99) was the blow\'s');
-  assert.match(read('src/combat/arrowFlight.js'), /if \(foe\.entity\?\.items && !orbArchiveFor\(m\.weapon\) && !m\.summoned && rolls\(\) < ARROW_LODGE_CHANCE\) \{/);
+  assert.match(read('src/combat/arrowFlight.js'), /if \(foe\.entity\?\.items && !orbArchiveFor\(m\.weapon\) && !m\.summoned\) \{\n\s*const rec = arrowRecoveryChance\(arrowTpl/);
 });
 
 test('ARROW LODGE: AN ARROW IS NO FIND - a plain body keeps its cap of pieces AND every arrow in it, uncounted (mutants: arrows counted; arrows dropped; arrows ranked)', () => {
@@ -257,15 +258,16 @@ test('SHOP-ARROWS ON THE COUNTER, FROM NO ROLL: the counter holds DFU\'s own dra
     const counter = run(0), next = run(1);
     const rows = counter.items.filter((it) => it.templateIndex === ARROW_TEMPLATE);
     assert.equal(rows.length, 1, `building ${b}: one arrow stack`);
-    // PIN MOVED (ENDLESS-ARROWS): a General Store's quiver is a whole one at any quality (test/systems/endless_arrows.test.js)
-    assert.equal(arrowCount(counter.items), arrowCount(next.items) + (endlessArrowsAt(b) ? GENERAL_STORE_ARROWS : shopArrowStack(b, q)), `building ${b}: DFU's draw and the quiver`);
+    // PIN MOVED (ENDLESS-ARROWS + WAYS-W2): check standard #131 quiver stack (counter also stocks W2 Ranger custom arrows #770..#775)
+    const stdCount = (list) => list.filter((it) => it.templateIndex === ARROW_TEMPLATE).reduce((n, it) => n + (it.stackCount ?? 1), 0);
+    assert.equal(stdCount(counter.items), stdCount(next.items) + (endlessArrowsAt(b) ? GENERAL_STORE_ARROWS : shopArrowStack(b, q)), `building ${b}: DFU's draw and the quiver`);
     assert.deepEqual([rows[0].group, rows[0].material, rows[0].currentCondition, rows[0].value], ['Weapons', 0, 0, 2], 'CreateWeapon\'s arrow');
     if (b === B.WeaponSmith || b === B.Armorer) assert.equal(counter.n, next.n, `building ${b}: the same draws`);
   }
   // an all-zero stream shelves every weapon, DFU's own arrows among them: the quiver joins that stack
   const all = stockShopShelf({ buildingType: B.WeaponSmith, quality: 21 }, { level: 1 }, { rolls: () => 0 });
   assert.equal(all.filter((it) => it.templateIndex === ARROW_TEMPLATE).length, 1, 'one stack');
-  assert.equal(arrowCount(all), 1 + shopArrowStack(B.WeaponSmith, 21), 'Range(1, 21) at roll 0, and the quiver');
+  assert.equal(all.filter((it) => it.templateIndex === ARROW_TEMPLATE).reduce((n, it) => n + (it.stackCount ?? 1), 0), 1 + shopArrowStack(B.WeaponSmith, 21), 'Range(1, 21) at roll 0, and the quiver');
   const none = stockShopShelf({ buildingType: B.WeaponSmith, quality: 20 }, { level: 1 }, { rolls: () => 0.999, shelfIndex: 1 });
   assert.equal(arrowCount(none), 0, 'a shelf behind the counter: DFU\'s draw alone');
 });

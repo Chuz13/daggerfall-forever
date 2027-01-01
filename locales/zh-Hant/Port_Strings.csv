@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,風暴從海岸席捲而來很快。天黑前最好找
 merchant.wayfaring.rumor4,各大城市間商貿興旺——上好精鋼與煉金草藥都能賣出好價錢。
 merchant.wayfaring.noCoin,商人手上的金幣不足以買下這些貨物。
 frontier.door.barredTag,已閂鎖
+settings.sec.ways,泰姆瑞爾之道
+menu.dep.needWays,需要啟用「泰姆瑞爾之道」
+menu.dep.needWayRanger,需要啟用「遊俠之道」
+menu.dep.needWayDruid,需要啟用「德魯伊之道」
+features.dffWays.title,泰姆瑞爾之道
+features.dffWays.note,在泰姆瑞爾全部 71 個地區啟用鮮活的志業體系：於暫停 > 成長 > 之道中發掘、立誓並憑事蹟與共鳴精進之道。隨時可安全開關。
+features.dffWaysOathLimit.title,啟用之道誓約上限
+features.dffWaysOathLimit.note,選擇同時生效的之道數量：無上限（全部已立誓）、雙誓（2）或單誓（1）。調低上限只會讓超出部分休眠，不會遺失進度。
+features.dffWaysOathLimit.unbound,無上限
+features.dffWaysOathLimit.dual,雙誓 (2)
+features.dffWaysOathLimit.single,單誓 (1)
+features.dffWaysDiscovery.title,之道發現方式
+features.dffWaysDiscovery.note,自然探索透過事蹟、世界徵兆與典籍揭曉之道。開放模式自 1 級起即於暫停 > 成長 > 之道解鎖全部已啟用之道。
+features.dffWaysDiscovery.organic,自然探索
+features.dffWaysDiscovery.open,開放
+features.dffWaysTenets.title,信條與和諧
+features.dffWaysTenets.note,記錄與已立誓之道信條的共鳴：契合給予額外事蹟，失諧會減弱儀式直至彌補。關閉則停用和諧變化。
+features.dffWaysTenets.gentle,溫和
+features.dffWaysTenets.strict,嚴格
+features.dffWaysOverworldTracking.title,大地圖：足跡與迷霧
+features.dffWaysOverworldTracking.note,將大地圖上全知的遠距敵方圖示替換為新鮮足跡、營火炊煙與真實視野發現。沉浸模式連足跡也隱藏；經典圖示恢復全部標記。
+features.dffWaysOverworldTracking.tracks,足跡與迷霧
+features.dffWaysOverworldTracking.immersive,沉浸
+features.dffWaysOverworldTracking.classic,經典圖示
+features.dffWays3dTracks.title,3D 世界足跡
+features.dffWays3dTracks.note,在野外地形與地城地面投射野獸足跡、靴印、血跡與路標刻痕。克制會降低密度；關閉則隱藏 3D 足跡。
+features.dffWays3dTracks.on,開啟
+features.dffWays3dTracks.subtle,克制
+features.dffWayRanger.title,遊俠之道
+features.dffWayRanger.note,啟用遊俠志業：特製箭矢、獵物標記追蹤、荒野生存技藝、規避伏擊與獵手賜福。
+features.dffWayRangerBow.title,遊俠拉弓節律
+features.dffWayRangerBow.note,為弓箭加入黃金拉弦窗口，帶來更高精度、更快箭速與戰術射擊。克制放緩加成；關閉沿用標準節奏。
+features.dffWayRangerBow.full,完整
+features.dffWayRangerBow.subtle,克制
+features.dffWayRangerTraps.title,遊俠陷阱與套索
+features.dffWayRangerTraps.note,允許製作並布設可回收捕熊夾、荊棘蒺藜、瀝青火罐、狩獵誘餌與霜孢套索。
+features.dffWayDruid.title,德魯伊之道
+features.dffWayDruid.note,啟用德魯伊志業：第三人稱野性變形、野外草藥敷劑、野獸夥伴與泰姆瑞爾林地守護。
+features.dffWayDruidShapeshift.title,德魯伊野性變形
+features.dffWayDruidShapeshift.note,允許以第三人稱視角化身為林狼、巨熊、巨蝠與荊棘樹精，並享有完整生物動畫。
+features.dffWayDruidWildbond.title,野性羈絆獸伴
+features.dffWayDruidWildbond.note,允許與忠誠野獸締結羈絆，隨行旅途、在營地休整時警戒並攜帶輕便鞍袋。
+features.dffWayDruidHerbalism.title,德魯伊荒野草藥術
+features.dffWayDruidHerbalism.note,啟用植物視覺、輕柔採摘，以及活體敷劑、誘餌、爐火茶飲與林地種子的野外調配。
+features.dffWayDruidNatureEvents.title,德魯伊自然守衛事件
+features.dffWayDruidNatureEvents.note,在全部 71 個地區加入待淨化的腐化林地、偷獵營地、受詛獸王與聖林紛爭。
+growth.rail.ways,之道
+growth.rail.waysSub,泰姆瑞爾志業
+ways.ui.title,泰姆瑞爾之道
+ways.ui.masterOff,「泰姆瑞爾之道」目前已關閉。你的誓約進度已妥善休眠保存，可在設定 › DFF › 泰姆瑞爾之道隨時重新開啟。
+ways.ui.oathSummaryUnbound,啟用誓約：{count}（無上限）
+ways.ui.oathSummaryLimited,啟用誓約：{count} / {max}
+ways.ui.noActiveOaths,尚未立下誓約
+ways.ui.activeSynergy,啟用共鳴
+ways.ui.synergyNone,無
+ways.ui.synergyNeedTwo,需立誓 2 個啟用之道
+ways.ui.sheetEpithet,角色稱號
+ways.ui.epithetNone,無
+ways.ui.statusActive,啟用 · 階{roman}
+ways.ui.statusDormantLimit,休眠（上限） · 階{roman}
+ways.ui.statusDormant,休眠 · 階{roman}
+ways.ui.statusDiscovered,已發現
+ways.ui.statusRumor,傳聞
+ways.ui.statusDisabled,已停用
+ways.ui.comingSoon,待後續篇章展開
+ways.ui.comingSoonDesc,關於此志業的低語已在泰姆瑞爾的道路間流傳，但其儀式、器物與試煉尚未全然展開。
+ways.ui.btnSwear,立下誓約
+ways.ui.btnReaffirm,重申誓約
+ways.ui.btnMakePrimary,設為主之道
+ways.ui.btnRelease,解誓儀式
+ways.ui.oathBlocked,目前無法立下此誓約。
+ways.ui.releaseAsk,解除對「{way}」的誓約？
+ways.ui.releaseNote,你的階位、事蹟與賜福將安全休眠保存，日後可隨時重申。
+ways.ui.rumorHint,透過野外事蹟、世界徵兆或散落泰姆瑞爾的入門典籍來發掘此志業。
+ways.ui.disabledHint,該之道已在設定 › DFF › 泰姆瑞爾之道中關閉。
+ways.ui.rankLadder,階位 I – V
+ways.ui.rankGateInit,{lv} 級
+ways.ui.rankGate,{deeds} 事蹟 · {lv} 級 / 技能 {sk}
+ways.ui.deedsTitle,事蹟與進度
+ways.ui.maxRankReached,階位 V 宗師（{deeds} 事蹟）
+ways.ui.deedProgress,{deeds} / {next} 事蹟（{pct}%）
+ways.ui.bucketCraft,技藝與修習
+ways.ui.dailyCraft,今日：{day} / {cap}
+ways.ui.bucketField,野外事蹟
+ways.ui.bucketFieldNote,旗鼓相當的強敵與野外壯舉
+ways.ui.bucketMilestone,世界里程碑
+ways.ui.bucketMilestoneNote,無上限 · 林地、懸賞與風波之地
+ways.ui.tenetsTitle,信條與和諧
+ways.ui.harmonyAttuned,契合
+ways.ui.harmonyBalanced,平衡
+ways.ui.harmonyDiscordant,失諧
+ways.ui.boonsTitle,各階賜福
+ways.rest.reflect,靜思己之道
+ways.hud.meta,泰姆瑞爾之道
+ways.hud.quarry,已標記獵物
+ways.hud.traps,已布設陷阱
+ways.overworld.hintTitle,足跡與迷霧
+ways.overworld.hintBody,遠處的敵對隊伍不再從遠方直接顯形。在荒野中追蹤新鮮足跡與營火炊煙，或前往設定 › DFF › 泰姆瑞爾之道切回經典圖示。
+ways.overworld.hintDismiss,明白
+ways.overworld.trackLabel,新鮮足跡
+ways.overworld.dangerTrackLabel,附近有新鮮足跡
+ways.overworld.smokeLabel,遠處營火炊煙
+ways.log.discovered,你發掘了{way}。打開暫停 › 成長 › 之道研讀其信條。
+ways.log.sworn,你已立下{way}之誓。
+ways.log.released,你已完成{way}的解誓儀式，進度已休眠保存。
+ways.log.rankUp,你的事蹟使你在{way}中晉升至第 {rank} 階。
+ways.log.limitDormant,誓約上限已降低：{way}進入休眠，全部進度均已保留。
+ways.log.limitRestored,誓約上限已提高：{way}重新甦醒。
+ways.primer.druid.title,維爾德低語錄
+ways.primer.ranger.title,追蹤者年鑑
+ways.primer.corsair.title,伊利亞克潮汐書簡
+ways.primer.artificer.title,工匠手帳
+ways.primer.vigilant.title,銀色守望編年史
+ways.primer.ansei.title,圓環之書摘錄
+ways.ui.oathLimitReached,目前啟用誓約已達上限。請解除一個啟用之道，或在設定中提高上限。
+ways.druid.name,德魯伊之道
+ways.druid.short,德魯伊
+ways.druid.desc,野性變形、荒野草藥術、羈絆野獸，以及守護泰姆瑞爾的生機林地。
+ways.druid.rank.1,萌芽
+ways.druid.rank.2,林地行者
+ways.druid.rank.3,維爾德護林人
+ways.druid.rank.4,心木守望者
+ways.druid.rank.5,大德魯伊
+ways.druid.tenet.1,+ 和諧：淨化自然事件、栽種聖林、採集草藥並與神龕或天氣共鳴。
+ways.druid.tenet.2,+ Harmony: Tame and care for wild beasts.
+ways.druid.tenet.3,− Harmony: Kill pacified wild beasts.
+ways.druid.boon.r1a.name,獸群疾步
+ways.druid.boon.r1a.desc,疲勞消耗 −6%，奔跑 +5。
+ways.druid.boon.r1b.name,輕柔採摘
+ways.druid.boon.r1b.desc,防潮 +15%，採集草藥 +1。
+ways.druid.boon.r2a.name,鐵皮樹甲
+ways.druid.boon.r2a.desc,受到傷害 −4%（道途上限 20%）。
+ways.druid.boon.r2b.name,獸穴之聲
+ways.druid.boon.r2b.desc,野獸信任 +15，群嚎治療 +10%。
+ways.druid.boon.r3a.name,月影利牙
+ways.druid.boon.r3a.desc,徒手/爪擊傷害 +5%（道途上限 45%）。
+ways.druid.boon.r3b.name,新生樹汁
+ways.druid.boon.r3b.desc,生機藥膏治療 +20%，疲勞消耗 −4%。
+ways.druid.boon.r4a.name,荊棘護衛
+ways.druid.boon.r4a.desc,受到傷害 −3%，魔法抗性 +10%。
+ways.druid.boon.r4b.name,夜翼靈視
+ways.druid.boon.r4b.desc,墜落傷害 −15%，夜視 +0.06。
+ways.druid.boon.r5a.name,太古巔峰
+ways.druid.boon.r5a.desc,武器/爪擊傷害 +6%（道途上限 45%）。
+ways.druid.boon.r5b.name,維爾德長老
+ways.druid.boon.r5b.desc,抗寒/抗熱 +8°，毒素抗性 +15%。
+ways.ranger.name,遊俠之道
+ways.ranger.short,遊俠
+ways.ranger.desc,精研特製箭矢、拉弓節律、野外陷阱、獵物追蹤與荒野求生技藝。
+ways.ranger.rank.1,斥候
+ways.ranger.rank.2,尋路者
+ways.ranger.rank.3,潛行獵手
+ways.ranger.rank.4,荒野巡守
+ways.ranger.rank.5,狩獵宗師
+ways.ranger.tenet.1,+ 和諧：追蹤並擊殺標記獵物；規避或側翼包抄道路伏擊。
+ways.ranger.tenet.2,+ 和諧：用野外陷阱捕獲敵人並與野獸結契。
+ways.ranger.tenet.3,− Harmony: Kill pacified wild beasts.
+ways.ranger.boon.r1a.name,遠望之眼
+ways.ranger.boon.r1a.desc,大地圖蹤跡 +120 m，發現 +40 m，箭術 +5。
+ways.ranger.boon.r1b.name,輕步無聲
+ways.ranger.boon.r1b.desc,疲勞消耗 −6%，潛行 +5。
+ways.ranger.boon.r2a.name,製箭匠藝
+ways.ranger.boon.r2a.desc,弓箭傷害 +4%（道途上限 45%）。
+ways.ranger.boon.r2b.name,巧手捕獸
+ways.ranger.boon.r2b.desc,陷阱部署 −25%，威力 +15%。
+ways.ranger.boon.r3a.name,獵手專注
+ways.ranger.boon.r3a.desc,標記獵物命中 +10，伏擊 +10%（上限 2.25×）。
+ways.ranger.boon.r3b.name,紮營老手
+ways.ranger.boon.r3b.desc,抗寒 +8°，防潮 +15%。
+ways.ranger.boon.r4a.name,游擊步法
+ways.ranger.boon.r4a.desc,受到傷害 −4%（道途上限 20%）。
+ways.ranger.boon.r4b.name,聽風辨勢
+ways.ranger.boon.r4b.desc,抗寒 +4°，規避遭遇 +8%。
+ways.ranger.boon.r5a.name,穿心之箭
+ways.ranger.boon.r5a.desc,弓箭傷害 +6%（道途上限 45%）。
+ways.ranger.boon.r5b.name,荒徑之主
+ways.ranger.boon.r5b.desc,疲勞消耗 −6%，潛行 +5，蹤跡 +80 m。
+ways.corsair.name,海盜之道
+ways.corsair.short,海盜
+ways.corsair.desc,彎刀與手銃節拍、海員步態、沿岸海圖以及縱橫各海的私掠特許狀。
+ways.corsair.rank.1,水手
+ways.corsair.rank.2,自由海盜
+ways.corsair.rank.3,私掠船員
+ways.corsair.rank.4,潮汐船長
+ways.corsair.rank.5,海洋領主
+ways.corsair.tenet.1,迎面直擊風暴與敵刃，絕不退讓甲板。
+ways.corsair.tenet.2,善待立誓船員，令愛船常保適航。
+ways.corsair.tenet.3,探索海灣之外的未知海域與失落寶藏。
+ways.artificer.name,工匠之道
+ways.artificer.short,工匠
+ways.artificer.desc,隨身磨刀石、符文刻痕、鍛莫充能、裝備拆解與宗師級養護。
+ways.artificer.rank.1,修補匠
+ways.artificer.rank.2,齒輪師
+ways.artificer.rank.3,符文鐵匠
+ways.artificer.rank.4,音律學者
+ways.artificer.rank.5,大工匠
+ways.artificer.tenet.1,令刀鋒、甲冑與器具常保精良狀態。
+ways.artificer.tenet.2,發掘失落的鍛莫機關與珍稀遺物。
+ways.artificer.tenet.3,不棄任何殘料，化廢鐵為利器。
+ways.vigilant.name,守望者之道
+ways.vigilant.short,守望者
+ways.vigilant.desc,銀輝劍油、耀光護盾、除魔學識，以及抵禦魔族與亡靈的城鎮防衛。
+ways.vigilant.rank.1,巡夜人
+ways.vigilant.rank.2,執燈者
+ways.vigilant.rank.3,審判官
+ways.vigilant.rank.4,銀盾騎士
+ways.vigilant.rank.5,大守望者
+ways.vigilant.tenet.1,挺身立於城鎮百姓與來犯大軍之間。
+ways.vigilant.tenet.2,獵殺躁動亡靈、魔族與嗜血夢魘。
+ways.vigilant.tenet.3,賜予亡者安息，維護凡塵法度。
+ways.ansei.name,劍聖安塞之道
+ways.ansei.short,安塞
+ways.ansei.desc,尤庫達劍歌者之道：靈能劍鋒、靜水招架與行雲流水的沙海步法。
+ways.ansei.rank.1,圓環初徒
+ways.ansei.rank.2,習劍者
+ways.ansei.rank.3,沙海決鬥家
+ways.ansei.rank.4,鋼鐵歌者
+ways.ansei.rank.5,一階安塞
+ways.ansei.tenet.1,以堂堂正正之鋼迎戰勁敵，絕不怯懦。
+ways.ansei.tenet.2,每日以冥想與架勢砥礪身心。
+ways.ansei.tenet.3,攜尤庫達的沉靜尊嚴行走天下諸邦。
+ways.synergy.wyrd_warden.name,維爾德守護者
+ways.synergy.wyrd_warden.epithet,維爾德守護者
+ways.synergy.wyrd_warden.desc,融合德魯伊草藥術與遊俠追蹤術：獸伴羈絆更深、採集更豐沛、荒野直覺更敏銳。
+ways.synergy.corsair_scout.name,海盜斥候
+ways.synergy.corsair_scout.epithet,海盜斥候
+ways.synergy.corsair_scout.desc,融匯沿岸航海與荒野追蹤，無論陸地還是海岸皆能疾速交鋒。
+ways.synergy.sapper.name,工兵
+ways.synergy.sapper.epithet,野戰工兵
+ways.synergy.sapper.desc,將精密陷阱、特製箭矢與符文工程及負重耐力融為一體。
+ways.synergy.witch_hunter.name,獵巫人
+ways.synergy.witch_hunter.epithet,獵巫人
+ways.synergy.witch_hunter.desc,以銀質箭頭與獵物追緝配合不屈的除魔學識，直擊黑暗強敵。
+ways.synergy.dawn_warden.name,黎明守護者
+ways.synergy.dawn_warden.epithet,黎明守護者
+ways.synergy.dawn_warden.desc,祝聖生機林地，並以日光般的堅韌庇護凡人聚落。
+ways.synergy.desert_strider.name,沙海行者
+ways.synergy.desert_strider.epithet,沙海行者
+ways.synergy.desert_strider.desc,將尤庫達步法與不知疲倦的偵察相合，縱橫沙丘與險峻邊疆。
+ways.synergy.dawn_singer.name,黎明歌者
+ways.synergy.dawn_singer.epithet,黎明歌者
+ways.synergy.dawn_singer.desc,融合劍歌者修為與守望者的輝光警戒或海盜的凌厲刀鋒。
+ways.synergy.resonance.name,雙道共鳴
+ways.synergy.resonance.epithet,雙道行者
+ways.synergy.resonance.desc,任意兩個啟用之道皆可共鳴，使事蹟成長加快 +5% 並獲得雙道稱號。
+input.action.cycleArrow,切換箭矢類型
+ways.arrow.standard,箭矢
+ways.arrow.broadhead,闊頭獵箭
+ways.arrow.silverBodkin,鍍銀破甲箭
+ways.arrow.venomBarbed,毒刺倒鉤箭
+ways.arrow.pitchFire,松脂火箭
+ways.arrow.hoarfrost,寒霜箭
+ways.arrow.aetherFlare,以太訊號箭
+ways.arrow.tag.std,普通
+ways.arrow.tag.brd,獵箭
+ways.arrow.tag.slv,銀錐
+ways.arrow.tag.vnm,毒箭
+ways.arrow.tag.fir,火箭
+ways.arrow.tag.frs,霜箭
+ways.arrow.tag.flr,訊號
+ways.arrow.cycled,箭囊已切換為 {name}（{count}）。
+ways.arrow.fallback,最後一支 {name} 已耗盡；改用普通箭矢。
+ways.arrow.noneCarried,行囊中沒有其他種類的箭矢。
+ways.arrow.campfireRelit,松脂火箭重新點燃了熄滅的營火。
+ways.arrow.flareLit,以太訊號焰明亮燃燒，吸引著周圍的目光。
+ways.fletch.batch5,製作 ×5
+ways.bow.sweetSpot,滿弦絕佳！
+ways.bow.overHoldCancel,雙臂乏力，弓弦鬆弛下來。
+ways.bow.pinningShot,斷筋箭遲緩了 {target}！
+ways.bow.interruptShot,一箭打斷了 {target} 的揮擊架勢！
+ways.bow.ambushShot,伏擊射擊！（{mult}倍）
+ways.trap.ironJaw,鐵顎捕獸夾
+ways.trap.briarCaltrops,荊棘鐵蒺藜
+ways.trap.pitchFirepot,松脂火罐
+ways.trap.huntersLure,獵人誘餌
+ways.trap.frostVenomSnare,霜毒套索
+ways.trap.arming,正在佈設 {name}...
+ways.trap.tossing,正在投擲 {name}...
+ways.trap.placed,{name} 已佈設。
+ways.trap.reclaimed,已回收 {name}。
+ways.trap.reclaimHint,[E] 回收 {name}
+ways.trap.capReached,已佈設 {cap} 處陷阱；最早的一處無害彈開。
+ways.trap.busy,此刻無法佈設陷阱。
+ways.trap.winded,氣息不穩，無法佈設陷阱。
+ways.trap.cancelled,陷阱佈設被打斷。
+ways.trap.triggered,{name} 咬住了 {target}！
+ways.trap.detonated,你的箭矢引爆了 {name}！
+ways.trap.lureActive,誘餌的氣味與輕響吸引著附近的敵人。
+ways.trap.coopDisabled,連線模式下無法使用野外陷阱。
+ways.hud.trapsChip,陷阱
+ways.bushcraft.fieldDress,現場剝解
+ways.bushcraft.fieldDressDone,已處理 {target}：{loot}。
+ways.bushcraft.fieldDressNothing,已經沒有可取用的部位了。
+ways.bushcraft.bivouacSet,斥候露營搭好——身處荒野仍得安眠。
+ways.bushcraft.bivouacGuarded,你的羈絆夥伴正守望著營地。
+ways.ranger.blaze.name,刻畫路標
+ways.ranger.blaze.automapNote,路標記號
+ways.ranger.blaze.marked,你在地面劃下粉筆路標，並在地圖上做好標記。
+ways.track.wildTrail,新鮮足跡
+ways.track.campTrail,覓食足跡
+ways.track.woundedPrey,負傷獵物
+ways.track.whisperBlood,新鮮的緋紅血滴在前方標出負傷獵物的去向。
+ways.track.whisperPaw,泥土中深陷的爪印——不久前有猛獸經過。
+ways.track.whisperClaw,鋒利的爪痕劃過前方的地面。
+ways.track.whisperHoof,沉重的蹄印橫穿小徑。
+ways.track.whisperDrag,緩慢沉重的拖拽溝痕刻在塵土中。
+ways.track.whisperBoot,新鮮的靴印向前延伸——附近有盜匪或斥候。
+ways.track.quarryLocked,已標記獵物：{name}。
+ways.track.listenHeard,門後傳來腳步聲（{count}）。
+ways.track.coldDraft,附近石壁間傳來一絲微弱的冷風。
+ways.track.intelTopicLabel,交換古道蹤跡情報
+ways.track.intelQuestion,斥候與旅人從大路上帶來了什麼消息？
+ways.track.intelHudGranted,已從當地蹤跡報告獲得道路情報（24小時）。
+ways.track.intelAlreadyDone,你今日已在本省交換過蹤跡記錄，日出後再來吧。
+ways.track.intelReplyHotspot,你交換了道路標記與警示，得知 {place} 附近新近出現蹤跡。
+ways.track.intelReplyTavern,你與酒館常客比對路標與傳聞，今日行路更為安穩。
+ways.track.intelReplyTraveler,你與爐火旁的旅人比對路標，為明日規劃了更安全的小徑。
+ways.track.travelerIntelOpt,[蹤跡筆記] 比對道路標記與足跡
+ways.druid.form.wolf,林狼
+ways.druid.form.bear,巨熊
+ways.druid.form.bat,巨型蝙蝠
+ways.druid.form.spriggan,荊棘樹精
+ways.druid.shift.enter,你的骨骼順應荒野——化身為{form}。
+ways.druid.shift.revert,荒野形態退去，你重新恢復凡人之軀。
+ways.druid.shift.lockedRank,德魯伊之道尚不夠深厚，無法化身為{form}。
+ways.druid.shift.lockedLycan,海爾辛之血佔據上風；獸性主宰你時，德魯伊形態不會回應。
+ways.druid.shift.lockedOnline,與其他旅者同行時無法編織荒野形態。
+ways.druid.shift.lockedDisabled,德魯伊變形目前已在你的設定中關閉。
+ways.druid.shift.noCast,唯有荊棘樹精能在荒野形態下施法。
+ways.druid.shift.noSpyglass,野獸的雙眼無法透過望遠鏡觀察。
+ways.druid.bat.featherGrace,一股林間清風托住了你的墜落。
+ways.druid.bat.winded,雙翼疲憊失去升力——快找落腳處！
+ways.druid.bat.warded,奧術結界壓低了你的雙翼。
+ways.druid.ability.howl.name,群狼長嚎
+ways.druid.ability.howl.cast,你的嚎叫迴盪荒野，呼應同族並嗅到{count}個生靈的氣息。
+ways.druid.ability.roar.name,巨熊怒吼
+ways.druid.ability.roar.cast,雷鳴般的怒吼震顫你面前的土地。
+ways.druid.ability.sonar.name,回聲定位
+ways.druid.ability.sonar.cast,尖銳的鳴叫從黑暗中的{count}道身影迴盪而歸。
+ways.druid.ability.cooldown,{ability}還需{secs}秒才可再次呼喚。
+ways.druid.ability.needForm,呼喚荒野之聲前，請先化作荒野形態。
+ways.druid.commune.name,與大地共鳴
+ways.druid.commune.start,你屈膝傾聽樹根、清風與磐石的低語……
+ways.druid.commune.combat,兵刃出鞘時無法與大地共鳴。
+ways.druid.commune.cooldown,大地不久前剛剛回應過你；請稍候再試。
+ways.druid.commune.result,大地回應：{summary}
+ways.druid.weather.name,天象調和
+ways.druid.weather.cast,你向吉納萊絲獻上靜默祈禱；天色漸趨和緩。
+ways.druid.weather.cooldown,每日僅可向蒼穹祈請一次。
+ways.druid.weather.lockedRank,天象調和需達到維德看護者階位方可開啟。
+ways.druid.town.warn,鎮民對你的荒野形態驚恐退避——在衛兵介入前恢復人形。
+ways.druid.town.guard,城鎮衛兵正趕來將荒野猛獸驅逐出街道！
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,風之眷顧
+ways.druid.hud.tideSkin,潮汐之膚
+ways.druid.lich.taintConsecrate,亡靈的污穢令生機樹林抗拒；請先掩藏本質或淨化污穢。
+ways.wildbond.defaultName,荒野夥伴
+ways.wildbond.stance.wait,停留
+ways.wildbond.stance.defensive,護衛
+ways.wildbond.stance.aggressive,狩獵
+ways.wildbond.stance.follow,隨行
+ways.wildbond.trust.kin,至交
+ways.wildbond.trust.loyal,忠誠
+ways.wildbond.trust.wary,穩重
+ways.wildbond.trust.skittish,膽怯
+ways.wildbond.needWay,立誓德魯伊之道或遊俠之道，方可締結荒野羈絆。
+ways.wildbond.notBeast,唯有荒野中未馴之獸能回應荒野羈絆。
+ways.wildbond.needSprigganRank,唯有德魯伊之道的心木守護者才能與樹精締結羈絆。
+ways.wildbond.capFull,你的荒野羈絆名額已滿（{cur}/{max}）。
+ways.wildbond.tooFierce,這頭野獸仍過於兇猛，尚不願聽從你的呼喚。
+ways.wildbond.needCalmOrLure,締結羈絆前，請先安撫野獸或獻上野心誘餌。
+ways.wildbond.bonded,{name}回應了你的呼喚，與你並肩同行。
+ways.wildbond.packFull,{name}最多只能攜帶{max}件物品。
+ways.wildbond.epithetEarned,深厚信賴綻放——你的夥伴從此名為{name}。
+ways.wildbond.petted,{name}溫暖地依偎在你的手掌旁。
+ways.wildbond.needPoultice,你沒有生機敷膏來照料夥伴。
+ways.wildbond.fed,{name}敷上生機敷膏，體力與信賴皆已恢復。
+ways.wildbond.epithetLocked,先與{name}建立更深信賴，再選擇稱號。
+ways.wildbond.renamed,你的夥伴現已更名為{name}。
+ways.wildbond.whistle.name,喚獸哨
+ways.wildbond.whistle.none,哨聲傳遍荒野，卻無羈絆野獸回應。
+ways.wildbond.whistle.called,清脆的哨聲將你的荒野夥伴喚回身側。
+ways.wildbond.rescuedItems,荒野羈絆暫息：已將攜帶的{count}件物品歸還至你的行囊。
+ways.wildbond.tameTitle,荒野羈絆：{name}
+ways.wildbond.tamePrompt,這隻生靈平靜地注視著你。是否締結荒野羈絆？
+ways.wildbond.opt.bond,締結為荒野夥伴
+ways.wildbond.statusLine,生命：{hp}/{maxHp}  ·  信賴：{trust}%（{tier}）  ·  {stance}
+ways.wildbond.opt.pet,輕撫稱讚
+ways.wildbond.opt.feed,用生機敷膏照料
+ways.wildbond.opt.pack,打開馱囊（{cur}/{max}）
+ways.wildbond.opt.stance,切換姿態（{stance}）
+ways.wildbond.stanceSet,{name}姿態：{stance}。
+ways.wildbond.opt.epithet,選擇稱號
+ways.wildbond.opt.dismiss,放歸荒野
+ways.wildbond.dismissedItems,{name}回歸荒野。{count}件物品已歸還至你的行囊。
+ways.wildbond.dismissed,{name}安然回歸荒野。
+ways.wildbond.recovered,{name}已休養恢復，重新回到你身邊。
+ways.wildbond.townWait,{name}正耐心地在城牆外等候。
+ways.wildbond.knockedOut,{name}退去舔舐傷口，恢復後將自行歸來。
+ways.wildbond.levelUp,{name}變得更加兇猛（{lvl}級）！
+ways.wildbond.roster.head,荒野羈絆夥伴（{used}/{cap}）
+ways.wildbond.roster.trust,信賴 {n}%（{tier}）
+ways.wildbond.epithet.1,影皮
+ways.wildbond.epithet.2,棘顎
+ways.wildbond.epithet.3,逐風
+ways.wildbond.epithet.4,護林
+ways.wildbond.epithet.5,灰牙
+ways.wildbond.epithet.6,追月
+ways.wildcraft.disabled,德魯伊野外採藥製劑當前已停用。
+ways.wildcraft.needRank,加深德魯伊之道方可配製{name}。
+ways.wildcraft.needHerbs,採集更多草藥（{family}）方可配製{name}。
+ways.wildcraft.crafted,已配製{count}份{name}。
+ways.wildcraft.grove.combat,兵刃出鞘時無法種下聖林。
+ways.wildcraft.grove.wildOnly,聖林之種只能在開闊的荒野土壤中生根。
+ways.wildcraft.grove.water,種子無法在水面上生根。
+ways.wildcraft.grove.occupied,砌石與哨所窒息了此處土壤；請尋找未被觸動的荒野土地。
+ways.wildcraft.poulticeUsed,生機敷膏彌合傷口，舒緩旅途勞頓。
+ways.wildcraft.grovePlanted,翡翠嫩芽化作生機聖所，庇護此地{days}天。
+ways.wildcraft.hearthbloomUsed,爐花熱飲的暖意散開，穩住氣息與筋骨。
+ways.wildcraft.wyrdPitchUsed,樹脂與荒野毒液將在90秒內附著於你的攻擊。
+ways.wildcraft.lureReady,在野獸近旁持用野心誘餌，或將其與獵手誘餌配合使用。
+ways.wildcraft.forage.doneToday,今日此處自然生長的草藥已被你採盡。
+ways.wildcraft.forage.found,你從林下灌叢中採集了{count}株野生草藥。
+ways.wildcraft.livingPoultice,生機敷膏
+ways.wildcraft.livingPoultice.desc,在25秒內恢復35%生命，清除流血與僵硬，或治療羈絆野獸。
+ways.wildcraft.wildheartLure,野心誘餌
+ways.wildcraft.wildheartLure.desc,吸引並安撫野獸（締結羈絆時+15信賴），並強化獵手誘餌。
+ways.wildcraft.sacredGroveSeed,聖林之種
+ways.wildcraft.sacredGroveSeed.desc,非戰鬥時種下標註於地圖的生機聖所，庇護宿營休息（-75%伏擊）。
+ways.wildcraft.hearthbloomSteep,爐花熱飲
+ways.wildcraft.hearthbloomSteep.desc,暖身草茶，穩定耐力恢復並緩解嚴寒或疲倦。
+ways.wildcraft.wyrdPitchResin,維德松脂與毒液樹脂
+ways.wildcraft.wyrdPitchResin.desc,為利爪塗覆90秒毒脂，延長武器毒素時間（+20%），並令遊俠特製箭矢與套索產量提升至1.5倍。
+ways.wildcraft.hud.meta,野外草藝
+ways.wildcraft.wyrdPitchActive,維德松脂生效中（{secs}秒）
+ways.wildcraft.poulticeActive,生機敷膏恢復中（{secs}秒）
+ways.wildcraft.groveMapLabel,聖林
+ways.wildcraft.family.leaf,任意葉片或花朵
+ways.wildcraft.family.berry,任意漿果或果實
+ways.wildcraft.family.root,任意根莖、樹皮或苔蘚
+ways.wildcraft.family.rare,任意野生菌菇或稀有草藥
+ways.druid.notice.title,荒野低語
+ways.druid.notice.activeBody,伐木工與吉納萊絲朝聖者提及附近荒野的異動：{event}。追隨綠風，療癒大地。
+ways.druid.notice.ambientBody,吉納萊絲祭司察覺本省荒野邊緣獸群躁動、樹根腐敗。步入開闊荒野，回應自然召喚。
+ways.druid.nature.resolved,平衡重歸{site}；荒野得以暢快呼吸。
+ways.druid.nature.groveKeepers,林地守望者
+ways.druid.nature.blightCult,疫病播撒者
+ways.druid.nature.blightedGrove.c1,1. 驅逐[{f2}]並淨化受污染的祭壇
+ways.druid.nature.blightedGrove.c2,2. 以樹精儀式或聖林之種和平淨化樹根（恢復 / 變化）
+ways.druid.nature.blightedGrove.c3,3. 任由樹林聽天由命
+ways.druid.nature.cagedBeast,籠中之獸
+ways.druid.nature.poachers,偷獵者
+ways.druid.nature.poacherCamp.c1,1. 破壞套索並驅走[{f2}]（荒野羈絆加成）
+ways.druid.nature.poacherCamp.c2,2. 以巨熊形態或凜然威勢震懾獵戶（市井見聞）
+ways.druid.nature.poacherCamp.c3,3. 買下野獸的自由（150金幣）
+ways.druid.nature.poacherCamp.c4,4. 逕直走過，不加干涉
+ways.druid.nature.wilds,荒野
+ways.druid.nature.cursedAlpha,受折磨的獸王
+ways.druid.nature.cursedBeast.c1,1. 謹慎制服野獸（生命低於35%時停火5秒以供淨化）
+ways.druid.nature.cursedBeast.c2,2. 從遠處安撫詛咒（恢復 / 變化）
+ways.druid.nature.cursedBeast.c3,3. 遠遠繞開這頭野獸
+ways.druid.nature.loggers,伐木隊
+ways.druid.nature.encroachment.c1,1. 在村莊與聖林之間劃定平衡之界（禮儀 / 樹精 / 聖林之種）
+ways.druid.nature.encroachment.c2,2. 將[{f2}]逐出神聖林地
+ways.druid.nature.encroachment.c3,3. 留待伐木工與森林自行了斷紛爭
+ways.druid.nature.ceasefire,受折磨的獸王腳步踉蹌——盟友停手5秒，讓你得以淨化詛咒！
+ways.druid.nature.blightedGrove.c4,2. 站在[{f2}]一邊採集腐化樹汁
+ways.druid.nature.poacherCamp.c2atk,2. 協助[{f2}]奪取獵物以換取毛皮分成
+ways.druid.nature.cursedBeast.c4,2. 直接獵殺受折磨的野獸並取下毛皮
+ways.druid.nature.encroachment.c4,2. 站在[{f2}]一邊為村莊砍伐木材
+ways.wildcraft.ui.satchel,荒野草藥隨身袋
+ways.wildcraft.ui.forage,採集野生植物
+ways.wildcraft.ui.prepare,配製
+ways.trap.disabled,遊俠陷阱目前已關閉。
+ways.trap.blocked,現在無法佈設陷阱。
+ways.druid.form.noCast,野獸形態下無法施放法術。
+ways.fletch.title,野外製箭
+ways.arrow.selectStandard,選用普通箭矢
+ways.holdup.trailSensePrompt,前方新鮮的足跡與壓低的耳語，洩漏了路旁潛伏的埋伏。
+ways.holdup.trailSenseSlip,[尋蹤直覺] 遠遠繞開，悄無聲息地穿過
+ways.holdup.trailSenseFlank,[潛行獵手] 逆風繞行，悄然包抄其首領側翼
+ways.holdup.trailSenseWalkIn,堂堂正正走上前去正面迎戰
+ways.holdup.trailSenseEvaded,你悄然沿著山脊繞過，將劫匪留在空無一人的道路旁苦等。
+ways.holdup.trailSenseFlanked,你悄無聲息地滑入高處側翼，他們的首領正落在你的瞄準之中。
+ways.travel.turnTablesOpt,[潛行獵手] 反客為主 — 悄然繞至側翼包抄
+ways.travel.turnTablesDone,趁劫掠者緊盯大路之時，你悄然繞至側翼；他們的首領已被標記為你的獵物。
+ways.druid.nature.seedSpent,已種下 1× 聖林之種
+ways.druid.cursedBeast.title,跪伏的{name}
+ways.druid.cursedBeast.prompt,飽受折磨的獸王在黑暗疫病中顫抖跪伏。趁瘋狂重燃之前迅速行動。
+ways.druid.cursedBeast.optCleansePoultice,淨化並放歸（消耗 1× 活體敷膏）
+ways.druid.cursedBeast.optCleanseSpriggan,淨化並放歸（荊棘樹精儀式）
+ways.druid.cursedBeast.optCleanseRoll,淨化並放歸（恢復 / 變化）
+ways.druid.cursedBeast.optBond,結為荒野夥伴（荒野之絆）
+ways.druid.cursedBeast.optLeave,平靜離開
+ways.druid.cursedBeast.cleanseFail,黑暗疫病反噬了你的儀式；巨獸再度撲入戰局！
+ways.druid.cursedBeast.cleansedPoultice,活體敷膏吸出了疫病。重獲自由的{name}躍入荒野，留下了{herb}。
+ways.druid.cursedBeast.cleansed,詛咒在翡翠微光中破碎。重獲自由的{name}躍入荒野，留下了{herb}。
+ways.wildcraft.lureCalmed,野心誘餌安撫了附近 {count} 頭野獸；走近即可締結荒野之絆。
+ways.wildbond.opt.rename,重新命名
+ways.wildbond.opt.saveName,儲存
+ways.ui.harmonyExplain,+30 契合：道途功績 +10% · −30 失衡：道途被動加成減半。
+ways.dialogue.epithetGreet,幸會，{epithet}。{greeting}
+hotspots.hud.dangerZone,危險區域
+ways.overworld.windLabel,風向：{dir}
+ways.overworld.windCalm,風向：無風
+ways.ui.unlocksTitle,按階級解鎖
+ways.ui.howToUseTitle,如何使用能力
+ways.druid.tenet.4,− 和諧：站隊盜獵者或枯萎，或在獸形下觸發城鎮警報。
+ways.ranger.tenet.4,− 和諧：用陷阱傷及市民，或站在劫匪一邊對抗守衛與旅人。
+ways.druid.unlock.r1,森狼形態（+30%速度、夜視）、群狼嚎叫、大地共鳴、野性羈絆（1隻野獸）、藥敷與野心誘餌。
+ways.druid.unlock.r2,巨熊形態（+35%生命、熊吼）、輕柔採摘（+1草藥）、聖林之種與爐花浸液。
+ways.druid.unlock.r3,巨蝠形態（飛行、空中聲吶、4秒緩落）、天候和諧、古林松脂。
+ways.druid.unlock.r4,荊棘樹精形態（-25%法力、+20%施法速度、百獸安寧）、潮汐之膚（水下呼吸、+60%游泳；亞龍人R-III）、第2隻野性夥伴。
+ways.druid.unlock.r5,原始進化（形態巔峰屬性與魔族級利爪；+20%徒手/利爪成長）。
+ways.ranger.unlock.r1,箭矢：闊頭、銀簇（銀）、毒箭與乙太照明箭；鐵獸夾、荊棘鐵蒺藜、獵人誘餌；野性羈絆（1隻野獸）；蹤跡660公尺；順風潛行（-15%）。
+ways.ranger.unlock.r2,松脂火箭與霜箭；火油罐與寒毒套索；定身射擊；斥候露營；冷風密道感應；蹤跡720公尺。
+ways.ranger.unlock.r3,銀簇→秘銀；獵物+10%破甲與側翼伏擊；順風（-22%）；蹤跡780公尺。
+ways.ranger.unlock.r4,最大布設陷阱 4→5；蹤跡840公尺。
+ways.ranger.unlock.r5,銀簇→魔族；獵物+20命中與+35%伏擊；順風（-30%）；蹤跡900公尺。
+ways.druid.howto.1,野性形態、嚎叫/熊吼/聲吶、共鳴、天候和諧與獸笛會自動加入法術書——將它們拖到快捷欄1–0。
+ways.druid.howto.2,施放一次野性形態法術即可變身（第三人稱）；再次施放同一形態可恢復凡人之軀。
+ways.druid.howto.3,在下方野外草藥袋中採集並調製草藥，然後從背包或快捷欄使用。
+ways.ranger.howto.1,透過背包→使用、快捷欄、CycleArrow按鍵（設定›控制）或點擊HUD箭數選擇特殊箭矢；在製箭中批量製作。
+ways.ranger.howto.2,透過背包→使用或快捷欄布置陷阱；對已觸發的鐵獸夾按E收回，或射擊火油罐/套索將其引爆。
+ways.ranger.howto.3,對著3D足跡按E或查看即可鎖定獵物；標記路徑與獸笛會自動加入法術書。
+ways.ui.quickActionsTitle,快捷操作
+ways.ui.hotbarSlotted,{ability} 已放入快捷欄 {slot}。
+ways.ui.actRevertForm,恢復形態
+ways.ui.actCycleArrow,箭矢：{name}
+ways.ui.actLockQuarry,鎖定獵物
+ways.ui.actBlazeTrail,標記路徑
+ways.ui.actWhistle,喚獸哨
+ways.ui.actWorldOnly,僅在實機遊玩中可用。
+ways.prey.boardTitle,難覓獵物：{name}
+ways.prey.boardBody,當地獵人在{region}的{dir}方向目擊了{name}。追蹤並獵殺這頭猛獸可獲得{gold}金幣和獵人聲望。
+ways.prey.boardFrom,當地追蹤者
+ways.prey.accepted,已標記稀有獵物：{name}（{dir}）。
+ways.prey.spotted,前方有新鮮足跡——{name}就在附近遊蕩！
+ways.prey.slain,已獵殺稀有獵物：{name}！獲得{gold}金幣與{deeds}里程碑功績。
+ways.druid.holdup.optBearRoar,[熊形態] 向強盜咆哮——威嚇他們
+ways.druid.holdup.bearTriumph,震耳的熊吼擊潰了他們的膽量——他們丟下{gold}金幣逃進了灌木叢！
+ways.druid.holdup.bearFled,原始的咆哮震動了道路；強盜們面色發白，不戰而散。
+ways.druid.holdup.bearFail,走投無路的強盜頂住了你的咆哮，拔出兵刃撲了過來！
+ways.rumor.topicLabel,荒野傳聞
+ways.rumor.question,旅人們有沒有提起這片土地上的怪異蹤跡或異動？
+ways.rumor.replyHotspot,一位老練的斥候低聲道：「陰影正在{region}的{place}附近聚集，我已替你標記了小徑。」
+ways.rumor.replyNature,草藥師們低語著，{region}的{site}附近荒野正躁動不安。
+ways.rumor.replyPrey,爐邊的獵人們壓低聲音談論著在{region}遊蕩的{prey}。
+ways.rumor.replyFallback,經驗豐富的旅人分享了穿越{region}的隱秘山道，使你的行程更加輕鬆。
+ways.rumor.alreadyHeard,你今天已在這片行省打聽過荒野傳聞，日出後再來吧。
+ways.rumor.hudReward,獲得了荒野情報（+10 道途功績）。
+ways.track.class.boot,靴印
+ways.track.class.paw,獸蹤
+ways.track.class.claw,爪痕
+ways.track.class.hoof,蹄印
+ways.track.class.drag,拖痕
+ways.track.size.lone,單個
+ways.track.size.few,數個
+ways.track.size.many,眾多
+ways.track.owWho,蹤跡：{name}
+ways.track.owWhoSize,{name}（{count}）
+ways.track.campClass,營火煙跡（{cls}）
+ways.track.campWho,營地：{name}
+ways.track.campWhoSize,營地：{name}（{count}）
+ways.track.whisperWho,前方地面留有{name}的新鮮蹤跡。
+ways.track.whisperWhoSize,前方延伸著{name}（{count}）的新鮮蹤跡。
+ways.wildcraft.forageOutdoorsOnly,必須在戶外乾燥地面上才能採集。
+ways.druid.ability.spriggan.name,自然感知
+ways.spell.innateDesc,泰姆瑞爾道途固有能力（0法力）。拖到快捷欄或直接施放。
+ways.spell.cannotDelete,固有道途能力無法刪除。
+ways.trap.craftJaw,鐵獸夾 (20金)
+ways.trap.craftCaltrops,鐵蒺藜 (20金)
+ways.trap.craftLure,誘餌 (20金)
+ways.trap.craftFirepot,火油罐 (35金)
+ways.trap.craftSnare,寒毒套索 (35金)
+ways.trap.crafted,已製作 {count}× {name}（零件{cost}金）。
+ways.trap.needGold,需要{cost}金幣購買陷阱零件。
+ways.trap.needRank,需要遊俠之道{r}階以上。
+ways.arrow.venomApplied,毒箭使目標中毒。
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,天氣調和只能在露天施放。
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,野性形態之聲
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,斥候露營生效：無僵硬，伏擊機率-50%。
+ways.spell.badge,之道能力
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,已鎖定獵物：{name}（120秒）— 指南針追蹤並附帶戰鬥加成。
+ways.quarry.noneNearby,45公尺內沒有敵人或新鮮足跡。
+ways.ui.actLockQuarryTip,將45公尺內最近的敵人或足跡標記為獵物（120秒）。
+ways.ui.reflectRequired,需在營地、聖地、住所或旅店休息（省思之道）時才能更改誓言、協同與稱號。
+ways.ui.reflectActive,省思中 — 可更改誓言、協同與稱號。
+ways.rest.sacredGrove,聖林庇護所已啟用：營地溫暖、伏擊風險 -75%，並已解鎖「省察己道」。
+ways.druid.nature.spawned,前方荒野出現異動：{site}。
+ways.druid.nature.cursedSlain,{site}在戰鬥中倒下；荒野恢復寂靜，但疫害未被淨化。
+ways.druid.nature.failedHeader,事件失敗：{name}
+ways.druid.nature.consequencesHeading,後果：
+ways.druid.nature.poacherBeastSaved,獲救的野獸已重獲自由——靠近即可結成荒野羈絆。
+ways.druid.nature.poacherBeastLost,在驅逐盜獵者之前，受困的野獸已經死去。
+ways.druid.nature.sidedAgainst,你站到了[{foe}]一邊，對抗荒野。
+ways.druid.nature.abandoned,在恢復平衡之前，你離開了空地。
+ways.druid.nature.leftAlone,你沒有打擾這片空地便離開了。
+ways.druid.nature.deedsGain,+{n} 德魯伊功績
+ways.druid.nature.harmonyChange,{delta} 德魯伊和諧度
+ways.druid.nature.kynarethRep,{delta} 凱娜瑞絲聲望
+ways.druid.nature.noDeeds,未獲得德魯伊里程碑功績
+ways.druid.nature.blightUnpurged,疫害未被淨化

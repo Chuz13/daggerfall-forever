@@ -67,6 +67,9 @@ import { fpArm, hasAmmoFor } from '../fpArm.js';
 import { playerFp3dOn, playerTp3dOn } from '../../characters/npcBodies.js';
 import { ammoCountFor } from '../../systems/inventory.js';   // AUDIT 68 S27-ammoCount-dup: the quiver's count, from the spend law's own module
 import { getPref } from '../../systems/uiPrefs.js';   // MWA1: the arms switch
+import { updateBowDrawCadence, sampleBowReleaseCadence } from '../../systems/ways/rangerBow.js';
+import { getActiveQuarry } from '../../systems/ways/rangerTracking.js';
+import { bowFastPace } from '../bowBloom.js';
 import { morrowindDataCount, morrowindDataFingerprint, registerMorrowindData, morrowindDataCounted, countMorrowindArchives } from '../../scenes/dataSource.js';   // MWA1: are the archives attached; AUDIT 65 XL-6: and measured; MW-EARLY: and counted
 import { mwRaceId } from '../../formats/morrowind/mwNpc.js';   // TR2: the one race-id spelling
 import { TEMPLATES } from '../../systems/useItem.js';   // MW-D51: the Torch template - the lit light the Morrowind hand holds
@@ -96,6 +99,7 @@ import { createHandheldTorches, isHeldLight } from '../../systems/handheldTorche
 import { lanternAtWaist } from '../../systems/playerTorch.js';   // HT-WAIST: a lantern hung at the waist is in no hand - the ladder, the Morrowind body and the sprite ask the one question
 import { liveVampirism } from '../../systems/racialLive.js';   // PORTRAIT3D: a vampire's body wears the race's vampire head
 import { isTransformedLycanthrope, liveLycanthropy } from '../../systems/lycanthropy.js';   // WW1: Weapon Widget's FPSWeaponClone, beside the machine; AUDIT-EOTB2: the sprite's form
+import { isDruidWildForm } from '../../systems/ways/druidForms.js';
 import { concealmentFlags } from '../../systems/effects.js';   // EOTB-IL: PlayerBillboard.UpdateMaterial reads the player's own IsInvisible / IsAShade / IsBlending
 import { getBool, getInt } from '../../systems/settings/settings.js';   // EOTB-IL: PlayerBillboard.LateUpdate reads DaggerfallUnity.Settings.BowDrawback
 import { modSetting } from '../../systems/modSettings.js';   // WW1: its Enabled
@@ -119,7 +123,8 @@ import { isDfuCastMode, isTacticalCasting, tacticalCastElement, tacticalCastFram
 import { isStaminaWinded, setStaminaCueListener } from '../combatStamina.js';
 import { kickFx } from '../technique/techniqueFx.js';
 import { showWord } from '../../ui/hitNumbers.js';
-import { combatSimScale, onPlayerEnvHit } from '../combatFeel.js';
+import { combatSimScale, combatFeelScale, onPlayerEnvHit } from '../combatFeel.js';
+import { prefersReducedMotion } from '../../systems/hitFlash.js';
 import { playerHarmedWithin } from '../../systems/harmMark.js';   // RIFLE-STANCE: a foe's harm on the player - the fight a long gun's aim reads
 import { RIFLE_EASE } from '../gun/rifleStance.js';
 import { drawnPiece } from '../../net/appearanceLaw.js';   // APPEARANCES: a held weapon's look
@@ -509,6 +514,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
   // a class that forbids Hand-to-Hand throws no punch: said once a press, not every frame the button is held
   let fistsSaidAt = -Infinity;
   playerWeapon.fistsRefused = () => {
+    if (isDruidWildForm(entity)) return false;
     if (!fistsForbidden(entity?.career)) return false;
     if (performance.now() - fistsSaidAt > FISTS_SAY_MS) say(t('combat.fistsForbidden', 'Your class forbids Hand-to-Hand. You cannot fight with bare fists.'));
     fistsSaidAt = performance.now();
@@ -751,6 +757,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
    *  optional chain below is the shape syncWorn itself uses for the
    *  right hand, and it asks without writing. */
   const shieldItem = () => {
+    if (isDruidWildForm(entity)) return null;
     const item = entity?.equip?.slots?.[EQUIP_SLOTS.LeftHand] ?? null;
     if (!item) return null;
     // AUDIT HORIZONTAL E2 (bible/04-Characters/Wardrobe.md section 5): the sprite is the shield as it is drawn - a look worn
@@ -830,7 +837,8 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
     const beast = !!entity && isTransformedLycanthrope(entity), wolf = !!fpArm.wolfStanding?.();
     fpArm.setStandIn?.(beast ? !(wolf && isMwWerewolf(entity)) : wolf);
     playerTp3dOn();
-    fpArm.setFpOff?.(!playerFp3dOn() || (!fpArm.canThirdPerson() && eotbCamera.thirdPerson()));
+    const druidWild = !!entity && isDruidWildForm(entity);
+    fpArm.setFpOff?.(!playerFp3dOn() || druidWild || (!fpArm.canThirdPerson() && eotbCamera.thirdPerson()));
   };
   bindArm();
   // LAYERED-DUAL (2026-10-30, the owner: "We need to find a way to implement duel wielding perfectly"): a pair's right
@@ -980,6 +988,14 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
     // It is ApplyWeapon's FIRST arm (:735-739), so it wins over both
     // hands without disturbing either cache.
     const claws = racialFpsWeapon(entity);
+    // WAYS-W3: In Druid Wild Form, fight strictly with Primal Resonance claws (weapon === null)
+    // without unequipping entity.equip.slots (preserving 40% RightHand weapon enchant resonance).
+    if (!claws && isDruidWildForm(entity)) {
+      playerWeapon.updateHands(null, null);
+      playerWeapon.leftBusy = false;
+      playerWeapon.applyWeapon(null);
+      return;
+    }
     const slots = entity.equip?.slots;
     if (!slots) { if (claws) playerWeapon.weapon = claws; return; }
     playerWeapon.updateHands(slots[EQUIP_SLOTS.RightHand] ?? null, slots[EQUIP_SLOTS.LeftHand] ?? null);
@@ -2086,10 +2102,46 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
             : null,
         );
       }
+      // WAYS-W2: modernMouseCombat=ON x BowDrawback=True — RMB cleanly cancels bow draw!
+      const isBowDrawingNow = !!(playerWeapon.machine.isBow && playerWeapon.machine.state === 'StrikeUp');
+      const modernMouseCancel = getPref('modernMouseCombat') === true && blkInputHeld && isBowDrawingNow;
+      const bowCancelHeld = activateHeld() || modernMouseCancel;
+      // WAYS-W2: step Hunter's Cadence (BowDrawback True draw timer OR False 0.35s post-refill rhythm + 4-mode over-hold)
+      const isHoldingBow = playerWeapon.weapon && (playerWeapon.weapon.templateIndex === 129 || playerWeapon.weapon.templateIndex === 130);
+      let overHoldCancelled = false;
+      if (isHoldingBow) {
+        const bowDrawbackOn = getBool('Controls', 'BowDrawback');
+        updateBowDrawCadence(dt, {
+          paused: !!technique?.blocked?.() || paralyzed,
+          drawing: isBowDrawingNow,
+          bowDrawback: bowDrawbackOn,
+          weapon: playerWeapon.weapon,
+          entity,
+          quarryMarked: Boolean(getActiveQuarry()),
+          paceFilled: bowDrawbackOn ? 1 : bowFastPace().filled,
+          prefersReducedMotion: prefersReducedMotion(),
+          combatFeelScale: combatFeelScale(),
+          say,
+          onCancelDraw: () => {
+            overHoldCancelled = true;
+            playerWeapon.gesture(0, 0, true, dt, Math.max(c?.clientWidth ?? 1, c?.clientHeight ?? 1), { cancelHeld: true });
+          },
+        });
+      } else {
+        // #5a: release/switch away from bow smoothly restores FOV zoom to 0
+        updateBowDrawCadence(dt, { drawing: false, bowDrawback: true });
+      }
       // AUDIT TECH1: no gesture while a technique's leap or dash is in the air - its strike is the landing's
-      const strike = !paralyzed && !blk.blocking && c && canAttack && !armLoosing && !techniqueFlying()
-        ? playerWeapon.gesture(_dx, _dy, _held, dt, Math.max(c.clientWidth, c.clientHeight), { cancelHeld: activateHeld() })   // AUDIT 28 W12
+      const strike = !overHoldCancelled && !paralyzed && (!blk.blocking || modernMouseCancel) && c && canAttack && !armLoosing && !techniqueFlying()
+        ? playerWeapon.gesture(_dx, _dy, _held, dt, Math.max(c.clientWidth, c.clientHeight), { cancelHeld: bowCancelHeld })   // AUDIT 28 W12 & WAYS-W2 RMB cancel
         : null;
+      if (strike && isHoldingBow) {
+        const bowDrawbackOn = getBool('Controls', 'BowDrawback');
+        playerWeapon._lastBowCadence = sampleBowReleaseCadence({
+          weapon: playerWeapon.weapon,
+          bowDrawback: bowDrawbackOn,
+        });
+      }
       if (strike) fpAttack(strike, dt);
       _dx = 0; _dy = 0;
       // AUDIT 23 (C9): the strike-ENTRY whoosh is gone - DFU plays the
@@ -2420,7 +2472,7 @@ export function createWeaponRig({ renderer, canvas, fetchBytes, palette, audio, 
       // has no viewmodel; the body carries the weapon. ROAD-tail HOISTED
       // it above the spellcasting hands below, which are first-person
       // art by exactly the same argument.
-      if (fpArm.thirdActive()) return;
+      if (fpArm.thirdActive() || (!!entity && isDruidWildForm(entity))) return;
       // ROAD-tail: THE CLASSIC SPELLCASTING HANDS (FPSSpellCasting
       // .OnGUI :97-119). Three things about where this sits:
       //   - BEFORE the weapon, "Draw spell cast texture behind other

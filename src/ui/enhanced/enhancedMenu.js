@@ -4341,6 +4341,15 @@ export function featureDependencyHint(f) {
   if (AI_DEP_FEATURE_IDS.has(f.id) && !getPref('enhancedAI')) {
     return t('menu.dep.needAi', 'Requires Enhanced AI');
   }
+  if ((f.id.startsWith('dff-ways-') || f.id.startsWith('dff-way-')) && !getPref('dffWays')) {
+    return t('menu.dep.needWays', 'Requires Ways of Tamriel');
+  }
+  if (f.id.startsWith('dff-way-ranger-') && !getPref('dffWayRanger')) {
+    return t('menu.dep.needWayRanger', 'Requires Way of the Ranger');
+  }
+  if (f.id.startsWith('dff-way-druid-') && !getPref('dffWayDruid')) {
+    return t('menu.dep.needWayDruid', 'Requires Way of the Druid');
+  }
   if (uiSkin() === 'classic' && Array.isArray(f.kinds) && f.kinds.includes('enhanced') && !f.kinds.includes('classic')) {
     return t('menu.dep.needEnhancedUi', 'Requires Enhanced UI');
   }
@@ -5493,6 +5502,7 @@ function pauseWindow() {
 function pauseGrowth(body) {
   drawGrowthTab(body, {
     el, divider: pxDivider, skillMeter, askCard, entity: playerEntity, render, hooks, captain: holdingsProvider()?.captain ?? null, owner: windowOwner,
+    waysReflect: Boolean(hooks?.waysReflect),
     openMaster: () => { releaseGrowthTab(); pauseTab = 'stats'; statsSec = 'master'; _masterNote = null; render(); },
   });
 }
@@ -5806,6 +5816,7 @@ function statsCharacter(detail, m) {
   const meta = el('div', 'px-qmeta');
   meta.append(el('span', 'px-qkind', m.career ? t('pause.stats.kindCareer', '{race} {career} \u00b7 Level {level}', { race: m.race, career: m.career, level: m.level })
     : t('pause.stats.kind', '{race} \u00b7 Level {level}', { race: m.race, level: m.level })));
+  if (m.waysEpithet) meta.append(el('span', 'px-qkind way-sheet-epithet', m.waysEpithet));
   detail.append(meta);
   detail.append(meterRow(localizedText('health', 'Health'), m.health.now, m.health.max, 'blood', 'vital'));
   detail.append(meterRow(localizedText('fatigue', 'Fatigue'), m.fatigue.now, m.fatigue.max, '', 'vital'));

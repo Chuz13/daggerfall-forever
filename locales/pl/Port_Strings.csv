@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Sztormy szybko nadciągają znad wybrzeża. Lepiej zna
 merchant.wayfaring.rumor4,Handel między wielkimi miastami kwitnie — dobra stal i zioła alchemiczne dają niezły zarobek.
 merchant.wayfaring.noCoin,Kupiec nie ma dość monet na wszystkie te towary.
 frontier.door.barredTag,Zaryglowane
+settings.sec.ways,Ścieżki Tamriel
+menu.dep.needWays,Wymaga „Ścieżek Tamriel”
+menu.dep.needWayRanger,Wymaga „Ścieżki Zwiadowcy”
+menu.dep.needWayDruid,Wymaga „Ścieżki Druida”
+features.dffWays.title,Ścieżki Tamriel
+features.dffWays.note,"Włącza żywe powołania we wszystkich 71 regionach Tamriel: odkrywaj, ślubuj i doskonal Ścieżki czynami oraz synergiami w Pauza > Rozwój > Ścieżki. Bezpieczne do przełączenia w dowolnej chwili."
+features.dffWaysOathLimit.title,Limit aktywnych Ścieżek
+features.dffWaysOathLimit.note,"Wybierz, ile Ścieżek może działać naraz: Bez limitu (wszystkie), Podwójna przysięga (2) lub Jedna przysięga (1). Obniżenie limitu usypia nadmiarowe bez utraty postępu."
+features.dffWaysOathLimit.unbound,Bez limitu
+features.dffWaysOathLimit.dual,Podwójna przysięga (2)
+features.dffWaysOathLimit.single,Jedna przysięga (1)
+features.dffWaysDiscovery.title,Odkrywanie Ścieżek
+features.dffWaysDiscovery.note,"Naturalne odkrywa Ścieżki poprzez czyny, znaki w świecie i traktaty. Otwarte udostępnia wszystkie włączone Ścieżki w Pauza > Rozwój > Ścieżki od 1. poziomu."
+features.dffWaysDiscovery.organic,Naturalne
+features.dffWaysDiscovery.open,Otwarte
+features.dffWaysTenets.title,Zasady i Harmonia
+features.dffWaysTenets.note,"Śledzi zgodność z zasadami ślubowanych Ścieżek: Zestrojenie przyspiesza czyny, a Dysonsans przygasa obrzędy do zadośćuczynienia. Wył. wyłącza zmiany Harmonii."
+features.dffWaysTenets.gentle,Łagodny
+features.dffWaysTenets.strict,Surowy
+features.dffWaysOverworldTracking.title,Mapa świata: tropy i mgła
+features.dffWaysOverworldTracking.note,"Zastępuje wszechwiedzące ikony odległych wrogów świeżymi tropami, dymem ognisk i uczciwą widocznością. Immersyjny ukrywa też tropy; Klasyczne ikony przywracają wszystkie znaczniki."
+features.dffWaysOverworldTracking.tracks,Tropy i mgła
+features.dffWaysOverworldTracking.immersive,Immersyjny
+features.dffWaysOverworldTracking.classic,Klasyczne ikony
+features.dffWays3dTracks.title,Tropy 3D w świecie
+features.dffWays3dTracks.note,"Wyświetla tropy zwierząt, ślady butów, krwawe smugi i nacięcia na terenie oraz posadzkach lochów. Subtelne zmniejszają gęstość; Wył. ukrywa tropy 3D."
+features.dffWays3dTracks.on,Wł.
+features.dffWays3dTracks.subtle,Subtelne
+features.dffWayRanger.title,Ścieżka Zwiadowcy
+features.dffWayRanger.note,"Włącza powołanie Zwiadowcy: specjalne strzały, Naznaczenie Zwierzyny, sztukę przetrwania, unikanie zasadzek i dary łowcy."
+features.dffWayRangerBow.title,Rytm łuku Zwiadowcy
+features.dffWayRangerBow.note,"Dodaje złote okno naciągu łuku z większą celnością, szybszymi strzałami i taktycznymi strzałami. Subtelny łagodzi premie; Wył. przywraca standardowy rytm."
+features.dffWayRangerBow.full,Pełny
+features.dffWayRangerBow.subtle,Subtelny
+features.dffWayRangerTraps.title,Pułapki i sidła Zwiadowcy
+features.dffWayRangerTraps.note,"Pozwala tworzyć i zastawiać wielorazowe wnyki na niedźwiedzie, kolczatki, garnki ze smołą, przynęty i mroźno-zarodnikowe sidła."
+features.dffWayDruid.title,Ścieżka Druida
+features.dffWayDruid.note,"Włącza powołanie Druida: dzikie postacie w widoku z trzeciej osoby, polowe okłady, zwierzęcych towarzyszy i opiekę nad gajami Tamriel."
+features.dffWayDruidShapeshift.title,Dzikie postacie Druida
+features.dffWayDruidShapeshift.note,"Pozwala przemieniać się w Leśnego Wilka, Wielkiego Niedźwiedzia, Wielkiego Nietoperza i Cierniowego Spriggana w widoku z trzeciej osoby z pełnymi animacjami stworzeń."
+features.dffWayDruidWildbond.title,Towarzysze Dzikiej Więzi
+features.dffWayDruidWildbond.note,"Pozwala zjednywać wierne dzikie bestie, które wędrują u twego boku, strzegą obozu podczas odpoczynku i noszą lekkie sakwy."
+features.dffWayDruidHerbalism.title,Zielarstwo Druida
+features.dffWayDruidHerbalism.note,"Włącza botaniczny wzrok, ostrożny zbiór ziół i polowe wytwarzanie żywych okładów, przynęt, naparów ogniska i nasion gaju."
+features.dffWayDruidNatureEvents.title,Wydarzenia obrony natury
+features.dffWayDruidNatureEvents.note,"Dodaje skażone gaje do oczyszczenia, obozy kłusowników, przeklęte bestie alfa i spory o święte lasy we wszystkich 71 regionach."
+growth.rail.ways,Ścieżki
+growth.rail.waysSub,Powołania Tamriel
+ways.ui.title,Ścieżki Tamriel
+ways.ui.masterOff,"Ścieżki Tamriel są obecnie wyłączone. Twój postęp spoczywa bezpiecznie, dopóki nie włączysz ich ponownie w Ustawienia › DFF › Ścieżki Tamriel."
+ways.ui.oathSummaryUnbound,Aktywne przysięgi: {count} (Bez limitu)
+ways.ui.oathSummaryLimited,Aktywne przysięgi: {count} / {max}
+ways.ui.noActiveOaths,Brak złożonych przysiąg
+ways.ui.activeSynergy,Aktywna synergia
+ways.ui.synergyNone,Brak
+ways.ui.synergyNeedTwo,Ślubuj 2 aktywne Ścieżki
+ways.ui.sheetEpithet,Przydomek postaci
+ways.ui.epithetNone,Brak
+ways.ui.statusActive,Aktywna · R-{roman}
+ways.ui.statusDormantLimit,Uśpiona (limit) · R-{roman}
+ways.ui.statusDormant,Uśpiona · R-{roman}
+ways.ui.statusDiscovered,Odkryta
+ways.ui.statusRumor,Pogłoska
+ways.ui.statusDisabled,Wyłączona
+ways.ui.comingSoon,W przyszłych kronikach
+ways.ui.comingSoonDesc,"Wieści o tym powołaniu krążą już traktami Tamriel, lecz jego obrzędy, narzędzia i próby dopiero się ukażą."
+ways.ui.btnSwear,Złóż przysięgę
+ways.ui.btnReaffirm,Odnów przysięgę
+ways.ui.btnMakePrimary,Ustaw jako główną
+ways.ui.btnRelease,Obrzęd zwolnienia
+ways.ui.oathBlocked,Nie możesz teraz złożyć tej przysięgi.
+ways.ui.releaseAsk,Zwolnić przysięgę wobec {way}?
+ways.ui.releaseNote,"Twoja ranga, czyny i dary pozostaną bezpiecznie uśpione i możesz do nich wrócić później."
+ways.ui.rumorHint,"Odkryj to powołanie poprzez czyny w terenie, znaki świata lub traktaty znajdowane w Tamriel."
+ways.ui.disabledHint,Ta Ścieżka jest wyłączona w Ustawienia › DFF › Ścieżki Tamriel.
+ways.ui.rankLadder,Rangi I – V
+ways.ui.rankGateInit,Poz. {lv}
+ways.ui.rankGate,{deeds} czynów · Poz. {lv} / Umiej. {sk}
+ways.ui.deedsTitle,Czyny i postęp
+ways.ui.maxRankReached,Mistrzostwo rangi V ({deeds} czynów)
+ways.ui.deedProgress,{deeds} / {next} czynów ({pct}%)
+ways.ui.bucketCraft,Rzemiosło i praktyka
+ways.ui.dailyCraft,Dzisiaj: {day} / {cap}
+ways.ui.bucketField,Czyny w terenie
+ways.ui.bucketFieldNote,Godni wrogowie i czyny polowe
+ways.ui.bucketMilestone,Kamienie milowe
+ways.ui.bucketMilestoneNote,"Bez limitu · Gaje, zlecenia, ogniska"
+ways.ui.tenetsTitle,Zasady i Harmonia
+ways.ui.harmonyAttuned,Zestrojenie
+ways.ui.harmonyBalanced,Równowaga
+ways.ui.harmonyDiscordant,Dysonans
+ways.ui.boonsTitle,Dary według rangi
+ways.rest.reflect,Rozważ swoje Ścieżki
+ways.hud.meta,Ścieżka Tamriel
+ways.hud.quarry,Naznaczona zwierzyna
+ways.hud.traps,Uzbrojone pułapki
+ways.overworld.hintTitle,Tropy i mgła
+ways.overworld.hintBody,Odległe wrogie bandy nie ujawniają się już z daleka. Śledź świeże tropy i dym ognisk w dziczy lub przywróć Klasyczne ikony w Ustawienia › DFF › Ścieżki Tamriel.
+ways.overworld.hintDismiss,Zrozumiano
+ways.overworld.trackLabel,Świeże tropy
+ways.overworld.dangerTrackLabel,Świeże tropy w pobliżu
+ways.overworld.smokeLabel,Dym dalekiego ogniska
+ways.log.discovered,"Odkryto {way}. Otwórz Pauza › Rozwój › Ścieżki, aby poznać jej zasady."
+ways.log.sworn,Złożono przysięgę {way}.
+ways.log.released,Odprawiono Obrzęd zwolnienia dla {way}. Twój postęp pozostaje uśpiony.
+ways.log.rankUp,Twoje czyny wyniosły cię na rangę {rank} w {way}.
+ways.log.limitDormant,Limit przysiąg obniżony: {way} przechodzi w uśpienie z zachowaniem całego postępu.
+ways.log.limitRestored,Limit przysiąg podniesiony: {way} znów się przebudziła.
+ways.primer.druid.title,Szepty Wyrdu
+ways.primer.ranger.title,Almanach Tropiciela
+ways.primer.corsair.title,Listy Przypływu Iliackiego
+ways.primer.artificer.title,Księga Rzemieślnika
+ways.primer.vigilant.title,Kroniki Srebrnej Straży
+ways.primer.ansei.title,Wypisy z Księgi Kręgów
+ways.ui.oathLimitReached,Limit aktywnych przysiąg jest pełny. Zwolnij jedną aktywną Ścieżkę lub zwiększ limit w Ustawieniach.
+ways.druid.name,Ścieżka Druida
+ways.druid.short,Druid
+ways.druid.desc,"Zmiennokształtność, dzikie zielarstwo, oddane bestie i opieka nad żywymi gajami Tamriel."
+ways.druid.rank.1,Sadzonka
+ways.druid.rank.2,Wędrowiec Gajów
+ways.druid.rank.3,Opiekun Wyrdu
+ways.druid.rank.4,Strażnik Rdzenia
+ways.druid.rank.5,Arcydruid
+ways.druid.tenet.1,"+ Harmonia: oczyszczaj wydarzenia przyrody, sadź Święte Gaje, zbieraj zioła i obcuj ze świątyniami lub pogodą."
+ways.druid.tenet.2,+ Harmonia: oswajaj dzikie bestie i dbaj o nie.
+ways.druid.tenet.3,− Harmonia: zabijaj uspokojone bestie.
+ways.druid.boon.r1a.name,Krok watahy
+ways.druid.boon.r1a.desc,"−6% zmęczenia, +5 Bieganie."
+ways.druid.boon.r1b.name,Łagodny zbiór
+ways.druid.boon.r1b.desc,"+15% ochrony przed wilgocią, +1 zioło."
+ways.druid.boon.r2a.name,Skóra żelazokory
+ways.druid.boon.r2a.desc,−4% otrzymywanych obrażeń (limit 20%).
+ways.druid.boon.r2b.name,Głos legowiska
+ways.druid.boon.r2b.desc,"+15 zaufania bestii, +10% leczenia Wyciem."
+ways.druid.boon.r3a.name,Księżycowy kieł
+ways.druid.boon.r3a.desc,+5% obrażeń pazurami/bez broni (limit 45%).
+ways.druid.boon.r3b.name,Sok odnowy
+ways.druid.boon.r3b.desc,"+20% leczenia Okładu, −4% zmęczenia."
+ways.druid.boon.r4a.name,Cierniowy strażnik
+ways.druid.boon.r4a.desc,"−3% obrażeń, +10% odporności na magię."
+ways.druid.boon.r4b.name,Wzrok nocnego skrzydła
+ways.druid.boon.r4b.desc,"−15% obrażeń od upadku, +0.06 noktowizja."
+ways.druid.boon.r5a.name,Pierwotny szczyt
+ways.druid.boon.r5a.desc,+6% obrażeń bronią/pazurami (limit 45%).
+ways.druid.boon.r5b.name,Starszy Wyrdu
+ways.druid.boon.r5b.desc,"+8° zimno/ciepło, +15% odporności na truciznę."
+ways.ranger.name,Ścieżka Zwiadowcy
+ways.ranger.short,Zwiadowca
+ways.ranger.desc,"Mistrzostwo specjalnych strzał, rytmu łuku, pułapek polowych, tropienia zwierzyny i sztuki przetrwania."
+ways.ranger.rank.1,Zwiadowca
+ways.ranger.rank.2,Tropiciel
+ways.ranger.rank.3,Łowczy
+ways.ranger.rank.4,Strażnik Ostępów
+ways.ranger.rank.5,Mistrz Łowów
+ways.ranger.tenet.1,+ Harmonia: trop i zabijaj oznaczoną zwierzynę; unikaj zasadzek na drogach lub oskrzydlaj je.
+ways.ranger.tenet.2,+ Harmonia: łap wrogów w pułapki polowe i buduj więź z dzikimi bestiami.
+ways.ranger.tenet.3,− Harmonia: zabijaj uspokojone bestie.
+ways.ranger.boon.r1a.name,Dalekowzroczność
+ways.ranger.boon.r1a.desc,"+120 m tropów, +40 m wykrywania, +5 Łucznictwo."
+ways.ranger.boon.r1b.name,Cichy krok
+ways.ranger.boon.r1b.desc,"−6% zmęczenia, +5 Skradanie."
+ways.ranger.boon.r2a.name,Kunszt łuczarza
+ways.ranger.boon.r2a.desc,+4% obrażeń z łuku (limit 45%).
+ways.ranger.boon.r2b.name,Ręce trapera
+ways.ranger.boon.r2b.desc,"−25% czasu pułapki, +15% mocy."
+ways.ranger.boon.r3a.name,Skupienie łowcy
+ways.ranger.boon.r3a.desc,"+10 trafienie, +10% zasadzki na zwierzynę (2.25×)."
+ways.ranger.boon.r3b.name,Sztuka obozowania
+ways.ranger.boon.r3b.desc,"+8° zimno, +15% ochrony przed wilgocią."
+ways.ranger.boon.r4a.name,Krok harcownika
+ways.ranger.boon.r4a.desc,−4% otrzymywanych obrażeń (limit 20%).
+ways.ranger.boon.r4b.name,Czytający wiatry
+ways.ranger.boon.r4b.desc,"+4° zimno, +8% unikania starć."
+ways.ranger.boon.r5a.name,Łowca serc
+ways.ranger.boon.r5a.desc,+6% obrażeń z łuku (limit 45%).
+ways.ranger.boon.r5b.name,Pan Szlaku
+ways.ranger.boon.r5b.desc,"−6% zmęczenia, +5 Skradanie, +80 m tropów."
+ways.corsair.name,Ścieżka Korsarza
+ways.corsair.short,Korsarz
+ways.corsair.desc,"Tempo kordelasa i pistoletu, morski krok, mapy wybrzeży i śmiałe listy kaperskie."
+ways.corsair.rank.1,Majtek
+ways.corsair.rank.2,Flibustier
+ways.corsair.rank.3,Kaper
+ways.corsair.rank.4,Kapitan Przypływu
+ways.corsair.rank.5,Władca Mórz
+ways.corsair.tenet.1,Stawiaj czoła sztormowi i wrogiemu ostrzu; nigdy nie oddawaj pokładu.
+ways.corsair.tenet.2,Szanuj zaprzysiężoną załogę i dbaj o sprawność okrętu.
+ways.corsair.tenet.3,Szukaj nieznanych wód i skarbów poza Zatoką.
+ways.artificer.name,Ścieżka Rzemieślnika
+ways.artificer.short,Rzemieślnik
+ways.artificer.desc,"Polowe osełki, runiczne nacięcia, dwemerskie ładunki, rozbiórka łupów i mistrzowska konserwacja."
+ways.artificer.rank.1,Majsterkowicz
+ways.artificer.rank.2,Mechanik
+ways.artificer.rank.3,Kowal Run
+ways.artificer.rank.4,Mędrzec Tonalny
+ways.artificer.rank.5,Wielki Rzemieślnik
+ways.artificer.tenet.1,"Utrzymuj ostrze, pancerz i narzędzia w nienagannym stanie."
+ways.artificer.tenet.2,Odkrywaj zaginione mechanizmy Dwemerów i rzadkie relikty.
+ways.artificer.tenet.3,Nie marnuj złomu; przekuwaj resztki w siłę.
+ways.vigilant.name,Ścieżka Strażnika
+ways.vigilant.short,Strażnik
+ways.vigilant.desc,"Srebrne oleje, świetliste bariery, wiedza o potworach i obrona osad przed Daedrami i nieumarłymi."
+ways.vigilant.rank.1,Wartownik
+ways.vigilant.rank.2,Latarnik
+ways.vigilant.rank.3,Inkwizytor
+ways.vigilant.rank.4,Srebrny Rycerz
+ways.vigilant.rank.5,Wielki Strażnik
+ways.vigilant.tenet.1,Stań pomiędzy mieszkańcami a najeźdźczymi hordami.
+ways.vigilant.tenet.2,"Trop niespokojnych nieumarłych, Daedry i drapieżne koszmary."
+ways.vigilant.tenet.3,Daj poległym spokojny spoczynek i strzeż prawa śmiertelnych.
+ways.ansei.name,Ścieżka Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"Yokudańska szkoła Pieśniarzy Miecza: duchowe ostrze, parowanie cichej wody i płynny krok pustyni."
+ways.ansei.rank.1,Nowicjusz Kręgu
+ways.ansei.rank.2,Uczeń Ostrza
+ways.ansei.rank.3,Pustynny Szermierz
+ways.ansei.rank.4,Pieśniarz Stali
+ways.ansei.rank.5,Ansei Pierwszego Kręgu
+ways.ansei.tenet.1,"Stawaj przeciw godnym rywalom z uczciwą stalą, nigdy tchórzliwie."
+ways.ansei.tenet.2,Codziennie hartuj ciało i ducha przez medytację i postawę.
+ways.ansei.tenet.3,Nieś pamięć o Yokudzie z cichą godnością przez wszystkie krainy.
+ways.synergy.wyrd_warden.name,Strażnik Wyrdu
+ways.synergy.wyrd_warden.epithet,Strażnik Wyrdu
+ways.synergy.wyrd_warden.desc,Łączy zielarstwo Druida ze sztuką tropu Zwiadowcy: głębsza więź ze zwierzętami i bogatsze zbiory.
+ways.synergy.corsair_scout.name,Korsarz-Zwiadowca
+ways.synergy.corsair_scout.epithet,Korsarz-Zwiadowca
+ways.synergy.corsair_scout.desc,Splecenie żeglugi przybrzeżnej z tropieniem w dziczy dla szybkich potyczek na lądzie i brzegu.
+ways.synergy.sapper.name,Saper
+ways.synergy.sapper.epithet,Saper Polowy
+ways.synergy.sapper.desc,Łączy precyzyjne pułapki i specjalne strzały z runiczną inżynierią i udźwigiem.
+ways.synergy.witch_hunter.name,Łowca Czarownic
+ways.synergy.witch_hunter.epithet,Łowca Czarownic
+ways.synergy.witch_hunter.desc,Zespala posrebrzane groty i pogoń za zwierzyną z bezwzględną wiedzą przeciw mrocznym wrogom.
+ways.synergy.dawn_warden.name,Strażnik Świtu
+ways.synergy.dawn_warden.epithet,Strażnik Świtu
+ways.synergy.dawn_warden.desc,Uświęca żywe gaje i osłania osady śmiertelnych słoneczną wytrwałością.
+ways.synergy.desert_strider.name,Wędrowiec Pustyni
+ways.synergy.desert_strider.epithet,Wędrowiec Pustyni
+ways.synergy.desert_strider.desc,Łączy yokudańską pracę nóg z niestrudzonym zwiadem po wydmach i surowych rubieżach.
+ways.synergy.dawn_singer.name,Pieśniarz Świtu
+ways.synergy.dawn_singer.epithet,Pieśniarz Świtu
+ways.synergy.dawn_singer.desc,Stapianie kunsztu Pieśniarza Miecza ze świetlistą wartą Strażnika lub śmiałym ostrzem Korsarza.
+ways.synergy.resonance.name,Rezonans Powołań
+ways.synergy.resonance.epithet,Kroczący Dwiema Ścieżkami
+ways.synergy.resonance.desc,"Dowolne dwie aktywne Ścieżki współbrzmią, dając +5% szybszy przyrost czynów i podwójny przydomek."
+input.action.cycleArrow,Zmień rodzaj strzał
+ways.arrow.standard,Strzała
+ways.arrow.broadhead,Strzała myśliwska
+ways.arrow.silverBodkin,Srebrna strzała przeciwpancerna
+ways.arrow.venomBarbed,Zatruta strzała z zadziorami
+ways.arrow.pitchFire,Smolna strzała ognista
+ways.arrow.hoarfrost,Szronowa strzała
+ways.arrow.aetherFlare,Eteryczna strzała sygnałowa
+ways.arrow.tag.std,ZWF
+ways.arrow.tag.brd,MYŚ
+ways.arrow.tag.slv,SRB
+ways.arrow.tag.vnm,JAD
+ways.arrow.tag.fir,OGN
+ways.arrow.tag.frs,SZR
+ways.arrow.tag.flr,SYG
+ways.arrow.cycled,Kołczan ustawiony na: {name} ({count}).
+ways.arrow.fallback,Ostatnia {name} wystrzelona; dobywasz zwykłych strzał.
+ways.arrow.noneCarried,Nie masz w plecaku innych rodzajów strzał.
+ways.arrow.campfireRelit,Smolna strzała ponownie rozpala wygasłe ognisko.
+ways.arrow.flareLit,"Eteryczna flara płonie jasno, przyciągając ciekawskie spojrzenia."
+ways.fletch.batch5,Wykonaj x5
+ways.bow.sweetSpot,Pewny naciąg!
+ways.bow.overHoldCancel,Twoje ramiona słabną; cięciwa luzuje się.
+ways.bow.pinningShot,Strzał w ścięgna spowalnia cel: {target}!
+ways.bow.interruptShot,Strzał wytrąca {target} z równowagi w trakcie zamachu!
+ways.bow.ambushShot,Strzał z zasadzki! ({mult}x)
+ways.trap.ironJaw,Żelazne wnyki
+ways.trap.briarCaltrops,Cierniste kolczatki
+ways.trap.pitchFirepot,Smolny garnek ogniowy
+ways.trap.huntersLure,Wabik myśliwski
+ways.trap.frostVenomSnare,Mroźno-jadowa pętla
+ways.trap.arming,Uzbrajanie: {name}...
+ways.trap.tossing,Rzut: {name}...
+ways.trap.placed,Uzbrojono: {name}.
+ways.trap.reclaimed,Odzyskano: {name}.
+ways.trap.reclaimHint,[E] Zabierz: {name}
+ways.trap.capReached,Masz już rozstawione {cap} pułapki; najstarsza zatrzaskuje się bez szkody.
+ways.trap.busy,Nie możesz teraz zastawić pułapki.
+ways.trap.winded,"Zbyt brak ci tchu, by zastawić pułapkę."
+ways.trap.cancelled,Rozstawianie pułapki przerwane.
+ways.trap.triggered,{name} zatrzaskuje się na {target}!
+ways.trap.detonated,Twoja strzała detonuje {name}!
+ways.trap.lureActive,Zapach i brzęk wabika przyciągają pobliskich wrogów.
+ways.trap.coopDisabled,Pułapki polowe są niedostępne podczas gry online.
+ways.hud.trapsChip,Pułapki
+ways.bushcraft.fieldDress,Oskóruj zdobycz
+ways.bushcraft.fieldDressDone,Oskórowano ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Nie zostało już nic przydatnego do oprawienia.
+ways.bushcraft.bivouacSet,Rozbito zwiadowczy biwak — wypocząłeś spokojnie mimo dziczy.
+ways.bushcraft.bivouacGuarded,Twój związany towarzysz czuwa nad biwakiem.
+ways.ranger.blaze.name,Oznacz szlak
+ways.ranger.blaze.automapNote,Znak szlaku
+ways.ranger.blaze.marked,Kreślisz kredowy znak na posadzce i nanosisz go na mapę.
+ways.track.wildTrail,Świeży trop
+ways.track.campTrail,Ślady furażerki
+ways.track.woundedPrey,Ranna zwierzyna
+ways.track.whisperBlood,Świeże szkarłatne krople znaczą krwawy trop przed tobą.
+ways.track.whisperPaw,Głębokie odciski łap w ziemi — niedawno przeszły tędy drapieżniki.
+ways.track.whisperClaw,Ostre ślady pazurów znaczą ziemię przed tobą.
+ways.track.whisperHoof,Ciężkie odciski kopyt przecinają ścieżkę.
+ways.track.whisperDrag,"Powolne, ciężkie bruzdy wleczenia ryją grunt."
+ways.track.whisperBoot,Świeże ślady butów prowadzą dalej — w pobliżu są bandyci lub zwiadowcy.
+ways.track.quarryLocked,Oznaczono zwierzynę: {name}.
+ways.track.listenHeard,Za drzwiami słychać kroki ({count}).
+ways.track.coldDraft,"Słaby, zimny przeciąg szepcze z pobliskiego kamienia."
+ways.track.intelTopicLabel,Wymień wieści ze szlaków
+ways.track.intelQuestion,Jakie wieści przynieśli zwiadowcy i wędrowcy z traktów?
+ways.track.intelHudGranted,Zdobyto wiedzę o traktach z lokalnych meldunków (24h).
+ways.track.intelAlreadyDone,Dziś już wymieniłeś zapiski ze szlaków w tej prowincji. Wróć po świcie.
+ways.track.intelReplyHotspot,Wymieniasz znaki i ostrzeżenia z traktów i słyszysz o świeżych tropach w pobliżu {place}.
+ways.track.intelReplyTavern,"Porównujesz znaki i pogłoski ze stałymi bywalcami, zyskując bezpieczniejszy przejazd dziś."
+ways.track.intelReplyTraveler,"Porównujesz znaki traktowe z wędrowcem przy palenisku, wytyczając bezpieczniejsze ścieżki na jutro."
+ways.track.travelerIntelOpt,[Zapiski ze szlaku] Porównaj znaki traktowe i tropy
+ways.druid.form.wolf,Wilk leśny
+ways.druid.form.bear,Wielki niedźwiedź
+ways.druid.form.bat,Olbrzymi nietoperz
+ways.druid.form.spriggan,Ciernisty spriggan
+ways.druid.shift.enter,Twoje kości ulegają dziczy — przybierasz postać: {form}.
+ways.druid.shift.revert,Dzika postać opada i znów stoisz w śmiertelnym ciele.
+ways.druid.shift.lockedRank,"Ścieżka Druida nie sięga jeszcze dość głęboko, by przybrać postać: {form}."
+ways.druid.shift.lockedLycan,"Krew Hircyna ma władzę — żadna druidyczna forma nie odpowie, dopóki rządzi tobą bestia."
+ways.druid.shift.lockedOnline,"Dzikich postaci nie można tkać, idąc ramię w ramię z innymi wędrowcami."
+ways.druid.shift.lockedDisabled,Druidyczna przemiana jest obecnie wyciszona w ustawieniach.
+ways.druid.shift.noCast,Tylko Ciernisty spriggan może rzucać zaklęcia w dzikiej postaci.
+ways.druid.shift.noSpyglass,Oczy bestii nie potrafią patrzeć przez lunetę.
+ways.druid.bat.featherGrace,Podmuch leśnego wiatru łagodzi twoje opadanie.
+ways.druid.bat.winded,Twoje skrzydła słabną i tracą nośność — poszukaj oparcia!
+ways.druid.bat.warded,Tajemna bariera przyciska twoje skrzydła ku ziemi.
+ways.druid.ability.howl.name,Zew watahy
+ways.druid.ability.howl.cast,"Twój wycie niesie się przez ostępy, budząc pobratymców i wyczuwając {count} żywych istot."
+ways.druid.ability.roar.name,Ryk niedźwiedzia
+ways.druid.ability.roar.cast,Gromki ryk wstrząsa ziemią przed tobą.
+ways.druid.ability.sonar.name,Echolokacja
+ways.druid.ability.sonar.cast,Ostry krzyk odbija się echem od {count} sylwetek w mroku.
+ways.druid.ability.cooldown,"{ability} wymaga jeszcze {secs} s, nim znów będzie gotowe."
+ways.druid.ability.needForm,"Przybierz dziką postać, zanim wezwiesz jej głos."
+ways.druid.commune.name,Komunia z ziemią
+ways.druid.commune.start,"Klękasz i wsłuchujesz się w korzenie, wiatr i kamień..."
+ways.druid.commune.combat,"Nie możesz łączyć się z ziemią, gdy ostrza są dobywane."
+ways.druid.commune.cooldown,Ziemia przemówiła niedawno — zaczekaj przed kolejną komunią.
+ways.druid.commune.result,Ziemia odpowiada: {summary}
+ways.druid.weather.name,Harmonia pogody
+ways.druid.weather.cast,Zanosisz cichą modlitwę do Kynareth; niebo zaczyna łagodnieć.
+ways.druid.weather.cooldown,Niebiosa można prosić tylko raz dziennie.
+ways.druid.weather.lockedRank,Harmonia pogody otwiera się na randze Piastuna Wyrdu.
+ways.druid.town.warn,"Mieszczanie cofają się przed twoją dziką postacią — wróć do ludzkiej formy, nim wkroczy straż."
+ways.druid.town.guard,"Straż miejska rusza, by przepędzić dziką bestię z ulic!"
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Łaska wiatru
+ways.druid.hud.tideSkin,Skóra przypływu
+ways.druid.lich.taintConsecrate,Skaza nieumarłych odpycha żywy gaj; ukryj swoją naturę lub najpierw oczyść skazę.
+ways.wildbond.defaultName,Dziki towarzysz
+ways.wildbond.stance.wait,Zostań
+ways.wildbond.stance.defensive,Strzeż
+ways.wildbond.stance.aggressive,Poluj
+ways.wildbond.stance.follow,Przy nodze
+ways.wildbond.trust.kin,Pokrewny
+ways.wildbond.trust.loyal,Wierny
+ways.wildbond.trust.wary,Spokojny
+ways.wildbond.trust.skittish,Płochliwy
+ways.wildbond.needWay,"Złóż przysięgę Ścieżki Druida lub Ścieżki Łowcy, aby nawiązać Dziką Więź."
+ways.wildbond.notBeast,Tylko dzikie bestie ostępów mogą odpowiedzieć na Dziką Więź.
+ways.wildbond.needSprigganRank,Tylko Strażnik Rdzenia Ścieżki Druida może związać się ze sprigganem.
+ways.wildbond.capFull,Twoja Dzika Więź jest już pełna ({cur}/{max}).
+ways.wildbond.tooFierce,"Ta bestia jest wciąż zbyt dzika, by usłuchać twego wezwania."
+ways.wildbond.needCalmOrLure,"Uspokój bestię lub podaj Wabik Dzikiego Serca, nim zawrzesz więź."
+ways.wildbond.bonded,{name} odpowiada na twój zew i kroczy u twego boku.
+ways.wildbond.packFull,{name} nie może unieść więcej niż {max} przedmiotów.
+ways.wildbond.epithetEarned,Głębokie zaufanie rozkwita — twój towarzysz zwie się odtąd {name}.
+ways.wildbond.petted,{name} ciepło wtula się w twoją dłoń.
+ways.wildbond.needPoultice,"Nie masz Żywego Okładu, by opatrzyć towarzysza."
+ways.wildbond.fed,{name} przyjmuje Żywy Okład — siły i zaufanie wracają.
+ways.wildbond.epithetLocked,"Zbuduj głębsze zaufanie z {name}, nim wybierzesz przydomek."
+ways.wildbond.renamed,Twój towarzysz nosi teraz miano {name}.
+ways.wildbond.whistle.name,Gwizdek bestii
+ways.wildbond.whistle.none,"Twój gwizd niesie się w dzicz, lecz żaden związany zwierz nie odpowiada."
+ways.wildbond.whistle.called,Ostry gwizd przywołuje twoich dzikich towarzyszy z powrotem do nogi.
+ways.wildbond.rescuedItems,Dzika Więź ucichła: {count} przedmiot(ów) wróciło do twego plecaka.
+ways.wildbond.tameTitle,Dzika Więź: {name}
+ways.wildbond.tamePrompt,Stworzenie przygląda ci się spokojnie. Nawiązać Dziką Więź?
+ways.wildbond.opt.bond,Zwiąż jako dzikiego towarzysza
+ways.wildbond.statusLine,PŻ: {hp}/{maxHp}  ·  Zaufanie: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Pogłaszcz i pochwal
+ways.wildbond.opt.feed,Opatrz Żywym Okładem
+ways.wildbond.opt.pack,Otwórz juki ({cur}/{max})
+ways.wildbond.opt.stance,Zmień postawę ({stance})
+ways.wildbond.stanceSet,Postawa {name}: {stance}.
+ways.wildbond.opt.epithet,Wybierz przydomek
+ways.wildbond.opt.dismiss,Wypuść do dziczy
+ways.wildbond.dismissedItems,{name} wraca do dziczy. {count} przedmiot(ów) wróciło do twego plecaka.
+ways.wildbond.dismissed,{name} odchodzi w dzicz w pokoju.
+ways.wildbond.recovered,{name} doszedł do siebie i znów biegnie u twego boku.
+ways.wildbond.townWait,{name} czeka cierpliwie poza murami miasta.
+ways.wildbond.knockedOut,"{name} wycofuje się, by wylizać rany, i wróci, gdy nabierze sił."
+ways.wildbond.levelUp,{name} staje się groźniejszy (poz. {lvl})!
+ways.wildbond.roster.head,Towarzysze Dzikiej Więzi ({used} z {cap})
+ways.wildbond.roster.trust,Zaufanie {n}% ({tier})
+ways.wildbond.epithet.1,Cieniofutry
+ways.wildbond.epithet.2,Cierniokieł
+ways.wildbond.epithet.3,Wiatrobieg
+ways.wildbond.epithet.4,Strażnik Gaju
+ways.wildbond.epithet.5,Popielnokieł
+ways.wildbond.epithet.6,Księżycotrop
+ways.wildcraft.disabled,Druidzkie zielarstwo polowe jest obecnie wyłączone.
+ways.wildcraft.needRank,"Pogłęb Ścieżkę Druida, aby przygotować: {name}."
+ways.wildcraft.needHerbs,"Zbierz więcej ziół ({family}), aby przygotować: {name}."
+ways.wildcraft.crafted,Przygotowano: {count}× {name}.
+ways.wildcraft.grove.combat,"Nie możesz zasadzić Świętego Gaju, gdy ostrza są dobywane."
+ways.wildcraft.grove.wildOnly,Nasienie Świętego Gaju może zakorzenić się tylko w otwartej dzikiej ziemi.
+ways.wildcraft.grove.water,Nasienie nie może zapuścić korzeni na wodzie.
+ways.wildcraft.grove.occupied,Ciosany kamień i posterunki duszą tu glebę; znajdź nietknięty dziki grunt.
+ways.wildcraft.poulticeUsed,Żywy Okład zasklepia rany i koi trudy podróży.
+ways.wildcraft.grovePlanted,"Szmaragdowe pędy tworzą Żywe Sanktuarium, osłaniając to miejsce na {days} dni."
+ways.wildcraft.hearthbloomUsed,"Ciepło Naparu Ogniska rozlewa się po ciele, kojąc oddech i członki."
+ways.wildcraft.wyrdPitchUsed,Żywica i dziki jad powlekają twoje ciosy na 90 sekund.
+ways.wildcraft.lureReady,Trzymaj Wabik Dzikiego Serca blisko bestii lub połącz go z Wabikiem Łowcy.
+ways.wildcraft.forage.doneToday,"Zebrałeś już wszystko, co rosło tu dzisiaj dziko."
+ways.wildcraft.forage.found,Zbierasz {count} dzikich ziół z poszycia.
+ways.wildcraft.livingPoultice,Żywy Okład
+ways.wildcraft.livingPoultice.desc,"Przywraca 35% zdrowia w 25 s, usuwa krwawienie i zesztywnienie lub leczy związanego zwierza."
+ways.wildcraft.wildheartLure,Wabik Dzikiego Serca
+ways.wildcraft.wildheartLure.desc,Wabi i uspokaja dzikie bestie (+15 zaufania przy więzi) oraz wzmacnia Wabiki Łowcy.
+ways.wildcraft.sacredGroveSeed,Nasienie Świętego Gaju
+ways.wildcraft.sacredGroveSeed.desc,"Poza walką tworzy Żywe Sanktuarium widoczne na mapie, osłaniające odpoczynek (-75% zasadzek)."
+ways.wildcraft.hearthbloomSteep,Napar Ogniskowego Kwiatu
+ways.wildcraft.hearthbloomSteep.desc,Rozgrzewający napar stabilizujący regenerację kondycji i kojący chłód oraz zmęczenie.
+ways.wildcraft.wyrdPitchResin,Żywica Wyrdu i Jadosok
+ways.wildcraft.wyrdPitchResin.desc,"Powleka pazury na 90 s, wydłuża trucizny na broni (+20%) i daje 1.5× specjalnych strzał oraz sideł Łowcy."
+ways.wildcraft.hud.meta,Zielarstwo
+ways.wildcraft.wyrdPitchActive,Żywica Wyrdu aktywna ({secs} s)
+ways.wildcraft.poulticeActive,Żywy Okład odnawia zdrowie ({secs} s)
+ways.wildcraft.groveMapLabel,Święty Gaj
+ways.wildcraft.family.leaf,Dowolny liść lub kwiat
+ways.wildcraft.family.berry,Dowolna jagoda lub owoc
+ways.wildcraft.family.root,"Dowolny korzeń, kora lub mech"
+ways.wildcraft.family.rare,Dowolny dziki grzyb lub rzadkie zioło
+ways.druid.notice.title,Szept Dziczy
+ways.druid.notice.activeBody,"Drwale i pielgrzymi Kynareth wspominają o niepokoju w pobliskiej głuszy: {event}. Podążaj za zielonym wiatrem, by uleczyć ziemię."
+ways.druid.notice.ambientBody,Kapłani Kynareth zauważają niespokojne bestie i skażone korzenie na dzikich rubieżach tej prowincji. Wyjdź w ostępy na zew natury.
+ways.druid.nature.resolved,Równowaga wraca do {site}; dzicz oddycha swobodniej.
+ways.druid.nature.groveKeepers,Strażnicy Gaju
+ways.druid.nature.blightCult,Siewcy Zarazy
+ways.druid.nature.blightedGrove.c1,1. Przepędź [{f2}] i oczyść plugawy ołtarz
+ways.druid.nature.blightedGrove.c2,2. Oczyść korzenie pokojowo obrzędem spriggana lub Nasieniem Świętego Gaju (Przywracanie / Przemiana)
+ways.druid.nature.blightedGrove.c3,3. Pozostaw zagajnik jego losowi
+ways.druid.nature.cagedBeast,Uwięziona bestia
+ways.druid.nature.poachers,Kłusownicy
+ways.druid.nature.poacherCamp.c1,1. Zerwij sidła i przepędź [{f2}] (premia Dzikiej Więzi)
+ways.druid.nature.poacherCamp.c2,2. Zastrasz kłusowników w postaci Wielkiego niedźwiedzia lub zimną powagą (Cwaniactwo)
+ways.druid.nature.poacherCamp.c3,3. Wykup wolność bestii (150 złota)
+ways.druid.nature.poacherCamp.c4,4. Przejdź obok bez mieszania się
+ways.druid.nature.wilds,Dzicz
+ways.druid.nature.cursedAlpha,Udręczony samiec alfa
+ways.druid.nature.cursedBeast.c1,1. Ostrożnie poskrom bestię (5 s rozejmu poniżej 35% PŻ na oczyszczenie)
+ways.druid.nature.cursedBeast.c2,2. Ukoj klątwę z dystansu (Przywracanie / Przemiana)
+ways.druid.nature.cursedBeast.c3,3. Omiń bestię szerokim łukiem
+ways.druid.nature.loggers,Rębacze
+ways.druid.nature.encroachment.c1,1. Wyznacz Granicę Równowagi między wioską a gajem (Etykieta / Spriggan / Nasienie Świętego Gaju)
+ways.druid.nature.encroachment.c2,2. Wypędź [{f2}] ze świętego lasu
+ways.druid.nature.encroachment.c3,3. Pozostaw drwali i las własnemu sporowi
+ways.druid.nature.ceasefire,"Udręczony alfa słabnie — sojusznicy wstrzymują ciosy na 5 sekund, byś mógł zdjąć klątwę!"
+ways.druid.nature.blightedGrove.c4,"2. Stanąć po stronie [{f2}], by zebrać skażoną żywicę"
+ways.druid.nature.poacherCamp.c2atk,2. Pomóc [{f2}] zabezpieczyć zdobycz za udział w skórach
+ways.druid.nature.cursedBeast.c4,2. Upolować udręczoną bestię i zabrać jej futro
+ways.druid.nature.encroachment.c4,"2. Stanąć po stronie [{f2}], by wyciąć drewno dla wioski"
+ways.wildcraft.ui.satchel,Polowa torba dzikiego zielarstwa
+ways.wildcraft.ui.forage,Zbieraj dziką florę
+ways.wildcraft.ui.prepare,Przygotuj
+ways.trap.disabled,Pułapki zwiadowcy są obecnie wyłączone.
+ways.trap.blocked,Nie można teraz uzbroić pułapki.
+ways.druid.form.noCast,W postaci bestii nie możesz rzucać zaklęć.
+ways.fletch.title,Polowe wyrabianie strzał
+ways.arrow.selectStandard,Wybierz zwykłe strzały
+ways.holdup.trailSensePrompt,Świeże tropy i stłumione szepty z przodu zdradzają zasadzkę czekającą przy drodze.
+ways.holdup.trailSenseSlip,[Zmysł tropiciela] Obejść szerokim łukiem i przemknąć niezauważenie
+ways.holdup.trailSenseFlank,"[Tropiciel] Zajść pod wiatr z flanki, by zaskoczyć ich przywódcę"
+ways.holdup.trailSenseWalkIn,Wyjść otwarcie i stawić im czoła
+ways.holdup.trailSenseEvaded,"Cicho omijasz grzbiet, zostawiając rozbójników na czatach przy pustym trakcie."
+ways.holdup.trailSenseFlanked,"Niezauważony zajmujesz wysoką flankę, mając ich przywódcę wprost na celowniku."
+ways.travel.turnTablesOpt,[Tropiciel] Odwrócić role — obejść ich z flanki niezauważenie
+ways.travel.turnTablesDone,"Bezszelestnie zachodzisz z flanki, gdy łupieżcy wypatrują traktu; ich przywódca zostaje oznaczony jako zwierzyna."
+ways.druid.nature.seedSpent,Zasiano 1× Nasiono Świętego Gaju
+ways.druid.cursedBeast.title,Klęczący {name}
+ways.druid.cursedBeast.prompt,"Udręczony samiec alfa klęka, dygocząc pod mroczną zarazą. Działaj szybko, nim powróci szał."
+ways.druid.cursedBeast.optCleansePoultice,Oczyść i uwolnij (zużywa 1× Żywy okład)
+ways.druid.cursedBeast.optCleanseSpriggan,Oczyść i uwolnij (Rytuał Cierniowej Wiły)
+ways.druid.cursedBeast.optCleanseRoll,Oczyść i uwolnij (Przywrócenie / Przemiana)
+ways.druid.cursedBeast.optBond,Zwiąż jako dzikiego towarzysza (Dzika Więź)
+ways.druid.cursedBeast.optLeave,Zostaw w spokoju
+ways.druid.cursedBeast.cleanseFail,Zaraza opiera się rytuałowi; bestia znów rzuca się w wir walki!
+ways.druid.cursedBeast.cleansedPoultice,"Żywy okład wyciąga zarazę. Wreszcie wolny {name} pomyka w dzicz, zostawiając {herb}."
+ways.druid.cursedBeast.cleansed,"Klątwa pęka w szmaragdowym blasku. Wreszcie wolny {name} pomyka w dzicz, zostawiając {herb}."
+ways.wildcraft.lureCalmed,"Przynęta Dzikiego Serca uspokaja dzikie bestie w pobliżu ({count}); podejdź, by zawiązać Dziką Więź."
+ways.wildbond.opt.rename,Zmień imię
+ways.wildbond.opt.saveName,Zapisz
+ways.ui.harmonyExplain,+30 W zgodzie: +10% czynów Drogi · −30 Rozdźwięk: pasywne premie Drogi o połowę niższe.
+ways.dialogue.epithetGreet,"Witaj, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Strefa zagrożenia
+ways.overworld.windLabel,Wiatr: {dir}
+ways.overworld.windCalm,Wiatr: cisza
+ways.ui.unlocksTitle,Odblokowania wg rangi
+ways.ui.howToUseTitle,Jak używać zdolności
+ways.druid.tenet.4,"− Harmonia: stań po stronie kłusowników lub zarazy, albo wywołaj alarm w mieście w zwierzęcej postaci."
+ways.ranger.tenet.4,− Harmonia: rań mieszczan pułapkami albo stań po stronie najeźdźców przeciw obrońcom i wędrowcom.
+ways.druid.unlock.r1,"Postać Leśnego wilka (+30% prędkości, Widzenie w nocy), Wycie watahy, Więź z ziemią, Dzika więź (1 bestia), Okład i Przynęta dzikiego serca."
+ways.druid.unlock.r2,"Postać Wielkiego niedźwiedzia (+35% zdrowia, Ryk niedźwiedzia), Delikatny zbiór (+1 zioło), Nasiono świętego gaju i Wywar z kwiatu ogniska."
+ways.druid.unlock.r3,"Postać Wielkiego nietoperza (lot, Sonar powietrzny, 4 s Lekki upadek), Harmonia pogody, Żywica wyrd."
+ways.druid.unlock.r4,"Postać Ciernistego spriggana (-25% many, +20% szybkości zaklęć, Pokój ze zwierzętami), Skóra przypływów (oddychanie pod wodą, +60% pływania; R-III Argonianin), 2. dzika bestia."
+ways.druid.unlock.r5,Pierwotna ewolucja (szczytowe statystyki form i pazury klasy Daedra; +20% walka wręcz/pazury).
+ways.ranger.unlock.r1,"Strzały: Szerokogrot, Srebrne (Srebro), Jad i Flara eteru; Żelazne sidła, Kolczaste ciernie, Przynęta łowcy; Dzika więź (1 bestia); Tropy 660 m; Skradanie z wiatrem (-15%)."
+ways.ranger.unlock.r2,Strzały smołowe i szronowe; Garnek ognia i Sidła mrozu-jadu; Unieruchamiający strzał; Biwak zwiadowcy; Tajemne przeciągi; Tropy 720 m.
+ways.ranger.unlock.r3,Srebrne → Mitryl; Zwierzyna +10% przebicia pancerza i Atak z flanki; Z wiatrem (-22%); Tropy 780 m.
+ways.ranger.unlock.r4,Maks. rozstawionych pułapek 4 → 5; Tropy 840 m.
+ways.ranger.unlock.r5,Srebrne → Daedryczne; Zwierzyna +20 trafienia i +35% zasadzki; Z wiatrem (-30%); Tropy 900 m.
+ways.druid.howto.1,"Dzikie formy, Wycie/Ryk/Sonar, Więź, Harmonia pogody i Gwizdek na bestie pojawiają się automatycznie w Księdze zaklęć — przeciągnij je na pasek 1–0."
+ways.druid.howto.2,"Rzuć zaklęcie Dzikiej formy raz, by się przemienić (3. osoba); rzuć je ponownie, by wrócić do śmiertelnej postaci."
+ways.druid.howto.3,"Zbieraj zioła i twórz leki w sakwie polowej poniżej, a potem używaj ich z Ekwipunku lub paska skrótów."
+ways.ranger.howto.1,"Wybieraj strzały specjalne przez Ekwipunek → Użyj, pasek skrótów, klawisz CycleArrow (Ustawienia › Sterowanie) lub kliknięcie licznika na HUD."
+ways.ranger.howto.2,"Rozstawiaj pułapki przez Ekwipunek → Użyj lub pasek skrótów; naciśnij E na wyzwolonych sidłach, by je odzyskać, lub strzel w garnki/sidła."
+ways.ranger.howto.3,"Naciśnij E lub Info na tropach 3D, by oznaczyć Zwierzynę; Oznacz szlak i Gwizdek na bestie pojawiają się automatycznie w Księdze zaklęć."
+ways.ui.quickActionsTitle,Szybkie akcje
+ways.ui.hotbarSlotted,{ability} umieszczono na slocie {slot}.
+ways.ui.actRevertForm,Przywróć postać
+ways.ui.actCycleArrow,Strzała: {name}
+ways.ui.actLockQuarry,Oznacz zwierzynę
+ways.ui.actBlazeTrail,Oznacz szlak
+ways.ui.actWhistle,Gwizdek bestii
+ways.ui.actWorldOnly,Dostępne w grze.
+ways.prey.boardTitle,Nieuchwytna zwierzyna: {name}
+ways.prey.boardBody,Miejscowi łowcy widzieli {name} w kierunku {dir} w krainie {region}. Wytrop i powal bestię za {gold} złota i sławę łowcy.
+ways.prey.boardFrom,Miejscowi tropiciele
+ways.prey.accepted,Oznaczono rzadką zwierzynę: {name} ({dir}).
+ways.prey.spotted,Świeże tropy przed tobą — {name} krąży w pobliżu!
+ways.prey.slain,Powalono nieuchwytną zwierzynę: {name}! Zdobyto {gold} złota i {deeds} kluczowych czynów.
+ways.druid.holdup.optBearRoar,[Postać niedźwiedzia] Ryknij na bandytów — zastrasz ich
+ways.druid.holdup.bearTriumph,Twój gromki ryk niedźwiedzia łamie im nerwy — rzucają {gold} złota i uciekają w zarośla!
+ways.druid.holdup.bearFled,Twój pierwotny ryk wstrząsa drogą; bandyci bledną i rozpierzchają się bez walki.
+ways.druid.holdup.bearFail,Zdesperowani rabusie opierają się rykowi i ruszają do ataku z dobytymi ostrzami!
+ways.rumor.topicLabel,Wieści z dziczy
+ways.rumor.question,Czy podróżni mówili o dziwnych tropach lub niepokoju w tych stronach?
+ways.rumor.replyHotspot,Doświadczony zwiadowca szepcze: „Cienie zbierają się w pobliżu {place} w krainie {region}. Zaznaczyłem szlak.”
+ways.rumor.replyNature,"Zielarze szepczą, że dzicz niepokoi się w okolicy {site} w krainie {region}."
+ways.rumor.replyPrey,"Łowcy przy palenisku półgłosem mówią o {prey}, który krąży w dziczy {region}."
+ways.rumor.replyFallback,"Weterani dróg dzielą się wiedzą o ukrytych przejściach przez {region}, ułatwiając podróż."
+ways.rumor.alreadyHeard,Dzisiaj już zbierałeś wieści z dziczy w tej prowincji. Wróć po wschodzie słońca.
+ways.rumor.hudReward,Zdobyto wiedzę o dziczy (+10 czynów Drogi).
+ways.track.class.boot,Ślady butów
+ways.track.class.paw,Tropy bestii
+ways.track.class.claw,Ślady pazurów
+ways.track.class.hoof,Ślady kopyt
+ways.track.class.drag,Ślady ciągnięcia
+ways.track.size.lone,jeden
+ways.track.size.few,kilka
+ways.track.size.many,wiele
+ways.track.owWho,Tropy: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Dym z ogniska ({cls})
+ways.track.campWho,Obóz: {name}
+ways.track.campWhoSize,Obóz: {name} ({count})
+ways.track.whisperWho,Świeże tropy {name} znaczą ziemię przed tobą.
+ways.track.whisperWhoSize,Świeże tropy {name} ({count}) prowadzą dalej.
+ways.wildcraft.forageOutdoorsOnly,Zbierać zioła można tylko na suchym terenie na zewnątrz.
+ways.druid.ability.spriggan.name,Zmysł natury
+ways.spell.innateDesc,Wrodzona zdolność Dróg Tamriel (0 many). Przeciągnij na pasek lub użyj bezpośrednio.
+ways.spell.cannotDelete,Wrodzonych zdolności Drogi nie można usunąć.
+ways.trap.craftJaw,Sidła (20 zł)
+ways.trap.craftCaltrops,Kolce (20 zł)
+ways.trap.craftLure,Przynęta (20 zł)
+ways.trap.craftFirepot,Garnek ognia (35 zł)
+ways.trap.craftSnare,Sidła mrozu (35 zł)
+ways.trap.crafted,Wytworzono {count}× {name} ({cost} zł części).
+ways.trap.needGold,Potrzeba {cost} złota na części.
+ways.trap.needRank,Wymaga Drogi Łowcy rangi {r}+.
+ways.arrow.venomApplied,Zatruta strzała zatruwa cel.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Harmonię pogody można rzucić tylko pod gołym niebem.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Głos dzikiej formy
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Biwak zwiadowcy: brak sztywności, -50% zasadzki."
+ways.spell.badge,Zdolność Drogi
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Zdobycz oznaczona: {name} (120s) — śledzona na kompasie z premiami.
+ways.quarry.noneNearby,Brak wroga lub świeżego tropu w promieniu 45m.
+ways.ui.actLockQuarryTip,Oznacza najbliższego wroga lub trop (45m) jako zdobycz na 120s.
+ways.ui.reflectRequired,"Odpocznij przy obozie, kapliczce, w domu lub karczmie (Refleksja nad Drogami), aby zmieniać przysięgi."
+ways.ui.reflectActive,"Refleksja aktywna — możesz zmieniać przysięgi, synergie i przydomek."
+ways.rest.sacredGrove,"Sanktuarium Świętego Gaju aktywne: ciepło obozu, -75% ryzyka zasadzki i odblokowane Rozmyślania o swoich Drogach."
+ways.druid.nature.spawned,Dzicz przed tobą jest niespokojna: {site}.
+ways.druid.nature.cursedSlain,"{site} padł w walce; dzicz ucichła, lecz skaza nie została oczyszczona."
+ways.druid.nature.failedHeader,WYDARZENIE NIEUDANE: {name}
+ways.druid.nature.consequencesHeading,Konsekwencje:
+ways.druid.nature.poacherBeastSaved,"Uratowana bestia jest wolna — podejdź, aby zawiązać Dziką Więź."
+ways.druid.nature.poacherBeastLost,"Uwięziona bestia zginęła, zanim kłusownicy zostali przepędzeni."
+ways.druid.nature.sidedAgainst,Stanąłeś po stronie [{foe}] przeciwko dziczy.
+ways.druid.nature.abandoned,"Opuściłeś polanę, zanim równowaga została przywrócona."
+ways.druid.nature.leftAlone,Pozostawiłeś polanę w spokoju.
+ways.druid.nature.deedsGain,+{n} czynów druida
+ways.druid.nature.harmonyChange,{delta} harmonii druida
+ways.druid.nature.kynarethRep,{delta} reputacji u Kynareth
+ways.druid.nature.noDeeds,Nie zdobyto kamieni milowych druida
+ways.druid.nature.blightUnpurged,Skaza pozostała nieoczyszczona

@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Bão kéo đến rất nhanh từ bờ biển. Tốt n
 merchant.wayfaring.rumor4,Buôn bán giữa các thành phố lớn đang nhộn nhịp — thép tốt và thảo dược giả kim rất được giá.
 merchant.wayfaring.noCoin,Thương nhân không có đủ tiền xu cho toàn bộ số hàng đó.
 frontier.door.barredTag,Đã cài then
+settings.sec.ways,Đạo Lộ Tamriel
+menu.dep.needWays,Yêu cầu Đạo Lộ Tamriel
+menu.dep.needWayRanger,Yêu cầu Đạo Kiểm Lâm
+menu.dep.needWayDruid,Yêu cầu Đạo Druid
+features.dffWays.title,Đạo Lộ Tamriel
+features.dffWays.note,"Kích hoạt thiên hướng sống động khắp 71 vùng đất Tamriel: khám phá, tuyên thệ và tinh thông Đạo Lộ qua chiến công và cộng hưởng trong Tạm dừng > Phát triển > Đạo Lộ. An toàn bật tắt bất cứ lúc nào."
+features.dffWaysOathLimit.title,Giới hạn Đạo Lộ kích hoạt
+features.dffWaysOathLimit.note,"Chọn số Đạo Lộ hoạt động cùng lúc: Không giới hạn (tất cả), Song Thệ (2) hoặc Đơn Thệ (1). Hạ giới hạn sẽ đưa phần dư vào trạng thái ngủ yên mà không mất tiến trình."
+features.dffWaysOathLimit.unbound,Không giới hạn
+features.dffWaysOathLimit.dual,Song Thệ (2)
+features.dffWaysOathLimit.single,Đơn Thệ (1)
+features.dffWaysDiscovery.title,Khám phá Đạo Lộ
+features.dffWaysDiscovery.note,"Tự nhiên hé lộ Đạo Lộ qua hành động, dấu hiệu thế giới và luận thuyết. Mở sẵn mở khóa mọi Đạo Lộ đã bật ngay từ cấp 1 trong Tạm dừng > Phát triển > Đạo Lộ."
+features.dffWaysDiscovery.organic,Tự nhiên
+features.dffWaysDiscovery.open,Mở sẵn
+features.dffWaysTenets.title,Giới Luật & Hòa Hợp
+features.dffWaysTenets.note,"Theo dõi sự hòa hợp với giới luật của từng Đạo Lộ đã thề: Hòa Điệu thưởng thêm công trạng, còn Bất Hòa làm mờ nghi thức cho tới khi chuộc lỗi. Tắt sẽ ngừng thay đổi Hòa Hợp."
+features.dffWaysTenets.gentle,Nhẹ nhàng
+features.dffWaysTenets.strict,Nghiêm ngặt
+features.dffWaysOverworldTracking.title,Thế giới mở: Dấu vết & Sương mù
+features.dffWaysOverworldTracking.note,"Thay thế biểu tượng kẻ địch từ xa bằng dấu vết mới, khói lửa trại và tầm nhìn chân thực. Nhập vai ẩn luôn dấu vết; Biểu tượng cổ điển khôi phục toàn bộ."
+features.dffWaysOverworldTracking.tracks,Dấu vết & Sương mù
+features.dffWaysOverworldTracking.immersive,Nhập vai
+features.dffWaysOverworldTracking.classic,Biểu tượng cổ điển
+features.dffWays3dTracks.title,Dấu vết 3D ngoài thực địa
+features.dffWays3dTracks.note,"Hiển thị dấu chân thú, dấu ủng, vệt máu và dấu khắc đường trên mặt đất và sàn hầm ngục. Nhẹ nhàng giảm mật độ; Tắt ẩn toàn bộ dấu vết 3D."
+features.dffWays3dTracks.on,Bật
+features.dffWays3dTracks.subtle,Nhẹ nhàng
+features.dffWayRanger.title,Đạo Kiểm Lâm
+features.dffWayRanger.note,"Kích hoạt thiên hướng Kiểm Lâm: mũi tên đặc chế, Dấu Con Mồi, sinh tồn hoang dã, tránh phục kích và ân huệ thợ săn."
+features.dffWayRangerBow.title,Nhịp Cung Kiểm Lâm
+features.dffWayRangerBow.note,"Thêm khung kéo dây vàng cho cung với độ chuẩn cao hơn, tên bay nhanh hơn và phát bắn chiến thuật. Nhẹ nhàng giảm bớt thưởng; Tắt dùng nhịp chuẩn."
+features.dffWayRangerBow.full,Đầy đủ
+features.dffWayRangerBow.subtle,Nhẹ nhàng
+features.dffWayRangerTraps.title,Bẫy & Thòng Lọng Kiểm Lâm
+features.dffWayRangerTraps.note,"Cho phép chế tạo và đặt bẫy gấu tái sử dụng, chông gai, bình hắc ín lửa, mồi nhử săn bắn và bẫy sương bào tử."
+features.dffWayDruid.title,Đạo Druid
+features.dffWayDruid.note,"Kích hoạt thiên hướng Druid: hóa thú góc nhìn thứ ba, thuốc đắp thảo mộc, thú đồng hành và gìn giữ rừng thiêng khắp Tamriel."
+features.dffWayDruidShapeshift.title,Biến Hình Hoang Dã Druid
+features.dffWayDruidShapeshift.note,"Cho phép hóa thành Sói Rừng, Gấu Lớn, Dơi Khổng Lồ và Spriggan Gai ở góc nhìn thứ ba với đầy đủ hoạt ảnh sinh vật."
+features.dffWayDruidWildbond.title,Thú Đồng Hành Dã Liên
+features.dffWayDruidWildbond.note,"Cho phép kết giao dã thú trung thành đồng hành bên bạn, canh gác trại khi nghỉ và mang túi yên nhẹ."
+features.dffWayDruidHerbalism.title,Thảo Dược Hoang Dã Druid
+features.dffWayDruidHerbalism.note,"Kích hoạt nhãn lực thực vật, hái lượm khéo léo và điều chế tại chỗ thuốc đắp sống, mồi dụ, trà bếp lửa và hạt giống rừng thiêng."
+features.dffWayDruidNatureEvents.title,Sự Kiện Bảo Vệ Thiên Nhiên
+features.dffWayDruidNatureEvents.note,"Thêm rừng thiêng ô uế cần thanh tẩy, trại săn trộm, thú đầu đàn bị nguyền và tranh chấp rừng thánh trên cả 71 vùng."
+growth.rail.ways,Đạo Lộ
+growth.rail.waysSub,Thiên hướng Tamriel
+ways.ui.title,Đạo Lộ Tamriel
+ways.ui.masterOff,Đạo Lộ Tamriel hiện đang tắt. Tiến trình tuyên thệ của bạn được giữ an toàn cho đến khi bật lại trong Cài đặt › DFF › Đạo Lộ Tamriel.
+ways.ui.oathSummaryUnbound,Lời thề kích hoạt: {count} (Không giới hạn)
+ways.ui.oathSummaryLimited,Lời thề kích hoạt: {count} / {max}
+ways.ui.noActiveOaths,Chưa tuyên thệ Đạo Lộ nào
+ways.ui.activeSynergy,Cộng hưởng kích hoạt
+ways.ui.synergyNone,Không có
+ways.ui.synergyNeedTwo,Tuyên thệ 2 Đạo Lộ hoạt động
+ways.ui.sheetEpithet,Danh hiệu nhân vật
+ways.ui.epithetNone,Không có
+ways.ui.statusActive,Hoạt động · Bậc {roman}
+ways.ui.statusDormantLimit,Ngủ yên (Giới hạn) · Bậc {roman}
+ways.ui.statusDormant,Ngủ yên · Bậc {roman}
+ways.ui.statusDiscovered,Đã khám phá
+ways.ui.statusRumor,Lời đồn
+ways.ui.statusDisabled,Đã tắt
+ways.ui.comingSoon,Trong biên niên sắp tới
+ways.ui.comingSoonDesc,"Tiếng đồn về thiên hướng này đã lan truyền khắp nẻo đường Tamriel, nhưng nghi thức, khí cụ và thử thách của nó vẫn đang chờ ngày hé lộ trọn vẹn."
+ways.ui.btnSwear,Tuyên Thệ
+ways.ui.btnReaffirm,Khẳng Định Lại
+ways.ui.btnMakePrimary,Đặt Làm Chính
+ways.ui.btnRelease,Nghi Thức Giải Thệ
+ways.ui.oathBlocked,Không thể tuyên thệ ngay lúc này.
+ways.ui.releaseAsk,Giải trừ lời thề với {way}?
+ways.ui.releaseNote,"Bậc hạng, công trạng và ân huệ của bạn vẫn được giữ an toàn để khẳng định lại sau."
+ways.ui.rumorHint,"Khám phá thiên hướng này qua hành động thực địa, dấu hiệu thế giới hoặc luận thuyết khắp Tamriel."
+ways.ui.disabledHint,Đạo Lộ này đang tắt trong Cài đặt › DFF › Đạo Lộ Tamriel.
+ways.ui.rankLadder,Bậc I – V
+ways.ui.rankGateInit,Cấp {lv}
+ways.ui.rankGate,{deeds} công · Cấp {lv} / Kỹ năng {sk}
+ways.ui.deedsTitle,Công Trạng & Tiến Trình
+ways.ui.maxRankReached,Tinh thông Bậc V ({deeds} công)
+ways.ui.deedProgress,{deeds} / {next} công ({pct}%)
+ways.ui.bucketCraft,Chế tác & Luyện tập
+ways.ui.dailyCraft,Hôm nay: {day} / {cap}
+ways.ui.bucketField,Công trạng thực địa
+ways.ui.bucketFieldNote,Kẻ địch xứng tầm & hành động thực địa
+ways.ui.bucketMilestone,Cột mốc thế giới
+ways.ui.bucketMilestoneNote,"Không trần · Rừng thiêng, truy nã, điểm nóng"
+ways.ui.tenetsTitle,Giới Luật & Hòa Hợp
+ways.ui.harmonyAttuned,Hòa Điệu
+ways.ui.harmonyBalanced,Cân Bằng
+ways.ui.harmonyDiscordant,Bất Hòa
+ways.ui.boonsTitle,Ân Huệ Theo Bậc
+ways.rest.reflect,Chiêm nghiệm Đạo Lộ
+ways.hud.meta,Đạo Lộ Tamriel
+ways.hud.quarry,Đã đánh dấu con mồi
+ways.hud.traps,Bẫy đã giương
+ways.overworld.hintTitle,Dấu vết & Sương mù
+ways.overworld.hintBody,"Các toán địch xa không còn lộ diện từ xa nữa. Hãy lần theo dấu vết mới và khói lửa trại nơi hoang dã, hoặc quay về Biểu tượng cổ điển trong Cài đặt › DFF › Đạo Lộ Tamriel."
+ways.overworld.hintDismiss,Đã hiểu
+ways.overworld.trackLabel,Dấu vết mới
+ways.overworld.dangerTrackLabel,Dấu vết mới gần đây
+ways.overworld.smokeLabel,Khói lửa trại xa xa
+ways.log.discovered,Bạn đã khám phá {way}. Mở Tạm dừng › Phát triển › Đạo Lộ để tìm hiểu giới luật.
+ways.log.sworn,Bạn đã tuyên thệ theo {way}.
+ways.log.released,Bạn đã cử hành Nghi Thức Giải Thệ cho {way}. Tiến trình của bạn ngủ yên an toàn.
+ways.log.rankUp,Công trạng đã nâng bạn lên Bậc {rank} trong {way}.
+ways.log.limitDormant,Giới hạn lời thề giảm: {way} tạm ngủ yên với toàn bộ tiến trình được bảo toàn.
+ways.log.limitRestored,Giới hạn lời thề tăng: {way} đã thức tỉnh trở lại.
+ways.primer.druid.title,Lời Thì Thầm Của Wyrd
+ways.primer.ranger.title,Niên Giám Người Lần Dấu
+ways.primer.corsair.title,Thư Từ Thủy Triều Iliac
+ways.primer.artificer.title,Sổ Tay Nghệ Nhân
+ways.primer.vigilant.title,Biên Niên Đội Canh Bạc
+ways.primer.ansei.title,Trích Lục Sách Vòng Tròn
+ways.ui.oathLimitReached,Giới hạn lời thề kích hoạt đã đầy. Hãy giải thề một Đạo Lộ hoặc tăng giới hạn trong Cài đặt.
+ways.druid.name,Đạo Druid
+ways.druid.short,Druid
+ways.druid.desc,"Biến hình hoang dã, thảo dược thực địa, dã thú đồng hành và gìn giữ những cánh rừng sống của Tamriel."
+ways.druid.rank.1,Chồi Non
+ways.druid.rank.2,Người Dạo Rừng
+ways.druid.rank.3,Người Chăm Wyrd
+ways.druid.rank.4,Thủ Hộ Lõi Gỗ
+ways.druid.rank.5,Đại Druid
+ways.druid.tenet.1,"+ Hài hòa: thanh tẩy sự kiện thiên nhiên, trồng Rừng Thiêng, hái thảo mộc và giao cảm với đền thờ hoặc thời tiết."
+ways.druid.tenet.2,+ Hài hòa: thuần hóa và chăm sóc dã thú.
+ways.druid.tenet.3,− Hài hòa: giết dã thú đã được xoa dịu.
+ways.druid.boon.r1a.name,Bước Chân Bầy Đàn
+ways.druid.boon.r1a.desc,"−6% thể lực, +5 Chạy."
+ways.druid.boon.r1b.name,Thu Hái Nhẹ Nhàng
+ways.druid.boon.r1b.desc,"+15% chống ẩm, +1 thảo mộc."
+ways.druid.boon.r2a.name,Da Vỏ Sắt
+ways.druid.boon.r2a.desc,−4% sát thương nhận (trần 20%).
+ways.druid.boon.r2b.name,Tiếng Gọi Hang Ổ
+ways.druid.boon.r2b.desc,"+15 tin cậy thú, +10% hồi Hú."
+ways.druid.boon.r3a.name,Nanh Ánh Trăng
+ways.druid.boon.r3a.desc,+5% sát thương vuốt/tay không (trần 45%).
+ways.druid.boon.r3b.name,Nhựa Cây Hồi Sinh
+ways.druid.boon.r3b.desc,"+20% hồi Thuốc đắp, −4% thể lực."
+ways.druid.boon.r4a.name,Thủ Hộ Gai Nhọn
+ways.druid.boon.r4a.desc,"−3% sát thương, +10% kháng phép."
+ways.druid.boon.r4b.name,Tầm Nhìn Cánh Đêm
+ways.druid.boon.r4b.desc,"−15% sát thương rơi, +0.06 nhìn đêm."
+ways.druid.boon.r5a.name,Đỉnh Cao Nguyên Thủy
+ways.druid.boon.r5a.desc,+6% sát thương vũ khí/vuốt (trần 45%).
+ways.druid.boon.r5b.name,Trưởng Lão Wyrd
+ways.druid.boon.r5b.desc,"+8° lạnh/nóng, +15% kháng độc."
+ways.ranger.name,Đạo Kiểm Lâm
+ways.ranger.short,Kiểm Lâm
+ways.ranger.desc,"Tinh thông tên đặc chế, nhịp cung, bẫy thực địa, lần dấu con mồi và sinh tồn hoang dã."
+ways.ranger.rank.1,Trinh Sát
+ways.ranger.rank.2,Người Mở Lối
+ways.ranger.rank.3,Thợ Lần Dấu
+ways.ranger.rank.4,Thủ Hộ Hoang Dã
+ways.ranger.rank.5,Bậc Thầy Săn Bắn
+ways.ranger.tenet.1,+ Hài hòa: lần dấu và hạ con mồi đã đánh dấu; né tránh hoặc đánh úp bên sườn các cuộc phục kích.
+ways.ranger.tenet.2,+ Hài hòa: bắt kẻ địch bằng bẫy dã chiến và gắn kết với dã thú.
+ways.ranger.tenet.3,− Hài hòa: giết dã thú đã được xoa dịu.
+ways.ranger.boon.r1a.name,Viễn Nhãn
+ways.ranger.boon.r1a.desc,"+120 m dấu vết, +40 m phát hiện, +5 Bắn cung."
+ways.ranger.boon.r1b.name,Bước Chân Êm
+ways.ranger.boon.r1b.desc,"−6% thể lực, +5 Ẩn thân."
+ways.ranger.boon.r2a.name,Tay Nghề Làm Tên
+ways.ranger.boon.r2a.desc,+4% sát thương cung (trần 45%).
+ways.ranger.boon.r2b.name,Bàn Tay Thợ Bẫy
+ways.ranger.boon.r2b.desc,"−25% thời gian bẫy, +15% uy lực."
+ways.ranger.boon.r3a.name,Tâm Điểm Thợ Săn
+ways.ranger.boon.r3a.desc,"+10 chính xác, +10% phục kích mồi (2.25×)."
+ways.ranger.boon.r3b.name,Kỹ Năng Dã Ngoại
+ways.ranger.boon.r3b.desc,"+8° lạnh, +15% chống ẩm."
+ways.ranger.boon.r4a.name,Bước Du Kích
+ways.ranger.boon.r4a.desc,−4% sát thương nhận (trần 20%).
+ways.ranger.boon.r4b.name,Người Đọc Gió
+ways.ranger.boon.r4b.desc,"+4° lạnh, +8% tránh chạm trán."
+ways.ranger.boon.r5a.name,Xuyên Tâm Tiễn
+ways.ranger.boon.r5a.desc,+6% sát thương cung (trần 45%).
+ways.ranger.boon.r5b.name,Chúa Tể Đường Mòn
+ways.ranger.boon.r5b.desc,"−6% thể lực, +5 Ẩn thân, +80 m dấu vết."
+ways.corsair.name,Đạo Hải Tặc
+ways.corsair.short,Hải Tặc
+ways.corsair.desc,"Nhịp kiếm cong và súng lục, dáng đi biển cả, hải đồ ven bờ và giấy ủy nhiệm táo bạo."
+ways.corsair.rank.1,Thủy Thủ
+ways.corsair.rank.2,Hải Khấu
+ways.corsair.rank.3,Tư Lược Hạm
+ways.corsair.rank.4,Thuyền Trưởng Thủy Triều
+ways.corsair.rank.5,Chúa Tể Biển Cả
+ways.corsair.tenet.1,Đón bão tố và lưỡi kiếm địch trực diện; không bao giờ nhường boong tàu.
+ways.corsair.tenet.2,Tôn trọng thủy thủ đoàn đã thề và giữ con tàu luôn sẵn sàng ra khơi.
+ways.corsair.tenet.3,Tìm vùng biển chưa vẽ bản đồ và kho báu bên ngoài Vịnh.
+ways.artificer.name,Đạo Nghệ Nhân
+ways.artificer.short,Nghệ Nhân
+ways.artificer.desc,"Đá mài dã chiến, khắc cổ ngữ, năng lượng Dwemer, tháo dỡ chiến lợi phẩm và bảo dưỡng bậc thầy."
+ways.artificer.rank.1,Thợ Sửa Vặt
+ways.artificer.rank.2,Thợ Cơ Khí
+ways.artificer.rank.3,Thợ Rèn Cổ Ngữ
+ways.artificer.rank.4,Học Giả Âm Hưởng
+ways.artificer.rank.5,Đại Nghệ Nhân
+ways.artificer.tenet.1,"Giữ lưỡi kiếm, giáp trụ và khí cụ luôn trong tình trạng hoàn hảo."
+ways.artificer.tenet.2,Khám phá cơ cấu Dwemer thất truyền và di vật hiếm có.
+ways.artificer.tenet.3,Không phí phạm phế liệu; biến mảnh vụn thành sức mạnh.
+ways.vigilant.name,Đạo Canh Giữ
+ways.vigilant.short,Canh Giữ
+ways.vigilant.desc,"Dầu bạc, kết giới rạng rỡ, tri thức diệt ma và bảo vệ cư dân trước Daedra cùng xác sống."
+ways.vigilant.rank.1,Lính Canh
+ways.vigilant.rank.2,Người Cầm Đèn
+ways.vigilant.rank.3,Thẩm Phán Dị Giáo
+ways.vigilant.rank.4,Kỵ Sĩ Bạc
+ways.vigilant.rank.5,Đại Canh Giữ
+ways.vigilant.tenet.1,Đứng giữa dân lành và những đạo quân xâm lăng.
+ways.vigilant.tenet.2,"Săn lùng xác sống bất an, Daedra và nỗi kinh hoàng săn mồi."
+ways.vigilant.tenet.3,Ban yên nghỉ cho người đã khuất và giữ gìn luật lệ phàm trần.
+ways.ansei.name,Đạo Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"Kỷ luật Kiếm Ca xứ Yokuda: linh kiếm, đỡ đòn nước tĩnh và bộ pháp sa mạc uyển chuyển."
+ways.ansei.rank.1,Môn Đồ Vòng Tròn
+ways.ansei.rank.2,Học Trò Kiếm Đạo
+ways.ansei.rank.3,Đấu Sĩ Sa Mạc
+ways.ansei.rank.4,Người Hát Thép
+ways.ansei.rank.5,Ansei Đệ Nhất Đẳng
+ways.ansei.tenet.1,"Đón tiếp đối thủ xứng tầm bằng lưỡi thép quang minh, không hèn nhát."
+ways.ansei.tenet.2,Tôi luyện thân tâm mỗi ngày qua thiền định và thế đứng.
+ways.ansei.tenet.3,Mang ký ức Yokuda đi khắp muôn phương bằng phẩm giá trầm tĩnh.
+ways.synergy.wyrd_warden.name,Thủ Hộ Wyrd
+ways.synergy.wyrd_warden.epithet,Thủ Hộ Wyrd
+ways.synergy.wyrd_warden.desc,Hợp nhất thảo dược Druid và lần dấu Kiểm Lâm: gắn kết thú sâu hơn và thu hoạch dồi dào hơn.
+ways.synergy.corsair_scout.name,Hải Tặc Trinh Sát
+ways.synergy.corsair_scout.epithet,Hải Tặc Trinh Sát
+ways.synergy.corsair_scout.desc,Hòa quyện hàng hải ven bờ với lần dấu hoang dã cho giao tranh chớp nhoáng trên đất liền lẫn bờ biển.
+ways.synergy.sapper.name,Công Binh
+ways.synergy.sapper.epithet,Công Binh Thực Địa
+ways.synergy.sapper.desc,Kết hợp bẫy chuẩn xác và tên đặc chế với kỹ nghệ cổ ngữ cùng sức mang vác bền bỉ.
+ways.synergy.witch_hunter.name,Thợ Săn Phù Thủy
+ways.synergy.witch_hunter.epithet,Thợ Săn Phù Thủy
+ways.synergy.witch_hunter.desc,Phối hợp mũi tên bạc và truy đuổi con mồi cùng tri thức diệt trừ kẻ thù hắc ám.
+ways.synergy.dawn_warden.name,Thủ Hộ Bình Minh
+ways.synergy.dawn_warden.epithet,Thủ Hộ Bình Minh
+ways.synergy.dawn_warden.desc,Thánh hóa rừng sống và che chở cư dân phàm trần bằng sức bền ánh dương.
+ways.synergy.desert_strider.name,Kẻ Dạo Sa Mạc
+ways.synergy.desert_strider.epithet,Kẻ Dạo Sa Mạc
+ways.synergy.desert_strider.desc,Kết nối bộ pháp Yokuda với khả năng trinh sát không mệt mỏi qua cồn cát và biên cương khắc nghiệt.
+ways.synergy.dawn_singer.name,Ca Sĩ Bình Minh
+ways.synergy.dawn_singer.epithet,Ca Sĩ Bình Minh
+ways.synergy.dawn_singer.desc,Dung hợp kỷ luật Kiếm Ca với phiên canh rạng rỡ của Đạo Canh Giữ hoặc lưỡi kiếm táo bạo của Hải Tặc.
+ways.synergy.resonance.name,Cộng Hưởng Song Đạo
+ways.synergy.resonance.epithet,Người Bước Hai Đạo
+ways.synergy.resonance.desc,"Bất kỳ hai Đạo Lộ kích hoạt nào cũng cộng hưởng, tăng +5% tốc độ công trạng và mở danh hiệu đôi."
+input.action.cycleArrow,Đổi loại mũi tên
+ways.arrow.standard,Mũi tên
+ways.arrow.broadhead,Mũi tên săn bản rộng
+ways.arrow.silverBodkin,Mũi tên xuyên giáp bạc
+ways.arrow.venomBarbed,Mũi tên ngạnh độc
+ways.arrow.pitchFire,Mũi tên lửa nhựa thông
+ways.arrow.hoarfrost,Mũi tên sương giá
+ways.arrow.aetherFlare,Mũi tên pháo sáng Aether
+ways.arrow.tag.std,THG
+ways.arrow.tag.brd,SĂN
+ways.arrow.tag.slv,BẠC
+ways.arrow.tag.vnm,ĐỘC
+ways.arrow.tag.fir,LỬA
+ways.arrow.tag.frs,GIÁ
+ways.arrow.tag.flr,SÁG
+ways.arrow.cycled,Ống tên đã chuyển sang {name} ({count}).
+ways.arrow.fallback,Đã hết {name}; rút mũi tên thường.
+ways.arrow.noneCarried,Không còn loại mũi tên nào khác trong hành trang.
+ways.arrow.campfireRelit,Mũi tên lửa nhựa thông nhóm lại đống lửa trại đã tắt.
+ways.arrow.flareLit,"Pháo sáng Aether cháy rực, thu hút những ánh mắt tò mò."
+ways.fletch.batch5,Vót tên x5
+ways.bow.sweetSpot,Kéo cung chuẩn xác!
+ways.bow.overHoldCancel,Cánh tay mỏi nhừ; dây cung chùng xuống.
+ways.bow.pinningShot,Phát bắn cắt gân làm chậm {target}!
+ways.bow.interruptShot,Mũi tên khiến {target} loạng choạng giữa đòn đánh!
+ways.bow.ambushShot,Phát bắn phục kích! ({mult}x)
+ways.trap.ironJaw,Bẫy hàm sắt
+ways.trap.briarCaltrops,Chông gai bụi
+ways.trap.pitchFirepot,Bình lửa nhựa thông
+ways.trap.huntersLure,Mồi nhử thợ săn
+ways.trap.frostVenomSnare,Bẫy thòng lọng băng độc
+ways.trap.arming,Đang đặt {name}...
+ways.trap.tossing,Đang ném {name}...
+ways.trap.placed,Đã kích hoạt {name}.
+ways.trap.reclaimed,Đã thu hồi {name}.
+ways.trap.reclaimHint,[E] Thu hồi {name}
+ways.trap.capReached,Bạn đã đặt {cap} bẫy; cái cũ nhất tự bật vô hại.
+ways.trap.busy,Không thể đặt bẫy lúc này.
+ways.trap.winded,Quá hụt hơi để đặt bẫy.
+ways.trap.cancelled,Việc đặt bẫy bị gián đoạn.
+ways.trap.triggered,{name} sập trúng {target}!
+ways.trap.detonated,Mũi tên của bạn kích nổ {name}!
+ways.trap.lureActive,Mùi hương và tiếng chuông của mồi nhử thu hút kẻ địch quanh đây.
+ways.trap.coopDisabled,Bẫy dã chiến không khả dụng khi chơi trực tuyến.
+ways.hud.trapsChip,Bẫy
+ways.bushcraft.fieldDress,Sơ chế con mồi
+ways.bushcraft.fieldDressDone,Đã sơ chế {target}: {loot}.
+ways.bushcraft.fieldDressNothing,Không còn gì hữu ích để thu hoạch.
+ways.bushcraft.bivouacSet,Đã dựng lán trinh sát — nghỉ ngơi yên giấc giữa chốn hoang dã.
+ways.bushcraft.bivouacGuarded,Bạn đồng hành gắn kết của bạn đang canh gác lán trại.
+ways.ranger.blaze.name,Đánh dấu lối đi
+ways.ranger.blaze.automapNote,Dấu lối đi
+ways.ranger.blaze.marked,Bạn vạch một dấu phấn trên sàn và ghi chú lên bản đồ.
+ways.track.wildTrail,Dấu vết mới
+ways.track.campTrail,Dấu tìm kiếm
+ways.track.woundedPrey,Con mồi bị thương
+ways.track.whisperBlood,Những giọt máu tươi đánh dấu vết con mồi bị thương phía trước.
+ways.track.whisperPaw,Dấu chân thú hằn sâu trên đất — thú săn mồi vừa đi qua không lâu.
+ways.track.whisperClaw,Những vết cào sắc bén rạch trên mặt đất phía trước.
+ways.track.whisperHoof,Dấu móng guốc nặng nề cắt ngang lối mòn.
+ways.track.whisperDrag,Những rãnh kéo chậm và sâu hằn trên mặt đất.
+ways.track.whisperBoot,Dấu ủng mới dẫn đi phía trước — đạo tặc hoặc trinh sát quanh đây.
+ways.track.quarryLocked,Đã đánh dấu con mồi: {name}.
+ways.track.listenHeard,Có tiếng bước chân khẽ động sau cánh cửa ({count}).
+ways.track.coldDraft,Một luồng gió lạnh khe khẽ thổi ra từ vách đá gần đó.
+ways.track.intelTopicLabel,Trao đổi tin tức lối mòn
+ways.track.intelQuestion,Trinh sát và lữ khách mang tin gì từ các tuyến đường về?
+ways.track.intelHudGranted,Đã nhận Tin tức Đường sá từ báo cáo địa phương (24g).
+ways.track.intelAlreadyDone,Hôm nay bạn đã trao đổi ghi chép lối mòn ở tỉnh này rồi. Hãy quay lại sau bình minh.
+ways.track.intelReplyHotspot,"Bạn trao đổi dấu hiệu và cảnh báo đường sá, biết thêm về dấu vết mới gần {place}."
+ways.track.intelReplyTavern,"Bạn đối chiếu dấu vết và lời đồn với khách quen, bảo đảm hành trình an toàn hơn hôm nay."
+ways.track.intelReplyTraveler,"Bạn đối chiếu dấu hiệu đường đi với lữ khách bên bếp lửa, vạch lối an toàn hơn cho ngày mai."
+ways.track.travelerIntelOpt,[Ghi chép lối mòn] Đối chiếu dấu hiệu đường và dấu vết
+ways.druid.form.wolf,Sói Rừng
+ways.druid.form.bear,Gấu Lớn
+ways.druid.form.bat,Dơi Khổng Lồ
+ways.druid.form.spriggan,Spriggan Gai
+ways.druid.shift.enter,Xương cốt của bạn hòa vào hoang dã — bạn hóa thành hình dạng {form}.
+ways.druid.shift.revert,Hình dạng hoang dã tan đi và bạn trở lại thân xác phàm trần.
+ways.druid.shift.lockedRank,Đạo của Druid chưa đủ sâu để hóa thành hình dạng {form}.
+ways.druid.shift.lockedLycan,Dòng máu Hircine đang thống trị; không hình dạng druid nào đáp lời khi thú tính chế ngự bạn.
+ways.druid.shift.lockedOnline,Không thể dệt hình dạng hoang dã khi đang đồng hành cùng lữ khách khác.
+ways.druid.shift.lockedDisabled,Biến hình Druid hiện đang tắt trong phần cài đặt của bạn.
+ways.druid.shift.noCast,Chỉ Spriggan Gai mới có thể thi triển phép thuật khi ở hình dạng hoang dã.
+ways.druid.shift.noSpyglass,Đôi mắt dã thú không thể nhìn qua ống nhòm.
+ways.druid.bat.featherGrace,Một luồng gió rừng nâng đỡ bước hạ cánh của bạn.
+ways.druid.bat.winded,Đôi cánh mệt mỏi và mất lực nâng — hãy tìm chỗ đậu!
+ways.druid.bat.warded,Một kết giới huyền bí đè cánh bạn xuống.
+ways.druid.ability.howl.name,Tiếng Hú Bầy Đàn
+ways.druid.ability.howl.cast,"Tiếng hú vang khắp hoang dã, gọi đồng loại và đánh hơi thấy {count} sinh linh sống."
+ways.druid.ability.roar.name,Tiếng Gầm Gấu
+ways.druid.ability.roar.cast,Một tiếng gầm như sấm làm rung chuyển mặt đất trước mặt bạn.
+ways.druid.ability.sonar.name,Định Vị Tiếng Vang
+ways.druid.ability.sonar.cast,Một tiếng kêu sắc lẹm dội lại từ {count} bóng hình trong bóng tối.
+ways.druid.ability.cooldown,{ability} cần {secs} giây nữa trước khi có thể gọi lại.
+ways.druid.ability.needForm,Hãy hóa thành hình dạng hoang dã trước khi gọi tiếng nói của nó.
+ways.druid.commune.name,Giao Cảm Với Đất Mẹ
+ways.druid.commune.start,"Bạn quỳ xuống lắng nghe rễ cây, ngọn gió và đá núi..."
+ways.druid.commune.combat,Không thể giao cảm với đất mẹ khi binh khí đang tuốt trần.
+ways.druid.commune.cooldown,Đất mẹ vừa lên tiếng gần đây; hãy chờ trước khi giao cảm lần nữa.
+ways.druid.commune.result,Đất mẹ đáp lời: {summary}
+ways.druid.weather.name,Hòa Điệu Thời Tiết
+ways.druid.weather.cast,Bạn dâng lời cầu nguyện lặng lẽ lên Kynareth; bầu trời bắt đầu dịu lại.
+ways.druid.weather.cooldown,Chỉ có thể khẩn cầu bầu trời mỗi ngày một lần.
+ways.druid.weather.lockedRank,Hòa Điệu Thời Tiết mở ra ở bậc Người Chăm Sóc Wyrd.
+ways.druid.town.warn,Dân thành hoảng sợ lùi lại trước hình dạng hoang dã của bạn — hãy trở lại dáng người trước khi vệ binh can thiệp.
+ways.druid.town.guard,Vệ binh thành phố tiến tới xua đuổi dã thú khỏi đường phố!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Ơn Gió
+ways.druid.hud.tideSkin,Da Thủy Triều
+ways.druid.lich.taintConsecrate,Vết nhơ bất tử đẩy lùi khu rừng sống; hãy che giấu bản chất hoặc thanh tẩy vết nhơ trước.
+ways.wildbond.defaultName,Bạn Đồng Hành Hoang Dã
+ways.wildbond.stance.wait,Đứng yên
+ways.wildbond.stance.defensive,Bảo vệ
+ways.wildbond.stance.aggressive,Săn đuổi
+ways.wildbond.stance.follow,Theo sát
+ways.wildbond.trust.kin,Tri kỷ
+ways.wildbond.trust.loyal,Trung thành
+ways.wildbond.trust.wary,Điềm tĩnh
+ways.wildbond.trust.skittish,Nhút nhát
+ways.wildbond.needWay,Hãy lập lời thề Đạo Druid hoặc Đạo Du Hiệp để kết lập Liên Kết Hoang Dã.
+ways.wildbond.notBeast,Chỉ những dã thú chưa thuần hóa nơi hoang dã mới đáp lời Liên Kết Hoang Dã.
+ways.wildbond.needSprigganRank,Chỉ Người Giữ Lõi Gỗ của Đạo Druid mới có thể kết liên với Spriggan.
+ways.wildbond.capFull,Liên Kết Hoang Dã của bạn đã đầy ({cur}/{max}).
+ways.wildbond.tooFierce,Con thú này vẫn quá hung dữ để nghe theo tiếng gọi của bạn.
+ways.wildbond.needCalmOrLure,Hãy xoa dịu con thú hoặc dâng Mồi Tim Hoang trước khi kết liên.
+ways.wildbond.bonded,{name} đáp lời gọi của bạn và bước đi bên cạnh bạn.
+ways.wildbond.packFull,{name} không thể mang quá {max} vật phẩm.
+ways.wildbond.epithetEarned,Niềm tin sâu sắc nở rộ — bạn đồng hành của bạn nay mang tên {name}.
+ways.wildbond.petted,{name} dụi ấm áp vào lòng bàn tay bạn.
+ways.wildbond.needPoultice,Bạn không có Thuốc Đắp Sống để chăm sóc bạn đồng hành.
+ways.wildbond.fed,{name} nhận lấy Thuốc Đắp Sống — sức lực và niềm tin được khôi phục.
+ways.wildbond.epithetLocked,Hãy vun đắp niềm tin sâu hơn với {name} trước khi chọn danh hiệu.
+ways.wildbond.renamed,Bạn đồng hành của bạn nay mang tên {name}.
+ways.wildbond.whistle.name,Còi Gọi Thú
+ways.wildbond.whistle.none,"Tiếng còi vang vào hoang dã, nhưng không dã thú kết liên nào đáp lại."
+ways.wildbond.whistle.called,Một tiếng còi sắc gọn gọi các bạn đồng hành hoang dã quay về bên chân bạn.
+ways.wildbond.rescuedItems,Liên Kết Hoang Dã lắng xuống: {count} vật phẩm mang theo đã trả về hành trang của bạn.
+ways.wildbond.tameTitle,Liên Kết Hoang Dã: {name}
+ways.wildbond.tamePrompt,Sinh vật lặng lẽ quan sát bạn. Kết lập Liên Kết Hoang Dã?
+ways.wildbond.opt.bond,Kết lập làm Bạn Đồng Hành Hoang Dã
+ways.wildbond.statusLine,Máu: {hp}/{maxHp}  ·  Tin cậy: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Vuốt ve & khen ngợi
+ways.wildbond.opt.feed,Chăm sóc bằng Thuốc Đắp Sống
+ways.wildbond.opt.pack,Mở túi đồ ({cur}/{max})
+ways.wildbond.opt.stance,Đổi thế đứng ({stance})
+ways.wildbond.stanceSet,Thế đứng của {name}: {stance}.
+ways.wildbond.opt.epithet,Chọn danh hiệu
+ways.wildbond.opt.dismiss,Thả về hoang dã
+ways.wildbond.dismissedItems,{name} trở về hoang dã. {count} vật phẩm đã trả về hành trang của bạn.
+ways.wildbond.dismissed,{name} bình yên trở về với hoang dã.
+ways.wildbond.recovered,{name} đã hồi phục và chạy trở lại bên cạnh bạn.
+ways.wildbond.townWait,{name} kiên nhẫn chờ ngoài tường thành.
+ways.wildbond.knockedOut,{name} rút lui dưỡng thương và sẽ quay lại khi bình phục.
+ways.wildbond.levelUp,{name} trở nên mãnh liệt hơn (Cấp {lvl})!
+ways.wildbond.roster.head,Bạn Đồng Hành Liên Kết Hoang Dã ({used} / {cap})
+ways.wildbond.roster.trust,Tin cậy {n}% ({tier})
+ways.wildbond.epithet.1,Lông Bóng Tối
+ways.wildbond.epithet.2,Hàm Gai
+ways.wildbond.epithet.3,Chạy Gió
+ways.wildbond.epithet.4,Vệ Rừng
+ways.wildbond.epithet.5,Nanh Tro
+ways.wildbond.epithet.6,Săn Trăng
+ways.wildcraft.disabled,Thảo Dược Dã Ngoại Druid hiện đang tắt.
+ways.wildcraft.needRank,Hãy đào sâu Đạo Druid để điều chế {name}.
+ways.wildcraft.needHerbs,Thu thập thêm thảo mộc ({family}) để điều chế {name}.
+ways.wildcraft.crafted,Đã điều chế {count}× {name}.
+ways.wildcraft.grove.combat,Không thể trồng Rừng Thiêng khi binh khí đang tuốt trần.
+ways.wildcraft.grove.wildOnly,Hạt Giống Rừng Thiêng chỉ nảy mầm trên đất hoang rộng mở.
+ways.wildcraft.grove.water,Hạt giống không thể bén rễ trên mặt nước.
+ways.wildcraft.grove.occupied,Đá đẽo và đồn gác bóp nghẹt đất ở đây; hãy tìm mảnh đất hoang nguyên sơ.
+ways.wildcraft.poulticeUsed,Thuốc Đắp Sống làm lành vết thương và xua tan mệt nhọc đường xa.
+ways.wildcraft.grovePlanted,"Chồi non ngọc bích dựng nên Thánh Địa Sống, che chở mảnh đất này trong {days} ngày."
+ways.wildcraft.hearthbloomUsed,"Hơi ấm từ Trà Hoa Bếp lan tỏa, làm dịu nhịp thở và gân cốt."
+ways.wildcraft.wyrdPitchUsed,Nhựa cây và nọc độc hoang dã phủ lên đòn đánh của bạn trong 90 giây.
+ways.wildcraft.lureReady,Giữ Mồi Tim Hoang gần dã thú hoặc ghép cùng Mồi Thợ Săn.
+ways.wildcraft.forage.doneToday,Hôm nay bạn đã hái hết những gì mọc tự nhiên tại đây.
+ways.wildcraft.forage.found,Bạn hái được {count} thảo mộc hoang từ bụi rậm.
+ways.wildcraft.livingPoultice,Thuốc Đắp Sống
+ways.wildcraft.livingPoultice.desc,"Hồi 35% Máu trong 25 giây, xóa chảy máu và tê cứng, hoặc chữa lành dã thú kết liên."
+ways.wildcraft.wildheartLure,Mồi Tim Hoang
+ways.wildcraft.wildheartLure.desc,Thu hút và xoa dịu dã thú (+15 Tin cậy khi kết liên) và cường hóa Mồi Thợ Săn.
+ways.wildcraft.sacredGroveSeed,Hạt Giống Rừng Thiêng
+ways.wildcraft.sacredGroveSeed.desc,"Ngoài chiến đấu, trồng một Thánh Địa Sống đánh dấu trên bản đồ giúp che chở nghỉ ngơi (-75% phục kích)."
+ways.wildcraft.hearthbloomSteep,Trà Hoa Bếp
+ways.wildcraft.hearthbloomSteep.desc,Thức uống ấm áp giúp ổn định hồi thể lực và xua tan giá lạnh hay mệt mỏi.
+ways.wildcraft.wyrdPitchResin,Nhựa Wyrd & Nọc Nhựa
+ways.wildcraft.wyrdPitchResin.desc,"Phủ lên móng vuốt trong 90 giây, kéo dài độc vũ khí (+20%) và tăng 1,5× sản lượng tên và bẫy đặc biệt của Du Hiệp."
+ways.wildcraft.hud.meta,Thảo Dược Hoang
+ways.wildcraft.wyrdPitchActive,Nhựa Wyrd đang hoạt động ({secs} giây)
+ways.wildcraft.poulticeActive,Thuốc Đắp Sống đang hồi máu ({secs} giây)
+ways.wildcraft.groveMapLabel,Rừng Thiêng
+ways.wildcraft.family.leaf,Bất kỳ lá hoặc hoa nào
+ways.wildcraft.family.berry,Bất kỳ quả mọng hoặc trái nào
+ways.wildcraft.family.root,"Bất kỳ rễ, vỏ cây hoặc rêu nào"
+ways.wildcraft.family.rare,Bất kỳ nấm hoang hoặc thảo dược hiếm nào
+ways.druid.notice.title,Lời Thì Thầm Của Hoang Dã
+ways.druid.notice.activeBody,Tiều phu và người hành hương Kynareth kể về sự bất ổn ở vùng hoang dã gần đây: {event}. Hãy theo ngọn gió xanh để chữa lành mảnh đất.
+ways.druid.notice.ambientBody,Tu sĩ Kynareth ghi nhận dã thú bất an và rễ cây thối rữa dọc rìa hoang dã của tỉnh này. Hãy bước ra nơi hoang vu đáp lời thiên nhiên.
+ways.druid.nature.resolved,Sự cân bằng trở lại với {site}; hoang dã thở phào nhẹ nhõm.
+ways.druid.nature.groveKeepers,Người Giữ Rừng
+ways.druid.nature.blightCult,Kẻ Gieo Dịch
+ways.druid.nature.blightedGrove.c1,1. Đánh đuổi [{f2}] và thanh tẩy tế đàn ô uế
+ways.druid.nature.blightedGrove.c2,2. Thanh tẩy rễ cây trong hòa bình bằng nghi thức Spriggan hoặc Hạt Giống Rừng Thiêng (Phục Hồi / Biến Hóa)
+ways.druid.nature.blightedGrove.c3,3. Mặc kệ khu rừng cho số phận
+ways.druid.nature.cagedBeast,Thú Bị Nhốt
+ways.druid.nature.poachers,Kẻ Săn Trộm
+ways.druid.nature.poacherCamp.c1,1. Phá bẫy và đánh đuổi [{f2}] (thưởng Liên Kết Hoang Dã)
+ways.druid.nature.poacherCamp.c2,2. Đe dọa bọn thợ săn trong hình dạng Gấu Lớn hoặc bằng uy thế lạnh lùng (Khôn Lỏi)
+ways.druid.nature.poacherCamp.c3,3. Chuộc lại tự do cho con thú (150 vàng)
+ways.druid.nature.poacherCamp.c4,4. Đi qua không can thiệp
+ways.druid.nature.wilds,Hoang Dã
+ways.druid.nature.cursedAlpha,Thủ Lĩnh Bị Hành Hạ
+ways.druid.nature.cursedBeast.c1,1. Cẩn thận khuất phục con thú (ngưng chiến 5 giây dưới 35% Máu để thanh tẩy)
+ways.druid.nature.cursedBeast.c2,2. Xoa dịu lời nguyền từ xa (Phục Hồi / Biến Hóa)
+ways.druid.nature.cursedBeast.c3,3. Tránh xa con thú
+ways.druid.nature.loggers,Đội Tiều Phu
+ways.druid.nature.encroachment.c1,1. Vạch Ranh Giới Cân Bằng giữa làng và khu rừng (Lễ Nghi / Spriggan / Hạt Giống Rừng Thiêng)
+ways.druid.nature.encroachment.c2,2. Buộc [{f2}] rời khỏi rừng thiêng
+ways.druid.nature.encroachment.c3,3. Để tiều phu và khu rừng tự giải quyết tranh chấp
+ways.druid.nature.ceasefire,Thủ lĩnh bị hành hạ loạng choạng — đồng minh dừng tay trong 5 giây để bạn giải trừ lời nguyền!
+ways.druid.nature.blightedGrove.c4,2. Đứng về phía [{f2}] để thu hoạch nhựa cây ô uế
+ways.druid.nature.poacherCamp.c2atk,2. Giúp [{f2}] giữ con mồi để chia phần da thú
+ways.druid.nature.cursedBeast.c4,2. Hạ gục con thú bị hành hạ ngay lập tức và lấy bộ da
+ways.druid.nature.encroachment.c4,2. Đứng về phía [{f2}] đốn gỗ cho ngôi làng
+ways.wildcraft.ui.satchel,Túi Thảo Dược Dã Ngoại
+ways.wildcraft.ui.forage,Hái Thảo Mộc Hoang Dã
+ways.wildcraft.ui.prepare,Điều Chế
+ways.trap.disabled,Bẫy Kiểm Lâm hiện đang tắt.
+ways.trap.blocked,Không thể gài bẫy lúc này.
+ways.druid.form.noCast,Không thể niệm phép khi đang ở dạng thú.
+ways.fletch.title,Chế Tạo Tên Dã Ngoại
+ways.arrow.selectStandard,Chọn Mũi Tên Thường
+ways.holdup.trailSensePrompt,Dấu chân mới và tiếng thì thầm khe khẽ phía trước để lộ một ổ phục kích bên đường.
+ways.holdup.trailSenseSlip,[Cảm Giác Dấu Vết] Đi vòng rộng và lặng lẽ lướt qua không bị phát hiện
+ways.holdup.trailSenseFlank,[Thợ Săn Lặng Lẽ] Vòng ngược gió đánh tạt sườn thủ lĩnh của chúng mà không bị thấy
+ways.holdup.trailSenseWalkIn,Bước thẳng ra đối mặt trực diện
+ways.holdup.trailSenseEvaded,"Bạn men theo sườn dốc trong im lặng, bỏ lại bọn cướp đường canh chừng con đường trống."
+ways.holdup.trailSenseFlanked,"Bạn lặng lẽ chiếm lấy sườn cao mà không bị phát hiện, thủ lĩnh của chúng nằm gọn trong tầm ngắm."
+ways.travel.turnTablesOpt,[Thợ Săn Lặng Lẽ] Lật ngược thế cờ — vòng sang đánh tạt sườn chúng
+ways.travel.turnTablesDone,Bạn vòng lặng lẽ vào bên sườn khi bọn cướp còn canh đường; thủ lĩnh của chúng đã bị đánh dấu làm con mồi.
+ways.druid.nature.seedSpent,Đã gieo 1× Hạt Giống Rừng Thiêng
+ways.druid.cursedBeast.title,{name} Đang Quỳ Gối
+ways.druid.cursedBeast.prompt,"Con đầu đàn đau đớn khuỵu xuống, run rẩy dưới tai ương hắc ám. Hãy hành động nhanh trước khi cơn điên trở lại."
+ways.druid.cursedBeast.optCleansePoultice,Thanh Tẩy & Trả Tự Do (Dùng 1× Cao Đắp Sống)
+ways.druid.cursedBeast.optCleanseSpriggan,Thanh Tẩy & Trả Tự Do (Nghi Lễ Spriggan Gai)
+ways.druid.cursedBeast.optCleanseRoll,Thanh Tẩy & Trả Tự Do (Phục Hồi / Biến Đổi)
+ways.druid.cursedBeast.optBond,Kết Nối Làm Bạn Đồng Hành Hoang Dã (Hoang Liên)
+ways.druid.cursedBeast.optLeave,Để Yên Trong Hòa Bình
+ways.druid.cursedBeast.cleanseFail,Tai ương chống cự lại nghi lễ của bạn; con thú lại lao vào trận chiến!
+ways.druid.cursedBeast.cleansedPoultice,"Cao Đắp Sống rút sạch tai ương. Cuối cùng được tự do, {name} phóng vào rừng sâu, để lại {herb}."
+ways.druid.cursedBeast.cleansed,"Lời nguyền tan vỡ trong ánh sáng ngọc lục bảo. Cuối cùng được tự do, {name} phóng vào rừng sâu, để lại {herb}."
+ways.wildcraft.lureCalmed,Mồi Hoang Tâm làm dịu {count} dã thú gần đó; lại gần để kết lập Hoang Liên.
+ways.wildbond.opt.rename,Đổi tên
+ways.wildbond.opt.saveName,Lưu
+ways.ui.harmonyExplain,+30 Đồng điệu: +10% chiến tích Đạo · −30 Bất hòa: giảm một nửa thưởng bị động của Đạo.
+ways.dialogue.epithetGreet,"Rất vui được gặp, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Vùng nguy hiểm
+ways.overworld.windLabel,Gió: {dir}
+ways.overworld.windCalm,Gió: lặng
+ways.ui.unlocksTitle,Mở khóa theo bậc
+ways.ui.howToUseTitle,Cách dùng kỹ năng
+ways.druid.tenet.4,"− Hài hòa: đứng về phía kẻ săn trộm hoặc dịch bệnh, hoặc gây báo động thành phố khi ở dạng thú."
+ways.ranger.tenet.4,− Hài hòa: làm bị thương dân thường bằng bẫy hoặc theo phe cướp chống lại người bảo vệ và lữ khách.
+ways.druid.unlock.r1,"Hình dạng Sói Rừng (+30% tốc độ, Nhìn Đêm), Tiếng Hú Bầy, Giao Cảm Đất Đai, Liên Kết Hoang Dã (1 thú), Thuốc Đắp & Mồi Tim Hoang."
+ways.druid.unlock.r2,"Hình dạng Gấu Lớn (+35% máu, Tiếng Gầm Gấu), Hái Nhẹ (+1 thảo mộc), Hạt Giống Rừng Thiêng & Nước Hoa Lò Sưởi."
+ways.druid.unlock.r3,"Hình dạng Dơi Khổng Lồ (bay, Sóng Âm Không Trung, 4s Rơi Nhẹ), Hòa Hợp Thời Tiết, Nhựa Thông Wyrd."
+ways.druid.unlock.r4,"Hình dạng Spriggan Gai (-25% mana, +20% tốc độ phép, Hòa Bình Muông Thú), Da Thủy Triều (thở dưới nước, +60% bơi; R-III Argonian), thú đồng hành thứ 2."
+ways.druid.unlock.r5,Tiến Hóa Nguyên Thủy (chỉ số đỉnh cao và móng vuốt cấp Daedric; +20% tay không/vuốt).
+ways.ranger.unlock.r1,"Mũi tên: Đầu Rộng, Bạc (Bạc), Độc & Pháo Sáng Aether; Bẫy Sắt, Chông Gai, Mồi Thợ Săn; Liên Kết Hoang Dã (1 thú); Dấu vết 660 m; Ẩn nấp xuôi gió (-15%)."
+ways.ranger.unlock.r2,Tên Lửa Nhựa & Sương Giá; Hũ Lửa & Bẫy Băng-Độc; Phát Bắn Ghim; Trại Trinh Sát; Bí mật luồng gió lạnh; Dấu vết 720 m.
+ways.ranger.unlock.r3,Tên Bạc → Mithril; Con Mồi +10% xuyên giáp & Phục Kích Sườn; Xuôi gió (-22%); Dấu vết 780 m.
+ways.ranger.unlock.r4,Số bẫy đặt tối đa 4 → 5; Dấu vết 840 m.
+ways.ranger.unlock.r5,Tên Bạc → Daedric; Con Mồi +20 chính xác & +35% phục kích; Xuôi gió (-30%); Dấu vết 900 m.
+ways.druid.howto.1,"Hình Dạng Hoang Dã, Hú/Gầm/Sóng Âm, Giao Cảm, Hòa Hợp Thời Tiết và Còi Gọi Thú tự động có trong Sách Phép — kéo vào thanh phím tắt 1–0."
+ways.druid.howto.2,Thi triển một Hình Dạng Hoang Dã một lần để biến hình (góc nhìn thứ 3); thi triển lại để trở về hình dạng thường.
+ways.druid.howto.3,"Thu thập thảo mộc và chế thuốc trong túi dã ngoại bên dưới, sau đó dùng từ Hành trang hoặc thanh phím tắt."
+ways.ranger.howto.1,"Chọn mũi tên đặc biệt qua Hành trang → Dùng, thanh phím tắt, phím CycleArrow (Cài đặt › Điều khiển) hoặc nhấn vào bộ đếm tên trên HUD."
+ways.ranger.howto.2,Đặt bẫy qua Hành trang → Dùng hoặc thanh phím tắt; nhấn E vào bẫy sắt đã sập để thu hồi hoặc bắn hũ lửa/bẫy để kích nổ.
+ways.ranger.howto.3,Nhấn E hoặc Info lên dấu vết 3D để khóa Con Mồi; Đánh Dấu Đường & Còi Gọi Thú tự động có trong Sách Phép.
+ways.ui.quickActionsTitle,Thao tác nhanh
+ways.ui.hotbarSlotted,{ability} đã đặt vào ô {slot}.
+ways.ui.actRevertForm,Trở về hình dạng
+ways.ui.actCycleArrow,Tên: {name}
+ways.ui.actLockQuarry,Đánh dấu mồi
+ways.ui.actBlazeTrail,Đánh dấu đường
+ways.ui.actWhistle,Còi dã thú
+ways.ui.actWorldOnly,Khả dụng khi đang chơi.
+ways.prey.boardTitle,Con mồi hiếm: {name}
+ways.prey.boardBody,Thợ săn địa phương thấy {name} lảng vảng về hướng {dir} ở {region}. Lần dấu và hạ gục quái thú để nhận {gold} vàng cùng danh tiếng.
+ways.prey.boardFrom,Người lần dấu địa phương
+ways.prey.accepted,Đã đánh dấu con mồi hiếm: {name} ({dir}).
+ways.prey.spotted,Dấu vết mới phía trước — {name} đang rình gần đây!
+ways.prey.slain,Đã hạ con mồi hiếm: {name}! Nhận {gold} vàng và {deeds} chiến tích.
+ways.druid.holdup.optBearRoar,[Hình dạng Gấu] Gầm vào lũ cướp — hăm dọa chúng
+ways.druid.holdup.bearTriumph,Tiếng gầm sấm sét của gấu làm chúng khiếp vía — đánh rơi {gold} vàng rồi tháo chạy vào bụi rậm!
+ways.druid.holdup.bearFled,Tiếng gầm nguyên thủy làm rung chuyển con đường; lũ cướp tái mặt và tản mát không dám đánh.
+ways.druid.holdup.bearFail,Lũ cướp liều mạng gắng gượng trước tiếng gầm và vung kiếm lao tới!
+ways.rumor.topicLabel,Tin đồn nơi hoang dã
+ways.rumor.question,Lữ khách có nhắc đến dấu vết lạ hay điều bất an ở vùng đất này không?
+ways.rumor.replyHotspot,"Một trinh sát lão luyện thì thầm: ""Bóng tối đang tụ lại gần {place} ở {region}. Ta đã đánh dấu lối đi."""
+ways.rumor.replyNature,Các thầy thuốc thì thầm rằng hoang dã đang xáo động gần {site} tại {region}.
+ways.rumor.replyPrey,Thợ săn bên bếp lửa nói khẽ về {prey} đang lảng vảng khắp {region}.
+ways.rumor.replyFallback,"Những lữ khách dày dạn chia sẻ lối mòn ẩn qua {region}, giúp hành trình của ngươi nhẹ nhàng hơn."
+ways.rumor.alreadyHeard,Hôm nay ngươi đã nghe tin đồn ở tỉnh này rồi. Hãy quay lại sau bình minh.
+ways.rumor.hudReward,Thu được hiểu biết hoang dã (+10 chiến tích Đạo).
+ways.track.class.boot,Dấu ủng
+ways.track.class.paw,Dấu thú
+ways.track.class.claw,Vết vuốt
+ways.track.class.hoof,Dấu móng
+ways.track.class.drag,Vết kéo lê
+ways.track.size.lone,đơn độc
+ways.track.size.few,vài
+ways.track.size.many,nhiều
+ways.track.owWho,Dấu vết: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Khói lửa trại ({cls})
+ways.track.campWho,Trại: {name}
+ways.track.campWhoSize,Trại: {name} ({count})
+ways.track.whisperWho,Dấu vết mới của {name} in trên mặt đất phía trước.
+ways.track.whisperWhoSize,Dấu vết mới của {name} ({count}) dẫn về phía trước.
+ways.wildcraft.forageOutdoorsOnly,Ngươi phải đứng trên đất khô ngoài trời để hái thuốc.
+ways.druid.ability.spriggan.name,Cảm Nhận Tự Nhiên
+ways.spell.innateDesc,Kỹ năng bẩm sinh của Đạo Tamriel (0 mana). Kéo vào thanh phím tắt hoặc dùng ngay.
+ways.spell.cannotDelete,Không thể xóa kỹ năng Đạo bẩm sinh.
+ways.trap.craftJaw,Bẫy Sắt (20v)
+ways.trap.craftCaltrops,Chông (20v)
+ways.trap.craftLure,Mồi (20v)
+ways.trap.craftFirepot,Hũ Lửa (35v)
+ways.trap.craftSnare,Bẫy Băng (35v)
+ways.trap.crafted,Đã chế {count}× {name} ({cost}v linh kiện).
+ways.trap.needGold,Cần {cost} vàng cho linh kiện bẫy.
+ways.trap.needRank,Cần Đạo Thợ Săn hạng {r}+.
+ways.arrow.venomApplied,Mũi tên độc đầu độc mục tiêu.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Hài hòa Thời tiết chỉ dùng được ngoài trời.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Tiếng gọi Hình dạng Hoang dã
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Lều dã chiến trinh sát: không cứng người, -50% phục kích."
+ways.spell.badge,Kỹ năng Con đường
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Đã khóa con mồi: {name} (120s) — theo dõi trên la bàn với thưởng chiến đấu.
+ways.quarry.noneNearby,Không có kẻ địch hay dấu vết mới trong 45m.
+ways.ui.actLockQuarryTip,Đánh dấu kẻ địch hoặc dấu vết gần nhất (45m) làm con mồi trong 120s.
+ways.ui.reflectRequired,"Nghỉ tại trại, đền thờ, nhà riêng hoặc quán trọ (Suy ngẫm về Con đường) để đổi lời thề."
+ways.ui.reflectActive,"Đang suy ngẫm — có thể đổi lời thề, cộng hưởng và danh hiệu."
+ways.rest.sacredGrove,"Thánh địa Rừng Thiêng đang hoạt động: hơi ấm lửa trại, giảm 75% nguy cơ phục kích và mở khóa Suy ngẫm về Con đường của bạn."
+ways.druid.nature.spawned,Vùng hoang dã phía trước đang hỗn loạn: {site}.
+ways.druid.nature.cursedSlain,"{site} đã ngã xuống trong trận chiến; vùng hoang dã lặng yên, nhưng tai ương vẫn chưa được thanh tẩy."
+ways.druid.nature.failedHeader,SỰ KIỆN THẤT BẠI: {name}
+ways.druid.nature.consequencesHeading,Hậu quả:
+ways.druid.nature.poacherBeastSaved,Con thú được cứu đã tự do — lại gần để kết lập Liên kết Hoang dã.
+ways.druid.nature.poacherBeastLost,Con thú bị giam đã chết trước khi bọn săn trộm bị đánh đuổi.
+ways.druid.nature.sidedAgainst,Bạn đã đứng về phía [{foe}] chống lại thiên nhiên hoang dã.
+ways.druid.nature.abandoned,Bạn đã rời khỏi bãi đất trống trước khi sự cân bằng được khôi phục.
+ways.druid.nature.leftAlone,Bạn đã để yên cho bãi đất trống.
+ways.druid.nature.deedsGain,+{n} Chiến công Druid
+ways.druid.nature.harmonyChange,{delta} Hài hòa Druid
+ways.druid.nature.kynarethRep,{delta} Danh tiếng Kynareth
+ways.druid.nature.noDeeds,Không nhận được chiến công cột mốc Druid nào
+ways.druid.nature.blightUnpurged,Tai ương vẫn chưa được thanh tẩy

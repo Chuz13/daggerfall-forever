@@ -53,6 +53,56 @@ import { hasPortfolio } from '../systems/apotheosis/apotheosisLive.js';
 export const FATIGUE_MODE_PREF = 'fatigueMode';
 export const FATIGUE_MODES = Object.freeze(['classic', 'classicPlus', 'light', 'combat']);
 
+// ── Ways of Tamriel Cycle-Free Stamina Modifier Registry ─────────────────────────────────────────────────────────────
+/**
+ * Lazy, ESM-cycle-safe backing map (hoisted function declaration has zero TDZ).
+ * @returns {Map<string, (entity: any, ctx?: any) => { swingMult?: number, blockMult?: number, sprintMult?: number, skipArmorRegenPenalty?: boolean, regenBonus?: number } | null | undefined>}
+ */
+function wayStaminaModsMap() {
+  const host = /** @type {any} */ (wayStaminaModsMap);
+  if (!host._map) host._map = new Map();
+  return host._map;
+}
+const _wayStamScratch = {
+  swingMult: 1.0,
+  blockMult: 1.0,
+  sprintMult: 1.0,
+  skipArmorRegenPenalty: false,
+  regenBonus: 0,
+};
+
+/**
+ * Registers a cycle-free Ways stamina modifier callback (`null` unregisters).
+ * Callback may return `{ swingMult?, blockMult?, sprintMult?, skipArmorRegenPenalty?, regenBonus? }`.
+ * @param {string} key
+ * @param {((entity: any, ctx?: any) => any) | null} fn
+ */
+export function registerWayStaminaMod(key, fn) {
+  const map = wayStaminaModsMap();
+  if (typeof fn === 'function') map.set(String(key), fn);
+  else map.delete(String(key));
+}
+
+function evalWayStaminaMods(entity, ctx = undefined) {
+  _wayStamScratch.swingMult = 1.0;
+  _wayStamScratch.blockMult = 1.0;
+  _wayStamScratch.sprintMult = 1.0;
+  _wayStamScratch.skipArmorRegenPenalty = false;
+  _wayStamScratch.regenBonus = 0;
+  const map = wayStaminaModsMap();
+  if (map.size === 0 || !entity) return _wayStamScratch;
+  for (const fn of map.values()) {
+    const r = fn(entity, ctx);
+    if (!r || typeof r !== 'object') continue;
+    if (Number.isFinite(r.swingMult) && r.swingMult >= 0) _wayStamScratch.swingMult *= r.swingMult;
+    if (Number.isFinite(r.blockMult) && r.blockMult >= 0) _wayStamScratch.blockMult *= r.blockMult;
+    if (Number.isFinite(r.sprintMult) && r.sprintMult >= 0) _wayStamScratch.sprintMult *= r.sprintMult;
+    if (r.skipArmorRegenPenalty) _wayStamScratch.skipArmorRegenPenalty = true;
+    if (Number.isFinite(r.regenBonus)) _wayStamScratch.regenBonus += r.regenBonus;
+  }
+  return _wayStamScratch;
+}
+
 /**
  * Returns the active fatigue mode (`'classic' | 'classicPlus' | 'light' | 'combat'`).
  * Reads `getPref('fatigueMode')` dynamically on every call (never cached at boot).
@@ -636,10 +686,11 @@ export function combatSwingCost(weapon = null, entity = null, opts = undefined) 
   const warMult = warPortfolioCombatMult(entity);
   const offMult = opts?.offHand ? 0.75 : 1.0;
   const encMult = entity ? encumbranceStaminaMods(entity).swingMult : 1.0;
+  const waySwingMult = evalWayStaminaMods(entity, { kind: 'swing', weapon, opts }).swingMult;
 
   const finalFp = Math.max(
     COMBAT_STAMINA_CONST.MIN_SWING_FP,
-    baseFp * (1 - disc) * matMult * raceMult * careerMult * warMult * offMult * encMult * lightMult,
+    baseFp * (1 - disc) * matMult * raceMult * careerMult * warMult * offMult * encMult * waySwingMult * lightMult,
   );
   return Math.max(1, Math.round(finalFp * FATIGUE_MULTIPLIER));
 }
@@ -662,7 +713,8 @@ export function combatBlockHitCost(profile, incomingDamage, entity, opts = undef
   const raceMult = racialBlockFatigueMult(entity);
   const careerMult = careerTartCombatMult(entity);
   const warMult = warPortfolioCombatMult(entity);
-  return Math.max(1, Math.round(baseFp * dmgScale * rearMult * raceMult * careerMult * warMult * lightMult * FATIGUE_MULTIPLIER));
+  const wayBlockMult = evalWayStaminaMods(entity, { kind: 'block', profile, incomingDamage, opts }).blockMult;
+  return Math.max(1, Math.round(baseFp * dmgScale * rearMult * raceMult * careerMult * warMult * wayBlockMult * lightMult * FATIGUE_MULTIPLIER));
 }
 
 /**
@@ -824,6 +876,7 @@ export function effectiveMaxFatigue(entity, nowMin = undefined) {
  */
 export function armorRegenPenalty(entity) {
   if (!entity || isLightStaminaOn() || !isCombatStaminaActive()) return 0;
+  if (evalWayStaminaMods(entity, { kind: 'armorRegen' }).skipArmorRegenPenalty) return 0;
   const slots = entity.equip?.slots;
   if (!slots) return 0;
   let heavyCount = 0;
@@ -957,13 +1010,14 @@ export function currentRegenPctPerSec(entity, opts = undefined) {
   const survMod = survivalRegenModifier(entity, opts?.nowMin);
   const encPen = encumbranceStaminaMods(entity).regenPenalty;
   const fxMult = activeHostileFatigueRegenMult(entity, opts);
+  const wayRegenBonus = evalWayStaminaMods(entity, { kind: 'regen', inCombat, opts }).regenBonus;
   const blockMult = opts?.blocking
     ? (light ? COMBAT_STAMINA_CONST.LIGHT_BLOCK_HOLD_REGEN_MULT : COMBAT_STAMINA_CONST.BLOCK_HOLD_REGEN_MULT)
     : 1.0;
 
   const mult = Math.max(
     COMBAT_STAMINA_CONST.REGEN_FLOOR_MULT,
-    (1 - armorPen) * (1 - encPen) * Math.max(0.25, 1 + survMod) * fxMult,
+    (1 - armorPen) * (1 - encPen) * Math.max(0.25, 1 + survMod + wayRegenBonus) * fxMult,
   );
   return base * mult * blockMult;
 }
@@ -1047,15 +1101,18 @@ export function stepCombatStamina(realDt, ctx) {
     if (baseSprintFp > 0) {
       const runDisc = staminaSkillDiscount(effectiveSkillForDiscount(entity, SKILLS.Running));
       const wolfMult = ctx.isWerewolf ? 0.5 : 1.0;
-      const drainPerS = baseSprintFp * (1 - runDisc) * moveMult * encMods.moveMult * wolfMult * FATIGUE_MULTIPLIER;
-      _st.sprintCarry += drainPerS * dt;
-      const whole = Math.floor(_st.sprintCarry);
-      if (whole > 0) {
-        _st.sprintCarry -= whole;
-        entity.fatigue = clampFatigue(entity, (entity.fatigue ?? 0) - whole);
-        noteStaminaSpend(entity, whole, { inCombat, triggerWinded: true });
+      const waySprintMult = evalWayStaminaMods(entity, { kind: 'sprint', inCombat, ctx }).sprintMult;
+      const drainPerS = baseSprintFp * (1 - runDisc) * moveMult * encMods.moveMult * wolfMult * waySprintMult * FATIGUE_MULTIPLIER;
+      if (drainPerS > 0) {
+        _st.sprintCarry += drainPerS * dt;
+        const whole = Math.floor(_st.sprintCarry);
+        if (whole > 0) {
+          _st.sprintCarry -= whole;
+          entity.fatigue = clampFatigue(entity, (entity.fatigue ?? 0) - whole);
+          noteStaminaSpend(entity, whole, { inCombat, triggerWinded: true });
+        }
+        spendingNow = true;
       }
-      spendingNow = true;
     }
   } else {
     _st.sprintCarry = 0;

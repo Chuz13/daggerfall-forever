@@ -406,7 +406,7 @@ export function useItem(item, collection, {
         };
       } else {
         const chosen = pickPoisonTargetWeapon(entity, { explicitTarget: target });
-        if (chosen && applyPoisonToWeapon(chosen, item)) {
+        if (chosen && applyPoisonToWeapon(chosen, item, { entity })) {
           if (collection) removeOneRecord(collection, item);
           const sec = chosen.alchPoison?.remainingS ?? 45;
           out = {

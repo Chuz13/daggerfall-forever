@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Бурі швидко налітають із узбе
 merchant.wayfaring.rumor4,Торгівля між великими містами жвава — добра сталь і алхімічні трави дають добру монету.
 merchant.wayfaring.noCoin,У купця бракує монет на весь цей крам.
 frontier.door.barredTag,Засув замкнено
+settings.sec.ways,Шляхи Тамріелю
+menu.dep.needWays,Потрібні «Шляхи Тамріелю»
+menu.dep.needWayRanger,Потрібен «Шлях Слідопита»
+menu.dep.needWayDruid,Потрібен «Шлях Друїда»
+features.dffWays.title,Шляхи Тамріелю
+features.dffWays.note,"Вмикає живі покликання в усіх 71 регіонах Тамріелю: відкривайте, приймайте клятви й розвивайте Шляхи діяннями та синергіями в Пауза > Розвиток > Шляхи. Безпечно перемикати будь-коли."
+features.dffWaysOathLimit.title,Ліміт активних Шляхів
+features.dffWaysOathLimit.note,"Скільки Шляхів може діяти одночасно: Без обмежень (усі прийняті), Подвійна клятва (2) або Одна клятва (1). Зниження ліміту присипляє зайві Шляхи без втрати прогресу."
+features.dffWaysOathLimit.unbound,Без обмежень
+features.dffWaysOathLimit.dual,Подвійна клятва (2)
+features.dffWaysOathLimit.single,Одна клятва (1)
+features.dffWaysDiscovery.title,Відкриття Шляхів
+features.dffWaysDiscovery.note,"Органічне відкриває Шляхи через діяння, знаки світу та трактати. Відкрите розблоковує всі увімкнені Шляхи в Пауза > Розвиток > Шляхи з 1-го рівня."
+features.dffWaysDiscovery.organic,Органічне
+features.dffWaysDiscovery.open,Відкрите
+features.dffWaysTenets.title,Заповіти й Гармонія
+features.dffWaysTenets.note,"Відстежує рольовий відгук на заповіти Шляхів: Співзвучність прискорює діяння, а Розлад приглушує обряди до спокути. Вимк. вимикає зсуви Гармонії."
+features.dffWaysTenets.gentle,М’який
+features.dffWaysTenets.strict,Суворий
+features.dffWaysOverworldTracking.title,Оверворлд: сліди й туман
+features.dffWaysOverworldTracking.note,"Замінює всевидючі значки далеких ворогів на оверворлді свіжими слідами, димом вогнищ і чесною видимістю. Занурення приховує й сліди; Класичні значки повертають усі мітки."
+features.dffWaysOverworldTracking.tracks,Сліди й туман
+features.dffWaysOverworldTracking.immersive,Занурення
+features.dffWaysOverworldTracking.classic,Класичні значки
+features.dffWays3dTracks.title,3D-сліди у світі
+features.dffWays3dTracks.note,"Проєктує звірині стежки, відбитки чобіт, криваві сліди та зарубки на землю й підлоги підземель. Стримані зменшують щільність; Вимк. ховає 3D-сліди."
+features.dffWays3dTracks.on,Увімк.
+features.dffWays3dTracks.subtle,Стримані
+features.dffWayRanger.title,Шлях Слідопита
+features.dffWayRanger.note,"Вмикає покликання Слідопита: особливі стріли, Мітку Здобичі, лісове ремесло, уникнення засідок і мисливські дари."
+features.dffWayRangerBow.title,Бойова каденція лука
+features.dffWayRangerBow.note,"Додає золоте вікно натягу лука з вищою влучністю, швидшими стрілами та тактичними пострілами. Стримана пом’якшує бонуси; Вимк. повертає звичайний ритм."
+features.dffWayRangerBow.full,Повна
+features.dffWayRangerBow.subtle,Стримана
+features.dffWayRangerTraps.title,Пастки й капкани Слідопита
+features.dffWayRangerTraps.note,"Дозволяє виготовляти й ставити багаторазові ведмежі капкани, тернові часники, смоляні горщики, приманки та морозно-спорові сильця."
+features.dffWayDruid.title,Шлях Друїда
+features.dffWayDruid.note,"Вмикає покликання Друїда: дикі подоби від 3-ї особи, польові припарки, вірних звірів і захист священних гаїв Тамріелю."
+features.dffWayDruidShapeshift.title,Дикі подоби Друїда
+features.dffWayDruidShapeshift.note,"Дозволяє обертатися на Лісового Вовка, Великого Ведмедя, Гігантського Кажана та Тернового Спріґґана від 3-ї особи з повними анімаціями істот."
+features.dffWayDruidWildbond.title,Супутники Дикого Зв’язку
+features.dffWayDruidWildbond.note,"Дозволяє приручати вірних диких звірів, які мандрують поруч, стережуть привал і носять легкі сакви."
+features.dffWayDruidHerbalism.title,Травництво Друїда
+features.dffWayDruidHerbalism.note,"Відкриває ботанічний зір, дбайливий збір трав і польове створення припарок, приманок, відварів вогнища та насіння гаю."
+features.dffWayDruidNatureEvents.title,Події захисту природи
+features.dffWayDruidNatureEvents.note,"Додає зіпсовані гаї, табори браконьєрів, проклятих альфа-звірів і суперечки щодо священних лісів в усіх 71 регіонах."
+growth.rail.ways,Шляхи
+growth.rail.waysSub,Покликання Тамріелю
+ways.ui.title,Шляхи Тамріелю
+ways.ui.masterOff,"«Шляхи Тамріелю» зараз вимкнено. Ваш прогрес дбайливо збережено й повернеться, щойно ви знову ввімкнете їх у Налаштування › DFF › Шляхи Тамріелю."
+ways.ui.oathSummaryUnbound,Активні клятви: {count} (без обмежень)
+ways.ui.oathSummaryLimited,Активні клятви: {count} / {max}
+ways.ui.noActiveOaths,Клятв іще не складено
+ways.ui.activeSynergy,Активна синергія
+ways.ui.synergyNone,Немає
+ways.ui.synergyNeedTwo,Прийміть 2 активні Шляхи
+ways.ui.sheetEpithet,Епітет персонажа
+ways.ui.epithetNone,Немає
+ways.ui.statusActive,Активний · Ст. {roman}
+ways.ui.statusDormantLimit,Спить (ліміт) · Ст. {roman}
+ways.ui.statusDormant,Спить · Ст. {roman}
+ways.ui.statusDiscovered,Відкритий
+ways.ui.statusRumor,Чутка
+ways.ui.statusDisabled,Вимкнений
+ways.ui.comingSoon,У прийдешніх хроніках
+ways.ui.comingSoonDesc,"Поголос про це покликання вже ширяє дорогами Тамріелю, та його обряди, ремесла й випробування ще чекають свого часу."
+ways.ui.btnSwear,Скласти клятву
+ways.ui.btnReaffirm,Поновити клятву
+ways.ui.btnMakePrimary,Зробити основним
+ways.ui.btnRelease,Обряд зречення
+ways.ui.oathBlocked,Зараз цю клятву скласти неможливо.
+ways.ui.releaseAsk,Зняти клятву «{way}»?
+ways.ui.releaseNote,"Ваш ступінь, діяння й дари залишаться в спокої — ви зможете повернутися пізніше."
+ways.ui.rumorHint,"Відкрийте це покликання через польові діяння, знаки у світі або трактати-путівники Тамріелю."
+ways.ui.disabledHint,Цей Шлях вимкнено в Налаштування › DFF › Шляхи Тамріелю.
+ways.ui.rankLadder,Ступені I – V
+ways.ui.rankGateInit,Рів. {lv}
+ways.ui.rankGate,{deeds} діянь · Рів. {lv} / Навичка {sk}
+ways.ui.deedsTitle,Діяння та поступ
+ways.ui.maxRankReached,Майстерність ступеня V ({deeds} діянь)
+ways.ui.deedProgress,{deeds} / {next} діянь ({pct}%)
+ways.ui.bucketCraft,Ремесло й практика
+ways.ui.dailyCraft,Сьогодні: {day} / {cap}
+ways.ui.bucketField,Польові діяння
+ways.ui.bucketFieldNote,Гідні вороги та польові справи
+ways.ui.bucketMilestone,Віхи світу
+ways.ui.bucketMilestoneNote,"Без ліміту · Гаї, контракти, осередки"
+ways.ui.tenetsTitle,Заповіти й Гармонія
+ways.ui.harmonyAttuned,Співзвучність
+ways.ui.harmonyBalanced,Рівновага
+ways.ui.harmonyDiscordant,Розлад
+ways.ui.boonsTitle,Дари за ступенями
+ways.rest.reflect,Поміркувати про Шляхи
+ways.hud.meta,Шлях Тамріелю
+ways.hud.quarry,Мітка Здобичі
+ways.hud.traps,Зведені пастки
+ways.overworld.hintTitle,Сліди й туман
+ways.overworld.hintBody,Далекі ворожі загони більше не видно здалеку. Шукайте свіжі сліди та дим вогнищ у диких землях або поверніть «Класичні значки» в Налаштування › DFF › Шляхи Тамріелю.
+ways.overworld.hintDismiss,Зрозуміло
+ways.overworld.trackLabel,Свіжі сліди
+ways.overworld.dangerTrackLabel,Свіжі сліди поруч
+ways.overworld.smokeLabel,Дим далекого вогнища
+ways.log.discovered,"Ви відкрили «{way}». Відкрийте Пауза › Розвиток › Шляхи, щоб вивчити його заповіти."
+ways.log.sworn,Ви склали клятву покликання «{way}».
+ways.log.released,Ви здійснили Обряд зречення від «{way}». Поступ збережено в спокої.
+ways.log.rankUp,Ваші діяння піднесли вас до ступеня {rank} у покликанні «{way}».
+ways.log.limitDormant,Ліміт клятв знижено: «{way}» переходить у спокій зі збереженням усього поступу.
+ways.log.limitRestored,Ліміт клятв підвищено: «{way}» знову пробудився.
+ways.primer.druid.title,Шепоти Вірду
+ways.primer.ranger.title,Альманах Слідопита
+ways.primer.corsair.title,Листи Іліакського Припливу
+ways.primer.artificer.title,Книга Майстра-Винахідника
+ways.primer.vigilant.title,Хроніки Срібної Варти
+ways.primer.ansei.title,Уривки з Книги Кіл
+ways.ui.oathLimitReached,Ліміт активних клятв вичерпано. Зречіться одного Шляху або збільште ліміт у Налаштуваннях.
+ways.druid.name,Шлях Друїда
+ways.druid.short,Друїд
+ways.druid.desc,"Дикі подоби, польове травництво, вірні звірі та опіка над живими гаями Тамріелю."
+ways.druid.rank.1,Паросток
+ways.druid.rank.2,Ходок гаїв
+ways.druid.rank.3,Охоронець Вірду
+ways.druid.rank.4,Вартовий Серцевини
+ways.druid.rank.5,Архідруїд
+ways.druid.tenet.1,"+ Гармонія: очищуй природні події, сади Священні гаї, збирай трави та єднайся зі святилищами чи погодою."
+ways.druid.tenet.2,+ Гармонія: приручай диких звірів і дбай про них.
+ways.druid.tenet.3,− Гармонія: вбивай заспокоєних диких звірів.
+ways.druid.boon.r1a.name,Хода зграї
+ways.druid.boon.r1a.desc,"−6% витрати втоми, +5 до Бігу."
+ways.druid.boon.r1b.name,Дбайливий збір
+ways.druid.boon.r1b.desc,"+15% захисту від промокання, +1 трава під час збору."
+ways.druid.boon.r2a.name,Шкура залізнокори
+ways.druid.boon.r2a.desc,−4% вхідної шкоди (спільний кап Шляхів 20%).
+ways.druid.boon.r2b.name,Голос лігва
+ways.druid.boon.r2b.desc,"+15 до довіри звіра (приручення/пестощі/корм), +10% лікування звірів від Вию Зграї."
+ways.druid.boon.r3a.name,Місячне ікло
+ways.druid.boon.r3a.desc,+5% шкоди без зброї/кігтями (спільний кап Шляхів 45%).
+ways.druid.boon.r3b.name,Сік оновлення
+ways.druid.boon.r3b.desc,"+20% лікування Живою припаркою, −4% витрати втоми."
+ways.druid.boon.r4a.name,Терновий вартовий
+ways.druid.boon.r4a.desc,"−3% вхідної шкоди, +10% опору магії."
+ways.druid.boon.r4b.name,Зір нічного крила
+ways.druid.boon.r4b.desc,"−15% шкоди від падіння, +0.06 нічного зору у формі Вовка/Кажана."
+ways.druid.boon.r5a.name,Первісна вершина
+ways.druid.boon.r5a.desc,+6% шкоди зброєю/кігтями (спільний кап Шляхів 45%).
+ways.druid.boon.r5b.name,Старійшина Вірду
+ways.druid.boon.r5b.desc,"+8° опору холоду та спеці, +15% опору отруті."
+ways.ranger.name,Шлях Слідопита
+ways.ranger.short,Слідопит
+ways.ranger.desc,"Майстерність особливих стріл, каденції лука, польових пасток, вистежування здобичі й лісового ремесла."
+ways.ranger.rank.1,Розвідник
+ways.ranger.rank.2,Слідопит
+ways.ranger.rank.3,Ловчий
+ways.ranger.rank.4,Вартовий пущі
+ways.ranger.rank.5,Майстер полювання
+ways.ranger.tenet.1,+ Гармонія: вистежуй і вбивай позначену здобич; уникай засідок на дорогах або обходь їх із флангу.
+ways.ranger.tenet.2,+ Гармонія: лови ворогів у польові пастки та встановлюй зв’язок із дикими звірами.
+ways.ranger.tenet.3,− Гармонія: вбивай заспокоєних диких звірів.
+ways.ranger.boon.r1a.name,Далекий зір
+ways.ranger.boon.r1a.desc,"+120 м дальності слідів на оверворлді, +40 м розкриття, +5 до Стрільби."
+ways.ranger.boon.r1b.name,Тихий крок
+ways.ranger.boon.r1b.desc,"−6% витрати втоми, +5 до Скритності."
+ways.ranger.boon.r2a.name,Ремесло стрільника
+ways.ranger.boon.r2a.desc,+4% шкоди з лука (спільний кап Шляхів 45%).
+ways.ranger.boon.r2b.name,Руки звіролова
+ways.ranger.boon.r2b.desc,"−25% часу встановлення пасток, +15% шкоди й сили пасток."
+ways.ranger.boon.r3a.name,Зосередження мисливця
+ways.ranger.boon.r3a.desc,+10 до влучності та +10% шкоди із засідки по позначеній здобичі (кап 2.25×).
+ways.ranger.boon.r3b.name,Таборовий хист
+ways.ranger.boon.r3b.desc,"+8° опору холоду, +15% захисту від промокання."
+ways.ranger.boon.r4a.name,Крок застрільника
+ways.ranger.boon.r4a.desc,−4% вхідної шкоди (спільний кап Шляхів 20%).
+ways.ranger.boon.r4b.name,Читець вітрів
+ways.ranger.boon.r4b.desc,"+4° опору холоду, +8% шансу уникнути зустрічі."
+ways.ranger.boon.r5a.name,Шукач серця
+ways.ranger.boon.r5a.desc,+6% шкоди з лука (спільний кап Шляхів 45%).
+ways.ranger.boon.r5b.name,Владика стежки
+ways.ranger.boon.r5b.desc,"−6% витрати втоми, +5 до Скритності, +80 м дальності слідів на оверворлді."
+ways.corsair.name,Шлях Корсара
+ways.corsair.short,Корсар
+ways.corsair.desc,"Темп абордажної шаблі й пістоля, морська хода, лоції берегів і сміливі каперські грамоти."
+ways.corsair.rank.1,Матрос
+ways.corsair.rank.2,Флібустьєр
+ways.corsair.rank.3,Капер
+ways.corsair.rank.4,Капітан припливу
+ways.corsair.rank.5,Владика морів
+ways.corsair.tenet.1,Зустрічай шторм і ворожий клинок віч-на-віч; не здавай палуби.
+ways.corsair.tenet.2,Шануй вірну команду й тримай судно готовим до моря.
+ways.corsair.tenet.3,Шукай незвідані води та скарби за межами Затоки.
+ways.artificer.name,Шлях Майстра-Винахідника
+ways.artificer.short,Винахідник
+ways.artificer.desc,"Польові точила, рунічні насічки, двемерські заряди, розбір спорядження й майстерний догляд."
+ways.artificer.rank.1,Умілець
+ways.artificer.rank.2,Механік
+ways.artificer.rank.3,Рунний коваль
+ways.artificer.rank.4,Тональний знавець
+ways.artificer.rank.5,Великий винахідник
+ways.artificer.tenet.1,"Тримай клинок, обладунок і прилад у надійній справності."
+ways.artificer.tenet.2,Віднаходь втрачені механізми двемерів і рідкісні реліквії.
+ways.artificer.tenet.3,Не марнуй брухту — обертай уламки на силу.
+ways.vigilant.name,Шлях Вартового
+ways.vigilant.short,Вартовий
+ways.vigilant.desc,"Срібні олії, світлі обереги, знання нечисті та оборона поселень від даедра й нежиті."
+ways.vigilant.rank.1,Дозорець
+ways.vigilant.rank.2,Ліхтарник
+ways.vigilant.rank.3,Інквізитор
+ways.vigilant.rank.4,Срібний лицар
+ways.vigilant.rank.5,Великий вартовий
+ways.vigilant.tenet.1,Стань між містянами та наступаючими ордами.
+ways.vigilant.tenet.2,"Вистежуй невпокоєну нежить, даедра та хижі жахи."
+ways.vigilant.tenet.3,Даруй полеглим спокій і бережи смертний закон.
+ways.ansei.name,Шлях Ансея
+ways.ansei.short,Ансей
+ways.ansei.desc,"Йокуданська школа Співців Меча: духовний клинок, парирування тихої води й плинна хода пустелі."
+ways.ansei.rank.1,Посвячений Кола
+ways.ansei.rank.2,Учень клинка
+ways.ansei.rank.3,Дуелянт пісків
+ways.ansei.rank.4,Співець сталі
+ways.ansei.rank.5,Ансей першого кола
+ways.ansei.tenet.1,"Зустрічай гідних суперників чесною сталлю, без боягузтва."
+ways.ansei.tenet.2,Щодня гартуй тіло й дух медитацією та стійкою.
+ways.ansei.tenet.3,Неси пам’ять про Йокуду з тихою гідністю крізь усі землі.
+ways.synergy.wyrd_warden.name,Охоронець Вірду
+ways.synergy.wyrd_warden.epithet,Охоронець Вірду
+ways.synergy.wyrd_warden.desc,"Поєднує травництво Друїда й слідопитство: міцніший зв’язок зі звіром, багатший збір і гостріше чуття пущі."
+ways.synergy.corsair_scout.name,Корсар-Слідопит
+ways.synergy.corsair_scout.epithet,Корсар-Слідопит
+ways.synergy.corsair_scout.desc,Сплітає прибережну навігацію та вистежування для стрімких сутичок на суші й біля берега.
+ways.synergy.sapper.name,Сапер
+ways.synergy.sapper.epithet,Польовий сапер
+ways.synergy.sapper.desc,Поєднує точні пастки й особливі стріли з рунною інженерією та витривалістю під вагою.
+ways.synergy.witch_hunter.name,Мисливець на відьом
+ways.synergy.witch_hunter.epithet,Мисливець на відьом
+ways.synergy.witch_hunter.desc,Об’єднує посріблені стріли й погоню за здобиччю з невблаганним знанням темних ворогів.
+ways.synergy.dawn_warden.name,Охоронець Світанку
+ways.synergy.dawn_warden.epithet,Охоронець Світанку
+ways.synergy.dawn_warden.desc,Освячує живі гаї та вкриває смертні поселення сонячною стійкістю.
+ways.synergy.desert_strider.name,Мандрівник Пустелі
+ways.synergy.desert_strider.epithet,Мандрівник Пустелі
+ways.synergy.desert_strider.desc,Поєднує йокуданську ходу з невтомною розвідкою серед дюн і суворих рубежів.
+ways.synergy.dawn_singer.name,Співець Світанку
+ways.synergy.dawn_singer.epithet,Співець Світанку
+ways.synergy.dawn_singer.desc,Зливає мистецтво Співця Меча зі світлою вартою Вартового або зухвалим клинком Корсара.
+ways.synergy.resonance.name,Резонанс Покликань
+ways.synergy.resonance.epithet,"Той, Хто Йде Двома Шляхами"
+ways.synergy.resonance.desc,"Будь-які два активні Шляхи входять у співзвучність, даючи +5% до зростання діянь і подвійний титул."
+input.action.cycleArrow,Змінити тип стріл
+ways.arrow.standard,Стріла
+ways.arrow.broadhead,Мисливська стріла
+ways.arrow.silverBodkin,Срібна бронебійна стріла
+ways.arrow.venomBarbed,Отруйна зазубрена стріла
+ways.arrow.pitchFire,Смоляно-вогняна стріла
+ways.arrow.hoarfrost,Паморозева стріла
+ways.arrow.aetherFlare,Етерно-сигнальна стріла
+ways.arrow.tag.std,ЗВЧ
+ways.arrow.tag.brd,МИС
+ways.arrow.tag.slv,СРБ
+ways.arrow.tag.vnm,ОТР
+ways.arrow.tag.fir,ВГН
+ways.arrow.tag.frs,ПМР
+ways.arrow.tag.flr,СГН
+ways.arrow.cycled,Сагайдак перемкнено на: {name} ({count}).
+ways.arrow.fallback,Останні «{name}» скінчилися; берете звичайні стріли.
+ways.arrow.noneCarried,У наплічнику немає інших типів стріл.
+ways.arrow.campfireRelit,Смоляно-вогняна стріла знову розпалює згасле багаття.
+ways.arrow.flareLit,"Етерний спалах яскраво палає, привертаючи цікаві погляди."
+ways.fletch.batch5,Зробити ×5
+ways.bow.sweetSpot,Влучний натяг!
+ways.bow.overHoldCancel,Руки слабшають; тятива послаблюється.
+ways.bow.pinningShot,Підрізний постріл сповільнює ціль ({target})!
+ways.bow.interruptShot,Постріл збиває замах цілі ({target})!
+ways.bow.ambushShot,Засідний постріл! ({mult}×)
+ways.trap.ironJaw,Залізний капкан
+ways.trap.briarCaltrops,Тернові часники
+ways.trap.pitchFirepot,Смоляний вогняний горщик
+ways.trap.huntersLure,Мисливська принада
+ways.trap.frostVenomSnare,Морозно-спорова петля
+ways.trap.arming,Встановлення: {name}...
+ways.trap.tossing,Кидок: {name}...
+ways.trap.placed,Встановлено: {name}.
+ways.trap.reclaimed,Підібрано: {name}.
+ways.trap.reclaimHint,[E] Забрати: {name}
+ways.trap.capReached,Уже встановлено {cap} пасток; найстаріша спрацьовує вхолосту.
+ways.trap.busy,Зараз неможливо встановити пастку.
+ways.trap.winded,"Надто бракує дихання, щоб поставити пастку."
+ways.trap.cancelled,Встановлення пастки перервано.
+ways.trap.triggered,{name} спрацьовує на цілі ({target})!
+ways.trap.detonated,Ваша стріла підриває {name}!
+ways.trap.lureActive,Запах і дзвін принади приманюють ворогів поблизу.
+ways.trap.coopDisabled,Польові пастки недоступні під час гри онлайн.
+ways.hud.trapsChip,Пастки
+ways.bushcraft.fieldDress,Обілувати здобич
+ways.bushcraft.fieldDressDone,Оброблено ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Не лишилося нічого придатного для обробки.
+ways.bushcraft.bivouacSet,Бівуак слідопита розбито — спокійний відпочинок попри глушину.
+ways.bushcraft.bivouacGuarded,Ваш приручений супутник вартує бівуак.
+ways.ranger.blaze.name,Зарубка на шляху
+ways.ranger.blaze.automapNote,Зарубка шляху
+ways.ranger.blaze.marked,Ви ставите крейдяну зарубку на підлозі й позначаєте її на мапі.
+ways.track.wildTrail,Свіжий слід
+ways.track.campTrail,Сліди вилазки
+ways.track.woundedPrey,Поранена здобич
+ways.track.whisperBlood,Свіжі багряні краплі ведуть слідом пораненої здобичі попереду.
+ways.track.whisperPaw,Глибокі відбитки лап у землі — нещодавно пройшли хижаки.
+ways.track.whisperClaw,Різкі сліди кігтів мережать землю попереду.
+ways.track.whisperHoof,Важкі сліди копит перетинають стежку.
+ways.track.whisperDrag,Повільні глибокі борозни волочіння тягнуться по пилу.
+ways.track.whisperBoot,Свіжі сліди чобіт ведуть уперед — поблизу розбійники або розвідники.
+ways.track.quarryLocked,Здобич позначено: {name}.
+ways.track.listenHeard,За дверима чутно кроки ({count}).
+ways.track.coldDraft,Легкий холодний протяг шепоче від каменя поруч.
+ways.track.intelTopicLabel,Обмінятися зведеннями про сліди
+ways.track.intelQuestion,Які вісті принесли слідопити й мандрівники з доріг?
+ways.track.intelHudGranted,Отримано дорожні відомості від місцевих слідопитів (24г).
+ways.track.intelAlreadyDone,Сьогодні ви вже обмінювалися нотатками про сліди в цій провінції. Поверніться після світанку.
+ways.track.intelReplyHotspot,Ви обмінюєтеся знаками та застереженнями з доріг і дізнаєтеся про свіжі сліди біля {place}.
+ways.track.intelReplyTavern,"Ви звіряєте прикмети й чутки із завсідниками, забезпечивши безпечніший шлях сьогодні."
+ways.track.intelReplyTraveler,"Ви звіряєте дорожні прикмети з мандрівником біля вогнища, намічаючи безпечніші стежки на завтра."
+ways.track.travelerIntelOpt,[Нотатки про сліди] Звірити дорожні прикмети та сліди
+ways.druid.form.wolf,Лісовий вовк
+ways.druid.form.bear,Великий ведмідь
+ways.druid.form.bat,Гігантський кажан
+ways.druid.form.spriggan,Терновий спрігган
+ways.druid.shift.enter,Ваші кістки підкоряються дикій природі — ви приймаєте подобу: {form}.
+ways.druid.shift.revert,"Дика подоба розвіюється, і ви знову стоїте у смертній формі."
+ways.druid.shift.lockedRank,"Шлях Друїда ще недостатньо глибокий, щоб прийняти подобу: {form}."
+ways.druid.shift.lockedLycan,"Кров Хірсіна панує над вами — друїдські подоби не відгукуються, доки вами керує звір."
+ways.druid.shift.lockedOnline,"Дикі подоби неможливо сплести, коли ви крокуєте поруч з іншими мандрівниками."
+ways.druid.shift.lockedDisabled,Друїдське перевертництво наразі вимкнене у ваших налаштуваннях.
+ways.druid.shift.noCast,Лише Терновий спрігган може плести закляття в дикій подобі.
+ways.druid.shift.noSpyglass,Звірячі очі не можуть дивитися в підзорну трубу.
+ways.druid.bat.featherGrace,Подих лісового вітру пом’якшує ваше приземлення.
+ways.druid.bat.winded,Крила втомлюються й втрачають підйомну силу — шукайте опору!
+ways.druid.bat.warded,Таємничий оберег притискає ваші крила донизу.
+ways.druid.ability.howl.name,Виття зграї
+ways.druid.ability.howl.cast,"Ваше виття котиться дикими землями, кличучи рідню й чуючи {count} живих істот."
+ways.druid.ability.roar.name,Рев ведмедя
+ways.druid.ability.roar.cast,Громовий рев струшує землю перед вами.
+ways.druid.ability.sonar.name,Ехолокація
+ways.druid.ability.sonar.cast,Різкий крик відлунює від {count} постатей у темряві.
+ways.druid.ability.cooldown,«{ability}» потребує {secs} с до наступного поклику.
+ways.druid.ability.needForm,"Прийміть дику подобу, перш ніж кликати її голос."
+ways.druid.commune.name,Єднання із землею
+ways.druid.commune.start,"Ви стаєте на коліно й дослухаєтеся до коріння, вітру й каменю..."
+ways.druid.commune.combat,"Не можна єднатися із землею, доки оголені клинки."
+ways.druid.commune.cooldown,Земля щойно відповідала вам — зачекайте перед новим єднанням.
+ways.druid.commune.result,Земля відповідає: {summary}
+ways.druid.weather.name,Гармонія погоди
+ways.druid.weather.cast,"Ви шепочете тиху молитву Кінарет, і небеса починають лагіднішати."
+ways.druid.weather.cooldown,Звертатися до небес можна лише раз на добу.
+ways.druid.weather.lockedRank,Гармонія погоди відкривається на щаблі Хранителя Вірду.
+ways.druid.town.warn,"Містяни сахаються вашої дикої подоби — поверніть людську форму, доки не втрутилася варта."
+ways.druid.town.guard,"Міська варта рушає, щоб прогнати дикого звіра з вулиць!"
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Подих вітру
+ways.druid.hud.tideSkin,Дар припливу
+ways.druid.lich.taintConsecrate,Погань нежиті відштовхує живий гай; приховайте свою суть або спершу очистіть скверну.
+ways.wildbond.defaultName,Дикий супутник
+ways.wildbond.stance.wait,Чекати
+ways.wildbond.stance.defensive,Варта
+ways.wildbond.stance.aggressive,Лови
+ways.wildbond.stance.follow,Поруч
+ways.wildbond.trust.kin,Рідний
+ways.wildbond.trust.loyal,Відданий
+ways.wildbond.trust.wary,Спокійний
+ways.wildbond.trust.skittish,Полохливий
+ways.wildbond.needWay,"Прийміть клятву Шляху Друїда або Шляху Слідопита, щоб утворити Дикий зв’язок."
+ways.wildbond.notBeast,Лише неприручені звірі пустищ можуть відгукнутися на Дикий зв’язок.
+ways.wildbond.needSprigganRank,Лише Хранитель Серцевини Шляху Друїда може зв’язатися зі спрігганом.
+ways.wildbond.capFull,Ваш Дикий зв’язок уже заповнений ({cur}/{max}).
+ways.wildbond.tooFierce,"Цей звір поки надто лютий, щоб почути ваш поклик."
+ways.wildbond.needCalmOrLure,Заспокойте звіра або запропонуйте Серцевинну принаду перед зв’язком.
+ways.wildbond.bonded,{name} відгукується на ваш поклик і крокує поруч із вами.
+ways.wildbond.packFull,{name} не може нести більше ніж {max} предметів.
+ways.wildbond.epithetEarned,Глибока довіра розквітає — віднині вашого супутника звуть {name}.
+ways.wildbond.petted,{name} тепло тулиться до вашої долоні.
+ways.wildbond.needPoultice,"У вас немає Живої припарки, щоб підлікувати супутника."
+ways.wildbond.fed,{name} приймає Живу припарку — сили й довіру відновлено.
+ways.wildbond.epithetLocked,"Здобудьте глибшу довіру {name}, перш ніж обирати прізвисько."
+ways.wildbond.renamed,Віднині вашого супутника звуть {name}.
+ways.wildbond.whistle.name,Свист звіра
+ways.wildbond.whistle.none,"Ваш свист лине дикими землями, та жоден зв’язаний звір не відгукується."
+ways.wildbond.whistle.called,Різкий свист повертає ваших диких супутників до ноги.
+ways.wildbond.rescuedItems,Дикий зв’язок стих: {count} предмет(ів) повернуто до вашого наплічника.
+ways.wildbond.tameTitle,Дикий зв’язок: {name}
+ways.wildbond.tamePrompt,Істота спокійно спостерігає за вами. Простягнути Дикий зв’язок?
+ways.wildbond.opt.bond,Зв’язати як дикого супутника
+ways.wildbond.statusLine,ОЗ: {hp}/{maxHp}  ·  Довіра: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Погладити й похвалити
+ways.wildbond.opt.feed,Підлікувати Живою припаркою
+ways.wildbond.opt.pack,Відкрити в’юк ({cur}/{max})
+ways.wildbond.opt.stance,Змінити стійку ({stance})
+ways.wildbond.stanceSet,Стійка {name}: {stance}.
+ways.wildbond.opt.epithet,Обрати прізвисько
+ways.wildbond.opt.dismiss,Відпустити в дикі землі
+ways.wildbond.dismissedItems,{name} повертається в дикі землі. {count} предмет(ів) повернуто до вашого наплічника.
+ways.wildbond.dismissed,{name} з миром повертається в дикі землі.
+ways.wildbond.recovered,{name} одужав і знову біжить поруч із вами.
+ways.wildbond.townWait,{name} терпляче чекає за міськими мурами.
+ways.wildbond.knockedOut,"{name} відступає заліковувати рани й повернеться, коли зміцніє."
+ways.wildbond.levelUp,{name} стає лютішим (рів. {lvl})!
+ways.wildbond.roster.head,Супутники Дикого зв’язку ({used} із {cap})
+ways.wildbond.roster.trust,Довіра {n}% ({tier})
+ways.wildbond.epithet.1,Тінехутро
+ways.wildbond.epithet.2,Тернощелеп
+ways.wildbond.epithet.3,Вітробіг
+ways.wildbond.epithet.4,Вартовий Гаю
+ways.wildbond.epithet.5,Попелоклик
+ways.wildbond.epithet.6,Місяцеслід
+ways.wildcraft.disabled,Польове травознавство Друїда наразі вимкнене.
+ways.wildcraft.needRank,"Поглибте Шлях Друїда, щоб приготувати: {name}."
+ways.wildcraft.needHerbs,"Зберіть більше трав ({family}), щоб приготувати: {name}."
+ways.wildcraft.crafted,Приготовлено: {count}× {name}.
+ways.wildcraft.grove.combat,"Не можна висадити Священний гай, доки оголені клинки."
+ways.wildcraft.grove.wildOnly,Насіння Священного гаю проростає лише у відкритій дикій землі.
+ways.wildcraft.grove.water,Насіння не може пустити коріння на воді.
+ways.wildcraft.grove.occupied,Тесаний камінь і застави душать тут ґрунт; знайдіть неторкану дику землю.
+ways.wildcraft.poulticeUsed,Жива припарка затягує рани й знімає дорожню втому.
+ways.wildcraft.grovePlanted,"Смарагдові паростки утворюють Живе святилище, оберігаючи це місце на {days} дн."
+ways.wildcraft.hearthbloomUsed,"Тепло Трав’яного настою вогнища розливається тілом, вирівнюючи подих і крок."
+ways.wildcraft.wyrdPitchUsed,Смола й дика отрута вкривають ваші удари на 90 секунд.
+ways.wildcraft.lureReady,Тримайте Серцевинну принаду біля дикого звіра або поєднайте її з Мисливською принадою.
+ways.wildcraft.forage.doneToday,"Ви вже зібрали все, що вільно росло тут сьогодні."
+ways.wildcraft.forage.found,Ви збираєте дикі трави з підліску: {count} шт.
+ways.wildcraft.livingPoultice,Жива припарка
+ways.wildcraft.livingPoultice.desc,"Відновлює 35% здоров’я за 25 с, знімає кровотечу та скутість або лікує зв’язаного звіра."
+ways.wildcraft.wildheartLure,Серцевинна принада
+ways.wildcraft.wildheartLure.desc,Приваблює й заспокоює диких звірів (+15 довіри при зв’язку) та посилює Мисливські принади.
+ways.wildcraft.sacredGroveSeed,Насіння Священного гаю
+ways.wildcraft.sacredGroveSeed.desc,"Поза боєм вирощує Живе святилище з міткою на карті, що оберігає привал (-75% засідок)."
+ways.wildcraft.hearthbloomSteep,Трав’яний настій вогнища
+ways.wildcraft.hearthbloomSteep.desc,"Зігрівальний настій, що підтримує відновлення витривалості й тамує холод та втому."
+ways.wildcraft.wyrdPitchResin,Смола Вірду та отрутосік
+ways.wildcraft.wyrdPitchResin.desc,"Вкриває кігті на 90 с, подовжує отрути на зброї (+20%) і дає 1.5× вихід особливих стріл і сильців Слідопита."
+ways.wildcraft.hud.meta,Травознавство
+ways.wildcraft.wyrdPitchActive,Смола Вірду активна ({secs} с)
+ways.wildcraft.poulticeActive,Жива припарка відновлює здоров’я ({secs} с)
+ways.wildcraft.groveMapLabel,Священний гай
+ways.wildcraft.family.leaf,Будь-який листок або цвіт
+ways.wildcraft.family.berry,Будь-яка ягода або плід
+ways.wildcraft.family.root,"Будь-який корінь, кора або мох"
+ways.wildcraft.family.rare,Будь-який дикий гриб або рідкісна трава
+ways.druid.notice.title,Шепіт диких земель
+ways.druid.notice.activeBody,"Лісоруби й паломники Кінарет кажуть про неспокій у диких землях поблизу: {event}. Ідіть за зеленим вітром, щоб зцілити край."
+ways.druid.notice.ambientBody,Жерці Кінарет помічають стривожених звірів і попсоване коріння на диких околицях цієї провінції. Ступіть у відкриті пустища на поклик природи.
+ways.druid.nature.resolved,Рівновага повертається до «{site}»; дикі землі дихають вільніше.
+ways.druid.nature.groveKeepers,Хранителі гаю
+ways.druid.nature.blightCult,Сіячі пошесті
+ways.druid.nature.blightedGrove.c1,1. Прогнати [{f2}] й очистити осквернений вівтар
+ways.druid.nature.blightedGrove.c2,2. Мирно очистити коріння обрядом спріггана або Насінням Священного гаю (Відновлення / Зміна)
+ways.druid.nature.blightedGrove.c3,3. Лишити гай напризволяще
+ways.druid.nature.cagedBeast,Звір у клітці
+ways.druid.nature.poachers,Браконьєри
+ways.druid.nature.poacherCamp.c1,1. Зламати сильце й прогнати [{f2}] (бонус Дикого зв’язку)
+ways.druid.nature.poacherCamp.c2,2. Залякати ловців у подобі Великого ведмедя або холодною владою (Вулична кмітливість)
+ways.druid.nature.poacherCamp.c3,3. Викупити свободу звіра (150 золотих)
+ways.druid.nature.poacherCamp.c4,"4. Пройти повз, не втручаючись"
+ways.druid.nature.wilds,Дикі землі
+ways.druid.nature.cursedAlpha,Змучений ватажок
+ways.druid.nature.cursedBeast.c1,1. Обережно вгамувати звіра (5 с перемир’я нижче 35% ОЗ для очищення)
+ways.druid.nature.cursedBeast.c2,2. Вгамувати прокляття здалеку (Відновлення / Зміна)
+ways.druid.nature.cursedBeast.c3,3. Обійти звіра стороною
+ways.druid.nature.loggers,Лісоруби
+ways.druid.nature.encroachment.c1,1. Провести Межу рівноваги між селом і гаєм (Етикет / Спрігган / Насіння Священного гаю)
+ways.druid.nature.encroachment.c2,2. Вигнати [{f2}] зі священного лісу
+ways.druid.nature.encroachment.c3,3. Лишити лісорубів і ліс самим вирішити суперечку
+ways.druid.nature.ceasefire,"Змучений ватажок слабшає — союзники стримуються на 5 секунд, щоб ви встигли зняти прокляття!"
+ways.druid.nature.blightedGrove.c4,2. Стати на бік [{f2}] задля збору зіпсованого соку
+ways.druid.nature.poacherCamp.c2atk,2. Допомогти [{f2}] втримати здобич за частку шкур
+ways.druid.nature.cursedBeast.c4,2. Добити змученого звіра й забрати його шкуру
+ways.druid.nature.encroachment.c4,2. Стати на бік [{f2}] і нарубати лісу для села
+ways.wildcraft.ui.satchel,Польова торба дикого травництва
+ways.wildcraft.ui.forage,Зібрати дикі трави
+ways.wildcraft.ui.prepare,Приготувати
+ways.trap.disabled,Пастки слідопита наразі вимкнено.
+ways.trap.blocked,Зараз неможливо встановити пастку.
+ways.druid.form.noCast,У звіриній подобі не можна чаклувати.
+ways.fletch.title,Польове виготовлення стріл
+ways.arrow.selectStandard,Обрати звичайні стріли
+ways.holdup.trailSensePrompt,Свіжі сліди та приглушений шепіт попереду виказують засідку при дорозі.
+ways.holdup.trailSenseSlip,[Чуття стежки] Обійти стороною й прослизнути непомітно
+ways.holdup.trailSenseFlank,[Слідопит] Зайти з навітряного боку у фланг їхньому ватажкові
+ways.holdup.trailSenseWalkIn,Вийти відкрито й зустріти їх віч-на-віч
+ways.holdup.trailSenseEvaded,"Ви безшумно оминаєте гребінь, залишаючи розбійників чатувати на порожній дорозі."
+ways.holdup.trailSenseFlanked,Ви непомітно займаєте фланг на пагорбі; їхній ватажок просто на прицілі.
+ways.travel.turnTablesOpt,[Слідопит] Перехопити ініціативу — зайти їм у фланг непомітно
+ways.travel.turnTablesDone,"Ви тихо заходите у фланг, поки нападники пильнують шлях; їхнього ватажка позначено як здобич."
+ways.druid.nature.seedSpent,Витрачено 1× Насіння Священного Гаю
+ways.druid.cursedBeast.title,Схилений {name}
+ways.druid.cursedBeast.prompt,"Змучений ватажок опустився на коліна, здригаючись від темної скверни. Дійте швидко, поки шаленство не повернулося."
+ways.druid.cursedBeast.optCleansePoultice,Очистити й відпустити (1× Живий компрес)
+ways.druid.cursedBeast.optCleanseSpriggan,Очистити й відпустити (обряд Тернового спріггана)
+ways.druid.cursedBeast.optCleanseRoll,Очистити й відпустити (Відновлення / Зміна)
+ways.druid.cursedBeast.optBond,Приручити як дикого супутника (Дикий зв'язок)
+ways.druid.cursedBeast.optLeave,Залишити з миром
+ways.druid.cursedBeast.cleanseFail,Скверна чинить опір обряду — звір знову кидається в бій!
+ways.druid.cursedBeast.cleansedPoultice,"Живий компрес витягує скверну. Звільнившись, {name} мчить у хащі, залишаючи {herb}."
+ways.druid.cursedBeast.cleansed,"Прокляття розсіюється в смарагдовому сяйві. Звільнившись, {name} мчить у хащі, залишаючи {herb}."
+ways.wildcraft.lureCalmed,"Приманка Дикого серця заспокоює диких звірів поблизу ({count}); підійдіть, щоб укласти Дикий зв'язок."
+ways.wildbond.opt.rename,Перейменувати
+ways.wildbond.opt.saveName,Зберегти
+ways.ui.harmonyExplain,+30 Єднання: +10% діянь Шляху · −30 Розлад: пасивні бонуси Шляху удвічі нижчі.
+ways.dialogue.epithetGreet,"Радий зустрічі, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Небезпечна зона
+ways.overworld.windLabel,Вітер: {dir}
+ways.overworld.windCalm,Вітер: штиль
+ways.ui.unlocksTitle,Відкривається за рангами
+ways.ui.howToUseTitle,Як користуватися здібностями
+ways.druid.tenet.4,− Гармонія: ставай на бік браконьєрів чи скверни або зчиняй тривогу в місті в звіриній подобі.
+ways.ranger.tenet.4,− Гармонія: рань містян пастками або ставай на бік нападників проти захисників і подорожніх.
+ways.druid.unlock.r1,"Форма Лісового вовка (+30% швидкості, нічний зір), Вий Зграї, Єднання з землею, Дикий зв’язок (1 звір), Припарка та Приманка."
+ways.druid.unlock.r2,"Форма Великого ведмедя (+35% HP, Рев), Дбайливий збір (+1 трава), Насіння Священного гаю та Трав’яний відвар."
+ways.druid.unlock.r3,"Форма Гігантського кажана (політ, ехолокація, 4с Плавного падіння), Гармонія погоди, Смола Вірда."
+ways.druid.unlock.r4,"Форма Тернового сприггана (−25% мани, +20% швидкості касту, мир зі звірами), Дар припливу (підводне дихання, +60% плавання; R-III для аргоніан), 2-й звір Дикого зв’язку."
+ways.druid.unlock.r5,Первісна еволюція (пік характеристик форм і кігті рівня даедра; +20% скейлинг без зброї/кігтями).
+ways.ranger.unlock.r1,"Стріли Broadhead, Silver-Bodkin (срібло), Venom та Aether-Flare; Капкан, Колючки, Мисливська приманка; Дикий зв’язок (1 звір); сліди 660 м; підвітряна скритність (−15%)."
+ways.ranger.unlock.r2,Стріли Pitch-Fire і Hoarfrost; Вогняний горщик і Морозно-отруйне сильце; Підсічний постріл; Бівуак; Холодний протяг; сліди 720 м.
+ways.ranger.unlock.r3,Silver-Bodkin → міфрил; +10% пробиття броні та фланг по здобичі; підвітряна скритність (−22%); сліди 780 м.
+ways.ranger.unlock.r4,Ліміт пасток 4 → 5; сліди 840 м.
+ways.ranger.unlock.r5,Silver-Bodkin → даедра; +20 до влучності та +35% шкоди із засідки по здобичі; підвітряна скритність (−30%); сліди 900 м.
+ways.druid.howto.1,"Форми звіра, Вий/Рев/Сонар, Єднання, Гармонія погоди та Свист звіра з’являються у книзі заклинань — перетягни їх на слоти 1–0."
+ways.druid.howto.2,"Застосуй заклинання форми один раз для перетворення (3-тя особа); застосуй повторно, щоб повернути людську подобу."
+ways.druid.howto.3,"Збирай трави та готуй ліки в польовій торбині нижче, потім використовуй їх з інвентаря або панелі."
+ways.ranger.howto.1,"Обирай спецстріли через Інвентар → Використати, хотбар, клавішу CycleArrow (Налаштування › Керування) або клік по лічильнику стріл; крафт — у Флетчингу."
+ways.ranger.howto.2,"Став пастки з інвентаря або хотбара; натисни E на спрацьованому капкані, щоб забрати його, або вистріли в горщик/сильце для підриву."
+ways.ranger.howto.3,"Натисни E або Info на 3D-слідах, щоб позначити здобич; Позначка шляху та Свист звіра знаходяться у книзі заклинань (винеси на хотбар)."
+ways.ui.quickActionsTitle,Швидкі дії
+ways.ui.hotbarSlotted,{ability}: додано у слот {slot} панелі.
+ways.ui.actRevertForm,Повернути подобу
+ways.ui.actCycleArrow,Стріла: {name}
+ways.ui.actLockQuarry,Позначити здобич
+ways.ui.actBlazeTrail,Позначка шляху
+ways.ui.actWhistle,Свист звіра
+ways.ui.actWorldOnly,Доступно у живій грі.
+ways.prey.boardTitle,Невловима здобич: {name}
+ways.prey.boardBody,Місцеві мисливці бачили звіра {name} у напрямку {dir} в землях {region}. Вистежте й здолайте його за {gold} зол. і мисливську славу.
+ways.prey.boardFrom,Місцеві слідопити
+ways.prey.accepted,Невловима здобич позначена: {name} ({dir}).
+ways.prey.spotted,Попереду свіжі сліди — {name} нишпорить поруч!
+ways.prey.slain,Невловиму здобич здолано: {name}! Нагорода: {gold} зол. і {deeds} віхових діянь.
+ways.druid.holdup.optBearRoar,[Подоба ведмедя] Заревти на розбійників — залякати їх
+ways.druid.holdup.bearTriumph,Ваш громовий рев ведмедя ламає їхній дух — вони кидають {gold} зол. і тікають у хащі!
+ways.druid.holdup.bearFled,Ваш первісний рев стрясає дорогу; розбійники бліднуть і розбігаються без бою.
+ways.druid.holdup.bearFail,Відчайдушні розбійники стримують страх і кидаються на вас з оголеними клинками!
+ways.rumor.topicLabel,Чутки диких земель
+ways.rumor.question,Чи говорили подорожні про дивні сліди або неспокій у цих краях?
+ways.rumor.replyHotspot,Бувалий розвідник тихо мовить: «Тіні густішають біля {place} в {region}. Я позначив стежку».
+ways.rumor.replyNature,"Травники шепочуться, що дика природа неспокійна біля {site} в {region}."
+ways.rumor.replyPrey,"Мисливці біля вогнища пошепки згадують про {prey}, що нишпорить у нетрях {region}."
+ways.rumor.replyFallback,"Досвідчені мандрівники діляться таємними стежками {region}, полегшуючи ваш шлях."
+ways.rumor.alreadyHeard,Ви вже збирали чутки диких земель у цій провінції сьогодні. Повертайтеся після світанку.
+ways.rumor.hudReward,Отримано вісті про дикі землі (+10 діянь Шляху).
+ways.track.class.boot,Сліди чобіт
+ways.track.class.paw,Звірячі сліди
+ways.track.class.claw,Сліди кігтів
+ways.track.class.hoof,Сліди копит
+ways.track.class.drag,Сліди волочіння
+ways.track.size.lone,один
+ways.track.size.few,кілька
+ways.track.size.many,багато
+ways.track.owWho,Сліди: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Дим вогнища ({cls})
+ways.track.campWho,Табір: {name}
+ways.track.campWhoSize,Табір: {name} ({count})
+ways.track.whisperWho,Попереду свіжі сліди: {name}.
+ways.track.whisperWhoSize,Попереду свіжі сліди: {name} ({count}).
+ways.wildcraft.forageOutdoorsOnly,Збирати трави можна лише на сухій землі просто неба.
+ways.druid.ability.spriggan.name,Чуття природи
+ways.spell.innateDesc,Вроджена здатність Шляхів Тамріеля (0 мани). Перетягніть на панель або застосовуйте напряму.
+ways.spell.cannotDelete,Вроджені здатності Шляхів не можна видалити.
+ways.trap.craftJaw,Капкан (20 зол.)
+ways.trap.craftCaltrops,Колючки (20 зол.)
+ways.trap.craftLure,Приманка (20 зол.)
+ways.trap.craftFirepot,Вогняний горщик (35 зол.)
+ways.trap.craftSnare,Крижана петля (35 зол.)
+ways.trap.crafted,Виготовлено: {count}× {name} ({cost} зол. за деталі).
+ways.trap.needGold,Потрібно {cost} зол. на деталі пастки.
+ways.trap.needRank,Потрібен Шлях Рейнджера рангу {r}+.
+ways.arrow.venomApplied,Отруйна стріла отруює ціль.
+ways.ranger.blaze.markedGround,Ви ставите крейдяну позначку на землі попереду ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,Ви позначаєте це місце на карті підземелля.
+ways.ranger.blaze.noSurface,Немає твердої поверхні для крейдяної позначки.
+ways.druid.weather.indoors,Гармонію Погоди можна творити лише просто неба.
+ways.druid.bat.hint,"Гігантський кажан: літай вільно, клікай для укусу або використай Ехолокацію (хотбар/книга) для пошуку ворогів і таємниць."
+ways.druid.ability.voice.name,Голос Звіриної Подоби
+ways.druid.commune.indoors,Спілкування із Землею потребує відкритого неба та дикої землі.
+ways.druid.commune.fullMoon,повний місяць підсилює дикі подоби
+ways.druid.commune.rainy,дощ живить трави поруч
+ways.druid.commune.clear,спокійне небо
+ways.druid.commune.waterYes,поруч є прісна вода
+ways.druid.commune.waterNo,річок і озер поруч немає
+ways.druid.commune.herbsSome,трави позначено на компасі (20с): {count}
+ways.druid.commune.herbsNone,немає трав у радіусі 45м
+ways.druid.commune.distSome,порушень природи поруч: {count}
+ways.druid.commune.distNone,порушень природи немає
+ways.rest.bivouac,"Бівуак слідопита активний: без скутості, -50% шанс засідки, сон у помірному кліматі."
+ways.spell.badge,Здібність Шляху
+ways.spell.desc.wolf,"Перетворення на Лісового Вовка (3-тя особа). Швидкий спринт, нічний зір, +25% шкоди з флангу по Здобичі/улюбленцю. Повторний каст повертає подобу."
+ways.spell.desc.bear,"Перетворення на Великого Ведмедя (3-тя особа). Багато ОЗ і природної броні, приголомшливі кігті, залякування розбійників на дорозі. Повторний каст повертає подобу."
+ways.spell.desc.bat,"Перетворення на Гігантського Кажана (3-тя особа). Вільний політ (витрачає витривалість/магію), нічний зір, 4с плавного спуску при виході. Вразливий до стріл і вогню."
+ways.spell.desc.spriggan,"Перетворення на Тернового Спріггана (3-тя особа). Доступні закляття (-25% ціна, +20% швидкість), шипи відбивають шкоду, заспокоює звірів. Вразливий до вогню."
+ways.spell.desc.formVoice,"Активна сила поточної подоби: Виття зграї (лікує союзників), Рев ведмедя (приголомшує ворогів), Ехолокація кажана (35м) або Чуття природи спріггана."
+ways.spell.desc.commune,"Ритуал надворі поза боєм (2с, 1/год). Показує фазу місяця/дощ, воду поруч, події захисту природи та позначає трави (45м) на компасі на 20с."
+ways.spell.desc.weather,"Ритуал надворі з III рангу (1/день). Пом’якшує бурю, дощ, сніг або туман на 6 ігрових годин."
+ways.spell.desc.blaze,Ставить яскраву крейдяну стрілку на землі попереду (до 16 активних). У підземеллях також додає нотатку на карту.
+ways.spell.desc.whistle,Кличе приручених звірів прямо до вас.
+ways.quarry.lockedMsg,"Здобич позначено: {name} (120с) — видно на компасі, дає бонуси бою Слідопита та Вовка."
+ways.quarry.noneNearby,Немає ворогів чи свіжих слідів у радіусі 45м для позначення Здобичі.
+ways.ui.actLockQuarryTip,Позначає найближчого ворога чи слід (45м) як Здобич на 120с: мітка на компасі + бонуси бою Слідопита та Вовка.
+ways.ui.reflectRequired,"Відпочиньте біля багаття, у Священному гаю, біля святині, у власному домі або орендованій кімнаті таверни (Відпочинок › Поміркувати про Шляхи), щоб змінювати клятви, синергії та епітет."
+ways.ui.reflectActive,"Час роздумів — можна складати чи знімати клятви Шляхів, змінювати синергію та епітет."
+ways.rest.sacredGrove,"Святилище Священного гаю активне: тепло табору, −75% до ризику засідки та доступне «Міркування про свої шляхи»."
+ways.druid.nature.spawned,Попереду неспокій у диких землях: {site}.
+ways.druid.nature.cursedSlain,"{site} поліг у бою; дикі землі затихли, але скверну так і не було очищено."
+ways.druid.nature.failedHeader,ПОДІЯ ПРОВАЛЕНА: {name}
+ways.druid.nature.consequencesHeading,Наслідки:
+ways.druid.nature.poacherBeastSaved,"Врятований звір вільний — підійдіть, щоб укласти Дикий звʼязок."
+ways.druid.nature.poacherBeastLost,"Полонений звір загинув до того, як браконьєрів було прогнано."
+ways.druid.nature.sidedAgainst,Ви стали на бік [{foe}] проти дикої природи.
+ways.druid.nature.abandoned,Ви покинули галявину до відновлення рівноваги.
+ways.druid.nature.leftAlone,Ви залишили галявину у спокої.
+ways.druid.nature.deedsGain,+{n} подвигів друїда
+ways.druid.nature.harmonyChange,{delta} гармонії друїда
+ways.druid.nature.kynarethRep,{delta} репутації у Кинарет
+ways.druid.nature.noDeeds,Ключових подвигів друїда не здобуто
+ways.druid.nature.blightUnpurged,Скверна залишилася неочищеною

@@ -21,6 +21,7 @@ import '../../src/systems/firmamentPowers.js';
 import '../../src/systems/weaponMastery.js';
 import '../../src/systems/martialPowers.js';
 import '../../src/systems/arcanePowers.js';
+import '../../src/systems/ways/waysFolds.js';
 import '../../src/systems/thunderlock.js';
 import { GILDED_RECORDS } from '../../src/systems/gilded.js';
 import { STARSPUN_SET_PIECES, RAID_SET_PIECES, NUMIDIUM_SET_PIECES, mintAetheric } from '../../src/systems/aetheric.js';
@@ -84,15 +85,15 @@ function nightwhisperExalted() {
 }
 
 test('POWER-CEILING THE TOPS, MEASURED: each registry\'s own most from the records and laws it reads - the blow\'s +12 / +200 / +240 / +50 / +80 / +40, the guards\' 55 / 50 / 15 / 30 / 20 off - and the law\'s tables are those numbers (mutants: a top in the law raised; Bound in Silk at 150; Last Stand at 30)', () => {
-  assert.deepEqual(BLOW_TOPS, { sigil: 12, sets: 200, loot: 240, firmament: 50, mastery: 400, martial: 40, racial: 25 }, RULE);   // PIN MOVED: WEAPON-GEAR & RACIAL (+25%)
-  assert.deepEqual(GUARD_TOPS, { loot: 55, sets: 50, firmament: 15, martial: 30, arcane: 20 }, RULE);
+  assert.deepEqual(BLOW_TOPS, { sigil: 12, sets: 200, loot: 240, firmament: 50, mastery: 400, martial: 40, racial: 25, ways: 45 }, RULE);   // PIN MOVED: WEAPON-GEAR, RACIAL (+25%) & WAYS (+45%)
+  assert.deepEqual(GUARD_TOPS, { loot: 55, sets: 50, firmament: 15, martial: 30, arcane: 20, ways: 20 }, RULE);
   assert.deepEqual(measureBlowTops(), BLOW_TOPS, `a record moved a registry's top onto one blow - ${RULE}`);
   const keeps = measureGuardKeeps();
   assert.deepEqual(Object.keys(keeps), Object.keys(GUARD_TOPS));
   for (const [k, v] of Object.entries(keeps)) close((1 - v) * 100, GUARD_TOPS[k], `${k}'s guards - ${RULE}`);
-  close(BLOW_MOST, 149.94, 'the blow\'s product');   // PIN MOVED: RACIAL (+25%); x119.952 before it
+  close(BLOW_MOST, 217.413, 'the blow\'s product');   // PIN MOVED: WAYS (+45%); x149.94 before it
   close(productOf(measureBlowTops()), BLOW_MOST, 'the measured product is the law\'s');
-  close(GUARD_LEAST, 0.1071, 'the guards\' share kept');
+  close(GUARD_LEAST, 0.08568, 'the guards\' share kept');   // PIN MOVED: WAYS (20% off); 0.1071 before it
   close(keepOf(keeps), GUARD_LEAST, 'the measured share is the law\'s');
   assert.deepEqual(setsBlowTop().kit, ['nocturnal 4', 'starspun 4'], 'the sets\' top: Nightfall and Bound in Silk');
   assert.deepEqual(setsGuardKeep().kit, ['malacath 6'], 'the sets\' guards: Unbroken');
@@ -310,8 +311,8 @@ test('POWER-CEILING THE SOURCE: every blow modifier the tree registers asks blow
       seen.guard.push(fn);
     }
   }
-  assert.deepEqual(seen.blow.sort(), ['firmamentBlow', 'lootBlow', 'martialBlow', 'racialBlowMod', 'setBlow', 'sigilBlow', 'weaponMasteryBlow']);
-  assert.deepEqual(seen.guard.sort(), ['eg-witness', 'firmamentDamage', 'kt-down', 'lootDamageMod', 'martialDamageMod', 'pathDamageMod', 'poi-editor', 'setDamageMod']);
+  assert.deepEqual(seen.blow.sort(), ['firmamentBlow', 'lootBlow', 'martialBlow', 'racialBlowMod', 'setBlow', 'sigilBlow', 'waysBlowMod', 'weaponMasteryBlow']);
+  assert.deepEqual(seen.guard.sort(), ['eg-witness', 'firmamentDamage', 'kt-down', 'lootDamageMod', 'martialDamageMod', 'pathDamageMod', 'poi-editor', 'setDamageMod', 'waysDamageMod']);
   // AUDIT HORIZONTAL D4: every room asked names its registry, a registry the tops know - one asked unnamed is held by the
   // product alone, and cuts whoever asks after it
   const named = { blowRoom: new Set(), guardRoom: new Set() };
@@ -330,8 +331,8 @@ test('POWER-CEILING THE SOURCE: every blow modifier the tree registers asks blow
 });
 
 test('POWER-CEILING THE CUT LANDS WHERE THE POWER GREW (AUDIT HORIZONTAL D4): a registry past its own top is cut at that top, in any order of asking, and every other registry keeps its whole - the product alone cut the last one asked, a player\'s martial path 40 to 8 for a loot power past 240 (mutants: a registry\'s own top not read; its own product not kept)', () => {
-  const WORLD = ['sigil', 'sets', 'loot', 'firmament', 'mastery', 'martial', 'racial'];   // world.js's import graph
-  const EXTERIOR = ['sigil', 'mastery', 'sets', 'loot', 'martial', 'firmament', 'racial'];   // exterior.js's
+  const WORLD = ['sigil', 'sets', 'loot', 'firmament', 'mastery', 'martial', 'racial', 'ways'];   // world.js's import graph
+  const EXTERIOR = ['sigil', 'mastery', 'sets', 'loot', 'martial', 'firmament', 'racial', 'ways'];   // exterior.js's
   for (const order of [WORLD, EXTERIOR, [...WORLD].reverse()]) {
     const was = openBlowCeiling();
     const got = Object.fromEntries(order.map((k) => [k, blowRoom(k === 'loot' ? 340 : BLOW_TOPS[k], k)]));
@@ -344,7 +345,7 @@ test('POWER-CEILING THE CUT LANDS WHERE THE POWER GREW (AUDIT HORIZONTAL D4): a 
   closeBlowCeiling(was);
   close(blowRoom(1e9, 'sigil'), 12, 'alone, at its own top');
   assert.equal(blowRoom(5, 'nobody'), 0, 'a registry with no measured top has no room');
-  for (const order of [['loot', 'sets', 'firmament', 'martial', 'arcane'], ['arcane', 'martial', 'firmament', 'sets', 'loot']]) {
+  for (const order of [['loot', 'sets', 'firmament', 'martial', 'arcane', 'ways'], ['ways', 'arcane', 'martial', 'firmament', 'sets', 'loot']]) {
     const g = openGuardCeiling();
     const got = {};
     for (const k of order) {

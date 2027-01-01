@@ -44,6 +44,7 @@ import { hudScale } from '../ui/hud/hud.js';
 import { hudRenderEnabled } from '../ui/hud/hudShortcuts.js';   // AUDIT 64 F37: DaggerfallHUD's Draw override covers popupText too
 import { setMidScreenText, midScreenText } from '../ui/midScreenText.js';   // AUDIT 64 F34: the HUD's OTHER text surface, and its notebook tail
 import { audio } from '../systems/audio.js';
+import { decorateGreetingWithEpithet } from '../systems/ways/waysCore.js';
 import { tryPlayMwNpcGreeting } from '../systems/mwAudio.js';
 import { overlayAction, actionsOf, isTextEntryTarget, isDomControlTarget, isDomFocusWalk } from '../ui/input.js';   // AUDIT 58: the mode keys read the registry, not e.code; CG2: a DOM field's key is the field's
 import { makeWindowStack, pauseWhileOpen, hidesHud } from '../ui/windowStack.js';   // ROAD-B B1: UserInterfaceManager's stack, under this host's one slot; ROAD-tail: and its PAUSE
@@ -65,6 +66,8 @@ import { REGION_RACES } from '../formats/mapsFile.js';
 import { REGION_PEOPLE } from '../formats/mapsTables.js';   // WW-R: each region's people, a province's its own
 import { getLocalizedLocationName, getLocalizedRegionName, t } from '../systems/textManager.js'; import { shownFactionNames, generateBuildingName } from '../world/buildingNames.js';   // L10N3e: the place names shown, and the faction names a guild hall and a temple show; IC-PROPS: a building of another town named by its own
 import { isAscendedGod, getPreachQuestionText, attemptTownsfolkPreach } from '../systems/apotheosis/apotheosisCore.js';
+import { waysMasterOn } from '../systems/ways/waysStore.js';
+import { canExchangeTrailReport, exchangeTrailReport, canHearWayTavernRumor, hearWayTavernRumor } from '../systems/ways/rangerTracking.js';
 import { ChoiceWindow } from '../ui/talkWindow.js';
 import { buildBuildingDirectory, questorCandidateBuildings, TOPIC_CATEGORIES, whereIsAnswer, reactionTier012, buildingHint, toneTaste } from '../systems/talk/talkTopics.js';
 import { yardDirectoryRows } from '../systems/merchantYards.js';   // YARDS-FOUND: the town's yards in its directory
@@ -180,7 +183,7 @@ export function rayPersonDistance(camPos, fwd, feet) {
   return t / fl * Math.hypot(fwd[0], fwd[1], fwd[2]);
 }
 
-export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, regionIndex, nameBank = null, onCrime = null, topics = null, palette = null, rolls = Math.random, talkEngine = null, onBuildingList = null, otherOverlayActive = null, otherHudCovered = null, keysLive = null, questBuildingSource = null, livingTalk = null, livingTone = null, legacyTopics = null, nowMinutes = null, hotspotIntelTopic = null }) {   // LW2: `livingTalk` the living world's doors - { refuses(person) -> text|null, talked(person), caught(person) } (bible/06-Systems/Living-World.md); LEGACY-HOME: `kin(person, talk)` true when one of the player's line took the activation (`talk` the conversation, should they ask for it); LW7: `livingTone(person, taste)` a question's tone, as they took it (TONE-TASTE)   // AUDIT ENH-NOTICE3 C2: `otherHudCovered` is the mode host's previousWindow-chain answer (modes.hudCovered), for the toasts   // AUDIT 63 F49: PlayerGPS.DiscoverBuilding's quest name-override seam ({ currentMapID, isBuildingQuestResource }), null in a host with no topic tree
+export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, regionIndex, nameBank = null, onCrime = null, topics = null, palette = null, rolls = Math.random, talkEngine = null, onBuildingList = null, otherOverlayActive = null, otherHudCovered = null, keysLive = null, questBuildingSource = null, livingTalk = null, livingTone = null, legacyTopics = null, nowMinutes = null, hotspotIntelTopic = null, activeHotspots = null, natureSites = null }) {   // LW2: `livingTalk` the living world's doors - { refuses(person) -> text|null, talked(person), caught(person) } (bible/06-Systems/Living-World.md); LEGACY-HOME: `kin(person, talk)` true when one of the player's line took the activation (`talk` the conversation, should they ask for it); LW7: `livingTone(person, taste)` a question's tone, as they took it (TONE-TASTE)   // AUDIT ENH-NOTICE3 C2: `otherHudCovered` is the mode host's previousWindow-chain answer (modes.hudCovered), for the toasts   // AUDIT 63 F49: PlayerGPS.DiscoverBuilding's quest name-override seam ({ currentMapID, isBuildingQuestResource }), null in a host with no topic tree
   // RP1 - THE REGION IS READ LIVE, NOT CAPTURED AT BOOT.
   //
   // This took a plain number, and the world host had no choice but to
@@ -1009,7 +1012,8 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
    *  resets are NOT here: the mobile path runs its own above, and
    *  talkToStaticNPC runs the C# ones inside the engine. Art-less or
    *  building-less sessions keep the keyed greeting chain. */
-  function openTalkWindow(greeting, { npcSeed = 0, npcName = '', portrait = null, push = false, onClosed = null, npcGender = null, npcRace = null, isStatic = null } = {}) {
+  function openTalkWindow(greeting, { npcSeed = 0, npcName = '', portrait = null, push = false, onClosed = null, npcGender = null, npcRace = null, isStatic = null, isInnkeeper = false } = {}) {
+    const _talkIsInnkeeper = Boolean(isInnkeeper);
     _toneTarget = _toneNext;   // LW7: the resident this conversation is with, if the mobile door named one - else nobody
     _toneNext = null;
     const activePerson = isStatic === true ? null : (_toneTarget ?? _talkNpc ?? null);
@@ -1052,10 +1056,11 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
       emitModEvent('dialogue:closed', { npcName: String(npcName || ''), npcSeed: Number(npcSeed) || 0 });
       onClosed?.();
     };
+    const greet = decorateGreetingWithEpithet(greeting, playerEntity);
     emitNpcSpoke({
       kind: 'greeting',
       question: null,
-      answer: greeting,
+      answer: greet,
       npcName,
       npcRace: resolvedRace,
       npcGender: resolvedGender,
@@ -1066,7 +1071,7 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
     const eng = engine();
     // ET1: the door's readiness is the skin's - the panel needs no art.
     if (talkDoorReady() && directory.length) {
-      mount(createTalkWindow(greeting, {
+      mount(createTalkWindow(greet, {
         categories: () => treeCategories() ?? localCategories(),
         // B5-6: the OTHER pages, off the engine's own lists - the
         // whole reason they were blockers is that the tree computed
@@ -1114,7 +1119,7 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
               socialGroup: 0,
               reactionTier: tierNow(),
               isStatic: resolvedIsStatic,
-              isInnkeeper: resolvedIsStatic && /inn|tavern|keeper|publican|host/i.test(String(npcName || _talkNpc?.buildingName || _talkNpc?.role || '')),
+              isInnkeeper: resolvedIsStatic && (_talkIsInnkeeper || /inn|tavern|keeper|publican|host/i.test(String(npcName || _talkNpc?.buildingName || _talkNpc?.role || ''))),
               tone,
             });
             if (!topic) return [];
@@ -1128,9 +1133,69 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
               },
             }];
           })();
+          const trailIntelRow = (() => {
+            const isTavernHost =
+              resolvedIsStatic &&
+              (_talkIsInnkeeper || /inn|tavern|keeper|publican|host|bartend/i.test(String(npcName || _talkNpc?.buildingName || _talkNpc?.role || '')));
+            const reg = regionNow();
+            const nowMin = typeof nowMinutes === 'function'
+              ? nowMinutes()
+              : (Number(playerEntity?._lastWorldMinutes) || 0);
+            if (!isTavernHost || !waysMasterOn() || !Number.isInteger(reg) || reg < 0) return [];
+            if (!canExchangeTrailReport(reg, nowMin)) return [];
+            return [{
+              topic: 'ways:trailReport',
+              label: t('ways.track.intelTopicLabel', 'Exchange Trail Reports'),
+              legacy: {
+                hearsTone: true,
+                question: () => t('ways.track.intelQuestion', 'What word have scouts and travelers brought off the roads?'),
+                answer: () => {
+                  const res = exchangeTrailReport({
+                    regionIndex: reg,
+                    nowMinutes: nowMin,
+                    entity: playerEntity,
+                    hotspots: typeof activeHotspots === 'function' ? (activeHotspots(reg) ?? []) : [],
+                    source: 'tavern',
+                  });
+                  if (res.ok) hud.add(t('ways.track.intelHudGranted', 'Road Intel gained from local trail reports (24h).'));
+                  return res.reply ?? '';
+                },
+              },
+            }];
+          })();
+          const wayRumorRow = (() => {
+            const isTavernHost =
+              resolvedIsStatic &&
+              (_talkIsInnkeeper || /inn|tavern|keeper|publican|host|bartend/i.test(String(npcName || _talkNpc?.buildingName || _talkNpc?.role || '')));
+            const reg = regionNow();
+            const nowMin = typeof nowMinutes === 'function'
+              ? nowMinutes()
+              : (Number(playerEntity?._lastWorldMinutes) || 0);
+            if (!isTavernHost || !waysMasterOn() || !Number.isInteger(reg) || reg < 0) return [];
+            if (!canHearWayTavernRumor(reg, nowMin)) return [];
+            return [{
+              topic: 'ways:rank3Rumor',
+              label: t('ways.rumor.topicLabel', 'Rumors of the Wilds'),
+              legacy: {
+                hearsTone: true,
+                question: () => t('ways.rumor.question', 'Have travelers spoken of strange trails or unrest in these lands?'),
+                answer: () => {
+                  const res = hearWayTavernRumor({
+                    regionIndex: reg,
+                    nowMinutes: nowMin,
+                    entity: playerEntity,
+                    hotspots: typeof activeHotspots === 'function' ? (activeHotspots(reg) ?? []) : [],
+                    natureSites: typeof natureSites === 'function' ? (natureSites() ?? []) : [],
+                  });
+                  if (res.ok) hud.add(t('ways.rumor.hudReward', 'Gained local wilds insight (+10 Way deeds).'));
+                  return res.reply ?? '';
+                },
+              },
+            }];
+          })();
           const tree = treeFlatTopics(engine()?.tree?.listTopicTellMeAbout);
-          return (own.length || preachRow.length || hotspotRow.length)
-            ? [...preachRow, ...hotspotRow, ...own, ...(tree ?? [])]
+          return (own.length || preachRow.length || hotspotRow.length || trailIntelRow.length || wayRumorRow.length)
+            ? [...preachRow, ...hotspotRow, ...trailIntelRow, ...wayRumorRow, ...own, ...(tree ?? [])]
             : tree;
         },
         peopleTopics: () => treeFlatTopics(engine()?.tree?.listTopicPerson),
@@ -1219,7 +1284,7 @@ export function createTownTalk({ renderer, canvas, fetchBytes, playerEntity, reg
       }), emitClosed);   // AUDIT 63 F44: the popup's TALK leaves its window standing under the conversation
       return;
     }
-    showGreeting(greeting, mount, emitClosed);
+    showGreeting(greet, mount, emitClosed);
   }
 
   /** TK-vi: THE WINDOW ON THE TREE. DaggerfallTalkWindow's Where-is

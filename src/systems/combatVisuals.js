@@ -110,6 +110,16 @@ export function concealVisual(flags, { t, hitAt = -Infinity, phase = 0 }) {
   return { mode: CONCEAL_MODE.shade, alpha: SHADE_ALPHA, t: tz, phase };
 }
 
+/** Optional pure-leaf quarry reveal hook registered by Ranger Tracking (W2).
+ *  Keeps combatVisuals.js off the Ways module graph (BOOT2 safe) and uses uninitialized hoisted `var` against TDZ. */
+var _quarryRevealHook;
+
+/** Registers or clears a callback `(foe) => boolean` that reveals Quarry-locked
+ *  invisible foes as a translucent shimmer (`CONCEAL_MODE.blend`) when ECV is on. */
+export function registerQuarryRevealHook(fn) {
+  _quarryRevealHook = typeof fn === 'function' ? fn : null;
+}
+
 /**
  * The host's one question per foe per frame: draw it plain, draw it
  * concealed, or not at all. Reads the foe's entity, its hit stamp and
@@ -120,18 +130,36 @@ export function concealVisual(flags, { t, hitAt = -Infinity, phase = 0 }) {
  * revenant, its band, their companion (net/gate/gateCrowd.js crowdKinHidden) - so every foe pool that asks (the open
  * world's, a dungeon's, the watch's) stands what a player brings with them nowhere without them.
  *
+ * WAYS W2 (`quarryReveal`): When `on` is true (Enhanced Combat Visuals active) and the foe is Quarry-locked
+ * (either via `opts?.quarryReveal` or the registered quarry reveal hook), an invisible foe renders as a faint
+ * `CONCEAL_MODE.blend` (1) shimmer instead of hidden. On Classic skin (`!on`), honors the A5 skip verbatim.
+ *
  * @param {{entity: object, _ecvHit?: number, _ecvPhase?: number}} foe
+ * @param {boolean} on
+ * @param {number} t
+ * @param {{ quarryReveal?: boolean } | null} [opts]
  * @returns {{kind: 'plain'} | {kind: 'hidden'} | {kind: 'conceal', visual: object}}
  */
-export function foeDraw(foe, on, t) {
+export function foeDraw(foe, on, t, opts = null) {
   if (crowdKinHidden(foe)) return HIDDEN; // RPT1026-EVENTS CROWD-KIN: a cut player's own stand with them
   if (!isMagicallyConcealed(foe.entity)) return PLAIN;
   if (!on) return HIDDEN; // A5, verbatim: EntityConcealmentBehaviour disables the renderer
-  const visual = concealVisual(concealmentFlags(foe.entity), {
+  const flags = concealmentFlags(foe.entity);
+  const phase = foePhase(foe);
+  let visual = concealVisual(flags, {
     t,
     hitAt: foe._ecvHit ?? -Infinity,
-    phase: foePhase(foe),
+    phase,
   });
+  if (!visual && (opts?.quarryReveal || _quarryRevealHook?.(foe))) {
+    const tz = t % (2 * Math.PI);
+    visual = {
+      mode: CONCEAL_MODE.blend,
+      alpha: BLEND_ALPHA + BLEND_SHIMMER * Math.sin(2 * Math.PI * BLEND_HZ * t + phase),
+      t: tz,
+      phase,
+    };
+  }
   return visual ? { kind: 'conceal', visual } : HIDDEN;
 }
 const PLAIN = Object.freeze({ kind: 'plain' });

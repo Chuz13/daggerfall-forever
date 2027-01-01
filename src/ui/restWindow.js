@@ -50,7 +50,7 @@
 import { drawText, measureText } from './text.js';
 import {
   RestSession, restPrompt, loiterPrompt, loiterLimitHours, cannotLoiterLines,
-  canRest, illegalRestWarning, illegalRestWarningText,
+  canRest, illegalRestWarning, illegalRestWarningText, remainingHoursRented,
   CANNOT_REST_MORE_THAN_99_HOURS_ID, MAX_REST_HOURS, PROMPT_MAX_CHARS, PROMPT_INITIAL,
   REST_TEXT,
 } from '../systems/rest/restSession.js';
@@ -67,6 +67,38 @@ import { isEnhanced } from '../systems/uiSkin.js';   // CLK4: the enhanced skin'
 import { dateFromClassicMinutes } from '../systems/gameDate.js';
 import { REST_ACT_TEXT, ambushNight, actAtChannelEnd, channelBroken, channelHealTick, campNightStep } from '../systems/rest/restAct.js';   // REST1: the act's words   // AUDIT REST-PARTY A2: and the night it runs   // OL2: the world's clock, read for the counter page
 import { setNecroRestManaLock } from '../systems/worldTick.js';
+import { t } from '../systems/textManager.js';
+import { canContemplateWays } from '../systems/ways/waysCore.js';
+
+/** WAYS OF TAMRIEL (#3b): true when resting at a campfire, shrine, Sacred Grove, owned home, or rented inn room, a host wired a paused `openWays` door, no enemies are nearby, and the player has Ways to contemplate. */
+export function canReflectOnWaysAtRest(deps) {
+  if (!deps || typeof deps.openWays !== 'function' || deps.enemiesNearby?.()) return false;
+  const place = deps.restPlace?.() ?? deps.place?.();
+  const placeKind = deps.placeKind?.();
+  const restPtKind = deps.restPoint?.()?.kind;
+  const actPointKind = deps.restAct?.()?.point?.kind;
+  const hasRentedRoom = Boolean(
+    place?.rentedRoom ||
+    deps.hasRentedRoom?.() ||
+    (place?.room && remainingHoursRented(place.room, place.nowMinutes ?? deps.nowMinutes?.() ?? 0) > 0),
+  );
+  const atSanctuary = !!(
+    place?.houseOwned || place?.homeBed || place?.nearCampfire || place?.nearShrine || place?.sacredGrove
+    || hasRentedRoom
+    || deps.nearCampfire?.() || deps.nearShrine?.() || deps.nearSacredGrove?.()
+    || placeKind === 'camp' || placeKind === 'fire' || placeKind === 'shrine'
+    || restPtKind === 'camp' || restPtKind === 'fire' || restPtKind === 'shrine'
+    || actPointKind === 'camp' || actPointKind === 'fire' || actPointKind === 'shrine'
+  );
+  if (!atSanctuary) return false;
+  try { return !!canContemplateWays(deps.entity ?? null); } catch { return false; }
+}
+
+/** Open Pause -> Growth -> Ways contemplation cleanly through the host's paused overlay hook. */
+export function openWaysContemplation(deps) {
+  if (typeof deps?.openWays === 'function') { deps.openWays(); return true; }
+  return false;
+}
 
 /** CLK4 (the Clock arc): on the ENHANCED skin the resting page is a
  *  translucent veil over the world instead of DFU's opaque black, so
@@ -653,6 +685,11 @@ export class RestWindow {
       else if (action === 'char:2' || hot('RestUntilHealed')) { audio.playOneShot(SOUND.ButtonClick, 1); this._restButton('healed', false); }
       else if (action === 'char:3' || hot('RestLoiter')) { audio.playOneShot(SOUND.ButtonClick, 1); this.state = 'hours'; this.mode = 'loiter'; this.value = String(loiterLimitHours()); this._prefilled = true; this.notice = null; }
       else if (action === 'char:4') { audio.playOneShot(SOUND.ButtonClick, 1); this._start('short', 2); }
+      else if (action === 'char:5' && canReflectOnWaysAtRest(this.deps)) {
+        audio.playOneShot(SOUND.ButtonClick, 1);
+        this._close();
+        openWaysContemplation(this.deps);
+      }
       return;
     }
     // hours entry: digits, backspace, confirm
@@ -906,7 +943,10 @@ export class RestWindow {
 
   selectionLines() {
     const clock = this._selectionClockLine();
-    return ['How would you like to rest?', ...(clock ? [clock] : []), '', '1. Rest for a while', '2. Rest until healed', '3. Loiter', '', 'Esc - never mind'];
+    const reflect = canReflectOnWaysAtRest(this.deps)
+      ? [`5. ${t('ways.rest.reflect', 'Reflect on Your Ways')}`]
+      : [];
+    return ['How would you like to rest?', ...(clock ? [clock] : []), '', '1. Rest for a while', '2. Rest until healed', '3. Loiter', ...reflect, '', 'Esc - never mind'];
   }
 
   hoursLines() {

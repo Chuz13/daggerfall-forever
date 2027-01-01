@@ -20,6 +20,11 @@ export const GRIM_DFF_EXTRA_ROLES = Object.freeze({
     '.dfyard-card',
     '.skinpanel',
     '.skintile',
+    '.way-oath-bar',
+    '.way-card',
+    '.way-detail',
+    '.way-boon-card',
+    '.way-bucket-card',
   ],
   button: [
     '.apo-btn',
@@ -35,6 +40,7 @@ export const GRIM_DFF_EXTRA_ROLES = Object.freeze({
     '.repl-slot',
     '.skinmodebtn',
     '.hld-step',
+    '.way-btn',
   ],
   chip: [
     '.apo-badge',
@@ -45,6 +51,8 @@ export const GRIM_DFF_EXTRA_ROLES = Object.freeze({
     '.bst-badge',
     '.px-sys .rvn-chip',
     '.hld-flag',
+    '.way-badge',
+    '.way-pill',
   ],
   input: [
     '.apo-input',
@@ -68,6 +76,7 @@ export const GRIM_DFF_EXTRA_ROLES = Object.freeze({
     '.px-sys .hld-field',
     '.dfchat-search',
     '.mod-setting-select',
+    '.way-select',
   ],
   tabs: ['.notice-tab', '.repl-tab', '.dfyard-tab'],
   well: ['.sock-well', '.sock-pick'],
@@ -345,4 +354,93 @@ ${G} .grim-rarity-ink { text-shadow: none !important; }
 
 /* 12. Framed Deck Plan Window */
 ${G} .dpw-root .dpw-box { border-radius: 0 !important; }
+
+/* 13. Ways of Tamriel (Pause -> Growth -> Ways): Parchment & Ink Parity */
+${G} .way-oath-bar,
+${G} .way-detail,
+${G} .way-card,
+${G} .way-boon-card,
+${G} .way-bucket-card {
+  background: rgba(92, 56, 24, 0.07) !important;
+  border: ${px(1)} solid rgba(92, 56, 24, 0.42) !important;
+  color: ${T.ink} !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+${G} .way-oath-bar {
+  background: ${T.page} !important;
+  border-bottom: ${px(1)} solid rgba(92, 56, 24, 0.5) !important;
+}
+${G} .way-card:hover {
+  background: rgba(142, 26, 16, 0.08) !important;
+  border-color: rgba(142, 26, 16, 0.55) !important;
+}
+${G} .way-card.sel,
+${G} .way-boon-card.chosen {
+  background: rgba(142, 26, 16, 0.13) !important;
+  border-color: ${T.red} !important;
+  color: ${T.ink} !important;
+}
+${G} .way-card.active {
+  border-left: ${px(3)} solid ${T.red} !important;
+}
+${G} .way-card.dormant,
+${G} .way-card.rumor,
+${G} .way-card.disabled {
+  opacity: 0.78;
+}
+${G} :is(.way-title, .way-card-name, .way-section-head, .way-rank-step.cur, .way-epithet-label, .way-sheet-epithet) {
+  color: ${T.red} !important;
+  text-shadow: none !important;
+}
+${G} :is(.way-sub, .way-muted, .way-desc, .way-tenet-item, .way-bucket-meta, .way-coming-soon) {
+  color: ${T.inkSoft} !important;
+  text-shadow: none !important;
+}
+${G} :is(.way-badge, .way-pill) {
+  background: rgba(92, 56, 24, 0.14) !important;
+  border: ${px(1)} solid rgba(92, 56, 24, 0.45) !important;
+  color: ${T.ink} !important;
+  text-shadow: none !important;
+  border-radius: 0 !important;
+}
+${G} .way-pill.active,
+${G} .way-badge.attuned {
+  background: rgba(39, 89, 29, 0.16) !important;
+  border-color: #27591d !important;
+  color: #1f4b16 !important;
+}
+${G} .way-badge.discordant {
+  background: rgba(142, 26, 16, 0.14) !important;
+  border-color: ${T.red} !important;
+  color: ${T.red} !important;
+}
+${G} .way-meter-track {
+  background: rgba(92, 56, 24, 0.18) !important;
+  border: ${px(1)} solid rgba(92, 56, 24, 0.45) !important;
+}
+${G} .way-meter-fill {
+  background: ${T.red} !important;
+}
+${G} .way-harmony-fill.attuned { background: #27591d !important; }
+${G} .way-harmony-fill.discordant { background: ${T.red} !important; }
+${G} .way-rank-step {
+  background: rgba(92, 56, 24, 0.08) !important;
+  border: ${px(1)} solid rgba(92, 56, 24, 0.35) !important;
+  color: ${T.inkSoft} !important;
+}
+${G} .way-rank-step.reached {
+  background: rgba(142, 26, 16, 0.12) !important;
+  border-color: rgba(142, 26, 16, 0.55) !important;
+  color: ${T.ink} !important;
+}
+${G} .way-select {
+  background: ${T.page} !important;
+  border: ${px(1)} solid ${T.woodDark} !important;
+  color: ${T.ink} !important;
+  border-radius: 0 !important;
+}
+${G} .way-btn {
+  border-radius: 0 !important;
+}
 `;

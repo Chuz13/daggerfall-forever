@@ -231,6 +231,8 @@ export const ACTIONS = Object.freeze([
   'HotbarFlip', 'HotbarPrev', 'HotbarNext', 'HotbarModifier',
   // CAMERA-ORBIT: hold to orbit camera around 3D hero in third person
   'CameraOrbit',
+  // WAYS-W2: cycle carried arrow type (#131 & #770..#775); appended at EOF so classic indices never shift
+  'CycleArrow',
 ]);
 
 /** AUDIT SOC D3: THE PORT'S OWN ROWS, NAMED SO THE CLASSIC WINDOWS CAN YIELD THEM.
@@ -251,7 +253,7 @@ export const PORT_ACTIONS = Object.freeze(['SocialInteract', 'QuickUse1', 'Quick
   'LegacyFamily', 'ModeWheel', 'WeaponTechnique', 'Spyglass', 'SaddlePanel', 'ShipHold', 'ShotCycle', 'PartyPing', 'Decorate', 'SignatureTechnique', 'PvpFlag', 'HoldFreeMouse',
   'UndeadNexus', 'UndeadFollow', 'UndeadGuard', 'UndeadAttack', 'UndeadFeignDeath', 'UndeadRecall', 'UndeadDismiss', 'UndeadDetonate', 'BlockParry',
   'TacticalPause', 'InspectTarget',
-  'HotbarFlip', 'HotbarPrev', 'HotbarNext', 'HotbarModifier', 'CameraOrbit']);   // HOLD-FREE-MOUSE   // PARTY-PING: the party's ping   // the decorator, unbound   // SHOT-KINDS: the guns' load   // CARGO-ANYWHERE: the ship's hold   // SPYGLASS: the captain's glass   // TECH1: the weapon's technique   // LEGACY1: Project Legacy's family tree; MODE-WHEEL: the mode wheel   // KB1; TV1; PADWALK; VIEW-TOGGLE; PROF1   // QUICK-LOOT B4: the plaque's two, drawn in the enhanced pane under their own heading - the classic windows cannot draw them at all
+  'HotbarFlip', 'HotbarPrev', 'HotbarNext', 'HotbarModifier', 'CameraOrbit', 'CycleArrow']);   // HOLD-FREE-MOUSE   // PARTY-PING: the party's ping   // the decorator, unbound   // SHOT-KINDS: the guns' load   // CARGO-ANYWHERE: the ship's hold   // SPYGLASS: the captain's glass   // TECH1: the weapon's technique   // LEGACY1: Project Legacy's family tree; MODE-WHEEL: the mode wheel   // KB1; TV1; PADWALK; VIEW-TOGGLE; PROF1   // QUICK-LOOT B4: the plaque's two, drawn in the enhanced pane under their own heading - the classic windows cannot draw them at all
 
 const ACTION_SET = new Set(ACTIONS);
 
@@ -591,6 +593,7 @@ export const ACTION_GROUPS = Object.freeze([
     ['WeaponTechnique', 'Weapon technique (hold to aim)'],   // TECH1
     ['SignatureTechnique', 'Martial technique (hold to aim)'],   // TECH-KEY2: the held path's signature
     ['ShotCycle', 'Shot (aboard)'],   // SHOT-KINDS: the guns' load at a helm, stepped on
+    ['CycleArrow', t('input.action.cycleArrow', 'Cycle arrow type')],   // WAYS-W2: cycle carried quiver arrows
   ]),
   g('Magic', [
     ['CastSpell', 'Spellbook'], ['RecastSpell', 'Ready the last spell'], ['AbortSpell', 'Drop the readied spell'],

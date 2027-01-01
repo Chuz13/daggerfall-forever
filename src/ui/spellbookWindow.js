@@ -133,7 +133,7 @@ import { drawText } from './text.js';
 import { bindings } from './input.js';
 import { InputMessageBoxWindow } from './inputMessageBox.js';   // CM6: the rename is a pushed DaggerfallInputMessageBox
 import { codeMeans } from '../systems/inputActions.js';   // UXB1-S: its own key, shared or not
-import { localizedText } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
+import { localizedText, t } from '../systems/textManager.js';   // L10N3d: DFU's Internal_Strings, read in the player's language
 import {
   preloadSpellIcons, drawSpellIcon, drawTargetIcon, drawElementIcon,
   TARGET_DESCRIPTIONS, ELEMENT_DESCRIPTIONS, targetDescriptionOf,
@@ -257,6 +257,7 @@ export const spellEffects = (spell) => (spell?.effects ?? []).filter(isRealEffec
 export function spellRowText(spell, cost) { return `${cost} - ${shownSpellName(spell)}`; }
 export function spellPointCost(spell, castCost) {
   if (spell?.tag === LYCANTHROPY_SPELL_TAG) return 0;
+  if (typeof spell?.tag === 'string' && spell.tag.startsWith('way_')) return 0;
   return rawSpellPointCost(spell, castCost);
 }
 /** The same CalculateTotalEffectCosts value WITHOUT the display
@@ -622,6 +623,9 @@ export class SpellbookWindow {
    *  and the effect table is keyed on 255, so a Free Action off the
    *  file would otherwise print "Effect not found" in the book. */
   effectLabels(slot) {
+    if (slot === 0 && typeof this.selected?.tag === 'string' && this.selected.tag.startsWith('way_')) {
+      return [t('ways.spell.badge', 'Way Ability'), '0 SP'];
+    }
     const effects = spellEffects(this.selected);
     const e = effects[slot];
     if (!e) return ['', ''];
@@ -652,6 +656,7 @@ export class SpellbookWindow {
     const spell = this.selected;
     if (spell?.tag === VAMPIRE_SPELL_TAG) { this.top = 'note'; this._noteRows = [cannotDeleteVampText()]; return; }
     if (spell?.tag === LYCANTHROPY_SPELL_TAG) { this.top = 'note'; this._noteRows = [cannotDeleteWereText()]; return; }
+    if (typeof spell?.tag === 'string' && spell.tag.startsWith('way_')) { this.top = 'note'; this._noteRows = [localizedText('ways.spell.cannotDelete', 'Innate Way abilities cannot be deleted.')]; return; }
     this.deleteSpellIndex = this.selectedIndex;
     this.top = 'delete';
   }
@@ -1049,6 +1054,22 @@ export class SpellbookWindow {
    *  SpellBookDescription. Null when the effect declares none
    *  (EntityEffect's default) or the host has no TEXT.RSC seam. */
   _effectDescription(slot) {
+    if (typeof this.selected?.tag === 'string' && this.selected.tag.startsWith('way_')) {
+      if (slot !== 0) return null;
+      const tag = this.selected.tag;
+      const desc =
+        tag === 'way_druid_wolf' ? t('ways.spell.desc.wolf', 'Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert.')
+          : tag === 'way_druid_bear' ? t('ways.spell.desc.bear', 'Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert.')
+            : tag === 'way_druid_bat' ? t('ways.spell.desc.bat', 'Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire.')
+              : tag === 'way_druid_spriggan' ? t('ways.spell.desc.spriggan', 'Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire.')
+                : tag === 'way_druid_form_ability' ? t('ways.spell.desc.formVoice', 'Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense.')
+                  : tag === 'way_druid_commune' ? t('ways.spell.desc.commune', 'Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s.')
+                    : tag === 'way_druid_weather' ? t('ways.spell.desc.weather', 'Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours.')
+                      : tag === 'way_ranger_blaze' ? t('ways.spell.desc.blaze', 'Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap.')
+                        : tag === 'way_wildbond_whistle' ? t('ways.spell.desc.whistle', 'Recalls your bonded Wild-Bond beast companions straight to your side.')
+                          : t('ways.spell.innateDesc', 'Innate Way of Tamriel ability (0 spell points). Drag onto the Hotbar or cast directly.');
+      return [desc];
+    }
     const e = spellEffects(this.selected)[slot];
     if (!e) return null;
     const key = effectKeyOf(e);

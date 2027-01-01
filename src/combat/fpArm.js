@@ -4004,6 +4004,13 @@ export function createFpArm({ allowModAnimations = false } = {}) {
   let thirdPacked = null;
   let thirdSkin = null;          // MWNPC1: the third body's GPU skin layout (formats/morrowind/mwGpuSkin.js), while it skins on the GPU
   let thirdSkinRefused = null;   // MWNPC1: the piece list a layout refused - the CPU skin for it, asked again when the pieces change
+  // WAYS-W3: Cached third-person creature swap (human thirdBuilt/thirdMesh kept intact in savedHumanThird -> 0ms revert!)
+  let savedHumanThird = null;
+  let activeCreatureKey = null;
+  let activeCreatureMeta = null;
+  let activeCreatureScale = null;
+  let creatureGen = 0;
+  const creatureThirdCache = new Map();
   const thirdDrawBox = { minX: 0, minY: 0, minZ: 0, maxX: 0, maxY: 0, maxZ: 0 };   // PR-BOW1: drawThird's fold, owned by the rig - one object, rewritten per draw
   const thirdBodyBox = { minX: 0, minY: 0, minZ: 0, maxX: 0, maxY: 0, maxZ: 0 };   // PR-BOW1: the same fold less CARRIED_SLOTS - the body's own height
   const figureBodyBox = { minX: 0, minY: 0, minZ: 0, maxX: 0, maxY: 0, maxZ: 0 };   // PR-BOW1b: the portrait's body fold, owned by the rig
@@ -4012,9 +4019,14 @@ export function createFpArm({ allowModAnimations = false } = {}) {
    *  weapon short group for its bare claws (getWeaponShortGroup: HandToHand on a non-biped is empty) and no spellcasting
    *  movement ("Non-biped creatures don't use spellcasting-specific movement animations"): its stances are the bare
    *  groups - idle, walkforward - whatever it has drawn or readied. A Bipedal creature animates as a person does. */
-  const nonBiped = () => !!(built && built.ok && built.creature && !built.creature.bipedal);
+  const nonBiped = () => !!(
+    (activeCreatureMeta && !activeCreatureMeta.bipedal) ||
+    (built && built.ok && built.creature && !built.creature.bipedal)
+  );
   const bipedKneelOk = () => !nonBiped() && !(built && built.werewolf);
   const stanceOf = () => {
+    // WAYS-W3: A swapped non-biped creature (Wolf/Bear) always uses bare creature stances even while the player keeps a human weapon equipped for 40% enchant resonance.
+    if (activeCreatureKey && nonBiped()) return MW_WEAPON_TYPE.None;
     const t = animWeaponType(built.mwType, sheathed, spellReady);
     return nonBiped() && !isRealWeapon(t) ? MW_WEAPON_TYPE.None : t;
   };
@@ -4311,8 +4323,22 @@ export function createFpArm({ allowModAnimations = false } = {}) {
   function thirdModel(feet, yaw, grow = 1) {
     const u = thirdUnit(grow);
     const yawDeg = (yaw * 180 / Math.PI) + 180;
-    const rs = (built && built.raceScale) || { weight: 1, height: 1 };
+    const rs = activeCreatureScale || (built && built.raceScale) || { weight: 1, height: 1 };
     return multiply(trs(feet[0], feet[1], feet[2], 0, yawDeg, 0, -u * rs.weight, u * rs.height, u * rs.weight), NIF_TO_PASS);
+  }
+  function releaseCreatureCache() {
+    for (const c of creatureThirdCache.values()) {
+      if (c.thirdMesh && c.thirdMesh !== thirdMesh) releaseGpu(c.thirdMesh);
+    }
+    creatureThirdCache.clear();
+    if (savedHumanThird && savedHumanThird.thirdMesh && savedHumanThird.thirdMesh !== thirdMesh) {
+      releaseGpu(savedHumanThird.thirdMesh);
+    }
+    savedHumanThird = null;
+    activeCreatureKey = null;
+    activeCreatureMeta = null;
+    activeCreatureScale = null;
+    creatureGen += 1;
   }
   /** PR-BOW1 / MWNPC16: the posed box drawThird folds over what it draws (the shown ranges'), else the assembly's. */
   function thirdBox() {
@@ -5072,7 +5098,13 @@ export function createFpArm({ allowModAnimations = false } = {}) {
     const fresh = !(movementState && movementState.playing
       && movementBase === base && movementStance === stance);
     if (fresh) {
-      const composed = composeMovementGroup(base, stance, hasGroup);
+      let composed = composeMovementGroup(base, stance, hasGroup);
+      if (!composed.group && (activeCreatureKey || nonBiped())) {
+        const fb = base.startsWith('run') && hasGroup('runforward')
+          ? 'runforward'
+          : (hasGroup('walkforward') ? 'walkforward' : null);
+        if (fb) composed = { group: fb, walked: fb === 'walkforward' && base.startsWith('run') };
+      }
       if (!composed.group) {
         if (movementState) { resetMovement(); resetIdle(); }   // :701-707 resets BOTH
         movementBase = base; movementStance = stance;
@@ -5438,6 +5470,7 @@ export function createFpArm({ allowModAnimations = false } = {}) {
         // pack's Off, Remove data): the result is dead on arrival, not
         // installed over the unload.
         if (gen !== buildGen) return { ok: false, stage: 'build', error: 'unloaded while building' };
+        releaseCreatureCache();
         releaseMesh();
         releaseThirdMesh();
         built = res;
@@ -5518,6 +5551,7 @@ export function createFpArm({ allowModAnimations = false } = {}) {
       glowItem = null; glowKey = null; glowMatOv = null; glowShapeOv = null;
       offGlowItem = null; offGlowKey = null; offGlowMatOv = null; offGlowShapeOv = null;
       held = null; heldMemo = null; lastFrame = null; drewLast = false;   // MAP3: the sheet goes with the rig
+      releaseCreatureCache();
       releaseThirdMesh(); thirdBuilt = null; thirdPacked = null; viewMode = 'first';
       movementState = null; movementGroup = null; movementSource = null; movementBase = null;
       jumpState = null; jumpGroup = null; jumpSource = null; jumpStance = null; jumpKind = null;   // MW-D39
@@ -5651,7 +5685,7 @@ export function createFpArm({ allowModAnimations = false } = {}) {
       if (key === wornEquipKey) return false;
       wornEquipKey = key;
       // WEREWOLF1: THE WOLF WEARS NONE OF IT - the table is kept for the way back, and the wolf is not rebuilt
-      if (lastBuildOpts.werewolf) { lastBuildOpts = { ...lastBuildOpts, armor: pieces }; return false; }
+      if (lastBuildOpts.werewolf || activeCreatureKey) { lastBuildOpts = { ...lastBuildOpts, armor: pieces }; return false; }
       return this.build({ ...lastBuildOpts, armor: pieces, weapon: lastBuildOpts.weapon });
     },
     /**
@@ -5717,7 +5751,7 @@ export function createFpArm({ allowModAnimations = false } = {}) {
       if (upper === UPPER_BODY.Casting) return false;
       // WEREWOLF1 (AUDIT D7/C5): THE WOLF HOLDS NOTHING, whatever the hand the game hands it (the claws, a debug
       // weapon) - setTorch's and setHipLight's law; the person's hand waits in the build opts for the way back
-      if (built.werewolf) return false;
+      if (built.werewolf || activeCreatureKey) return false;
       const key = fpWeaponKey(item, hasAmmo);
       if (key === wornKey) return false;
       // AUDIT 68 X7-fparm-swap-rejection-unhandled: a swap that failed on
@@ -7177,6 +7211,124 @@ export function createFpArm({ allowModAnimations = false } = {}) {
     tpOff: () => tpOff,
     /** SHADOW-FANG (the merge): whether the rig standing is Bloodmoon's wolf - built, and built as the wolf. */
     wolfStanding: () => !!(built && built.ok && built.werewolf),
+    /** WAYS-W3: Whether a cached third-person creature body (Druid Wild Form) is currently swapped in. */
+    thirdCreatureActive: () => !standIn && !tpOff && !!activeCreatureKey && !!(thirdBuilt && thirdBuilt.ok),
+    /** WAYS-W3: Whether the swapped third-person creature mesh is uploaded and immediately drawable (prevents blank frames). */
+    thirdCreatureDrawable: () => !standIn && !tpOff && !!activeCreatureKey && thirdActive(),
+    /** WAYS-W3: Active cached third-person creature ID, or null. */
+    thirdCreatureId: () => activeCreatureMeta?.id ?? null,
+    /**
+     * WAYS-W3: Cached third-person creature body swap (`setThirdCreature(creaIds, scale)`).
+     * Swaps ONLY `thirdBuilt`/`thirdMesh` while preserving the human rig in `savedHumanThird`
+     * so reverting (`setThirdCreature(null)`) is instant (`0 ms`, zero rebuilds/allocations).
+     */
+    async setThirdCreature(creaIds, scale = 1, opts = null) {
+      const ids = creaIds ? [].concat(creaIds).filter(Boolean).map((s) => String(s).toLowerCase()) : [];
+      if (ids.length === 0) {
+        creatureGen += 1;
+        if (!activeCreatureKey) return { ok: true, reverted: false, cached: true };
+        const prev = creatureThirdCache.get(activeCreatureKey);
+        if (prev) {
+          prev.thirdBuilt = thirdBuilt;
+          prev.thirdMesh = thirdMesh;
+          prev.thirdPacked = thirdPacked;
+          prev.thirdSkin = thirdSkin;
+          prev.thirdSkinRefused = thirdSkinRefused;
+        }
+        if (savedHumanThird) {
+          thirdBuilt = savedHumanThird.thirdBuilt;
+          thirdMesh = savedHumanThird.thirdMesh;
+          thirdPacked = savedHumanThird.thirdPacked;
+          thirdSkin = savedHumanThird.thirdSkin;
+          thirdSkinRefused = savedHumanThird.thirdSkinRefused;
+          savedHumanThird = null;
+        } else {
+          thirdBuilt = null;
+          thirdMesh = null;
+          thirdPacked = null;
+          thirdSkin = null;
+          thirdSkinRefused = null;
+        }
+        activeCreatureKey = null;
+        activeCreatureMeta = null;
+        activeCreatureScale = null;
+        actionState = null; actionSource = null;
+        resetMovement(); resetJump();
+        if (built && built.ok) { refreshWeaponGroup(); resetIdle(); refreshTorch(true); }
+        return { ok: true, reverted: true, cached: true };
+      }
+
+      const sc = Number.isFinite(scale) && scale > 0 ? scale : 1;
+      const key = `${ids.join('|')}@${sc.toFixed(3)}`;
+      if (activeCreatureKey === key && thirdBuilt && thirdBuilt.ok) {
+        return { ok: true, cached: true, creature: activeCreatureMeta };
+      }
+
+      const stashCurrentThird = () => {
+        if (activeCreatureKey) {
+          const prev = creatureThirdCache.get(activeCreatureKey);
+          if (prev) {
+            prev.thirdBuilt = thirdBuilt;
+            prev.thirdMesh = thirdMesh;
+            prev.thirdPacked = thirdPacked;
+            prev.thirdSkin = thirdSkin;
+            prev.thirdSkinRefused = thirdSkinRefused;
+          }
+        } else if (!savedHumanThird && thirdBuilt) {
+          savedHumanThird = { thirdBuilt, thirdMesh, thirdPacked, thirdSkin, thirdSkinRefused };
+        }
+      };
+
+      const hit = creatureThirdCache.get(key);
+      if (hit && hit.thirdBuilt && hit.thirdBuilt.ok) {
+        stashCurrentThird();
+        thirdBuilt = hit.thirdBuilt;
+        thirdMesh = hit.thirdMesh;
+        thirdPacked = hit.thirdPacked;
+        thirdSkin = hit.thirdSkin;
+        thirdSkinRefused = hit.thirdSkinRefused;
+        activeCreatureKey = key;
+        activeCreatureMeta = hit.meta;
+        activeCreatureScale = hit.raceScale;
+        viewMode = 'third';
+        actionState = null; actionSource = null;
+        resetMovement(); resetJump();
+        if (built && built.ok) { refreshWeaponGroup(); resetIdle(); }
+        return { ok: true, cached: true, creature: hit.meta };
+      }
+
+      const myGen = ++creatureGen;
+      const res = await buildCreatureBody({ creature: ids, creatureScale: sc, deps: opts?.deps || buildDeps });
+      if (myGen !== creatureGen) return { ok: false, stale: true, error: 'superseded' };
+      if (!res || !res.ok || !res.third) {
+        return { ok: false, stage: res?.stage || 'creature', error: res?.error || 'creature build failed' };
+      }
+      stashCurrentThird();
+      const entry = {
+        thirdBuilt: res.third,
+        thirdMesh: null,
+        thirdPacked: null,
+        thirdSkin: null,
+        thirdSkinRefused: null,
+        meta: res.creature,
+        raceScale: res.raceScale,
+      };
+      creatureThirdCache.set(key, entry);
+      thirdBuilt = entry.thirdBuilt;
+      thirdMesh = null;
+      thirdPacked = null;
+      thirdSkin = null;
+      thirdSkinRefused = null;
+      activeCreatureKey = key;
+      activeCreatureMeta = entry.meta;
+      activeCreatureScale = entry.raceScale;
+      viewMode = 'third';
+      actionState = null; actionSource = null;
+      resetMovement(); resetJump();
+      if (built && built.ok) { refreshWeaponGroup(); resetIdle(); }
+      for (const fn of listeners) { try { fn(); } catch { /* ignore */ } }
+      return { ok: true, cached: false, creature: entry.meta };
+    },
     /** SHADOW-CLOAK: THE BODY'S BONES WHERE THEY STAND THIS FRAME - each named bone's origin in the third-person body's
      *  own frame, [right, up, forward] in metres from its feet (drawThird places that frame in the world by its feet and
      *  yaw: the rig's x is its right, y its forward and z up, the race's weight across and height up), null for a bone its
@@ -7239,7 +7391,7 @@ export function createFpArm({ allowModAnimations = false } = {}) {
       // x,y take the race's WEIGHT, z its HEIGHT. In this frame the
       // local x/z pair is the MW horizontal (side/forward through
       // Rx(-90)) and local y is the MW vertical.
-      const rs = (built && built.raceScale) || { weight: 1, height: 1 };
+      const rs = activeCreatureScale || (built && built.raceScale) || { weight: 1, height: 1 };
       const model = thirdModel(feet, yaw, grow);   // MWNPC16: one home with castThird's
       lastThirdModel = model;   // AUDIT FIELD-GUN-MW F2: the body's frame, for the muzzle behind the camera
       drawnArm = t.arm; drawnMats = t.arm.mats;   // SHADOW-CLOAK (AUDIT): the pose this body was drawn in
@@ -7262,13 +7414,13 @@ export function createFpArm({ allowModAnimations = false } = {}) {
       const { minX, minY, minZ, maxX, maxY, maxZ } = box;
       // WEAPON-GLOW1: the weapon's glow on the body's own picture; its outline's room is the picture's pad, in texels
       // (render/characterSprite.js drawRigSpriteBox `glowLook` - AUDIT WEAPON-GLOW MW-3)
-      const glow = glowShown();
+      const glow = activeCreatureKey ? null : glowShown();
       thirdMesh.weaponGlow = glow;
       const glowLook = glow ? glow.look : null;
       // TWO-HANDS: the left blade's own, and the picture's pad room for both outlines (drawRigSpriteBox takes the larger)
-      const offGlow = offGlowShown();
+      const offGlow = activeCreatureKey ? null : offGlowShown();
       thirdMesh.offWeaponGlow = offGlow;
-      const handGlow = handGlowShown();   // HAND-WRAPS: the fists' own, padded as a blade's
+      const handGlow = activeCreatureKey ? null : handGlowShown();   // HAND-WRAPS: the fists' own, padded as a blade's
       thirdMesh.handGlow = handGlow;
       const padLooks = offGlow || handGlow ? [glowLook, offGlow?.look, handGlow?.look].filter(Boolean) : glowLook;
       const halfH = ((maxZ - minZ) * u * rs.height) / 2;
@@ -7328,7 +7480,7 @@ export function createFpArm({ allowModAnimations = false } = {}) {
       if (!thirdActive() || !feet || !renderer || !renderer.recordShadowBody) return false;
       const box = thirdBox();
       if (!box) return false;
-      const rs = (built && built.raceScale) || { weight: 1, height: 1 };
+      const rs = activeCreatureScale || (built && built.raceScale) || { weight: 1, height: 1 };
       const u = thirdUnit(grow);
       const { minX, minY, minZ, maxX, maxY, maxZ } = box;
       const halfH = ((maxZ - minZ) * u * rs.height) / 2;

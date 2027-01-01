@@ -21,6 +21,16 @@ import { MOBILE_TYPES } from '../../characters/mobile/mobileTypes.js';
 import { t } from '../textManager.js';
 import { alchemyEffectById, alchemyEffectName, buildAlchemyEffectEntry } from './alchemyEffects.js';
 
+/** @type {Map<string, (entity: any) => number> | undefined} */
+var _poisonDurationMods;
+
+/** Cycle-free hook for external poison duration multipliers (e.g. Ways W3 #764 Wyrd Pitch). */
+export function registerPoisonDurationMod(key, fn) {
+  _poisonDurationMods ??= new Map();
+  if (typeof fn === 'function') _poisonDurationMods.set(String(key), fn);
+  else _poisonDurationMods.delete(String(key));
+}
+
 const REST_EVAPORATION_MIN = 10;
 
 /** @type {WeakMap<object, Map<string, number>>} */
@@ -98,12 +108,22 @@ export function pickPoisonTargetWeapon(entity, { explicitTarget = null } = {}) {
 /**
  * Apply an alchemical poison bottle onto `weapon`.
  * Keeps depth <= 3 for LOOT_DEPTH_MAX safety.
+ * WAYS W3: Applies `+20%` duration bonus when `#764 Wyrd Pitch & Venom Resin` is carried/active.
  * @param {any} weapon
  * @param {any} poisonBottle
+ * @param {{ entity?: any }} [opts]
  */
-export function applyPoisonToWeapon(weapon, poisonBottle) {
+export function applyPoisonToWeapon(weapon, poisonBottle, opts = {}) {
   if (!isPoisonableWeapon(weapon) || !poisonBottle?.alch || poisonBottle.alch.kind !== 'poison') return false;
-  const durationS = Math.max(10, Math.trunc(Number(poisonBottle.alch.durationS) || 45));
+  const baseDur = Math.max(10, Math.trunc(Number(poisonBottle.alch.durationS) || 45));
+  let mult = 1.0;
+  if (_poisonDurationMods) {
+    for (const fn of _poisonDurationMods.values()) {
+      const m = Number(fn(opts?.entity ?? null));
+      if (Number.isFinite(m) && m > 0) mult *= m;
+    }
+  }
+  const durationS = Math.max(10, Math.round(baseDur * mult));
   weapon.alchPoison = {
     name: String(poisonBottle.alch.name || 'Poison').slice(0, 120),
     remainingS: durationS,

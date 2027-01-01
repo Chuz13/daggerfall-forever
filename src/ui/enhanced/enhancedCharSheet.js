@@ -113,6 +113,7 @@ import { arenaLadderRestore, ladderTitle } from '../../systems/arena/arenaLadder
 import { ARENA_TEXT } from '../../systems/arena/arenaText.js'; // ARENA3: the banner's name
 import { liveRaceTemplate, liveRaceName } from '../../systems/vampirism.js'; // MAC-G: the blood half of that list; DISC10-D V5: PlayerEntity.RaceTemplate, the LIVE (compound) race
 import { processGrammar } from '../../systems/textManager.js'; // L10N3g: the race label's grammar (DaggerfallCharacterSheetWindow.cs:398)
+import { selectedEpithetLabel } from '../../systems/ways/waysCore.js';
 
 /** ARENA2: the sheet's Arena lines - the title the ladder gives and the record ("12 won, 3 lost") - or null for a
  *  character who never fought there. ARENA3: and the banner worn (systems/arena/arenaLeague.js - "The Red Banner"), which
@@ -207,6 +208,8 @@ export function sheetModel(entity) {
     mentor: mentorPartyNote(e), // automatic: said only while mentoring, or beside a mentor (MENTOR2)
     // ARENA2: the arena's title and record (systems/arena/arenaLadder.js) - null until a bout has been fought on its sand
     arena: arenaSheetLine(e.arenaLadder, e.arenaLeague),
+    // WAYS OF TAMRIEL: optional player-selected Way / Synergy epithet for the Character Sheet header
+    waysEpithet: selectedEpithetLabel(e),
     // SOFTCAP3: the Master Skills switch - its state, why it cannot move right now (null when it can), what it
     // does in words, and the one door that moves it (systems/masterSkills.js setMasterSkills: { ok, text })
     master: {

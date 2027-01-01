@@ -611,6 +611,22 @@ export const CATEGORIES = Object.freeze([
       'feat:dff-offline-market',
       'feat:dff-offline-market-reach',
     ]),
+    sec('ways', () => t('settings.sec.ways', 'Ways of Tamriel'), [
+      'feat:dff-ways',
+      'feat:dff-ways-oath-limit',
+      'feat:dff-ways-discovery',
+      'feat:dff-ways-tenets',
+      'feat:dff-ways-overworld-tracking',
+      'feat:dff-ways-3d-tracks',
+      'feat:dff-way-ranger',
+      'feat:dff-way-ranger-bow',
+      'feat:dff-way-ranger-traps',
+      'feat:dff-way-druid',
+      'feat:dff-way-druid-shapeshift',
+      'feat:dff-way-druid-wildbond',
+      'feat:dff-way-druid-herbalism',
+      'feat:dff-way-druid-nature-events',
+    ]),
   ]),
 ]);
 

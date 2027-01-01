@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Storms roll in fast off the coast. Best find an inn or
 merchant.wayfaring.rumor4,Trade is brisk between the major cities—fine steel and alchemical herbs fetch good coin.
 merchant.wayfaring.noCoin,The merchant does not have enough coin for all those goods.
 frontier.door.barredTag,Barred
+settings.sec.ways,Ways of Tamriel
+menu.dep.needWays,Requires Ways of Tamriel
+menu.dep.needWayRanger,Requires Way of the Ranger
+menu.dep.needWayDruid,Requires Way of the Druid
+features.dffWays.title,Ways of Tamriel
+features.dffWays.note,"Enables living vocations across all 71 regions of Tamriel: discover, swear, and master Ways through deeds, synergies, and field craft in Pause > Growth > Ways. Safe to toggle at any time."
+features.dffWaysOathLimit.title,Active Way Oath Limit
+features.dffWaysOathLimit.note,"Choose how many Ways may stay active at once: Unbound (all sworn Ways), Dual Oath (2), or Single Oath (1). Lowering the limit puts excess Ways into dormant rest without losing progress."
+features.dffWaysOathLimit.unbound,Unbound
+features.dffWaysOathLimit.dual,Dual Oath (2)
+features.dffWaysOathLimit.single,Single Oath (1)
+features.dffWaysDiscovery.title,Way Discovery
+features.dffWaysDiscovery.note,"Organic uncovers Ways through deeds, world signs, and treatise primers. Open unlocks all enabled Ways in Pause > Growth > Ways from level 1."
+features.dffWaysDiscovery.organic,Organic
+features.dffWaysDiscovery.open,Open
+features.dffWaysTenets.title,Way Tenets & Harmony
+features.dffWaysTenets.note,Tracks roleplay resonance with each sworn Way’s tenets: Attuned grants bonus deeds while Discordant dims rites until you make amends. Off disables Harmony shifts.
+features.dffWaysTenets.gentle,Gentle
+features.dffWaysTenets.strict,Strict
+features.dffWaysOverworldTracking.title,Overworld Tracks & Fog
+features.dffWaysOverworldTracking.note,"Replaces omniscient distant hostile icons in Overworld view with tracks, campfire smoke, and honest sightline reveals. Immersive hides overworld tracks too; Classic restores all icons."
+features.dffWaysOverworldTracking.tracks,Tracks & Fog
+features.dffWaysOverworldTracking.immersive,Immersive
+features.dffWaysOverworldTracking.classic,Classic Icons
+features.dffWays3dTracks.title,3D World Tracks
+features.dffWays3dTracks.note,"Projects grounded animal tracks, boot prints, blood trails, and trail blazes onto terrain and dungeon floors. Subtle reduces decal density; Off hides 3D tracks."
+features.dffWays3dTracks.on,On
+features.dffWays3dTracks.subtle,Subtle
+features.dffWayRanger.title,Way of the Ranger
+features.dffWayRanger.note,"Enables the Ranger vocation: specialty arrows, Quarry Lock tracking, wilderness bushcraft, ambush evasion, and hunter boons."
+features.dffWayRangerBow.title,Ranger Bow Cadence
+features.dffWayRangerBow.note,"Adds a golden draw window for bows with tighter accuracy, faster arrows, and tactical shots. Subtle softens the cadence bonuses; Off uses standard bow timing."
+features.dffWayRangerBow.full,Full
+features.dffWayRangerBow.subtle,Subtle
+features.dffWayRangerTraps.title,Ranger Traps & Snares
+features.dffWayRangerTraps.note,"Allows crafting and deploying reusable bear traps, briar caltrops, pitch-fire pots, hunting lures, and frost-spore snares."
+features.dffWayDruid.title,Way of the Druid
+features.dffWayDruid.note,"Enables the Druid vocation: third-person wild shapes, wildcraft poultices, animal companions, and grove stewardship across Tamriel."
+features.dffWayDruidShapeshift.title,Druid Wild Shapes
+features.dffWayDruidShapeshift.note,"Allows shifting into Forest Wolf, Great Bear, Giant Bat, and Briar Spriggan forms in third-person view with full creature animations."
+features.dffWayDruidWildbond.title,Wild-Bond Animal Companions
+features.dffWayDruidWildbond.note,"Allows bonding loyal wild beasts that travel beside you, guard your camp at rest, and carry light saddlebags."
+features.dffWayDruidHerbalism.title,Druid Wildcraft & Herbalism
+features.dffWayDruidHerbalism.note,"Enables botanical sight, gentle harvesting, and field-crafting living poultices, wildheart lures, hearth infusions, and grove seeds."
+features.dffWayDruidNatureEvents.title,Druid Nature Defense Events
+features.dffWayDruidNatureEvents.note,"Adds wilderness groves to cleanse, poacher camps, cursed alpha beasts, and sacred-wood disputes across all 71 regions."
+growth.rail.ways,Ways
+growth.rail.waysSub,Vocations of Tamriel
+ways.ui.title,Ways of Tamriel
+ways.ui.masterOff,Ways of Tamriel is currently switched off. Your sworn progress rests safely dormant until you re-enable it under Settings › DFF › Ways of Tamriel.
+ways.ui.oathSummaryUnbound,Active Oaths: {count} (Unbound)
+ways.ui.oathSummaryLimited,Active Oaths: {count} / {max}
+ways.ui.noActiveOaths,No oaths sworn yet
+ways.ui.activeSynergy,Active Synergy
+ways.ui.synergyNone,None
+ways.ui.synergyNeedTwo,Swear 2 active Ways
+ways.ui.sheetEpithet,Character Epithet
+ways.ui.epithetNone,None
+ways.ui.statusActive,Active · R-{roman}
+ways.ui.statusDormantLimit,Dormant (Limit) · R-{roman}
+ways.ui.statusDormant,Dormant · R-{roman}
+ways.ui.statusDiscovered,Discovered
+ways.ui.statusRumor,Rumor
+ways.ui.statusDisabled,Disabled
+ways.ui.comingSoon,In the chronicles ahead
+ways.ui.comingSoonDesc,"Whispers of this calling travel the roads of Tamriel, though its rites, tools, and trials have not yet unfolded in full."
+ways.ui.btnSwear,Swear Oath
+ways.ui.btnReaffirm,Reaffirm Oath
+ways.ui.btnMakePrimary,Make Primary
+ways.ui.btnRelease,Rite of Release
+ways.ui.oathBlocked,This oath cannot be sworn right now.
+ways.ui.releaseAsk,Release your oath to {way}?
+ways.ui.releaseNote,"Your rank, deeds, and boons stay safely dormant and may be reaffirmed later."
+ways.ui.rumorHint,"Uncover this calling through field deeds, world signs, or treatise primers found across Tamriel."
+ways.ui.disabledHint,This Way is toggled off under Settings › DFF › Ways of Tamriel.
+ways.ui.rankLadder,Ranks I – V
+ways.ui.rankGateInit,Lv.{lv}
+ways.ui.rankGate,{deeds} deeds · Lv.{lv} / Skill {sk}
+ways.ui.deedsTitle,Deeds & Progression
+ways.ui.maxRankReached,Rank V Mastery ({deeds} deeds)
+ways.ui.deedProgress,{deeds} / {next} deeds ({pct}%)
+ways.ui.bucketCraft,Craft & Practice
+ways.ui.dailyCraft,Today: {day} / {cap}
+ways.ui.bucketField,Field Deeds
+ways.ui.bucketFieldNote,Worthwhile foes & field acts
+ways.ui.bucketMilestone,World Milestones
+ways.ui.bucketMilestoneNote,"Uncapped · Groves, bounties, hotspots"
+ways.ui.tenetsTitle,Tenets & Harmony
+ways.ui.harmonyAttuned,Attuned
+ways.ui.harmonyBalanced,Balanced
+ways.ui.harmonyDiscordant,Discordant
+ways.ui.boonsTitle,Boons by Rank
+ways.rest.reflect,Reflect on Your Ways
+ways.hud.meta,Way of Tamriel
+ways.hud.quarry,Quarry Marked
+ways.hud.traps,Armed Traps
+ways.overworld.hintTitle,Tracks & Fog
+ways.overworld.hintBody,"Distant hostile bands no longer reveal themselves from afar. Follow fresh tracks and campfire smoke across the wilds, or switch back to Classic Icons in Settings › DFF › Ways of Tamriel."
+ways.overworld.hintDismiss,Understood
+ways.overworld.trackLabel,Fresh Tracks
+ways.overworld.dangerTrackLabel,Fresh Tracks Nearby
+ways.overworld.smokeLabel,Distant Campfire Smoke
+ways.log.discovered,You have uncovered the {way}. Open Pause › Growth › Ways to study its tenets.
+ways.log.sworn,You have sworn the oath of the {way}.
+ways.log.released,You have observed the Rite of Release for the {way}. Your progress rests dormant.
+ways.log.rankUp,Your deeds have raised you to Rank {rank} in the {way}.
+ways.log.limitDormant,Oath limit lowered: {way} now rests dormant with all progress preserved.
+ways.log.limitRestored,Oath limit raised: {way} has reawakened.
+ways.primer.druid.title,Whispers of the Wyrd
+ways.primer.ranger.title,The Tracker's Almanac
+ways.primer.corsair.title,Letters of the Iliac Tide
+ways.primer.artificer.title,The Artificer's Ledger
+ways.primer.vigilant.title,Chronicles of the Silver Watch
+ways.primer.ansei.title,Excerpts from the Book of Circles
+ways.ui.oathLimitReached,Your active Oath Limit is full. Release an active Way or raise the limit in Settings.
+ways.druid.name,Way of the Druid
+ways.druid.short,Druid
+ways.druid.desc,"Shapeshifting, wildcraft herbalism, bonded beasts, and stewardship of Tamriel's living groves."
+ways.druid.rank.1,Seedling
+ways.druid.rank.2,Grove-Walker
+ways.druid.rank.3,Wyrd-Tender
+ways.druid.rank.4,Heartwood Keeper
+ways.druid.rank.5,Archdruid
+ways.druid.tenet.1,"+ Harmony: Cleanse nature events, plant Sacred Groves, forage herbs, and commune with shrines or weather."
+ways.druid.tenet.2,+ Harmony: Tame and care for wild beasts.
+ways.druid.tenet.3,− Harmony: Kill pacified wild beasts.
+ways.druid.boon.r1a.name,Pack Stride
+ways.druid.boon.r1a.desc,"−6% fatigue cost, +5 Running."
+ways.druid.boon.r1b.name,Gentle Harvest
+ways.druid.boon.r1b.desc,"+15% Dry protection, +1 bonus herb when foraging."
+ways.druid.boon.r2a.name,Ironbark Hide
+ways.druid.boon.r2a.desc,−4% incoming damage (shared Ways cap 20%).
+ways.druid.boon.r2b.name,Voice of the Den
+ways.druid.boon.r2b.desc,"+15 beast trust on tame/pet/feed, +10% Pack Howl beast heal."
+ways.druid.boon.r3a.name,Moonlit Fang
+ways.druid.boon.r3a.desc,+5% unarmed/claw damage (shared Ways cap 45%).
+ways.druid.boon.r3b.name,Sap of Renewal
+ways.druid.boon.r3b.desc,"+20% Living Poultice healing, −4% fatigue cost."
+ways.druid.boon.r4a.name,Thorn-Warden
+ways.druid.boon.r4a.desc,"−3% incoming damage, +10% Magic resistance."
+ways.druid.boon.r4b.name,Nightwing Sight
+ways.druid.boon.r4b.desc,"−15% fall damage, +0.06 Night Vision in Wolf/Bat form."
+ways.druid.boon.r5a.name,Primal Apex
+ways.druid.boon.r5a.desc,+6% weapon/claw damage (shared Ways cap 45%).
+ways.druid.boon.r5b.name,Elder of the Wyrd
+ways.druid.boon.r5b.desc,"+8° Cold & Heat resistance, +15% Poison resistance."
+ways.ranger.name,Way of the Ranger
+ways.ranger.short,Ranger
+ways.ranger.desc,"Mastery of specialized arrows, bow cadence, field traps, quarry tracking, and wilderness bushcraft."
+ways.ranger.rank.1,Outrider
+ways.ranger.rank.2,Pathfinder
+ways.ranger.rank.3,Stalker
+ways.ranger.rank.4,Warden of the Wilds
+ways.ranger.rank.5,Master Huntsman
+ways.ranger.tenet.1,+ Harmony: Track and slay marked quarry; evade or flank roadside ambushes.
+ways.ranger.tenet.2,+ Harmony: Catch foes in field traps and bond with wild beasts.
+ways.ranger.tenet.3,− Harmony: Kill pacified wild beasts.
+ways.ranger.boon.r1a.name,Far-Sight
+ways.ranger.boon.r1a.desc,"+120 m Overworld spoor, +40 m reveal, +5 Archery."
+ways.ranger.boon.r1b.name,Soft-Sole
+ways.ranger.boon.r1b.desc,"−6% fatigue cost, +5 Stealth."
+ways.ranger.boon.r2a.name,Fletcher's Craft
+ways.ranger.boon.r2a.desc,+4% bow damage (shared Ways cap 45%).
+ways.ranger.boon.r2b.name,Trapper's Hands
+ways.ranger.boon.r2b.desc,"−25% trap arming time, +15% trap damage & potency."
+ways.ranger.boon.r3a.name,Hunter's Focus
+ways.ranger.boon.r3a.desc,+10 to-hit and +10% ambush damage vs marked Quarry (cap 2.25×).
+ways.ranger.boon.r3b.name,Campcraft
+ways.ranger.boon.r3b.desc,"+8° Cold resistance, +15% Dry protection."
+ways.ranger.boon.r4a.name,Skirmisher's Step
+ways.ranger.boon.r4a.desc,−4% incoming damage (shared Ways cap 20%).
+ways.ranger.boon.r4b.name,Wind-Reader
+ways.ranger.boon.r4b.desc,"+4° Cold resistance, +8% encounter avoidance."
+ways.ranger.boon.r5a.name,Heartseeker
+ways.ranger.boon.r5a.desc,+6% bow damage (shared Ways cap 45%).
+ways.ranger.boon.r5b.name,Lord of the Trail
+ways.ranger.boon.r5b.desc,"−6% fatigue cost, +5 Stealth, +80 m Overworld spoor."
+ways.corsair.name,Way of the Corsair
+ways.corsair.short,Corsair
+ways.corsair.desc,"Cutlass and pistolet tempo, sea-legs, coastal charts, and bold letters of marque across every coast."
+ways.corsair.rank.1,Deckhand
+ways.corsair.rank.2,Freebooter
+ways.corsair.rank.3,Privateer
+ways.corsair.rank.4,Tide-Captain
+ways.corsair.rank.5,Sea Lord
+ways.corsair.tenet.1,Meet storm and rival blade head-on; never yield the deck.
+ways.corsair.tenet.2,Honor a sworn crew and keep your vessel seaworthy.
+ways.corsair.tenet.3,Seek uncharted waters and treasure beyond the Bay.
+ways.artificer.name,Way of the Artificer
+ways.artificer.short,Artificer
+ways.artificer.desc,"Field whetstones, runic notches, Dwemer charges, gear salvage, and masterwork maintenance."
+ways.artificer.rank.1,Tinker
+ways.artificer.rank.2,Gearwright
+ways.artificer.rank.3,Runesmith
+ways.artificer.rank.4,Tonal Savant
+ways.artificer.rank.5,Grand Artificer
+ways.artificer.tenet.1,"Keep blade, plate, and instrument in faithful repair."
+ways.artificer.tenet.2,Uncover lost Dwemer mechanisms and rare relics.
+ways.artificer.tenet.3,Waste no salvage; turn scrap into strength.
+ways.vigilant.name,Way of the Vigilant
+ways.vigilant.short,Vigilant
+ways.vigilant.desc,"Silvered oils, radiant wards, bane-lore, and defense of mortal settlements against Daedra and undeath."
+ways.vigilant.rank.1,Watchman
+ways.vigilant.rank.2,Lantern-Bearer
+ways.vigilant.rank.3,Inquisitor
+ways.vigilant.rank.4,Silver Knight
+ways.vigilant.rank.5,Grand Vigilant
+ways.vigilant.tenet.1,Stand between the townsfolk and invading hordes.
+ways.vigilant.tenet.2,"Hunt restless undead, Daedra, and predatory horrors."
+ways.vigilant.tenet.3,Grant the fallen peaceful rest and uphold mortal law.
+ways.ansei.name,Way of the Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"The Yokudan Sword-Singer discipline: spirit-blade focus, still-water parries, and flowing desert footwork."
+ways.ansei.rank.1,Initiate of the Circle
+ways.ansei.rank.2,Blade-Student
+ways.ansei.rank.3,Desert Duelist
+ways.ansei.rank.4,Singer of Steel
+ways.ansei.rank.5,First-Rank Ansei
+ways.ansei.tenet.1,"Meet worthy rivals in honest steel, never cowardice."
+ways.ansei.tenet.2,Hone body and spirit daily through meditation and stance.
+ways.ansei.tenet.3,Carry the memory of Yokuda with quiet dignity across all lands.
+ways.synergy.wyrd_warden.name,Wyrd-Warden
+ways.synergy.wyrd_warden.epithet,Wyrd-Warden
+ways.synergy.wyrd_warden.desc,"Unites Druid wildcraft and Ranger trailcraft: deeper beast bond, richer herbal yields, and keen wilderness awareness."
+ways.synergy.corsair_scout.name,Corsair-Scout
+ways.synergy.corsair_scout.epithet,Corsair-Scout
+ways.synergy.corsair_scout.desc,Blends coastal navigation with wilderness tracking for swift skirmishes by land or shore.
+ways.synergy.sapper.name,Sapper
+ways.synergy.sapper.epithet,Field Sapper
+ways.synergy.sapper.desc,Pairs precision traps and specialized arrows with runic engineering and heavy-load endurance.
+ways.synergy.witch_hunter.name,Witch-Hunter
+ways.synergy.witch_hunter.epithet,Witch-Hunter
+ways.synergy.witch_hunter.desc,Combines silvered arrowheads and quarry pursuit with relentless bane-lore against dark foes.
+ways.synergy.dawn_warden.name,Dawn-Warden
+ways.synergy.dawn_warden.epithet,Dawn-Warden
+ways.synergy.dawn_warden.desc,Sanctifies living groves and shields mortal settlements with sunlit resilience.
+ways.synergy.desert_strider.name,Desert Strider
+ways.synergy.desert_strider.epithet,Desert Strider
+ways.synergy.desert_strider.desc,Marries Yokudan footwork with tireless scouting across arid dunes and rugged frontiers.
+ways.synergy.dawn_singer.name,Dawn-Singer
+ways.synergy.dawn_singer.epithet,Dawn-Singer
+ways.synergy.dawn_singer.desc,Fuses the Sword-Singer discipline with either the Vigilant's radiant watch or the Corsair's bold blade.
+ways.synergy.resonance.name,Dual-Calling Resonance
+ways.synergy.resonance.epithet,Walker of Two Paths
+ways.synergy.resonance.desc,"Any two active Ways harmonize, granting +5% faster deed progression and a dual-calling epithet."
+input.action.cycleArrow,Cycle arrow type
+ways.arrow.standard,Arrow
+ways.arrow.broadhead,Broadhead Arrow
+ways.arrow.silverBodkin,Silver-Bodkin Arrow
+ways.arrow.venomBarbed,Venom-Barbed Arrow
+ways.arrow.pitchFire,Pitch-Fire Arrow
+ways.arrow.hoarfrost,Hoarfrost Arrow
+ways.arrow.aetherFlare,Aether-Flare Arrow
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,BRD
+ways.arrow.tag.slv,SLV
+ways.arrow.tag.vnm,VNM
+ways.arrow.tag.fir,FIR
+ways.arrow.tag.frs,FRS
+ways.arrow.tag.flr,FLR
+ways.arrow.cycled,Quiver set to {name} ({count}).
+ways.arrow.fallback,Last {name} spent; drawing standard arrows.
+ways.arrow.noneCarried,No other arrow types in your pack.
+ways.arrow.campfireRelit,Your pitch-fire arrow kindles the cold campfire.
+ways.arrow.flareLit,"The aether-flare burns bright, drawing curious eyes."
+ways.fletch.batch5,Fletch x5
+ways.bow.sweetSpot,True draw!
+ways.bow.overHoldCancel,Your arms give out; the bowstring slackens.
+ways.bow.pinningShot,Hamstring shot slows {target}!
+ways.bow.interruptShot,Shot staggers {target} mid-swing!
+ways.bow.ambushShot,Ambush shot! ({mult}x)
+ways.trap.ironJaw,Iron Jaw Trap
+ways.trap.briarCaltrops,Briar Caltrops
+ways.trap.pitchFirepot,Pitch Firepot
+ways.trap.huntersLure,Hunter's Lure
+ways.trap.frostVenomSnare,Frost-Venom Snare
+ways.trap.arming,Arming {name}...
+ways.trap.tossing,Tossing {name}...
+ways.trap.placed,{name} armed.
+ways.trap.reclaimed,Recovered {name}.
+ways.trap.reclaimHint,[E] Reclaim {name}
+ways.trap.capReached,You already have {cap} traps set; the oldest springs harmlessly.
+ways.trap.busy,Cannot set a trap right now.
+ways.trap.winded,Too winded to set a trap.
+ways.trap.cancelled,Trap placement interrupted.
+ways.trap.triggered,{name} springs on {target}!
+ways.trap.detonated,Your arrow detonates the {name}!
+ways.trap.lureActive,The lure's scent and chime draw nearby foes.
+ways.trap.coopDisabled,Field traps are unavailable while playing online.
+ways.hud.trapsChip,Traps
+ways.bushcraft.fieldDress,Field-Dress
+ways.bushcraft.fieldDressDone,Field-dressed {target}: {loot}.
+ways.bushcraft.fieldDressNothing,Nothing usable left to field-dress.
+ways.bushcraft.bivouacSet,Scout's Bivouac pitched — rested soundly despite the wilds.
+ways.bushcraft.bivouacGuarded,Your bonded companion keeps watch over the bivouac.
+ways.ranger.blaze.name,Blaze Trail
+ways.ranger.blaze.automapNote,Trail Blaze
+ways.ranger.blaze.marked,You score a chalk blaze upon the floor and mark your map.
+ways.track.wildTrail,Fresh trail
+ways.track.campTrail,Foraging tracks
+ways.track.woundedPrey,Wounded prey
+ways.track.whisperBlood,Fresh crimson droplets mark a wounded trail ahead.
+ways.track.whisperPaw,Deep pawprints press into the earth—predators passed not long ago.
+ways.track.whisperClaw,Raked claw marks score the ground ahead.
+ways.track.whisperHoof,Heavy hoofprints cut across the trail.
+ways.track.whisperDrag,"Slow, heavy drag furrows scar the dirt."
+ways.track.whisperBoot,Fresh bootprints lead along the ground—bandits or scouts nearby.
+ways.track.quarryLocked,Quarry marked: {name}.
+ways.track.listenHeard,Footsteps stir beyond the door ({count}).
+ways.track.coldDraft,"A faint, cold draft whispers from the stone nearby."
+ways.track.intelTopicLabel,Exchange Trail Reports
+ways.track.intelQuestion,What word have scouts and travelers brought off the roads?
+ways.track.intelHudGranted,Road Intel gained from local trail reports (24h).
+ways.track.intelAlreadyDone,You have already compared trail notes in this province today. Come back after sunrise.
+ways.track.intelReplyHotspot,"You trade trail marks and warnings for the roads ahead, and learn of recent spoor near {place}."
+ways.track.intelReplyTavern,"You compare trail signs and rumors with the regulars, securing safer passage along the roads today."
+ways.track.intelReplyTraveler,"You compare road signs with the traveler by the hearth, charting safer trails for the next day."
+ways.track.travelerIntelOpt,[Trail Notes] Compare road signs and tracks
+ways.druid.form.wolf,Timber Wolf
+ways.druid.form.bear,Great Bear
+ways.druid.form.bat,Giant Bat
+ways.druid.form.spriggan,Thorn Spriggan
+ways.druid.shift.enter,Your bones yield to the wild—you take the shape of the {form}.
+ways.druid.shift.revert,The wild shape ebbs away and you stand in mortal form once more.
+ways.druid.shift.lockedRank,The Way of the Druid is not yet deep enough to take the shape of the {form}.
+ways.druid.shift.lockedLycan,Hircine's blood holds sway; no druidic shape can answer while the beast rules you.
+ways.druid.shift.lockedOnline,Wild shapes cannot be woven while walking beside other travellers.
+ways.druid.shift.lockedDisabled,Druidic shapeshifting is currently quieted in your settings.
+ways.druid.shift.noCast,Only the Thorn Spriggan may weave spells while in wild form.
+ways.druid.shift.noSpyglass,A beast's eyes cannot peer through a spyglass.
+ways.druid.bat.featherGrace,A draft of forest wind cushions your descent.
+ways.druid.bat.winded,Your wings tire and lose lift—seek a perch!
+ways.druid.bat.warded,An arcane ward presses your wings down.
+ways.druid.ability.howl.name,Pack Howl
+ways.druid.ability.howl.cast,"Your howl rolls across the wilds, answering kin and scenting {count} living presences."
+ways.druid.ability.roar.name,Bear Roar
+ways.druid.ability.roar.cast,A thunderous roar shakes the ground before you.
+ways.druid.ability.sonar.name,Echolocation
+ways.druid.ability.sonar.cast,A sharp cry echoes back from {count} forms in the dark.
+ways.druid.ability.cooldown,{ability} needs {secs}s before it can be called again.
+ways.druid.ability.needForm,Take a wild form before calling upon its voice.
+ways.druid.commune.name,Commune with the Land
+ways.druid.commune.start,"You kneel and listen to root, wind, and stone..."
+ways.druid.commune.combat,You cannot commune with the land while blades are drawn.
+ways.druid.commune.cooldown,The land has spoken recently; wait before communing again.
+ways.druid.commune.result,The land answers: {summary}
+ways.druid.weather.name,Weather Harmony
+ways.druid.weather.cast,You offer a quiet prayer to Kynareth; the skies begin to soften.
+ways.druid.weather.cooldown,The skies may only be entreated once each day.
+ways.druid.weather.lockedRank,Weather Harmony opens at Wyrd-Tender.
+ways.druid.town.warn,Townsfolk recoil from your wild shape—revert before the watch intervenes.
+ways.druid.town.guard,The town watch moves to drive the wild beast from the streets!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Wind-Grace
+ways.druid.hud.tideSkin,Tide-Skin
+ways.druid.lich.taintConsecrate,The lingering taint of undeath recoils from the living grove; mask your nature or cleanse the taint first.
+ways.wildbond.defaultName,Wild Companion
+ways.wildbond.stance.wait,Stay
+ways.wildbond.stance.defensive,Guard
+ways.wildbond.stance.aggressive,Hunt
+ways.wildbond.stance.follow,Heel
+ways.wildbond.trust.kin,Kindred
+ways.wildbond.trust.loyal,Loyal
+ways.wildbond.trust.wary,Steady
+ways.wildbond.trust.skittish,Skittish
+ways.wildbond.needWay,Swear the Way of the Druid or the Way of the Ranger to form a Wild-Bond.
+ways.wildbond.notBeast,Only untamed beasts of the wilds can answer a Wild-Bond.
+ways.wildbond.needSprigganRank,Only a Heartwood Keeper of the Druid Way may bond with a Spriggan.
+ways.wildbond.capFull,Your Wild-Bond is already full ({cur}/{max}).
+ways.wildbond.tooFierce,This beast is too fierce to heed your call yet.
+ways.wildbond.needCalmOrLure,Calm the beast or offer a Wildheart Lure before forming a bond.
+ways.wildbond.bonded,{name} answers your call and walks at your side.
+ways.wildbond.packFull,{name} cannot carry more than {max} items.
+ways.wildbond.epithetEarned,Deep trust blooms—your companion is now known as {name}.
+ways.wildbond.petted,{name} leans warmly against your hand.
+ways.wildbond.needPoultice,You have no Living Poultice to tend your companion.
+ways.wildbond.fed,"{name} takes the Living Poultice, strength and trust restored."
+ways.wildbond.epithetLocked,Build deeper trust with {name} before choosing an epithet.
+ways.wildbond.renamed,Your companion is now known as {name}.
+ways.wildbond.whistle.name,Beast Whistle
+ways.wildbond.whistle.none,"Your whistle carries into the wilds, but no bonded beast answers."
+ways.wildbond.whistle.called,A sharp whistle brings your wild companions back to heel.
+ways.wildbond.rescuedItems,Wild-Bond quieted: {count} carried item(s) returned to your pack.
+ways.wildbond.tameTitle,Wild-Bond: {name}
+ways.wildbond.tamePrompt,The creature watches you steadily. Extend a Wild-Bond?
+ways.wildbond.opt.bond,Bond as Wild Companion
+ways.wildbond.statusLine,HP: {hp}/{maxHp}  ·  Trust: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Pet & Praise
+ways.wildbond.opt.feed,Tend with Living Poultice
+ways.wildbond.opt.pack,Open Pack ({cur}/{max})
+ways.wildbond.opt.stance,Cycle Stance ({stance})
+ways.wildbond.stanceSet,{name} stance: {stance}.
+ways.wildbond.opt.epithet,Choose Epithet
+ways.wildbond.opt.dismiss,Release to the Wilds
+ways.wildbond.dismissedItems,{name} returns to the wilds. {count} item(s) returned to your pack.
+ways.wildbond.dismissed,{name} returns to the wilds in peace.
+ways.wildbond.recovered,{name} has recovered and pads back to your side.
+ways.wildbond.townWait,{name} waits patiently outside the town walls.
+ways.wildbond.knockedOut,{name} retreats to nurse its wounds and will return once recovered.
+ways.wildbond.levelUp,{name} grows fiercer (Lv.{lvl})!
+ways.wildbond.roster.head,Wild-Bond Companions ({used} of {cap})
+ways.wildbond.roster.trust,Trust {n}% ({tier})
+ways.wildbond.epithet.1,Shadowpelt
+ways.wildbond.epithet.2,Thornjaw
+ways.wildbond.epithet.3,Windrunner
+ways.wildbond.epithet.4,Groveguard
+ways.wildbond.epithet.5,Ashfang
+ways.wildbond.epithet.6,Moonstalker
+ways.wildcraft.disabled,Druid Wildcraft is currently disabled.
+ways.wildcraft.needRank,Deepen the Way of the Druid to prepare {name}.
+ways.wildcraft.needHerbs,Gather more herbs ({family}) to prepare {name}.
+ways.wildcraft.crafted,Prepared {count}x {name}.
+ways.wildcraft.grove.combat,You cannot plant a Sacred Grove while blades are drawn.
+ways.wildcraft.grove.wildOnly,A Sacred Grove Seed can only take root in open wild soil.
+ways.wildcraft.grove.water,The seed cannot take root upon water.
+ways.wildcraft.grove.occupied,Worked stone and watchposts choke the soil here; find untouched wild ground.
+ways.wildcraft.poulticeUsed,The Living Poultice knits wounds and eases travel weariness.
+ways.wildcraft.grovePlanted,"Emerald shoots rise around a Living Sanctuary, sheltering this ground for {days} day(s)."
+ways.wildcraft.hearthbloomUsed,"Warmth spreads from the Hearthbloom Steep, steadying breath and limb."
+ways.wildcraft.wyrdPitchUsed,Resin and wild venom coat your strikes for 90 seconds.
+ways.wildcraft.lureReady,Hold the Wildheart Lure near a wild beast or pair it with a Hunter's Lure.
+ways.wildcraft.forage.doneToday,You have already foraged what grows freely here today.
+ways.wildcraft.forage.found,You gather {count} wild herbs from the undergrowth.
+ways.wildcraft.livingPoultice,Living Poultice
+ways.wildcraft.livingPoultice.desc,"Restores 35% Health over 25s, clears bleeding and stiffness, or heals a bonded beast."
+ways.wildcraft.wildheartLure,Wildheart Lure
+ways.wildcraft.wildheartLure.desc,Draws and calms wild beasts (+15 Trust when bonding) and empowers Hunter's Lures.
+ways.wildcraft.sacredGroveSeed,Sacred Grove Seed
+ways.wildcraft.sacredGroveSeed.desc,"Out of combat, plants a Living Sanctuary marked on your map that shelters rest (-75% ambushes)."
+ways.wildcraft.hearthbloomSteep,Hearthbloom Steep
+ways.wildcraft.hearthbloomSteep.desc,Warming infusion that steadies stamina regeneration and eases cold or weariness.
+ways.wildcraft.wyrdPitchResin,Wyrd Pitch & Venom Resin
+ways.wildcraft.wyrdPitchResin.desc,"Coats wild claws for 90s, extends weapon poisons (+20%), and yields 1.5x specialized Ranger arrows and snares."
+ways.wildcraft.hud.meta,Wildcraft
+ways.wildcraft.wyrdPitchActive,Wyrd Pitch active ({secs}s)
+ways.wildcraft.poulticeActive,Living Poultice restoring health ({secs}s)
+ways.wildcraft.groveMapLabel,Sacred Grove
+ways.wildcraft.family.leaf,Any Leaf or Blossom
+ways.wildcraft.family.berry,Any Berry or Fruit
+ways.wildcraft.family.root,"Any Root, Bark or Moss"
+ways.wildcraft.family.rare,Any Wild Fungus or Rare Herb
+ways.druid.notice.title,Whisper of the Wilds
+ways.druid.notice.activeBody,Woodcutters and Kynareth pilgrims speak of a disturbance in the wilds nearby: {event}. Follow the green wind to mend the land.
+ways.druid.notice.ambientBody,Priests of Kynareth note restless beasts and blighted roots along the untamed edges of this province. Walk the open wilds to answer nature's call.
+ways.druid.nature.resolved,Balance returns to {site}; the wilds breathe easier.
+ways.druid.nature.groveKeepers,Grove-Keepers
+ways.druid.nature.blightCult,Blight-Sowers
+ways.druid.nature.blightedGrove.c1,1. Drive out the [{f2}] and purge the tainted altar
+ways.druid.nature.blightedGrove.c2,2. Purify the roots peacefully with Spriggan rite or Sacred Grove Seed (Restoration / Alteration)
+ways.druid.nature.blightedGrove.c3,3. Leave the copse to its fate
+ways.druid.nature.cagedBeast,Caged Beast
+ways.druid.nature.poachers,Poachers
+ways.druid.nature.poacherCamp.c1,1. Break the snare and drive off the [{f2}] (Wild-Bond bonus)
+ways.druid.nature.poacherCamp.c2,2. Intimidate the trappers in Great Bear form or through cold authority (Streetwise)
+ways.druid.nature.poacherCamp.c3,3. Buy the beast's freedom (150 gold)
+ways.druid.nature.poacherCamp.c4,4. Walk past without interfering
+ways.druid.nature.wilds,Wilds
+ways.druid.nature.cursedAlpha,Tormented Alpha
+ways.druid.nature.cursedBeast.c1,1. Subdue the beast carefully (5s cease-fire below 35% HP to cleanse)
+ways.druid.nature.cursedBeast.c2,2. Soothe the curse from afar (Restoration / Alteration)
+ways.druid.nature.cursedBeast.c3,3. Give the beast wide berth
+ways.druid.nature.loggers,Timber Crew
+ways.druid.nature.encroachment.c1,1. Mark a Boundary of Balance between village and grove (Etiquette / Spriggan / Sacred Grove Seed)
+ways.druid.nature.encroachment.c2,2. Force the [{f2}] out of the sacred timber
+ways.druid.nature.encroachment.c3,3. Leave woodcutters and forest to settle their own quarrel
+ways.druid.nature.ceasefire,The tormented alpha falters—allies hold off for 5 seconds so you may cleanse the curse!
+ways.druid.nature.blightedGrove.c4,2. Side with the [{f2}] to harvest the blighted sap
+ways.druid.nature.poacherCamp.c2atk,2. Aid the [{f2}] in securing their quarry for a share of the pelts
+ways.druid.nature.cursedBeast.c4,2. Hunt the tormented beast down and claim its pelt outright
+ways.druid.nature.encroachment.c4,2. Side with the [{f2}] to fell timber for the village
+ways.wildcraft.ui.satchel,Wildcraft Field Satchel
+ways.wildcraft.ui.forage,Forage Wild Flora
+ways.wildcraft.ui.prepare,Prepare
+ways.trap.disabled,Ranger Traps are currently disabled.
+ways.trap.blocked,Cannot arm trap right now.
+ways.druid.form.noCast,You cannot cast spells in beast form.
+ways.fletch.title,Field Fletching
+ways.arrow.selectStandard,Draw Standard Arrows
+ways.holdup.trailSensePrompt,Fresh tracks and hushed whispers ahead betray an ambush waiting along the way.
+ways.holdup.trailSenseSlip,[Trail-Sense] Circle wide and slip past unseen
+ways.holdup.trailSenseFlank,[Stalker] Circle upwind to flank their leader unseen
+ways.holdup.trailSenseWalkIn,Step forward openly and confront them
+ways.holdup.trailSenseEvaded,"You skirt the ridge in silence, leaving the highwaymen waiting on an empty road."
+ways.holdup.trailSenseFlanked,"You slip onto the high flank unseen, their leader squarely in your sights."
+ways.travel.turnTablesOpt,[Stalker] Turn the tables — circle to flank them unseen
+ways.travel.turnTablesDone,You circle silently into the flank while the raiders watch the road; their leader is marked as your quarry.
+ways.druid.nature.seedSpent,Planted 1× Sacred Grove Seed
+ways.druid.cursedBeast.title,Kneeling {name}
+ways.druid.cursedBeast.prompt,"The tormented alpha kneels, shuddering under dark blight. Act swiftly before the madness returns."
+ways.druid.cursedBeast.optCleansePoultice,Cleanse & Free (Uses 1× Living Poultice)
+ways.druid.cursedBeast.optCleanseSpriggan,Cleanse & Free (Thorn Spriggan Rite)
+ways.druid.cursedBeast.optCleanseRoll,Cleanse & Free (Restoration / Alteration)
+ways.druid.cursedBeast.optBond,Bond as Wild Companion (Wild-Bond)
+ways.druid.cursedBeast.optLeave,Leave in Peace
+ways.druid.cursedBeast.cleanseFail,The blight bucks against your rite; the beast lunges back into the fray!
+ways.druid.cursedBeast.cleansedPoultice,"The Living Poultice draws out the blight. Freed at last, {name} bounds into the wilds, leaving {herb}."
+ways.druid.cursedBeast.cleansed,"The curse breaks in emerald light. Freed at last, {name} bounds into the wilds, leaving {herb}."
+ways.wildcraft.lureCalmed,The Wildheart Lure calms {count} wild beast(s) nearby; approach to extend a Wild-Bond.
+ways.wildbond.opt.rename,Rename
+ways.wildbond.opt.saveName,Save
+ways.ui.harmonyExplain,+30 Attuned: +10% Way deeds · −30 Discordant: passive Way bonuses halved.
+ways.dialogue.epithetGreet,"Well met, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Danger zone
+ways.overworld.windLabel,Wind: {dir}
+ways.overworld.windCalm,Wind: Calm
+ways.ui.unlocksTitle,Unlocked by Rank
+ways.ui.howToUseTitle,How to Use Abilities
+ways.druid.tenet.4,"− Harmony: Side with poachers or blight, or trigger a town alarm in wild form."
+ways.ranger.tenet.4,"− Harmony: Injure townsfolk with traps, or side with raiders against defenders and wayfarers."
+ways.druid.unlock.r1,"Forest Wolf form (+30% speed, Night Vision), Pack Howl, Commune with the Land, Wild-Bond (1 beast), Poultice & Wildheart Lure."
+ways.druid.unlock.r2,"Great Bear form (+35% HP, Bear Roar), Gentle Harvest (+1 herb), Sacred Grove Seed & Hearthbloom Steep."
+ways.druid.unlock.r3,"Giant Bat form (native flight, Aerial Sonar, 4s Feather-Fall), Weather Harmony, Wyrd Pitch Resin."
+ways.druid.unlock.r4,"Thorn Spriggan form (-25% MP, +20% cast speed, Beast Peace), Tide-Skin (water breathing, +60% swim; R-III Argonian), 2nd Wild-Bond beast."
+ways.druid.unlock.r5,Primal Evolution (peak form stats & Daedric-tier claws; +20% unarmed/claw scaling).
+ways.ranger.unlock.r1,"Broadhead, Silver-Bodkin (Silver), Venom & Aether-Flare arrows; Iron Jaw Trap, Briar Caltrops, Hunter's Lure; Wild-Bond (1 beast); Spoor 660 m; Windward stealth (-15%)."
+ways.ranger.unlock.r2,Pitch-Fire & Hoarfrost arrows; Pitch Firepot & Frost-Venom Snare; Pinning Shot; Scout's Bivouac; Cold-Draft secrets; Spoor 720 m.
+ways.ranger.unlock.r3,Silver-Bodkin → Mithril; Quarry +10% armor pierce & Flank Ambush; Windward (-22%); Spoor 780 m.
+ways.ranger.unlock.r4,Max deployed traps 4 → 5; Spoor 840 m.
+ways.ranger.unlock.r5,Silver-Bodkin → Daedric; Quarry +20 to-hit & +35% ambush; Windward (-30%); Spoor 900 m.
+ways.druid.howto.1,"Wild Forms, Pack Howl/Roar/Sonar, Commune, Weather Harmony & Beast Whistle appear automatically in your Spellbook (Cast Spell) — drag them onto Hotbar slots 1–0."
+ways.druid.howto.2,Cast a Wild Form spell once to transform (3rd person); cast the same form again to return to mortal shape.
+ways.druid.howto.3,"Gather herbs and craft remedies in the Wildcraft Field Satchel below, then use them from Inventory or Hotbar."
+ways.ranger.howto.1,"Select specialty arrows via Inventory → Use, Hotbar, the CycleArrow key (Settings › Controls), or by clicking the HUD arrow counter; craft batches in Fletching."
+ways.ranger.howto.2,"Deploy field traps via Inventory → Use or Hotbar; press E on a triggered Iron Jaw Trap to reclaim it, or shoot Firepots/Snares to detonate them."
+ways.ranger.howto.3,Press E or Info on 3D tracks to lock Quarry; Blaze Trail and Beast Whistle appear automatically in your Spellbook (bind to Hotbar).
+ways.ui.quickActionsTitle,Quick Actions
+ways.ui.hotbarSlotted,{ability} placed on Hotbar slot {slot}.
+ways.ui.actRevertForm,Revert Form
+ways.ui.actCycleArrow,Arrow: {name}
+ways.ui.actLockQuarry,Lock Quarry
+ways.ui.actBlazeTrail,Blaze Trail
+ways.ui.actWhistle,Beast Whistle
+ways.ui.actWorldOnly,Available in live play.
+ways.prey.boardTitle,Elusive Quarry: {name}
+ways.prey.boardBody,Local hunters sighted {name} roaming to the {dir} across {region}. Track and fell the beast for {gold} gold and hunter renown.
+ways.prey.boardFrom,Local Trackers
+ways.prey.accepted,Elusive Quarry marked: {name} to the {dir}.
+ways.prey.spotted,Fresh tracks ahead — {name} prowls nearby!
+ways.prey.slain,Elusive Quarry felled: {name}! Earned {gold} gold and {deeds} milestone deeds.
+ways.druid.holdup.optBearRoar,[Bear Form] Roar at the bandits — intimidate them
+ways.druid.holdup.bearTriumph,Your thunderous bear roar breaks their nerve — they drop {gold} gold and bolt into the brush!
+ways.druid.holdup.bearFled,Your primal roar shakes the road; the bandits pale and scatter without a blow struck.
+ways.druid.holdup.bearFail,The desperate brigands steel themselves against your roar and lunge with drawn blades!
+ways.rumor.topicLabel,Rumors of the Wilds
+ways.rumor.question,Have travelers spoken of strange trails or unrest in these lands?
+ways.rumor.replyHotspot,"A weathered scout leans close: ""Shadows gather near {place} in {region}. I have marked the trail."""
+ways.rumor.replyNature,Herbalists whisper that the wilds stir uneasily near {site} in {region}.
+ways.rumor.replyPrey,Hunters by the hearth speak in hushed tones of {prey} prowling the wilds of {region}.
+ways.rumor.replyFallback,"Seasoned wayfarers share quiet lore of the hidden passes across {region}, lightening your road ahead."
+ways.rumor.alreadyHeard,You have already gathered wilds rumors in this province today. Return after sunrise.
+ways.rumor.hudReward,Gained local wilds insight (+10 Way deeds).
+ways.track.class.boot,Boot Prints
+ways.track.class.paw,Beast Tracks
+ways.track.class.claw,Claw Tracks
+ways.track.class.hoof,Hoof Prints
+ways.track.class.drag,Drag Trails
+ways.track.size.lone,lone
+ways.track.size.few,few
+ways.track.size.many,many
+ways.track.owWho,Tracks: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Campfire Smoke ({cls})
+ways.track.campWho,Camp: {name}
+ways.track.campWhoSize,Camp: {name} ({count})
+ways.track.whisperWho,Fresh tracks of {name} mark the ground ahead.
+ways.track.whisperWhoSize,Fresh tracks of {name} ({count}) lead onward.
+ways.wildcraft.forageOutdoorsOnly,You must be on dry wild ground outdoors to forage.
+ways.druid.ability.spriggan.name,Nature Sense
+ways.spell.innateDesc,Innate Way of Tamriel ability (0 spell points). Drag onto the Hotbar or cast directly.
+ways.spell.cannotDelete,Innate Way abilities cannot be deleted.
+ways.trap.craftJaw,Craft Jaw Trap (20g)
+ways.trap.craftCaltrops,Craft Caltrops (20g)
+ways.trap.craftLure,Craft Lure (20g)
+ways.trap.craftFirepot,Craft Firepot (35g)
+ways.trap.craftSnare,Craft Snare (35g)
+ways.trap.crafted,Crafted {count}× {name} ({cost}g parts).
+ways.trap.needGold,Need {cost} gold for trap parts.
+ways.trap.needRank,Requires Way of the Ranger Rank {r}+.
+ways.arrow.venomApplied,Venom-Barbed arrow poisons the target.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Weather Harmony can only be cast beneath the open sky.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Wild Form Voice
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Scout's Bivouac active: no stiffness, -50% ambush risk, temperate wild sleep."
+ways.spell.badge,Way Ability
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Quarry locked: {name} (120s) — tracked on compass with Ranger/Wolf combat bonuses.
+ways.quarry.noneNearby,No hostile enemy or fresh track within 45m to mark as Quarry.
+ways.ui.actLockQuarryTip,Marks the nearest enemy or track (45m) as your Quarry for 120s: compass tracking + Ranger/Wolf combat bonuses.
+ways.ui.reflectRequired,"Rest at a Camp, Sacred Grove, Shrine, Owned Home, or Rented Inn Room (Rest › Reflect on Your Ways) to change oaths, synergies, or your epithet."
+ways.ui.reflectActive,"Reflecting in stillness — you may swear or release Ways, switch Synergies, and change your Epithet."
+ways.rest.sacredGrove,"Sacred Grove sanctuary active: camp warmth, -75% ambush risk, and Reflect on Your Ways unlocked."
+ways.druid.nature.spawned,Wilds disturbed ahead: {site}.
+ways.druid.nature.cursedSlain,"{site} fell in battle; the wilds grow quiet, though the blight was not cleansed."
+ways.druid.nature.failedHeader,EVENT FAILED: {name}
+ways.druid.nature.consequencesHeading,Consequences:
+ways.druid.nature.poacherBeastSaved,The rescued beast stands free — approach to form a Wild-Bond.
+ways.druid.nature.poacherBeastLost,The captive beast perished before the poachers were driven off.
+ways.druid.nature.sidedAgainst,You sided with [{foe}] against the wilds.
+ways.druid.nature.abandoned,You abandoned the clearing before balance could be restored.
+ways.druid.nature.leftAlone,You left the clearing undisturbed.
+ways.druid.nature.deedsGain,+{n} Druid Deeds
+ways.druid.nature.harmonyChange,{delta} Druid Harmony
+ways.druid.nature.kynarethRep,{delta} Kynareth Reputation
+ways.druid.nature.noDeeds,No Druid milestone deeds earned
+ways.druid.nature.blightUnpurged,Blight remained unpurged

@@ -42,10 +42,15 @@ export const FIRE_MARK_CSS = '#ffd000';
 export const MOTHERLODE_MARK_CSS = '#00e5c8';
 export const MINI_DUNGEON_MARK_CSS = '#f0c050';
 export const MINI_DUNGEON_CLEARED_CSS = '#7c8496';
+/** Ways of Tamriel compass/sense marks — kept outside NODE_MARK_CSS so nodemarks.test.js stays green. */
+export const WAY_QUARRY_MARK_CSS = '#e2a84b';
+export const WAY_BLOOD_MARK_CSS = '#d94545';
+export const WAY_SONAR_MARK_CSS = '#7cd4e8';
+export const WAY_DRUID_MARK_CSS = '#63c987';
 /** How far a campfire stands on the strip. */
 export const FIRE_MARK_REACH = 120;
 
-/** The mark's CSS colour for a profession (or REST3's 'fire'). Pure. */
+/** The mark's CSS colour for a profession (or REST3's 'fire' / Ways sense marks). Pure. */
 export const nodeMarkCss = (profession) =>
   profession === 'fire'
     ? FIRE_MARK_CSS
@@ -55,7 +60,15 @@ export const nodeMarkCss = (profession) =>
         ? MINI_DUNGEON_MARK_CSS
         : profession === 'minidungeon_cleared'
           ? MINI_DUNGEON_CLEARED_CSS
-          : (NODE_MARK_CSS[profession] ?? NODE_MARK_CSS[FALLBACK]);
+          : profession === 'way_quarry'
+            ? WAY_QUARRY_MARK_CSS
+            : profession === 'way_blood'
+              ? WAY_BLOOD_MARK_CSS
+              : profession === 'way_sonar'
+                ? WAY_SONAR_MARK_CSS
+                : profession === 'way_druid'
+                  ? WAY_DRUID_MARK_CSS
+                  : (NODE_MARK_CSS[profession] ?? NODE_MARK_CSS[FALLBACK]);
 /** The mark's colour as display-encoded floats [r, g, b], one frozen triple a profession. Pure. */
 const RGB = Object.freeze(
   Object.fromEntries(
@@ -69,6 +82,10 @@ const FIRE_RGB = Object.freeze([0xff / 255, 0xd0 / 255, 0]);
 const LODE_RGB = Object.freeze([0, 0xe5 / 255, 0xc8 / 255]);
 const MINI_DUNGEON_RGB = Object.freeze([0xf0 / 255, 0xc0 / 255, 0x50 / 255]);
 const MINI_DUNGEON_CLEARED_RGB = Object.freeze([0x7c / 255, 0x84 / 255, 0x96 / 255]);
+const WAY_QUARRY_RGB = Object.freeze([0xe2 / 255, 0xa8 / 255, 0x4b / 255]);
+const WAY_BLOOD_RGB = Object.freeze([0xd9 / 255, 0x45 / 255, 0x45 / 255]);
+const WAY_SONAR_RGB = Object.freeze([0x7c / 255, 0xd4 / 255, 0xe8 / 255]);
+const WAY_DRUID_RGB = Object.freeze([0x63 / 255, 0xc9 / 255, 0x87 / 255]);
 export const nodeMarkRgb = (profession) =>
   profession === 'fire'
     ? FIRE_RGB
@@ -78,7 +95,15 @@ export const nodeMarkRgb = (profession) =>
         ? MINI_DUNGEON_RGB
         : profession === 'minidungeon_cleared'
           ? MINI_DUNGEON_CLEARED_RGB
-          : (RGB[profession] ?? RGB[FALLBACK]);
+          : profession === 'way_quarry'
+            ? WAY_QUARRY_RGB
+            : profession === 'way_blood'
+              ? WAY_BLOOD_RGB
+              : profession === 'way_sonar'
+                ? WAY_SONAR_RGB
+                : profession === 'way_druid'
+                  ? WAY_DRUID_RGB
+                  : (RGB[profession] ?? RGB[FALLBACK]);
 
 /** How dim a mark at the edge of its reach stands beside one at the player's feet: nearer reads brighter. */
 export const NODE_MARK_FAR_DIM = 0.45;
@@ -190,4 +215,59 @@ export function extraNodeCompassPoints(marks, moreMarks = null) {
     }
   }
   return _extraPoints.length ? _extraPoints : null;
+}
+
+const WAY_COMPASS_CAP = 6;
+const _trackPoints = /** @type {NodeCompassPoint[]} */ ([]);
+const _trackPool = /** @type {NodeCompassPoint[]} */ ([]);
+/**
+ * Isolated zero-GC compass pool (cap 6) for Ranger Tracking / Quarry / Blood marks.
+ * Never aliases `nodeCompassPoints`, `extraNodeCompassPoints`, or `druidSenseCompassPoints`.
+ * @param {ReadonlyArray<{ mark?: string, profession?: string, at: number[], d: number, reach: number }>|null|undefined} marks
+ * @returns {NodeCompassPoint[]|null}
+ */
+export function trackCompassPoints(marks) {
+  _trackPoints.length = 0;
+  if (!marks?.length) return null;
+  let used = 0;
+  const start = Math.min(marks.length, WAY_COMPASS_CAP) - 1;
+  for (let i = start; i >= 0; i--) {
+    const m = marks[i];
+    if (!m?.at || !Number.isFinite(m.at[0]) || !Number.isFinite(m.at[2])) continue;
+    const p = (_trackPool[used] ??= { xz: [0, 0], mark: 'way_quarry', a: 1 });
+    used++;
+    p.xz[0] = m.at[0];
+    p.xz[1] = m.at[2];
+    p.mark = m.mark ?? m.profession ?? 'way_quarry';
+    p.a = nodeMarkAlpha(m.d ?? 0, m.reach ?? 60);
+    _trackPoints.push(p);
+  }
+  return _trackPoints.length ? _trackPoints : null;
+}
+
+const _druidSensePoints = /** @type {NodeCompassPoint[]} */ ([]);
+const _druidSensePool = /** @type {NodeCompassPoint[]} */ ([]);
+/**
+ * Isolated zero-GC compass pool (cap 6) for Druid Sonar / Pack Howl / Botanical Sight marks.
+ * Never aliases `nodeCompassPoints`, `extraNodeCompassPoints`, or `trackCompassPoints`.
+ * @param {ReadonlyArray<{ mark?: string, profession?: string, at: number[], d: number, reach: number }>|null|undefined} marks
+ * @returns {NodeCompassPoint[]|null}
+ */
+export function druidSenseCompassPoints(marks) {
+  _druidSensePoints.length = 0;
+  if (!marks?.length) return null;
+  let used = 0;
+  const start = Math.min(marks.length, WAY_COMPASS_CAP) - 1;
+  for (let i = start; i >= 0; i--) {
+    const m = marks[i];
+    if (!m?.at || !Number.isFinite(m.at[0]) || !Number.isFinite(m.at[2])) continue;
+    const p = (_druidSensePool[used] ??= { xz: [0, 0], mark: 'way_druid', a: 1 });
+    used++;
+    p.xz[0] = m.at[0];
+    p.xz[1] = m.at[2];
+    p.mark = m.mark ?? m.profession ?? 'way_druid';
+    p.a = nodeMarkAlpha(m.d ?? 0, m.reach ?? 45);
+    _druidSensePoints.push(p);
+  }
+  return _druidSensePoints.length ? _druidSensePoints : null;
 }

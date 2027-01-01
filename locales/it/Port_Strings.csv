@@ -13430,3 +13430,629 @@ merchant.wayfaring.rumor3,Le tempeste arrivano rapide dalla costa. Meglio trovar
 merchant.wayfaring.rumor4,Il commercio ferve tra le grandi città: buon acciaio ed erbe alchemiche fruttano buone monete.
 merchant.wayfaring.noCoin,Il mercante non ha abbastanza monete per tutta questa merce.
 frontier.door.barredTag,Sbarrata
+settings.sec.ways,Vie di Tamriel
+menu.dep.needWays,Richiede Vie di Tamriel
+menu.dep.needWayRanger,Richiede Via del Guardaboschi
+menu.dep.needWayDruid,Richiede Via del Druido
+features.dffWays.title,Vie di Tamriel
+features.dffWays.note,"Attiva vocazioni vive in tutte le 71 regioni di Tamriel: scopri, giura e padroneggia le Vie con imprese e sinergie in Pausa > Crescita > Vie. Sicuro da attivare o disattivare in ogni momento."
+features.dffWaysOathLimit.title,Limite di Vie attive
+features.dffWaysOathLimit.note,"Scegli quante Vie possono restare attive insieme: Senza limiti (tutte), Doppio giuramento (2) o Giuramento singolo (1). Abbassando il limite le Vie in eccesso restano latenti senza perdere progressi."
+features.dffWaysOathLimit.unbound,Senza limiti
+features.dffWaysOathLimit.dual,Doppio giuramento (2)
+features.dffWaysOathLimit.single,Giuramento singolo (1)
+features.dffWaysDiscovery.title,Scoperta delle Vie
+features.dffWaysDiscovery.note,"Organica svela le Vie tramite imprese, segni del mondo e trattati. Aperta sblocca tutte le Vie attive dal livello 1 in Pausa > Crescita > Vie."
+features.dffWaysDiscovery.organic,Organica
+features.dffWaysDiscovery.open,Aperta
+features.dffWaysTenets.title,Precetti e Armonia
+features.dffWaysTenets.note,"Traccia la risonanza con i precetti di ogni Via giurata: In sintonia dona imprese bonus, mentre Dissonante affievolisce i riti finché non ripari. No disattiva l’Armonia."
+features.dffWaysTenets.gentle,Mite
+features.dffWaysTenets.strict,Severo
+features.dffWaysOverworldTracking.title,Mappa del mondo: tracce e nebbia
+features.dffWaysOverworldTracking.note,"Sostituisce le icone lontane dei nemici con tracce fresche, fumo di bivacco e visuale reale. Immersivo nasconde anche le tracce; Icone classiche ripristina tutte le icone."
+features.dffWaysOverworldTracking.tracks,Tracce e nebbia
+features.dffWaysOverworldTracking.immersive,Immersivo
+features.dffWaysOverworldTracking.classic,Icone classiche
+features.dffWays3dTracks.title,Tracce 3D nel mondo
+features.dffWays3dTracks.note,"Proietta impronte di animali, orme di stivali, scie di sangue e segni di sentiero su terreno e segrete. Leggero riduce la densità; No nasconde le tracce 3D."
+features.dffWays3dTracks.on,Sì
+features.dffWays3dTracks.subtle,Leggero
+features.dffWayRanger.title,Via del Guardaboschi
+features.dffWayRanger.note,"Attiva la vocazione del Guardaboschi: frecce speciali, Marchio della Preda, vita nei boschi, elusione di imboscate e doni di caccia."
+features.dffWayRangerBow.title,Cadenza d’arco del Guardaboschi
+features.dffWayRangerBow.note,"Aggiunge una finestra dorata di tensione con maggiore precisione, frecce più rapide e tiri tattici. Leggera attenua i bonus; No usa il ritmo standard."
+features.dffWayRangerBow.full,Completa
+features.dffWayRangerBow.subtle,Leggera
+features.dffWayRangerTraps.title,Trappole e lacci del Guardaboschi
+features.dffWayRangerTraps.note,"Permette di creare e piazzare tagliole riutilizzabili, triboli spinosi, vasi di pece ardente, esche da caccia e lacci di brina e spore."
+features.dffWayDruid.title,Via del Druido
+features.dffWayDruid.note,"Attiva la vocazione del Druido: forme selvagge in terza persona, impiastri silvestri, compagni animali e custodia dei boschetti di Tamriel."
+features.dffWayDruidShapeshift.title,Forme selvagge del Druido
+features.dffWayDruidShapeshift.note,"Consente di mutare in Lupo silvestre, Grande Orso, Pipistrello gigante e Spriggan di rovi in terza persona con animazioni complete."
+features.dffWayDruidWildbond.title,Compagni del Legame Selvaggio
+features.dffWayDruidWildbond.note,"Consente di legare bestie selvatiche fedeli che viaggiano al tuo fianco, sorvegliano il campo al riposo e portano bisacce leggere."
+features.dffWayDruidHerbalism.title,Erboristeria silvestre del Druido
+features.dffWayDruidHerbalism.note,"Attiva vista botanica, raccolta delicata e preparazione sul campo di impiastri vivi, esche, infusi del focolare e semi di boschetto."
+features.dffWayDruidNatureEvents.title,Eventi di difesa della natura
+features.dffWayDruidNatureEvents.note,"Aggiunge boschetti corrotti da purificare, campi di bracconieri, bestie alfa maledette e contese sui boschi sacri in tutte le 71 regioni."
+growth.rail.ways,Vie
+growth.rail.waysSub,Vocazioni di Tamriel
+ways.ui.title,Vie di Tamriel
+ways.ui.masterOff,Vie di Tamriel è attualmente disattivato. I tuoi progressi riposano al sicuro finché non lo riattivi in Impostazioni › DFF › Vie di Tamriel.
+ways.ui.oathSummaryUnbound,Giuramenti attivi: {count} (Senza limiti)
+ways.ui.oathSummaryLimited,Giuramenti attivi: {count} / {max}
+ways.ui.noActiveOaths,Nessun giuramento prestato
+ways.ui.activeSynergy,Sinergia attiva
+ways.ui.synergyNone,Nessuna
+ways.ui.synergyNeedTwo,Giura 2 Vie attive
+ways.ui.sheetEpithet,Epiteto del personaggio
+ways.ui.epithetNone,Nessuno
+ways.ui.statusActive,Attiva · R-{roman}
+ways.ui.statusDormantLimit,Latente (limite) · R-{roman}
+ways.ui.statusDormant,Latente · R-{roman}
+ways.ui.statusDiscovered,Scoperta
+ways.ui.statusRumor,Diceria
+ways.ui.statusDisabled,Disattivata
+ways.ui.comingSoon,Nelle cronache venture
+ways.ui.comingSoonDesc,"Sussurri di questa vocazione corrono già per le strade di Tamriel, ma i suoi riti, strumenti e prove devono ancora dispiegarsi appieno."
+ways.ui.btnSwear,Presta giuramento
+ways.ui.btnReaffirm,Riafferma giuramento
+ways.ui.btnMakePrimary,Rendi primaria
+ways.ui.btnRelease,Rito di scioglimento
+ways.ui.oathBlocked,Questo giuramento non può essere prestato ora.
+ways.ui.releaseAsk,Sciogliere il giuramento verso {way}?
+ways.ui.releaseNote,"Il tuo rango, le imprese e i doni resteranno latenti al sicuro e potrai riaffermarli in seguito."
+ways.ui.rumorHint,"Scopri questa vocazione tramite imprese sul campo, segni del mondo o trattati trovati in Tamriel."
+ways.ui.disabledHint,Questa Via è disattivata in Impostazioni › DFF › Vie di Tamriel.
+ways.ui.rankLadder,Ranghi I – V
+ways.ui.rankGateInit,Liv. {lv}
+ways.ui.rankGate,{deeds} imprese · Liv. {lv} / Abil. {sk}
+ways.ui.deedsTitle,Imprese e progressi
+ways.ui.maxRankReached,Maestria rango V ({deeds} imprese)
+ways.ui.deedProgress,{deeds} / {next} imprese ({pct}%)
+ways.ui.bucketCraft,Mestiere e pratica
+ways.ui.dailyCraft,Oggi: {day} / {cap}
+ways.ui.bucketField,Imprese sul campo
+ways.ui.bucketFieldNote,Nemici degni e azioni sul campo
+ways.ui.bucketMilestone,Tappe del mondo
+ways.ui.bucketMilestoneNote,"Senza limite · Boschetti, taglie, focolai"
+ways.ui.tenetsTitle,Precetti e Armonia
+ways.ui.harmonyAttuned,In sintonia
+ways.ui.harmonyBalanced,Equilibrata
+ways.ui.harmonyDiscordant,Dissonante
+ways.ui.boonsTitle,Doni per rango
+ways.rest.reflect,Rifletti sulle tue Vie
+ways.hud.meta,Via di Tamriel
+ways.hud.quarry,Preda marchiata
+ways.hud.traps,Trappole armate
+ways.overworld.hintTitle,Tracce e nebbia
+ways.overworld.hintBody,"Le bande ostili lontane non si rivelano più da lontano. Segui tracce fresche e fumo di bivacchi nelle terre selvagge, oppure torna a Icone classiche in Impostazioni › DFF › Vie di Tamriel."
+ways.overworld.hintDismiss,Inteso
+ways.overworld.trackLabel,Tracce fresche
+ways.overworld.dangerTrackLabel,Tracce fresche vicine
+ways.overworld.smokeLabel,Fumo di bivacco lontano
+ways.log.discovered,Hai scoperto {way}. Apri Pausa › Crescita › Vie per studiarne i precetti.
+ways.log.sworn,Hai prestato giuramento alla {way}.
+ways.log.released,Hai compiuto il Rito di scioglimento per {way}. I tuoi progressi restano latenti.
+ways.log.rankUp,Le tue imprese ti hanno elevato al rango {rank} in {way}.
+ways.log.limitDormant,Limite giuramenti ridotto: {way} riposa latente con ogni progresso preservato.
+ways.log.limitRestored,Limite giuramenti aumentato: {way} si è risvegliata.
+ways.primer.druid.title,Sussurri del Wyrd
+ways.primer.ranger.title,Almanacco del Battitore
+ways.primer.corsair.title,Lettere della Marea Iliaca
+ways.primer.artificer.title,Registro dell’Artefice
+ways.primer.vigilant.title,Cronache della Guardia d’Argento
+ways.primer.ansei.title,Estratti dal Libro dei Cerchi
+ways.ui.oathLimitReached,Il limite dei giuramenti attivi è pieno. Sciogli una Via attiva o alza il limite nelle Impostazioni.
+ways.druid.name,Via del Druido
+ways.druid.short,Druido
+ways.druid.desc,"Mutazione di forma, erboristeria silvestre, bestie legate e custodia dei boschetti vivi di Tamriel."
+ways.druid.rank.1,Germoglio
+ways.druid.rank.2,Viandante dei Boschetti
+ways.druid.rank.3,Custode del Wyrd
+ways.druid.rank.4,Guardiano del Cuore-Legno
+ways.druid.rank.5,Arcidruido
+ways.druid.tenet.1,"+ Armonia: purifica gli eventi naturali, pianta Boschi Sacri, raccogli erbe e comunica con i santuari o il meteo."
+ways.druid.tenet.2,+ Armonia: addomestica e cura le bestie selvatiche.
+ways.druid.tenet.3,− Armonia: uccidi bestie pacificate.
+ways.druid.boon.r1a.name,Passo del branco
+ways.druid.boon.r1a.desc,"−6% fatica, +5 Corsa."
+ways.druid.boon.r1b.name,Raccolto gentile
+ways.druid.boon.r1b.desc,"+15% protezione umido, +1 erba bonus."
+ways.druid.boon.r2a.name,Pelle di scorza ferrea
+ways.druid.boon.r2a.desc,−4% danni subiti (limite 20%).
+ways.druid.boon.r2b.name,Voce della tana
+ways.druid.boon.r2b.desc,"+15 fiducia bestia, +10% cura Ululato."
+ways.druid.boon.r3a.name,Zanna lunare
+ways.druid.boon.r3a.desc,+5% danni artigli/mani nude (limite 45%).
+ways.druid.boon.r3b.name,Linfa di rinnovo
+ways.druid.boon.r3b.desc,"+20% cura Impacco, −4% fatica."
+ways.druid.boon.r4a.name,Guardiano dei rovi
+ways.druid.boon.r4a.desc,"−3% danni, +10% resistenza magia."
+ways.druid.boon.r4b.name,Vista d’ala notturna
+ways.druid.boon.r4b.desc,"−15% danni caduta, +0.06 visione notturna."
+ways.druid.boon.r5a.name,Apice primordiale
+ways.druid.boon.r5a.desc,+6% danni arma/artigli (limite 45%).
+ways.druid.boon.r5b.name,Anziano del Wyrd
+ways.druid.boon.r5b.desc,"+8° freddo/caldo, +15% resistenza veleno."
+ways.ranger.name,Via del Guardaboschi
+ways.ranger.short,Guardaboschi
+ways.ranger.desc,"Padronanza di frecce speciali, cadenza d’arco, trappole da campo, tracciamento e vita nei boschi."
+ways.ranger.rank.1,Esploratore
+ways.ranger.rank.2,Battitore
+ways.ranger.rank.3,Inseguitore
+ways.ranger.rank.4,Guardiano delle Selve
+ways.ranger.rank.5,Maestro Cacciatore
+ways.ranger.tenet.1,+ Armonia: segui e abbatti prede marchiate; evita o aggira gli agguati stradali.
+ways.ranger.tenet.2,+ Armonia: cattura nemici con trappole da campo e stringi legami con bestie selvatiche.
+ways.ranger.tenet.3,− Armonia: uccidi bestie pacificate.
+ways.ranger.boon.r1a.name,Vista acuta
+ways.ranger.boon.r1a.desc,"+120 m tracce, +40 m scoperta, +5 Tiro con l’arco."
+ways.ranger.boon.r1b.name,Suola soffice
+ways.ranger.boon.r1b.desc,"−6% fatica, +5 Furtività."
+ways.ranger.boon.r2a.name,Arte del frecciaio
+ways.ranger.boon.r2a.desc,+4% danni arco (limite 45%).
+ways.ranger.boon.r2b.name,Mani del cacciatore di trappole
+ways.ranger.boon.r2b.desc,"−25% tempo trappola, +15% potenza."
+ways.ranger.boon.r3a.name,Concentrazione del cacciatore
+ways.ranger.boon.r3a.desc,"+10 mira, +10% agguato preda (2.25×)."
+ways.ranger.boon.r3b.name,Arte del bivacco
+ways.ranger.boon.r3b.desc,"+8° freddo, +15% protezione umido."
+ways.ranger.boon.r4a.name,Passo dello schermagliatore
+ways.ranger.boon.r4a.desc,−4% danni subiti (limite 20%).
+ways.ranger.boon.r4b.name,Lettore dei venti
+ways.ranger.boon.r4b.desc,"+4° freddo, +8% evita incontri."
+ways.ranger.boon.r5a.name,Cercacuore
+ways.ranger.boon.r5a.desc,+6% danni arco (limite 45%).
+ways.ranger.boon.r5b.name,Signore del Sentiero
+ways.ranger.boon.r5b.desc,"−6% fatica, +5 Furtività, +80 m tracce."
+ways.corsair.name,Via del Corsaro
+ways.corsair.short,Corsaro
+ways.corsair.desc,"Ritmo di sciabola e pistola, gambe da marinaio, carte costiere e audaci lettere di corsa."
+ways.corsair.rank.1,Mozzo
+ways.corsair.rank.2,Filibustiere
+ways.corsair.rank.3,Corsaro
+ways.corsair.rank.4,Capitano delle Maree
+ways.corsair.rank.5,Signore dei Mari
+ways.corsair.tenet.1,Affronta tempesta e lama nemica a viso aperto; non cedere mai il ponte.
+ways.corsair.tenet.2,Onora una ciurma giurata e mantieni la nave pronta al mare.
+ways.corsair.tenet.3,Cerca acque inesplorate e tesori oltre la Baia.
+ways.artificer.name,Via dell’Artefice
+ways.artificer.short,Artefice
+ways.artificer.desc,"Coti da campo, incisioni runiche, cariche dwemer, recupero materiali e manutenzione magistrale."
+ways.artificer.rank.1,Stagnino
+ways.artificer.rank.2,Meccanico
+ways.artificer.rank.3,Fabbro Runico
+ways.artificer.rank.4,Saggio Tonale
+ways.artificer.rank.5,Grande Artefice
+ways.artificer.tenet.1,"Mantieni lama, armatura e strumento in fedele manutenzione."
+ways.artificer.tenet.2,Scopri meccanismi dwemer perduti e reliquie rare.
+ways.artificer.tenet.3,Non sprecare rottami; trasforma gli scarti in forza.
+ways.vigilant.name,Via del Vigilante
+ways.vigilant.short,Vigilante
+ways.vigilant.desc,"Oli argentati, egide radianti, sapere sui mostri e difesa degli insediamenti contro Daedra e non-morti."
+ways.vigilant.rank.1,Sentinella
+ways.vigilant.rank.2,Portalanterna
+ways.vigilant.rank.3,Inquisitore
+ways.vigilant.rank.4,Cavaliere d’Argento
+ways.vigilant.rank.5,Grande Vigilante
+ways.vigilant.tenet.1,Ergerti fra i cittadini e le orde invasori.
+ways.vigilant.tenet.2,"Dai la caccia a non-morti inquieti, Daedra e orrori predatori."
+ways.vigilant.tenet.3,Dona riposo ai caduti e difendi la legge dei mortali.
+ways.ansei.name,Via dell’Ansei
+ways.ansei.short,Ansei
+ways.ansei.desc,"Disciplina yokudana del Cantore della Spada: lama spirituale, parate d’acqua quieta e gioco di gambe nel deserto."
+ways.ansei.rank.1,Iniziato del Cerchio
+ways.ansei.rank.2,Discepolo della Lama
+ways.ansei.rank.3,Duellante del Deserto
+ways.ansei.rank.4,Cantore dell’Acciaio
+ways.ansei.rank.5,Ansei di Primo Rango
+ways.ansei.tenet.1,"Affronta degni rivali con acciaio leale, mai con codardia."
+ways.ansei.tenet.2,Affina corpo e spirito ogni giorno con meditazione e postura.
+ways.ansei.tenet.3,Porta il ricordo di Yokuda con quieta dignità in tutte le terre.
+ways.synergy.wyrd_warden.name,Guardiano del Wyrd
+ways.synergy.wyrd_warden.epithet,Guardiano del Wyrd
+ways.synergy.wyrd_warden.desc,Unisce erboristeria druidica e arte del sentiero: legame più forte con le bestie e raccolti più ricchi.
+ways.synergy.corsair_scout.name,Corsaro-Battitore
+ways.synergy.corsair_scout.epithet,Corsaro-Battitore
+ways.synergy.corsair_scout.desc,Fonde navigazione costiera e tracciamento selvaggio per schermaglie rapide in terra e riva.
+ways.synergy.sapper.name,Geniere
+ways.synergy.sapper.epithet,Geniere da Campo
+ways.synergy.sapper.desc,Abbina trappole precise e frecce speciali a ingegneria runica e resistenza al carico.
+ways.synergy.witch_hunter.name,Cacciatore di Streghe
+ways.synergy.witch_hunter.epithet,Cacciatore di Streghe
+ways.synergy.witch_hunter.desc,Combina punte argentate e caccia alla preda con implacabile sapere contro i nemici oscuri.
+ways.synergy.dawn_warden.name,Guardiano dell’Alba
+ways.synergy.dawn_warden.epithet,Guardiano dell’Alba
+ways.synergy.dawn_warden.desc,Santifica boschetti vivi e protegge gli insediamenti mortali con tempra solare.
+ways.synergy.desert_strider.name,Viandante del Deserto
+ways.synergy.desert_strider.epithet,Viandante del Deserto
+ways.synergy.desert_strider.desc,Unisce il passo yokudano all’esplorazione instancabile fra dune e frontiere aspre.
+ways.synergy.dawn_singer.name,Cantore dell’Alba
+ways.synergy.dawn_singer.epithet,Cantore dell’Alba
+ways.synergy.dawn_singer.desc,Fonde la disciplina del Cantore della Spada con la guardia radiante o la lama audace del Corsaro.
+ways.synergy.resonance.name,Risonanza di Vocazioni
+ways.synergy.resonance.epithet,Viandante di Due Vie
+ways.synergy.resonance.desc,"Due Vie attive qualsiasi si armonizzano, concedendo +5% progressi più rapidi e un doppio epiteto."
+input.action.cycleArrow,Cambia tipo di freccia
+ways.arrow.standard,Freccia
+ways.arrow.broadhead,Freccia da caccia
+ways.arrow.silverBodkin,Freccia perforante d’argento
+ways.arrow.venomBarbed,Freccia uncinata velenosa
+ways.arrow.pitchFire,Freccia incendiaria di pece
+ways.arrow.hoarfrost,Freccia di brina
+ways.arrow.aetherFlare,Freccia bengala d’etere
+ways.arrow.tag.std,STD
+ways.arrow.tag.brd,CAC
+ways.arrow.tag.slv,ARG
+ways.arrow.tag.vnm,VLN
+ways.arrow.tag.fir,FUO
+ways.arrow.tag.frs,BRN
+ways.arrow.tag.flr,BNG
+ways.arrow.cycled,Faretra impostata su {name} ({count}).
+ways.arrow.fallback,Ultima {name} scoccata; estrai frecce comuni.
+ways.arrow.noneCarried,Nessun altro tipo di freccia nello zaino.
+ways.arrow.campfireRelit,La tua freccia di pece riaccende il fuoco da campo spento.
+ways.arrow.flareLit,"Il bengala d’etere arde luminoso, attirando sguardi curiosi."
+ways.fletch.batch5,Impiuma x5
+ways.bow.sweetSpot,Tiro perfetto!
+ways.bow.overHoldCancel,Le braccia cedono; la corda dell’arco si allenta.
+ways.bow.pinningShot,Colpo ai tendini rallenta {target}!
+ways.bow.interruptShot,Il colpo fa barcollare {target} a metà fendente!
+ways.bow.ambushShot,Colpo d’imboscata! ({mult}x)
+ways.trap.ironJaw,Tagliola di ferro
+ways.trap.briarCaltrops,Triboli di rovi
+ways.trap.pitchFirepot,Otre incendiario di pece
+ways.trap.huntersLure,Richiamo del cacciatore
+ways.trap.frostVenomSnare,Laccio di brina e veleno
+ways.trap.arming,Preparazione di {name}...
+ways.trap.tossing,Lancio di {name}...
+ways.trap.placed,{name} innescata.
+ways.trap.reclaimed,Recuperato: {name}.
+ways.trap.reclaimHint,[E] Recupera {name}
+ways.trap.capReached,Hai già {cap} trappole piazzate; la più vecchia scatta a vuoto.
+ways.trap.busy,Impossibile piazzare una trappola ora.
+ways.trap.winded,Troppo affannato per piazzare una trappola.
+ways.trap.cancelled,Piazzamento della trappola interrotto.
+ways.trap.triggered,{name} scatta su {target}!
+ways.trap.detonated,La tua freccia fa detonare {name}!
+ways.trap.lureActive,L’odore e il tintinnio del richiamo attirano i nemici vicini.
+ways.trap.coopDisabled,Le trappole da campo non sono disponibili online.
+ways.hud.trapsChip,Trappole
+ways.bushcraft.fieldDress,Scuoia preda
+ways.bushcraft.fieldDressDone,Preda lavorata ({target}): {loot}.
+ways.bushcraft.fieldDressNothing,Non resta nulla di utile da ricavare.
+ways.bushcraft.bivouacSet,Bivacco da esploratore montato — riposo saldo malgrado le terre selvagge.
+ways.bushcraft.bivouacGuarded,Il tuo compagno legato vigila sul bivacco.
+ways.ranger.blaze.name,Segna sentiero
+ways.ranger.blaze.automapNote,Segnale di sentiero
+ways.ranger.blaze.marked,Tracci un segno di gesso sul pavimento e lo annoti sulla mappa.
+ways.track.wildTrail,Traccia fresca
+ways.track.campTrail,Tracce di foraggiamento
+ways.track.woundedPrey,Preda ferita
+ways.track.whisperBlood,Gocce cremisi fresche segnano una pista ferita più avanti.
+ways.track.whisperPaw,Impronte profonde di zampe nella terra — predatori passati di recente.
+ways.track.whisperClaw,Segni di artigli affilati solcano il terreno davanti a te.
+ways.track.whisperHoof,Pesanti impronte di zoccoli attraversano il sentiero.
+ways.track.whisperDrag,Solchi lenti e profondi di trascinamento segnano la polvere.
+ways.track.whisperBoot,Impronte fresche di stivali proseguono — banditi o esploratori nei paraggi.
+ways.track.quarryLocked,Preda segnata: {name}.
+ways.track.listenHeard,Si odono passi oltre la porta ({count}).
+ways.track.coldDraft,Uno spiffero gelido sussurra dalla pietra qui vicino.
+ways.track.intelTopicLabel,Scambia rapporti sulle piste
+ways.track.intelQuestion,Quali notizie hanno portato esploratori e viandanti dalle strade?
+ways.track.intelHudGranted,Notizie stradali ottenute dai rapporti locali (24h).
+ways.track.intelAlreadyDone,Hai già confrontato gli appunti sulle piste in questa provincia oggi. Torna dopo l’alba.
+ways.track.intelReplyHotspot,Scambi segni e avvisi per le strade e vieni a sapere di tracce recenti presso {place}.
+ways.track.intelReplyTavern,"Confronti segni e voci con gli avventori, assicurandoti un viaggio più sicuro oggi."
+ways.track.intelReplyTraveler,"Confronti i segni stradali con il viandante al focolare, tracciando piste più sicure per domani."
+ways.track.travelerIntelOpt,[Appunti di pista] Confronta segni stradali e tracce
+ways.druid.form.wolf,Lupo dei boschi
+ways.druid.form.bear,Grande orso
+ways.druid.form.bat,Pipistrello gigante
+ways.druid.form.spriggan,Spriggan spinoso
+ways.druid.shift.enter,Le tue ossa cedono alla natura selvaggia: assumi la forma di {form}.
+ways.druid.shift.revert,La forma selvaggia svanisce e torni nel tuo corpo mortale.
+ways.druid.shift.lockedRank,La Via del Druido non è ancora abbastanza profonda per assumere la forma di {form}.
+ways.druid.shift.lockedLycan,Il sangue di Hircine domina: nessuna forma druidica risponde finché la bestia ti governa.
+ways.druid.shift.lockedOnline,Le forme selvagge non possono essere tessute camminando accanto ad altri viaggiatori.
+ways.druid.shift.lockedDisabled,La metamorfosi druidica è attualmente disattivata nelle impostazioni.
+ways.druid.shift.noCast,Solo lo Spriggan spinoso può lanciare incantesimi in forma selvaggia.
+ways.druid.shift.noSpyglass,Gli occhi di una bestia non possono guardare in un cannocchiale.
+ways.druid.bat.featherGrace,Una corrente di vento boschivo attutisce la tua discesa.
+ways.druid.bat.winded,Le tue ali si stancano e perdono portanza: cerca un appoggio!
+ways.druid.bat.warded,Una barriera arcana spinge verso il basso le tue ali.
+ways.druid.ability.howl.name,Ululato del branco
+ways.druid.ability.howl.cast,"Il tuo ululato corre nelle terre selvagge, richiamando i tuoi simili e fiutando {count} presenze vive."
+ways.druid.ability.roar.name,Ruggito d’orso
+ways.druid.ability.roar.cast,Un ruggito tonante fa tremare il terreno davanti a te.
+ways.druid.ability.sonar.name,Ecolocalizzazione
+ways.druid.ability.sonar.cast,Un grido acuto riecheggia da {count} sagome nell’oscurità.
+ways.druid.ability.cooldown,{ability} richiede {secs} s prima di poter essere invocata di nuovo.
+ways.druid.ability.needForm,Assumi una forma selvaggia prima di invocarne la voce.
+ways.druid.commune.name,Comunione con la terra
+ways.druid.commune.start,"Ti inginocchi e ascolti radici, vento e pietra..."
+ways.druid.commune.combat,Non puoi entrare in comunione con la terra con le lame sguainate.
+ways.druid.commune.cooldown,La terra ha parlato di recente; attendi prima di ripetere la comunione.
+ways.druid.commune.result,La terra risponde: {summary}
+ways.druid.weather.name,Armonia del cielo
+ways.druid.weather.cast,Offri una preghiera silenziosa a Kynareth; i cieli iniziano a placarsi.
+ways.druid.weather.cooldown,I cieli possono essere implorati solo una volta al giorno.
+ways.druid.weather.lockedRank,Armonia del cielo si sblocca al rango Custode del Wyrd.
+ways.druid.town.warn,I cittadini indietreggiano davanti alla tua forma selvaggia: torna umano prima che intervenga la guardia.
+ways.druid.town.guard,La guardia cittadina avanza per scacciare la bestia selvaggia dalle strade!
+ways.druid.hud.formChip,{form}
+ways.druid.hud.featherChip,Grazia del vento
+ways.druid.hud.tideSkin,Pelle di marea
+ways.druid.lich.taintConsecrate,La macchia della non-morte respinge il boschetto vivo; cela la tua natura o purifica prima la macchia.
+ways.wildbond.defaultName,Compagno selvaggio
+ways.wildbond.stance.wait,Resta
+ways.wildbond.stance.defensive,Guardia
+ways.wildbond.stance.aggressive,Caccia
+ways.wildbond.stance.follow,Al piede
+ways.wildbond.trust.kin,Affine
+ways.wildbond.trust.loyal,Leale
+ways.wildbond.trust.wary,Calmo
+ways.wildbond.trust.skittish,Ombroso
+ways.wildbond.needWay,Giura la Via del Druido o la Via del Guardaboschi per stringere un Legame Selvaggio.
+ways.wildbond.notBeast,Solo le bestie indomite della natura rispondono a un Legame Selvaggio.
+ways.wildbond.needSprigganRank,Solo un Custode del Cuorelegno della Via del Druido può legarsi a uno spriggan.
+ways.wildbond.capFull,Il tuo Legame Selvaggio è già al completo ({cur}/{max}).
+ways.wildbond.tooFierce,Questa bestia è ancora troppo feroce per ascoltare il tuo richiamo.
+ways.wildbond.needCalmOrLure,Calma la bestia o offri un Richiamo Cuorselvaggio prima di stringere un legame.
+ways.wildbond.bonded,{name} risponde al tuo richiamo e cammina al tuo fianco.
+ways.wildbond.packFull,{name} non può portare più di {max} oggetti.
+ways.wildbond.epithetEarned,Sboccia una profonda fiducia: il tuo compagno è ora noto come {name}.
+ways.wildbond.petted,{name} si appoggia caldamente alla tua mano.
+ways.wildbond.needPoultice,Non hai alcun Impiastro Vivo per curare il tuo compagno.
+ways.wildbond.fed,{name} accetta l’Impiastro Vivo: forza e fiducia sono ripristinate.
+ways.wildbond.epithetLocked,Costruisci una fiducia più profonda con {name} prima di scegliere un epiteto.
+ways.wildbond.renamed,Il tuo compagno è ora noto come {name}.
+ways.wildbond.whistle.name,Fischietto delle bestie
+ways.wildbond.whistle.none,"Il tuo fischio si spande nella natura, ma nessuna bestia legata risponde."
+ways.wildbond.whistle.called,Un fischio deciso riporta al tuo fianco i compagni selvaggi.
+ways.wildbond.rescuedItems,Legame Selvaggio sopito: {count} oggetto/i restituito/i al tuo zaino.
+ways.wildbond.tameTitle,Legame Selvaggio: {name}
+ways.wildbond.tamePrompt,La creatura ti osserva quieta. Stringere un Legame Selvaggio?
+ways.wildbond.opt.bond,Lega come compagno selvaggio
+ways.wildbond.statusLine,PF: {hp}/{maxHp}  ·  Fiducia: {trust}% ({tier})  ·  {stance}
+ways.wildbond.opt.pet,Accarezza e loda
+ways.wildbond.opt.feed,Cura con Impiastro Vivo
+ways.wildbond.opt.pack,Apri bisaccia ({cur}/{max})
+ways.wildbond.opt.stance,Cambia postura ({stance})
+ways.wildbond.stanceSet,Postura di {name}: {stance}.
+ways.wildbond.opt.epithet,Scegli epiteto
+ways.wildbond.opt.dismiss,Libera nelle terre selvagge
+ways.wildbond.dismissedItems,{name} torna alla natura. {count} oggetto/i restituito/i al tuo zaino.
+ways.wildbond.dismissed,{name} torna in pace nelle terre selvagge.
+ways.wildbond.recovered,{name} si è ripreso e trotterella di nuovo al tuo fianco.
+ways.wildbond.townWait,{name} attende pazientemente fuori dalle mura cittadine.
+ways.wildbond.knockedOut,{name} si ritira a curare le ferite e tornerà una volta guarito.
+ways.wildbond.levelUp,{name} diventa più feroce (Liv. {lvl})!
+ways.wildbond.roster.head,Compagni di Legame Selvaggio ({used} di {cap})
+ways.wildbond.roster.trust,Fiducia {n}% ({tier})
+ways.wildbond.epithet.1,Manto-d’Ombra
+ways.wildbond.epithet.2,Fauci-di-Spina
+ways.wildbond.epithet.3,Corrivento
+ways.wildbond.epithet.4,Guardaboschetto
+ways.wildbond.epithet.5,Zanna-di-Cenere
+ways.wildbond.epithet.6,Caccialuna
+ways.wildcraft.disabled,L’erboristeria silvestre druidica è attualmente disattivata.
+ways.wildcraft.needRank,Approfondisci la Via del Druido per preparare {name}.
+ways.wildcraft.needHerbs,Raccogli più erbe ({family}) per preparare {name}.
+ways.wildcraft.crafted,Preparato: {count}× {name}.
+ways.wildcraft.grove.combat,Non puoi piantare un Boschetto Sacro con le lame sguainate.
+ways.wildcraft.grove.wildOnly,Un Seme di Boschetto Sacro attecchisce solo in terra selvaggia aperta.
+ways.wildcraft.grove.water,Il seme non può attecchire sull’acqua.
+ways.wildcraft.grove.occupied,Pietra lavorata e avamposti soffocano il suolo qui; cerca terra selvaggia intatta.
+ways.wildcraft.poulticeUsed,L’Impiastro Vivo rimargina le ferite e allevia la fatica del viaggio.
+ways.wildcraft.grovePlanted,Germogli smeraldo innalzano un Santuario Vivo che protegge questo luogo per {days} giorno/i.
+ways.wildcraft.hearthbloomUsed,"Il calore dell’Infuso del Focolare si diffonde, rinsaldando respiro e membra."
+ways.wildcraft.wyrdPitchUsed,Resina e veleno selvatico rivestono i tuoi colpi per 90 secondi.
+ways.wildcraft.lureReady,Tieni il Richiamo Cuorselvaggio presso una bestia o abbinalo a un Richiamo del Cacciatore.
+ways.wildcraft.forage.doneToday,Oggi hai già raccolto tutto ciò che cresceva libero qui.
+ways.wildcraft.forage.found,Raccogli {count} erbe selvatiche dal sottobosco.
+ways.wildcraft.livingPoultice,Impiastro Vivo
+ways.wildcraft.livingPoultice.desc,"Ripristina il 35% di Salute in 25 s, cura sanguinamento e rigidità o ristora una bestia legata."
+ways.wildcraft.wildheartLure,Richiamo Cuorselvaggio
+ways.wildcraft.wildheartLure.desc,Attira e calma le bestie selvagge (+15 Fiducia al legame) e potenzia i Richiami del Cacciatore.
+ways.wildcraft.sacredGroveSeed,Seme di Boschetto Sacro
+ways.wildcraft.sacredGroveSeed.desc,Fuori dal combattimento pianta un Santuario Vivo segnato sulla mappa che protegge il riposo (-75% imboscate).
+ways.wildcraft.hearthbloomSteep,Infuso del Focolare
+ways.wildcraft.hearthbloomSteep.desc,Infuso riscaldante che sostiene la rigenerazione del vigore e allevia freddo o stanchezza.
+ways.wildcraft.wyrdPitchResin,Pece del Wyrd e Resina Velenosa
+ways.wildcraft.wyrdPitchResin.desc,"Riveste gli artigli per 90 s, estende i veleni sulle armi (+20%) e rende 1,5× frecce speciali e lacci del Guardaboschi."
+ways.wildcraft.hud.meta,Arte silvestre
+ways.wildcraft.wyrdPitchActive,Pece del Wyrd attiva ({secs} s)
+ways.wildcraft.poulticeActive,Impiastro Vivo in cura ({secs} s)
+ways.wildcraft.groveMapLabel,Boschetto Sacro
+ways.wildcraft.family.leaf,Qualsiasi foglia o fiore
+ways.wildcraft.family.berry,Qualsiasi bacca o frutto
+ways.wildcraft.family.root,"Qualsiasi radice, corteccia o muschio"
+ways.wildcraft.family.rare,Qualsiasi fungo selvatico o erba rara
+ways.druid.notice.title,Sussurro delle Terre Selvagge
+ways.druid.notice.activeBody,Taglialegna e pellegrini di Kynareth parlano di un turbamento nella natura vicina: {event}. Segui il vento verde per risanare la terra.
+ways.druid.notice.ambientBody,I sacerdoti di Kynareth notano bestie inquiete e radici corrotte lungo i margini indomiti di questa provincia. Percorri le terre selvagge alla chiamata della natura.
+ways.druid.nature.resolved,L’equilibrio torna a {site}; le terre selvagge respirano sollevate.
+ways.druid.nature.groveKeepers,Custodi del boschetto
+ways.druid.nature.blightCult,Seminatori di piaga
+ways.druid.nature.blightedGrove.c1,1. Scacciare [{f2}] e purificare l’altare corrotto
+ways.druid.nature.blightedGrove.c2,2. Purificare le radici in pace con rito spriggan o Seme di Boschetto Sacro (Recupero / Alterazione)
+ways.druid.nature.blightedGrove.c3,3. Lasciare il boschetto al suo destino
+ways.druid.nature.cagedBeast,Bestia in gabbia
+ways.druid.nature.poachers,Bracconieri
+ways.druid.nature.poacherCamp.c1,1. Spezzare la trappola e scacciare [{f2}] (bonus Legame Selvaggio)
+ways.druid.nature.poacherCamp.c2,2. Intimidire i cacciatori in forma di Grande orso o con fredda autorità (Vita di strada)
+ways.druid.nature.poacherCamp.c3,3. Riscattare la libertà della bestia (150 monete d’oro)
+ways.druid.nature.poacherCamp.c4,4. Passare oltre senza intervenire
+ways.druid.nature.wilds,Terre selvagge
+ways.druid.nature.cursedAlpha,Alfa tormentato
+ways.druid.nature.cursedBeast.c1,1. Sottomettere la bestia con cautela (tregua di 5 s sotto il 35% PF per purificarla)
+ways.druid.nature.cursedBeast.c2,2. Placare la maledizione da lontano (Recupero / Alterazione)
+ways.druid.nature.cursedBeast.c3,3. Girare al largo dalla bestia
+ways.druid.nature.loggers,Taglialegna
+ways.druid.nature.encroachment.c1,1. Tracciare un Confine d’Equilibrio tra villaggio e boschetto (Etichetta / Spriggan / Seme di Boschetto Sacro)
+ways.druid.nature.encroachment.c2,2. Scacciare [{f2}] fuori dal bosco sacro
+ways.druid.nature.encroachment.c3,3. Lasciare che taglialegna e foresta risolvano la contesa
+ways.druid.nature.ceasefire,L’alfa tormentato vacilla: gli alleati si fermano per 5 secondi così puoi purificare la maledizione!
+ways.druid.nature.blightedGrove.c4,2. Schierarsi con [{f2}] per raccogliere la linfa corrotta
+ways.druid.nature.poacherCamp.c2atk,2. Aiutare [{f2}] a catturare la preda per una quota delle pelli
+ways.druid.nature.cursedBeast.c4,2. Abbattere subito la bestia tormentata e prenderne la pelle
+ways.druid.nature.encroachment.c4,2. Schierarsi con [{f2}] per abbattere legname per il villaggio
+ways.wildcraft.ui.satchel,Bisaccia da campo di erboristeria selvatica
+ways.wildcraft.ui.forage,Raccogli flora selvatica
+ways.wildcraft.ui.prepare,Prepara
+ways.trap.disabled,Le trappole del ramingo sono attualmente disattivate.
+ways.trap.blocked,Impossibile innescare la trappola ora.
+ways.druid.form.noCast,Non puoi lanciare incantesimi in forma bestiale.
+ways.fletch.title,Impennatura da campo
+ways.arrow.selectStandard,Seleziona frecce comuni
+ways.holdup.trailSensePrompt,Tracce fresche e sussurri sommessi più avanti tradiscono un'imboscata lungo il sentiero.
+ways.holdup.trailSenseSlip,[Senso della pista] Aggirare al largo e passare inosservato
+ways.holdup.trailSenseFlank,[Predatore] Aggirare controvento per fiancheggiare il loro capo di nascosto
+ways.holdup.trailSenseWalkIn,Farsi avanti allo scoperto e affrontarli
+ways.holdup.trailSenseEvaded,"Costeggi il crinale in silenzio, lasciando i briganti in attesa su una strada vuota."
+ways.holdup.trailSenseFlanked,"Scivoli inosservato sul fianco rialzato, con il loro capo perfettamente nel mirino."
+ways.travel.turnTablesOpt,[Predatore] Ribaltare la situazione — aggirare per colpirli sul fianco
+ways.travel.turnTablesDone,Aggiri silenziosamente sul fianco mentre i predoni osservano la strada; il loro capo è marchiato come tua preda.
+ways.druid.nature.seedSpent,Piantato 1× Seme di Boschetto Sacro
+ways.druid.cursedBeast.title,{name} inginocchiato
+ways.druid.cursedBeast.prompt,"L'alfa tormentato si inginocchia, tremando sotto una piaga oscura. Agisci in fretta prima che la follia ritorni."
+ways.druid.cursedBeast.optCleansePoultice,Purifica e libera (usa 1× Cataplasma vivo)
+ways.druid.cursedBeast.optCleanseSpriggan,Purifica e libera (Rito di Spriggan spinoso)
+ways.druid.cursedBeast.optCleanseRoll,Purifica e libera (Recupero / Alterazione)
+ways.druid.cursedBeast.optBond,Lega come compagno selvatico (Legame selvatico)
+ways.druid.cursedBeast.optLeave,Lascia in pace
+ways.druid.cursedBeast.cleanseFail,La piaga resiste al tuo rito; la bestia si avventa di nuovo nella mischia!
+ways.druid.cursedBeast.cleansedPoultice,"Il Cataplasma vivo estrae la piaga. Finalmente libero, {name} balza nella selva lasciando {herb}."
+ways.druid.cursedBeast.cleansed,"La maledizione si spezza in luce smeraldo. Finalmente libero, {name} balza nella selva lasciando {herb}."
+ways.wildcraft.lureCalmed,L'Esca Cuor-Selvaggio placa {count} bestia/e vicina/e; avvicinati per stringere un Legame selvatico.
+ways.wildbond.opt.rename,Rinomina
+ways.wildbond.opt.saveName,Salva
+ways.ui.harmonyExplain,+30 In sintonia: +10% gesta della Via · −30 Discordante: bonus passivi della Via dimezzati.
+ways.dialogue.epithetGreet,"Ben trovato, {epithet}. {greeting}"
+hotspots.hud.dangerZone,Zona pericolosa
+ways.overworld.windLabel,Vento: {dir}
+ways.overworld.windCalm,Vento: calmo
+ways.ui.unlocksTitle,Sblocchi per grado
+ways.ui.howToUseTitle,Come usare le abilità
+ways.druid.tenet.4,"− Armonia: schierati con bracconieri o piaga, o fai scattare l’allarme in città in forma selvatica."
+ways.ranger.tenet.4,− Armonia: ferisci cittadini con le trappole o schierati con i predoni contro difensori e viandanti.
+ways.druid.unlock.r1,"Forma di Lupo dei boschi (+30% velocità, Visione notturna), Ululato del branco, Comunione con la terra, Legame selvaggio (1 bestia), Impacco ed Esca cuore selvaggio."
+ways.druid.unlock.r2,"Forma di Grande orso (+35% salute, Ruggito d’orso), Raccolto gentile (+1 erba), Seme di bosco sacro e Infuso di fiore del focolare."
+ways.druid.unlock.r3,"Forma di Pipistrello gigante (volo, Sonar aereo, 4 s Caduta piumata), Armonia del tempo, Resina di pece wyrd."
+ways.druid.unlock.r4,"Forma di Spriggan spinoso (-25% mana, +20% velocità incantesimi, Pace con le bestie), Pelle di marea (respiro subacqueo, +60% nuoto; R-III Argoniano), 2ª bestia alleata."
+ways.druid.unlock.r5,Evoluzione primordiale (statistiche massime delle forme e artigli di grado daedrico; +20% senz’armi/artigli).
+ways.ranger.unlock.r1,"Frecce: Punta larga, Argento (Argento), Veleno e Razzo etereo; Tagliola di ferro, Triboli spinosi, Esca del cacciatore; Legame selvaggio (1 bestia); Tracce 660 m; Furtività sottovento (-15%)."
+ways.ranger.unlock.r2,Frecce di pece ignea e brina; Vaso di pece e Laccio gelo-veleno; Colpo inchiodante; Bivacco da esploratore; Segreti della corrente fredda; Tracce 720 m.
+ways.ranger.unlock.r3,Argento → Mithril; Preda +10% penetrazione armatura e Agguato laterale; Sottovento (-22%); Tracce 780 m.
+ways.ranger.unlock.r4,Trappole max. piazzate 4 → 5; Tracce 840 m.
+ways.ranger.unlock.r5,Argento → Daedrico; Preda +20 precisione e +35% agguato; Sottovento (-30%); Tracce 900 m.
+ways.druid.howto.1,"Forme selvagge, Ululato/Ruggito/Sonar, Comunione, Armonia del tempo e Fischietto per bestie compaiono automaticamente nel Libro degli incantesimi — trascinali sugli slot 1–0."
+ways.druid.howto.2,Lancia una Forma selvaggia una volta per trasformarti (3ª persona); rilanciala per tornare alla forma mortale.
+ways.druid.howto.3,"Raccogli erbe e prepara rimedi nella bisaccia qui sotto, poi usali dall’Inventario o dalla barra rapida."
+ways.ranger.howto.1,"Scegli frecce speciali da Inventario → Usa, barra rapida, tasto CycleArrow (Impostazioni › Comandi) o clic sul contatore HUD; crea scorte in Fabbrica frecce."
+ways.ranger.howto.2,Piazza trappole da Inventario → Usa o barra rapida; premi E su una tagliola scattata per recuperarla o colpisci vasi/lacci per detonarli.
+ways.ranger.howto.3,Premi E o Info sulle tracce 3D per agganciare la Preda; Segna sentiero e Fischietto per bestie compaiono automaticamente nel Libro degli incantesimi.
+ways.ui.quickActionsTitle,Azioni rapide
+ways.ui.hotbarSlotted,{ability} inserito nello slot {slot}.
+ways.ui.actRevertForm,Ripristina forma
+ways.ui.actCycleArrow,Freccia: {name}
+ways.ui.actLockQuarry,Segna preda
+ways.ui.actBlazeTrail,Segna sentiero
+ways.ui.actWhistle,Fischietto ferino
+ways.ui.actWorldOnly,Disponibile in partita.
+ways.prey.boardTitle,Preda sfuggente: {name}
+ways.prey.boardBody,I cacciatori locali hanno avvistato {name} verso {dir} in {region}. Segui le tracce e abbatti la bestia per {gold} oro e fama.
+ways.prey.boardFrom,Battitori locali
+ways.prey.accepted,Preda sfuggente segnata: {name} ({dir}).
+ways.prey.spotted,Tracce fresche davanti — {name} si aggira nei paraggi!
+ways.prey.slain,Preda sfuggente abbattuta: {name}! Ottenuti {gold} oro e {deeds} imprese chiave.
+ways.druid.holdup.optBearRoar,[Forma d’orso] Ruggisci contro i banditi — intimidiscili
+ways.druid.holdup.bearTriumph,Il tuo ruggito tonante spezza i loro nervi: lasciano cadere {gold} oro e fuggono nella boscaglia!
+ways.druid.holdup.bearFled,Il tuo ruggito primordiale scuote la strada; i banditi impallidiscono e si disperdono senza combattere.
+ways.druid.holdup.bearFail,I briganti disperati resistono al tuo ruggito e si avventano con le lame sguainate!
+ways.rumor.topicLabel,Voci delle terre selvagge
+ways.rumor.question,I viaggiatori hanno parlato di tracce strane o inquietudine in queste terre?
+ways.rumor.replyHotspot,Uno scout esperto sussurra: «Ombre si radunano vicino a {place} in {region}. Ho segnato il sentiero.»
+ways.rumor.replyNature,Gli erboristi mormorano che la natura si agita vicino a {site} in {region}.
+ways.rumor.replyPrey,"I cacciatori al focolare parlano sottovoce di {prey}, che si aggira in {region}."
+ways.rumor.replyFallback,"Viandanti navigati condividono i passi nascosti di {region}, alleggerendo la tua strada."
+ways.rumor.alreadyHeard,Hai già raccolto voci in questa provincia oggi. Torna dopo l’alba.
+ways.rumor.hudReward,Ottenuta conoscenza selvaggia (+10 imprese della Via).
+ways.track.class.boot,Impronte di stivali
+ways.track.class.paw,Tracce di bestia
+ways.track.class.claw,Segni di artigli
+ways.track.class.hoof,Impronte di zoccoli
+ways.track.class.drag,Segni di trascinamento
+ways.track.size.lone,solitario
+ways.track.size.few,pochi
+ways.track.size.many,molti
+ways.track.owWho,Tracce: {name}
+ways.track.owWhoSize,{name} ({count})
+ways.track.campClass,Fumo di campo ({cls})
+ways.track.campWho,Campo: {name}
+ways.track.campWhoSize,Campo: {name} ({count})
+ways.track.whisperWho,Tracce fresche di {name} segnano il terreno davanti.
+ways.track.whisperWhoSize,Tracce fresche di {name} ({count}) proseguono avanti.
+ways.wildcraft.forageOutdoorsOnly,Devi trovarti su terreno asciutto all’aperto per raccogliere.
+ways.druid.ability.spriggan.name,Senso della natura
+ways.spell.innateDesc,Abilità innata delle Vie di Tamriel (0 mana). Trascina sulla barra o lancia direttamente.
+ways.spell.cannotDelete,Le abilità innate di Via non possono essere eliminate.
+ways.trap.craftJaw,Tagliola (20 oro)
+ways.trap.craftCaltrops,Triboli (20 oro)
+ways.trap.craftLure,Esca (20 oro)
+ways.trap.craftFirepot,Vaso di fuoco (35 oro)
+ways.trap.craftSnare,Laccio gelido (35 oro)
+ways.trap.crafted,Creato: {count}× {name} ({cost} oro parti).
+ways.trap.needGold,Servono {cost} oro per i pezzi.
+ways.trap.needRank,Richiede Via del Guardiano rango {r}+.
+ways.arrow.venomApplied,La freccia velenosa avvelena il bersaglio.
+ways.ranger.blaze.markedGround,You score a chalk blaze upon the ground ahead ({count}/{max}).
+ways.ranger.blaze.markedMapOnly,You mark this spot on your dungeon automap.
+ways.ranger.blaze.noSurface,No solid ground found here to score a chalk blaze.
+ways.druid.weather.indoors,Armonia del tempo lanciabile solo a cielo aperto.
+ways.druid.bat.hint,"Giant Bat: fly freely, click to bite, or cast Echolocation (Hotbar/Spellbook) to reveal foes & secrets."
+ways.druid.ability.voice.name,Voce della forma selvaggia
+ways.druid.commune.indoors,Commune with the Land requires open sky and wild ground.
+ways.druid.commune.fullMoon,full moon boosts wild forms
+ways.druid.commune.rainy,rain enriches nearby herbs
+ways.druid.commune.clear,calm skies
+ways.druid.commune.waterYes,fresh water nearby
+ways.druid.commune.waterNo,no river or lake nearby
+ways.druid.commune.herbsSome,{count} herbs marked on compass (20s)
+ways.druid.commune.herbsNone,no herbs within 45m
+ways.druid.commune.distSome,{count} nature disturbances nearby
+ways.druid.commune.distNone,no nature disturbances
+ways.rest.bivouac,"Bivacco da esploratore: niente rigidità, -50% imboscata."
+ways.spell.badge,Abilità della Via
+ways.spell.desc.wolf,"Shift into a Timber Wolf (3rd person). Faster sprint, Night Vision, +25% flank damage vs Quarry/Wild-Bond targets. Cast again to revert."
+ways.spell.desc.bear,"Shift into a Great Bear (3rd person). High HP and natural armor, heavy stagger claws, and intimidates bandits in road holdups. Cast again to revert."
+ways.spell.desc.bat,"Shift into a Giant Bat (3rd person). Free flight (uses Fatigue/Magicka airborne), Night Vision, 4s safe glide on revert. Vulnerable to arrows and fire."
+ways.spell.desc.spriggan,"Shift into a Thorn Spriggan (3rd person). Can cast spells (-25% cost, +20% speed), Briar Thorns reflect, calms wild beasts. Vulnerable to fire."
+ways.spell.desc.formVoice,"Triggers your active Wild Form power: Wolf Pack Howl (heals allies), Bear Roar (staggers foes), Bat Echolocation (reveals foes/secrets 35m), or Spriggan Nature Sense."
+ways.spell.desc.commune,"Outdoors OOC ritual (2s, 1/hr). Reads moon/rain attunement, nearby water, Nature Defense sites, and marks herbs within 45m on compass for 20s."
+ways.spell.desc.weather,"Outdoors Rank III+ ritual (1/day). Softens harsh storms, rain, snow, or fog into calmer skies for 6 in-game hours."
+ways.spell.desc.blaze,"Scores a bright chalk arrow on the ground ahead (up to 16 active) to mark your trail. In dungeons, also adds a Trail Blaze note to your automap."
+ways.spell.desc.whistle,Recalls your bonded Wild-Bond beast companions straight to your side.
+ways.quarry.lockedMsg,Preda agganciata: {name} (120s) — tracciata sulla bussola con bonus.
+ways.quarry.noneNearby,Nessun nemico o traccia fresca entro 45m.
+ways.ui.actLockQuarryTip,Segna il nemico o la traccia più vicina (45m) come preda per 120s.
+ways.ui.reflectRequired,"Riposa a un campo, santuario, casa o locanda (Rifletti sulle tue Vie) per cambiare i giuramenti."
+ways.ui.reflectActive,"Riflessione attiva — puoi cambiare giuramenti, sinergie ed epiteto."
+ways.rest.sacredGrove,"Santuario del Bosco Sacro attivo: calore dell'accampamento, -75% rischio di imboscata e Rifletti sulle tue Vie sbloccato."
+ways.druid.nature.spawned,Le terre selvagge sono agitate davanti a te: {site}.
+ways.druid.nature.cursedSlain,"{site} è caduto in battaglia; le terre selvagge si calmano, ma il morbo non è stato purificato."
+ways.druid.nature.failedHeader,EVENTO FALLITO: {name}
+ways.druid.nature.consequencesHeading,Conseguenze:
+ways.druid.nature.poacherBeastSaved,La bestia salvata è libera — avvicinati per stringere un Legame Selvaggio.
+ways.druid.nature.poacherBeastLost,La bestia prigioniera è morta prima che i bracconieri fossero scacciati.
+ways.druid.nature.sidedAgainst,Ti sei schierato con [{foe}] contro le terre selvagge.
+ways.druid.nature.abandoned,Hai abbandonato la radura prima che l'equilibrio fosse ristabilito.
+ways.druid.nature.leftAlone,Hai lasciato la radura indisturbata.
+ways.druid.nature.deedsGain,+{n} imprese druidiche
+ways.druid.nature.harmonyChange,{delta} armonia druidica
+ways.druid.nature.kynarethRep,{delta} reputazione presso Kynareth
+ways.druid.nature.noDeeds,Nessuna impresa chiave druidica ottenuta
+ways.druid.nature.blightUnpurged,Il morbo è rimasto impuro

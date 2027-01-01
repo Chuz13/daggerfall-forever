@@ -41,11 +41,15 @@ import { createHerbAct } from '../systems/herbAct.js';
 import { FT } from '../systems/foraging/foragingLaw.js';
 import { foragingActRefusal, foragingToolIn, actChecksRefusal } from '../systems/foraging/foragingInstall.js';
 import { materialLabel } from '../systems/professions/profItems.js';
-import { templateByIndex } from '../systems/item/itemTemplates.js';
+import { templateByIndex, mintCondition, setItemFields } from '../systems/item/itemTemplates.js';
 import { liveStat } from '../systems/statMods.js';
 import { getPref } from '../systems/uiPrefs.js';
 import { WORLD_MAP_TILE_DIM } from '../world/terrain/terrainTiles.js';
 import { noteAct } from '../systems/questlines/qlActs.js'; // QL11: the features' acts, heard by the running quests
+import { isWayActive, wayRank, noteDiscoverySignal, recordWayDeed } from '../systems/ways/waysCore.js';
+import { druidHerbalismOn, gentleHarvestBonus } from '../systems/ways/druidWildcraft.js';
+import { PLANT_GROUP_TEMPLATES } from '../net/professionLaw.js';
+import { addItem } from '../systems/inventory.js';
 
 /** The item flats' archive - every plant's world picture is in it (its template's worldTextureRecord). */
 export const HERB_FLAT_ARCHIVE = 254;
@@ -187,8 +191,61 @@ export const SICKLE_HAND = Object.freeze({ group: 'Weapons', templateIndex: 114,
 
 /** AUDIT GATHER F7 (Professions-Arc 5.3, section 55): rain wets the herbs - rain or thunder falling on the player (WET-FALL's
  *  one truth, systems/weather/weatherSim.js fallingWeather: the street's word, never the sim's over a dry spell) narrows the
- *  steady hand's window (HERB_ACT.wet). */
+ *  steady hand's window (HERB_ACT.wet). WAYS-W3: Druid Gentle Harvest (Rank II+) negates rain wetness. */
 export const herbsWet = (weather = fallingWeather().word) => weather === 'rain' || weather === 'thunder';
+
+/** WAYS-W3: True when Druid Gentle Harvest (Rank II+, feat:dff-way-druid-herbalism) is active. */
+export const isDruidGentleHarvestActive = () =>
+  druidHerbalismOn() && isWayActive('druid') && wayRank('druid') >= 2;
+
+/** WAYS-W3: Applies Gentle Harvest (+1 bonus herb + alchemyStore.discoverEffect) on herb pickup. */
+export function applyDruidGentleHarvest(entity, herbTemplateIndex) {
+  return gentleHarvestBonus(entity, herbTemplateIndex);
+}
+
+/**
+ * WAYS-W3: Botanical Sight (`_druidSensePool`, 25..35m reach, 250ms throttle) for active Druids.
+ * Scans loaded herb patches and emits up to 6 pooled compass marks without per-frame allocations.
+ */
+export function createBotanicalSightSampler() {
+  let _lastMs = -Infinity;
+  /** @type {Array<{ profession: string, at: [number, number, number], d: number, reach: number }>} */
+  const _out = [];
+  const _pool = Array.from({ length: 6 }, () => ({ profession: 'way_druid', at: /** @type {[number, number, number]} */ ([0, 0, 0]), d: 0, reach: 25 }));
+
+  return function sampleBotanicalSight(patches, feet, { nowMs = Date.now(), force = false } = {}) {
+    if (!druidHerbalismOn() || !isWayActive('druid') || !feet || feet.length < 3) {
+      _out.length = 0;
+      return _out;
+    }
+    if (!force && nowMs - _lastMs < 250) return _out;
+    _lastMs = nowMs;
+    const rank = wayRank('druid');
+    const reach = rank >= 3 ? 35 : 25;
+    /** @type {Array<{ x: number, y: number, z: number, d: number }>} */
+    const near = [];
+    for (const p of patches ?? []) {
+      const pt = p?.world ?? p?.at ?? p?.local;
+      if (!pt || pt.length < 3 || !Number.isFinite(pt[0]) || !Number.isFinite(pt[2])) continue;
+      const d = Math.hypot(pt[0] - feet[0], pt[2] - feet[2]);
+      if (d <= reach) near.push({ x: pt[0], y: Number.isFinite(pt[1]) ? pt[1] : 0, z: pt[2], d });
+    }
+    near.sort((a, b) => a.d - b.d);
+    const n = Math.min(6, near.length);
+    _out.length = n;
+    for (let i = 0; i < n; i++) {
+      const slot = _pool[i];
+      slot.profession = 'way_druid';
+      slot.at[0] = near[i].x;
+      slot.at[1] = near[i].y;
+      slot.at[2] = near[i].z;
+      slot.d = near[i].d;
+      slot.reach = reach;
+      _out[i] = slot;
+    }
+    return _out;
+  };
+}
 
 /**
  * HERBALISM'S KIND in the gathering host (scenes/gatherHost.js): its patches, their pictures, the plan, the act.
@@ -279,7 +336,7 @@ export function herbKind({ book }) {
           botanist: book.track('herbalism').specs?.[50] === 'botanist',
           master: r >= PROF_RANK_MAX,
           gentle: getPref('gentleActs') === true,
-          wet: herbsWet(),
+          wet: herbsWet() && !isDruidGentleHarvestActive(),
         }),
         // STEADY-SAID (AUDIT 2026-10-01 part four): the steady hand's key, which E's start must hold to the end - the meter
         // said "hold still" and nothing of the key, and a tap of E ended the act with nothing taken (the Sickle's Use
@@ -298,9 +355,45 @@ export function herbKind({ book }) {
     cleanNote: (a) => (a.harvest === 'food' ? ' (every find)' : ' (unbruised)'),
     /** QL11: a harvest the service answered - its herbs or the Basket's food, in the Stores or the bag (the host's one
      *  answer to it: the act's own, or a kept one's through the pump). */
-    answered() {
+    answered(/** @type {any} */ dataOrEntity = null, /** @type {any} */ toastOrPatch = null, /** @type {any} */ opts = null) {
       noteAct('herb-gathered');
-    }, // QL11: a plant gathered
+      // Match gatherHost.js signature: answered(d, toast, { hauled, entity })
+      // while preserving direct unit-test signature: answered(entity, { herb })
+      let entity = opts?.entity ?? null;
+      let herbTpl = null;
+      if (toastOrPatch && typeof toastOrPatch === 'object' && Number.isInteger(toastOrPatch.herb)) {
+        entity = dataOrEntity;
+        herbTpl = toastOrPatch.herb;
+      } else if (dataOrEntity && typeof dataOrEntity === 'object') {
+        const matKey = String(dataOrEntity.material ?? dataOrEntity.store?.material ?? '');
+        const m = /^p[12]:(\d+)$/.exec(matKey);
+        if (m) herbTpl = Number(m[1]);
+        else if (Number.isInteger(dataOrEntity.herb)) herbTpl = dataOrEntity.herb;
+      }
+      if (entity && Number.isInteger(herbTpl)) {
+        noteDiscoverySignal('druid', 1);
+        const gh = applyDruidGentleHarvest(entity, herbTpl);
+        if (!gh.active && druidHerbalismOn() && isWayActive('druid')) {
+          recordWayDeed('druid', { bucket: 'craft', amount: 3, entity });
+        }
+        if (gh.active && gh.bonusCount > 0) {
+          entity.items ??= [];
+          const grp = PLANT_GROUP_TEMPLATES.p1.includes(herbTpl) ? 'PlantIngredients1' : 'PlantIngredients2';
+          const row = templateByIndex(herbTpl);
+          const bonus = mintCondition(
+            setItemFields({
+              group: grp,
+              templateIndex: herbTpl,
+              name: row?.name ?? 'Wild Herb',
+              stackCount: gh.bonusCount,
+              weightInKg: Number.isFinite(row?.baseWeight) ? row.baseWeight : 0.1,
+              value: Number.isFinite(row?.basePrice) ? row.basePrice : 10,
+            }),
+          );
+          addItem(entity.items, bonus);
+        }
+      }
+    }, // QL11: a plant gathered (+ WAYS-W3 Gentle Harvest +1 herb & alchemy effect discovery)
     title: () => 'Herbalist',
   };
 }
