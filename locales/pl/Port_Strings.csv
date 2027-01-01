@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Refleksja aktywna — możesz zmieniać przysięgi, syner
 ways.rest.sacredGrove,"Sanktuarium Świętego Gaju aktywne: ciepło obozu, -75% ryzyka zasadzki i odblokowane Rozmyślania o swoich Drogach."
 ways.druid.nature.spawned,Dzicz przed tobą jest niespokojna: {site}.
 ways.druid.nature.cursedSlain,"{site} padł w walce; dzicz ucichła, lecz skaza nie została oczyszczona."
+ways.druid.nature.failedHeader,WYDARZENIE NIEUDANE: {name}
+ways.druid.nature.consequencesHeading,Konsekwencje:
+ways.druid.nature.poacherBeastSaved,"Uratowana bestia jest wolna — podejdź, aby zawiązać Dziką Więź."
+ways.druid.nature.poacherBeastLost,"Uwięziona bestia zginęła, zanim kłusownicy zostali przepędzeni."
+ways.druid.nature.sidedAgainst,Stanąłeś po stronie [{foe}] przeciwko dziczy.
+ways.druid.nature.abandoned,"Opuściłeś polanę, zanim równowaga została przywrócona."
+ways.druid.nature.leftAlone,Pozostawiłeś polanę w spokoju.
+ways.druid.nature.deedsGain,+{n} czynów druida
+ways.druid.nature.harmonyChange,{delta} harmonii druida
+ways.druid.nature.kynarethRep,{delta} reputacji u Kynareth
+ways.druid.nature.noDeeds,Nie zdobyto kamieni milowych druida
+ways.druid.nature.blightUnpurged,Skaza pozostała nieoczyszczona

@@ -203,6 +203,8 @@ let _restoreHookRegistered = false;
  *   removeLight?: (lightObj: any) => void,
  *   say?: (msg: string, seconds?: number) => void,
  *   openRest?: () => void,
+ *   openChoice?: (spec: any) => void,
+ *   showNotice?: (rows: string[], opts?: any) => any,
  *   surfacePlayer?: () => void,
  *   isOnline?: () => boolean,
  * }} [deps]
@@ -369,6 +371,9 @@ export function createWaysHost(deps = {}) {
     removeFoe: deps.removeFoe,
     addLight: (lightObj) => addDynamicLight(lightObj),
     removeLight: (lightObj) => removeDynamicLight(lightObj),
+    openChoice: deps.openChoice,
+    showNotice: deps.showNotice,
+    playSound: deps.playSound,
     isOnline: deps.isOnline,
     isOceanAt: deps.isOceanAt,
     say: deps.say,

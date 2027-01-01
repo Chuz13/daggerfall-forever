@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Reflektion aktiv — du kan ändra eder, synergier och ti
 ways.rest.sacredGrove,"Heliga lundens fristad aktiv: lägervärme, -75 % bakhållsrisk och Reflektera över dina Vägar upplåst."
 ways.druid.nature.spawned,Vildmarken är orolig framför dig: {site}.
 ways.druid.nature.cursedSlain,"{site} föll i strid; vildmarken tystnar, men fördärvet renades inte."
+ways.druid.nature.failedHeader,HÄNDELSE MISSLYCKADES: {name}
+ways.druid.nature.consequencesHeading,Konsekvenser:
+ways.druid.nature.poacherBeastSaved,Det räddade djuret är fritt — närma dig för att knyta ett Vildband.
+ways.druid.nature.poacherBeastLost,Det fångade djuret dog innan tjuvjägarna drevs bort.
+ways.druid.nature.sidedAgainst,Du ställde dig på [{foe}]s sida mot vildmarken.
+ways.druid.nature.abandoned,Du lämnade gläntan innan balansen kunde återställas.
+ways.druid.nature.leftAlone,Du lämnade gläntan ostörd.
+ways.druid.nature.deedsGain,+{n} druidgärningar
+ways.druid.nature.harmonyChange,{delta} druidharmoni
+ways.druid.nature.kynarethRep,{delta} Kynareth-rykte
+ways.druid.nature.noDeeds,Inga druidiska milstolpegärningar intjänade
+ways.druid.nature.blightUnpurged,Fördärvet förblev orenat

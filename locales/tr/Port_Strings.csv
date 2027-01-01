@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Tefekkür aktif — yemin, sinerji ve unvan değiştirebi
 ways.rest.sacredGrove,"Kutsal Koru sığınağı etkin: kamp sıcaklığı, -%75 pusu riski ve Yolların Üzerinde Düşün açıldı."
 ways.druid.nature.spawned,İlerideki vahşi doğa huzursuz: {site}.
 ways.druid.nature.cursedSlain,{site} savaşta düştü; vahşi doğa sessizleşti ama afet arındırılmadı.
+ways.druid.nature.failedHeader,OLAY BAŞARISIZ: {name}
+ways.druid.nature.consequencesHeading,Sonuçlar:
+ways.druid.nature.poacherBeastSaved,Kurtarılan canavar özgür — Vahşi Bağ kurmak için yaklaş.
+ways.druid.nature.poacherBeastLost,Tutsak canavar kaçak avcılar kovulmadan önce öldü.
+ways.druid.nature.sidedAgainst,Vahşi doğaya karşı [{foe}] tarafını tuttun.
+ways.druid.nature.abandoned,Denge yeniden sağlanmadan açıklığı terk ettin.
+ways.druid.nature.leftAlone,Açıklığı rahatsız etmeden bıraktın.
+ways.druid.nature.deedsGain,+{n} Druid Eylemi
+ways.druid.nature.harmonyChange,{delta} Druid Uyumu
+ways.druid.nature.kynarethRep,{delta} Kynareth İtibarı
+ways.druid.nature.noDeeds,Druid dönüm noktası eylemi kazanılmadı
+ways.druid.nature.blightUnpurged,Afet arındırılmadan kaldı

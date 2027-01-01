@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Đang suy ngẫm — có thể đổi lời thề, cộng
 ways.rest.sacredGrove,"Thánh địa Rừng Thiêng đang hoạt động: hơi ấm lửa trại, giảm 75% nguy cơ phục kích và mở khóa Suy ngẫm về Con đường của bạn."
 ways.druid.nature.spawned,Vùng hoang dã phía trước đang hỗn loạn: {site}.
 ways.druid.nature.cursedSlain,"{site} đã ngã xuống trong trận chiến; vùng hoang dã lặng yên, nhưng tai ương vẫn chưa được thanh tẩy."
+ways.druid.nature.failedHeader,SỰ KIỆN THẤT BẠI: {name}
+ways.druid.nature.consequencesHeading,Hậu quả:
+ways.druid.nature.poacherBeastSaved,Con thú được cứu đã tự do — lại gần để kết lập Liên kết Hoang dã.
+ways.druid.nature.poacherBeastLost,Con thú bị giam đã chết trước khi bọn săn trộm bị đánh đuổi.
+ways.druid.nature.sidedAgainst,Bạn đã đứng về phía [{foe}] chống lại thiên nhiên hoang dã.
+ways.druid.nature.abandoned,Bạn đã rời khỏi bãi đất trống trước khi sự cân bằng được khôi phục.
+ways.druid.nature.leftAlone,Bạn đã để yên cho bãi đất trống.
+ways.druid.nature.deedsGain,+{n} Chiến công Druid
+ways.druid.nature.harmonyChange,{delta} Hài hòa Druid
+ways.druid.nature.kynarethRep,{delta} Danh tiếng Kynareth
+ways.druid.nature.noDeeds,Không nhận được chiến công cột mốc Druid nào
+ways.druid.nature.blightUnpurged,Tai ương vẫn chưa được thanh tẩy

@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Час роздумів — можна складати �
 ways.rest.sacredGrove,"Святилище Священного гаю активне: тепло табору, −75% до ризику засідки та доступне «Міркування про свої шляхи»."
 ways.druid.nature.spawned,Попереду неспокій у диких землях: {site}.
 ways.druid.nature.cursedSlain,"{site} поліг у бою; дикі землі затихли, але скверну так і не було очищено."
+ways.druid.nature.failedHeader,ПОДІЯ ПРОВАЛЕНА: {name}
+ways.druid.nature.consequencesHeading,Наслідки:
+ways.druid.nature.poacherBeastSaved,"Врятований звір вільний — підійдіть, щоб укласти Дикий звʼязок."
+ways.druid.nature.poacherBeastLost,"Полонений звір загинув до того, як браконьєрів було прогнано."
+ways.druid.nature.sidedAgainst,Ви стали на бік [{foe}] проти дикої природи.
+ways.druid.nature.abandoned,Ви покинули галявину до відновлення рівноваги.
+ways.druid.nature.leftAlone,Ви залишили галявину у спокої.
+ways.druid.nature.deedsGain,+{n} подвигів друїда
+ways.druid.nature.harmonyChange,{delta} гармонії друїда
+ways.druid.nature.kynarethRep,{delta} репутації у Кинарет
+ways.druid.nature.noDeeds,Ключових подвигів друїда не здобуто
+ways.druid.nature.blightUnpurged,Скверна залишилася неочищеною

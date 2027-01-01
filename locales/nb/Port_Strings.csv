@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Refleksjon aktiv — du kan endre eder, synergier og tiln
 ways.rest.sacredGrove,"Den hellige lundens tilfluktssted er aktivt: leirvarme, -75 % bakholdsrisiko og Reflekter over dine veier låst opp."
 ways.druid.nature.spawned,Villmarken er urolig foran deg: {site}.
 ways.druid.nature.cursedSlain,"{site} falt i kamp; villmarken ble stille, men fordervelsen ble ikke renset."
+ways.druid.nature.failedHeader,HENDELSE MISLYKTES: {name}
+ways.druid.nature.consequencesHeading,Konsekvenser:
+ways.druid.nature.poacherBeastSaved,Det reddede dyret er fritt — gå nærmere for å knytte et Villbånd.
+ways.druid.nature.poacherBeastLost,Det fangede dyret døde før krypskytterne ble drevet bort.
+ways.druid.nature.sidedAgainst,Du tok parti med [{foe}] mot villmarken.
+ways.druid.nature.abandoned,Du forlot lysningen før balansen kunne gjenopprettes.
+ways.druid.nature.leftAlone,Du lot lysningen være i fred.
+ways.druid.nature.deedsGain,+{n} druidegjerninger
+ways.druid.nature.harmonyChange,{delta} druideharmoni
+ways.druid.nature.kynarethRep,{delta} Kynareth-rykte
+ways.druid.nature.noDeeds,Ingen druidemilepælsgjerninger opptjent
+ways.druid.nature.blightUnpurged,Fordervelsen forble urenset

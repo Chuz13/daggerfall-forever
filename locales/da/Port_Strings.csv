@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Refleksion aktiv — du kan ændre eder, synergier og til
 ways.rest.sacredGrove,"Den Hellige Lunds fristed er aktiv: lejrvarm, -75% bagholdsrisiko og Reflektér over dine Veje låst op."
 ways.druid.nature.spawned,Vildmarken er urolig forude: {site}.
 ways.druid.nature.cursedSlain,"{site} faldt i kamp; vildmarken blev stille, selvom fordærvet ikke blev renset."
+ways.druid.nature.failedHeader,BEGIVENHED MISLYKKEDES: {name}
+ways.druid.nature.consequencesHeading,Konsekvenser:
+ways.druid.nature.poacherBeastSaved,Det reddede dyr er frit — gå tættere på for at danne et Vildbånd.
+ways.druid.nature.poacherBeastLost,"Det fangne dyr omkom, før krybskytterne blev drevet væk."
+ways.druid.nature.sidedAgainst,Du stillede dig på side med [{foe}] mod vildmarken.
+ways.druid.nature.abandoned,"Du forlod lysningen, før balancen kunne genoprettes."
+ways.druid.nature.leftAlone,Du lod lysningen være uforstyrret.
+ways.druid.nature.deedsGain,+{n} druidegerninger
+ways.druid.nature.harmonyChange,{delta} druideharmoni
+ways.druid.nature.kynarethRep,{delta} Kynareth-omdømme
+ways.druid.nature.noDeeds,Ingen druide-milepælsgerninger optjent
+ways.druid.nature.blightUnpurged,Fordærvet forblev urenset

@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Спокойствие за размисъл — може
 ways.rest.sacredGrove,"Светилището на Свещената горичка е активно: топлина на лагера, -75% риск от засада и отключено «Размисъл за своите пътища»."
 ways.druid.nature.spawned,Дивите земи са разтревожени напред: {site}.
 ways.druid.nature.cursedSlain,"{site} падна в бой; дивите земи утихнаха, но покварата не беше пречистена."
+ways.druid.nature.failedHeader,СЪБИТИЕТО Е ПРОВАЛЕНО: {name}
+ways.druid.nature.consequencesHeading,Последици:
+ways.druid.nature.poacherBeastSaved,"Спасеният звяр е свободен — приближете се, за да сключите Дива връзка."
+ways.druid.nature.poacherBeastLost,"Плененият звяр загина, преди бракониерите да бъдат прогонени."
+ways.druid.nature.sidedAgainst,Застанахте на страната на [{foe}] срещу дивата природа.
+ways.druid.nature.abandoned,"Напуснахте поляната, преди равновесието да бъде възстановено."
+ways.druid.nature.leftAlone,Оставихте поляната необезпокоявана.
+ways.druid.nature.deedsGain,+{n} друидски дела
+ways.druid.nature.harmonyChange,{delta} хармония на друида
+ways.druid.nature.kynarethRep,{delta} репутация при Кинарет
+ways.druid.nature.noDeeds,Не са получени друидски дела за подвиг
+ways.druid.nature.blightUnpurged,Покварата остана непречистена

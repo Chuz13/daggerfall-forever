@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,瞑想中 — 誓い、シナジー、称号を変更で�
 ways.rest.sacredGrove,聖なる木立の聖域が有効：野営の暖かさ、奇襲リスク-75%、「道を省みる」が解放されました。
 ways.druid.nature.spawned,前方の荒野が乱れています：{site}。
 ways.druid.nature.cursedSlain,{site}は戦いで倒れた。荒野は静まったが、瘴気は浄化されなかった。
+ways.druid.nature.failedHeader,イベント失敗：{name}
+ways.druid.nature.consequencesHeading,結果：
+ways.druid.nature.poacherBeastSaved,救われた獣は自由になった — 近づいて野性の絆を結べます。
+ways.druid.nature.poacherBeastLost,密猟者を追い払う前に、捕らわれた獣が倒れてしまった。
+ways.druid.nature.sidedAgainst,あなたは自然ではなく[{foe}]側に味方した。
+ways.druid.nature.abandoned,均衡を取り戻す前に空き地を去った。
+ways.druid.nature.leftAlone,あなたは空き地に手を出さずに立ち去った。
+ways.druid.nature.deedsGain,ドルイドの功績 +{n}
+ways.druid.nature.harmonyChange,ドルイドの調和 {delta}
+ways.druid.nature.kynarethRep,キナレスの評判 {delta}
+ways.druid.nature.noDeeds,ドルイドの節目の功績は得られなかった
+ways.druid.nature.blightUnpurged,瘴気は浄化されないまま残った

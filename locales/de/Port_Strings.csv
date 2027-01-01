@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Besinnung aktiv — Eide, Synergien und Beiname können g
 ways.rest.sacredGrove,"Heiliger-Hain-Zuflucht aktiv: Lagerwärme, -75 % Hinterhaltsrisiko und »Über deine Wege nachsinnen« freigeschaltet."
 ways.druid.nature.spawned,Die Wildnis voraus ist aufgewühlt: {site}.
 ways.druid.nature.cursedSlain,"{site} fiel im Kampf; die Wildnis verstummt, doch die Verderbnis wurde nicht gereinigt."
+ways.druid.nature.failedHeader,EREIGNIS FEHLGESCHLAGEN: {name}
+ways.druid.nature.consequencesHeading,Konsequenzen:
+ways.druid.nature.poacherBeastSaved,Das gerettete Tier ist frei — nähere dich ihm für ein Wildband.
+ways.druid.nature.poacherBeastLost,"Das gefangene Tier starb, bevor die Wilderer vertrieben wurden."
+ways.druid.nature.sidedAgainst,Du hast dich auf die Seite von [{foe}] gegen die Wildnis gestellt.
+ways.druid.nature.abandoned,"Du hast die Lichtung verlassen, bevor das Gleichgewicht wiederhergestellt war."
+ways.druid.nature.leftAlone,Du hast die Lichtung unberührt gelassen.
+ways.druid.nature.deedsGain,+{n} Druidische Taten
+ways.druid.nature.harmonyChange,{delta} Druidenharmonie
+ways.druid.nature.kynarethRep,{delta} Kynareth-Ruf
+ways.druid.nature.noDeeds,Keine druidischen Meilenstein-Taten erhalten
+ways.druid.nature.blightUnpurged,Die Verderbnis blieb ungereinigt

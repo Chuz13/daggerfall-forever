@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,省思中 — 可更改誓言、协同与称号。
 ways.rest.sacredGrove,圣林庇护所已激活：营地温暖、伏击风险 -75%，并已解锁“省察己道”。
 ways.druid.nature.spawned,前方荒野出现异动：{site}。
 ways.druid.nature.cursedSlain,{site}在战斗中倒下；荒野恢复寂静，但疫害未被净化。
+ways.druid.nature.failedHeader,事件失败：{name}
+ways.druid.nature.consequencesHeading,后果：
+ways.druid.nature.poacherBeastSaved,获救的野兽已重获自由——靠近即可结成荒野羁绊。
+ways.druid.nature.poacherBeastLost,在驱逐偷猎者之前，被困的野兽已经死去。
+ways.druid.nature.sidedAgainst,你站到了[{foe}]一边，对抗荒野。
+ways.druid.nature.abandoned,在恢复平衡之前，你离开了空地。
+ways.druid.nature.leftAlone,你没有打扰这片空地便离开了。
+ways.druid.nature.deedsGain,+{n} 德鲁伊功绩
+ways.druid.nature.harmonyChange,{delta} 德鲁伊和谐度
+ways.druid.nature.kynarethRep,{delta} 凯娜瑞丝声望
+ways.druid.nature.noDeeds,未获得德鲁伊里程碑功绩
+ways.druid.nature.blightUnpurged,疫害未被净化

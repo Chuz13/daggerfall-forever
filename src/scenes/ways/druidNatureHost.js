@@ -18,9 +18,14 @@
 
 import { getPref } from '../../systems/uiPrefs.js';
 import { watersIn } from '../../world/tamriel/tamrielWaters.js';
-import { CRISIS_EVENTS, DRUID_NATURE_EVENT_IDS } from '../../systems/living/crisisRegistry.js';
+import { CRISIS_EVENTS, DRUID_NATURE_EVENT_IDS, resolveCrisisChoiceCheck, getEventDisplayName } from '../../systems/living/crisisRegistry.js';
 import { LivingTamrielConfig } from '../../systems/living/livingConfig.js';
+import { LIVING_ROLL_DEGREE } from '../../systems/living/livingRolls.js';
+import { LIVING_WORDS } from '../../systems/living/livingWords.js';
 import { beginSparEnd } from '../../systems/living/sparSurrender.js';
+import { REGION_FLAGS, turnOnConditionFlag, turnOffConditionFlag } from '../../systems/region/regionConditions.js';
+import { recordWorldEvent } from '../../systems/gameLog.js';
+import { messageBox } from '../../systems/notify.js';
 import { SKILLS, skillValue } from '../../systems/skills.js';
 import { SOUND } from '../../systems/soundClips.js';
 import { templateByIndex, mintCondition, setItemFields } from '../../systems/item/itemTemplates.js';
@@ -37,11 +42,12 @@ import {
   registerWaysCleanupHandler,
 } from '../../systems/ways/waysStore.js';
 import { isWayActive, recordWayDeed, shiftWayHarmony } from '../../systems/ways/waysCore.js';
-import { activeDruidFormId } from '../../systems/ways/druidForms.js';
+import { activeDruidFormId, canConsecrateGrove } from '../../systems/ways/druidForms.js';
 import {
   DRUID_WILDCRAFT_TEMPLATES,
   BOTANICAL_FAMILIES,
   consumeLivingPoultice,
+  consumeSacredGroveSeed,
 } from '../../systems/ways/druidWildcraft.js';
 import { wildBondCap, canBondWildBeast, bondWildBeast } from '../../systems/ways/wildBond.js';
 
@@ -315,8 +321,54 @@ export function buildCursedBeastInteractSpec(ctx) {
   return { lines, options };
 }
 
+/**
+ * Formats clickable Living-Tamriel-style outcome card rows for Nature Defense events
+ * (both Success and Failure outcomes with clear bulleted consequences).
+ * @param {{
+ *   eventName: string,
+ *   failed?: boolean,
+ *   summaryLine: string,
+ *   extraLines?: string[],
+ *   consequenceLines?: string[],
+ * }} opts
+ */
+export function buildNatureOutcomeRows({
+  eventName,
+  failed = false,
+  summaryLine,
+  extraLines = [],
+  consequenceLines = [],
+}) {
+  const rows = [
+    failed
+      ? t('ways.druid.nature.failedHeader', 'EVENT FAILED: {name}', { name: eventName })
+      : LIVING_WORDS.eventResolvedHeader(eventName),
+    summaryLine,
+  ];
+  for (const line of extraLines) {
+    if (line) rows.push(line);
+  }
+  const items = consequenceLines.filter(Boolean);
+  if (items.length > 0) {
+    rows.push('');
+    rows.push(
+      failed
+        ? t('ways.druid.nature.consequencesHeading', 'Consequences:')
+        : LIVING_WORDS.eventRewardsHeading(),
+    );
+    for (const item of items) rows.push(`• ${item}`);
+  }
+  return rows;
+}
+
 /** Active sector site lead for Notice Boards (*Whisper of the Wilds*) & Kynareth priests. */
-/** @type {Map<string, { id: string, eventId: string, px: number, py: number, region: number, sector: string, pos: number[]|null, title: string, resolved: boolean, actors: any[], hostiles: any[], _spawned: boolean, _spawning: boolean, light: any }>} */
+/** @type {Map<string, {
+ *   id: string, eventId: string, px: number, py: number, region: number, sector: string,
+ *   pos: number[]|null, title: string, resolved: boolean, actors: any[],
+ *   defenders: any[], attackers: any[], allies: any[], hostiles: any[],
+ *   stance: string|null, choiceOpened: boolean, selectedChoice: any|null,
+ *   _spawned: boolean, _spawning: boolean, light: any,
+ * }>} */
 const _sectorSites = new Map();
 
 export function getActiveNatureSiteForRegion(regionIndex) {
@@ -363,6 +415,10 @@ export function buildWhisperOfWildsNoticeCard(regionIndex) {
  *   removeFoe?: (foe: any) => void,
  *   addLight?: (lightObj: any) => void,
  *   removeLight?: (lightObj: any) => void,
+ *   openChoice?: (spec: any) => void,
+ *   showNotice?: (rows: string[], opts?: any) => any,
+ *   playSound?: (clip: number, opts?: any) => void,
+ *   noticeDelayS?: number,
  *   isOnline?: () => boolean,
  *   isOceanAt?: (px: number, py: number) => boolean,
  *   say?: (msg: string, seconds?: number) => void,
@@ -370,6 +426,9 @@ export function buildWhisperOfWildsNoticeCard(regionIndex) {
  */
 export function createDruidNatureHost(deps = {}) {
   const _cleanupKey = `druidNatureHost:${Math.random().toString(36).slice(2, 8)}`;
+  const noticeDelayS = Number.isFinite(deps.noticeDelayS) ? Math.max(0, Number(deps.noticeDelayS)) : 0.55;
+  /** @type {{ rows: string[], delayLeftS: number, minDisplayMs: number }|null} */
+  let _pendingNotice = null;
 
   function groundYAt(wx, wz, fallbackY = 0) {
     const gy = typeof deps.heightAt === 'function' ? deps.heightAt(wx, wz) : NaN;
@@ -381,6 +440,326 @@ export function createDruidNatureHost(deps = {}) {
       deps.removeLight?.(site.light);
       site.light = null;
     }
+  }
+
+  function fmtSigned(n) {
+    const v = Math.trunc(Number(n) || 0);
+    return v > 0 ? `+${v}` : String(v);
+  }
+
+  function dispatchNotice(rows, minDisplayMs = 400) {
+    if (typeof deps.showNotice === 'function') {
+      deps.showNotice(rows, { minDisplayMs });
+    } else if (typeof deps.openChoice === 'function') {
+      messageBox(rows);
+    }
+  }
+
+  function presentNatureNotice(rows, { immediate = false } = {}) {
+    if (!Array.isArray(rows) || rows.length === 0) return;
+    const cleaned = [];
+    for (const r of rows) {
+      if (r === '' && cleaned.length > 0 && cleaned[cleaned.length - 1] !== '') cleaned.push('');
+      else if (typeof r === 'string' && r.length > 0) cleaned.push(r);
+    }
+    while (cleaned.length > 0 && cleaned[cleaned.length - 1] === '') cleaned.pop();
+    if (cleaned.length === 0) return;
+    recordWorldEvent('living', cleaned.filter(Boolean).join(' — '));
+    if (immediate || noticeDelayS <= 0) {
+      dispatchNotice(cleaned, immediate ? 250 : 400);
+      return;
+    }
+    _pendingNotice = { rows: cleaned, delayLeftS: noticeDelayS, minDisplayMs: 400 };
+  }
+
+  function closestLiveActor(fromFeet, pool) {
+    if (!Array.isArray(pool) || pool.length === 0) return null;
+    let best = null;
+    let bestD = Infinity;
+    for (const cand of pool) {
+      if (!cand || cand.dead || cand._gone || cand._cursedBeastCeasefire || cand._cursedBeastCleansed) continue;
+      const fp = cand.ai?.feet ?? cand.feet ?? cand.pos;
+      if (!fromFeet || !fp || fromFeet.length < 3 || fp.length < 3) return cand;
+      const d = Math.hypot(fp[0] - fromFeet[0], fp[2] - fromFeet[2]);
+      if (d < bestD) { bestD = d; best = cand; }
+    }
+    return best;
+  }
+
+  /** Assigns canonical Living Tamriel team flags for friendly-fire protection & infighting. */
+  function setActorTeam(rec, role, { passiveAlly = false } = {}) {
+    if (!rec || !rec.entity || !rec.ai) return;
+    if (role === 'ally') {
+      rec.allied = true;
+      rec.shipmate = true;
+      rec._naturePassiveAlly = Boolean(passiveAlly);
+      rec.entity.team = 'PlayerAlly';
+      rec.entity.mobileTeam = 'PlayerAlly';
+      rec.entity.skirmishNeutralToPlayer = true;
+      rec.entity.skirmishForceInfighting = !passiveAlly;
+      if (passiveAlly) {
+        rec.ai.isHostile = false;
+        rec.ai.detected = false;
+        rec.ai.target = null;
+        rec.ai.secondaryTarget = null;
+        rec.ai.targetSenses = null;
+        rec.ai.idle = true;
+      }
+      return;
+    }
+    if (role === 'enemy') {
+      rec.allied = false;
+      rec.shipmate = false;
+      rec._naturePassiveAlly = false;
+      rec.entity.team = 'PlayerEnemy';
+      rec.entity.mobileTeam = 'PlayerEnemy';
+      rec.entity.skirmishNeutralToPlayer = false;
+      rec.entity.skirmishForceInfighting = true;
+      rec.ai.isHostile = true;
+      rec.ai.detected = true;
+      return;
+    }
+    // standoff / peace
+    rec.allied = false;
+    rec.shipmate = false;
+    rec._naturePassiveAlly = false;
+    rec.entity.team = 'SkirmishPeace';
+    rec.entity.mobileTeam = 'SkirmishPeace';
+    rec.entity.suppressInfighting = true;
+    rec.entity.skirmishNeutralToPlayer = true;
+    rec.entity.skirmishForceInfighting = false;
+    rec.ai.isHostile = false;
+    rec.ai.detected = false;
+    rec.ai.target = null;
+    rec.ai.secondaryTarget = null;
+    rec.ai.targetSenses = null;
+    rec.ai.idle = true;
+  }
+
+  function calmSurvivors(list, keepAlly = true) {
+    for (const u of list) {
+      if (!u || u.dead || u._gone || !u.entity || !u.ai) continue;
+      if (keepAlly) {
+        u.allied = true;
+        u.shipmate = true;
+        u.entity.team = 'PlayerAlly';
+        u.entity.mobileTeam = 'PlayerAlly';
+      }
+      u.entity.skirmishNeutralToPlayer = true;
+      u.entity.skirmishForceInfighting = false;
+      u.ai.isHostile = false;
+      u.ai.detected = false;
+      u.ai.target = null;
+      u.ai.secondaryTarget = null;
+      u.ai.targetSenses = null;
+      u.ai.idle = true;
+    }
+  }
+
+  function retargetNatureActors(site) {
+    if (!site || site.resolved) return;
+    const player = deps.playerEntity?.() ?? null;
+    const stance = site.stance;
+    if (stance === 'standoff' || stance === 'peace' || stance === 'neutral' || !stance) return;
+
+    const liveAllies = site.allies.filter((a) => a && !a.dead && !a._gone);
+    const liveHostiles = site.hostiles.filter((h) => h && !h.dead && !h._gone && !h._cursedBeastCleansed);
+
+    if (stance === 'both_hostile') {
+      for (const f of liveHostiles) {
+        if (f._cursedBeastCeasefire || !f.ai) continue;
+        f.ai.isHostile = true;
+        f.ai.detected = true;
+        f.ai.target = player;
+        f.ai.targetSenses = player;
+      }
+      return;
+    }
+
+    for (const a of liveAllies) {
+      if (!a.ai || a._naturePassiveAlly) continue;
+      const cur = a.ai.target;
+      const needNew = !cur || cur.dead || cur._gone || cur === player || cur._cursedBeastCeasefire || cur._cursedBeastCleansed || site.allies.includes(cur);
+      const tgt = needNew ? closestLiveActor(a.ai.feet ?? a.feet, liveHostiles) : cur;
+      a.ai.target = tgt;
+      a.ai.targetSenses = tgt;
+      a.ai.isHostile = Boolean(tgt);
+      a.ai.detected = Boolean(tgt);
+    }
+
+    const activeAllies = liveAllies.filter((a) => !a._naturePassiveAlly);
+    for (const h of liveHostiles) {
+      if (!h.ai || h._cursedBeastCeasefire) continue;
+      h.ai.isHostile = true;
+      h.ai.detected = true;
+      const cur = h.ai.target;
+      if (!cur || cur.dead || cur._gone || site.hostiles.includes(cur)) {
+        const tgt = closestLiveActor(h.ai.feet ?? h.feet, activeAllies) || player;
+        h.ai.target = tgt;
+        h.ai.targetSenses = tgt;
+      }
+    }
+  }
+
+  function applyNatureStance(site, stance, choice = null) {
+    if (!site) return;
+    site.selectedChoice = choice ?? site.selectedChoice ?? null;
+
+    if (stance === 'attackers' && site.eventId === 'EVT_DRUID_CURSED_BEAST') {
+      site.stance = 'hunt_alpha';
+      site.allies = [];
+      site.hostiles = [...site.attackers];
+      for (const d of site.defenders) setActorTeam(d, 'peace');
+      for (const a of site.attackers) setActorTeam(a, 'enemy');
+      retargetNatureActors(site);
+      return;
+    }
+
+    site.stance = stance;
+    if (stance === 'defenders') {
+      site.allies = [...site.defenders];
+      site.hostiles = [...site.attackers];
+      const passiveDef = site.eventId === 'EVT_DRUID_POACHER_CAMP';
+      for (const d of site.defenders) setActorTeam(d, 'ally', { passiveAlly: passiveDef });
+      for (const a of site.attackers) setActorTeam(a, 'enemy');
+    } else if (stance === 'attackers') {
+      site.allies = [...site.attackers];
+      site.hostiles = [...site.defenders];
+      for (const a of site.attackers) setActorTeam(a, 'ally');
+      for (const d of site.defenders) setActorTeam(d, 'enemy');
+    } else if (stance === 'both_hostile') {
+      site.allies = [];
+      site.hostiles = [...site.defenders, ...site.attackers];
+      for (const f of site.hostiles) setActorTeam(f, 'enemy');
+    } else {
+      site.allies = [];
+      site.hostiles = [];
+      for (const d of site.defenders) setActorTeam(d, 'peace');
+      for (const a of site.attackers) setActorTeam(a, 'peace');
+    }
+    retargetNatureActors(site);
+  }
+
+  function recordGroveProgress(site, entity, deedsAmount, harmonyDelta, kynarethDelta, extraRewardLines = [], { skipDeedsHarmony = false } = {}) {
+    if (!skipDeedsHarmony) {
+      if (entity) {
+        entity.factionRep ??= {};
+        if (kynarethDelta) {
+          entity.factionRep[35] = (Number(entity.factionRep[35]) || 0) + kynarethDelta;
+          extraRewardLines.push(t('ways.druid.nature.kynarethRep', '{delta} Kynareth Reputation', { delta: fmtSigned(kynarethDelta) }));
+        }
+        if (site.eventId === 'EVT_DRUID_BLIGHTED_GROVE' && entity.regionConditions && kynarethDelta > 0) {
+          turnOffConditionFlag(entity.regionConditions, site.region, REGION_FLAGS.BadHarvest);
+          turnOnConditionFlag(entity.regionConditions, site.region, REGION_FLAGS.PlagueEnding, Math.random);
+        }
+      }
+      if (deedsAmount > 0) {
+        const wd = getWayData('druid');
+        if (wd) {
+          wd.natureDeeds = (Number(wd.natureDeeds) || 0) + 1;
+          if (Array.isArray(wd.tendedGroves) && !wd.tendedGroves.includes(site.id)) {
+            wd.tendedGroves.push(site.id);
+            if (wd.tendedGroves.length > 16) wd.tendedGroves.shift();
+          }
+        }
+        recordWayDeed('druid', { bucket: 'milestone', amount: deedsAmount, entity });
+        extraRewardLines.push(t('ways.druid.nature.deedsGain', '+{n} Druid Deeds', { n: deedsAmount }));
+      }
+      if (harmonyDelta) {
+        shiftWayHarmony('druid', harmonyDelta, { entity });
+        extraRewardLines.push(t('ways.druid.nature.harmonyChange', '{delta} Druid Harmony', { delta: fmtSigned(harmonyDelta) }));
+      }
+      notifyWaysChanged();
+    }
+  }
+
+  function openNatureChoice(site) {
+    if (!site || site.resolved || typeof deps.openChoice !== 'function') return false;
+    const def = CRISIS_EVENTS.find((e) => e.id === site.eventId);
+    if (!def || typeof def.getChoices !== 'function') return false;
+
+    const player = deps.playerEntity?.() ?? null;
+    const names = typeof def.getFactionNames === 'function' ? def.getFactionNames() : { f1: 'Defenders', f2: 'Attackers' };
+    const eventName = getEventDisplayName(def) || site.title;
+    const rawChoices = def.getChoices(names.f1, names.f2);
+
+    const options = rawChoices.map((c, idx) => ({
+      code: `Digit${idx + 1}`,
+      label: c.text,
+      action: () => {
+        if (site.resolved) return;
+        if (def.id === 'EVT_DRUID_BLIGHTED_GROVE' && c.druidPacifistCleanse) {
+          const gate = canConsecrateGrove(player);
+          if (!gate.ok) {
+            deps.say?.(gate.message, 5);
+            return;
+          }
+        }
+        if (c.stance === 'neutral') {
+          applyNatureStance(site, 'neutral', c);
+          resolveSite(site.id, player, { outcome: 'neutral', silent: true });
+          presentNatureNotice(
+            buildNatureOutcomeRows({
+              eventName,
+              failed: false,
+              summaryLine: t('ways.druid.nature.leftAlone', 'You left the clearing undisturbed.'),
+              consequenceLines: [t('ways.druid.nature.noDeeds', 'No Druid milestone deeds earned')],
+            }),
+            { immediate: true },
+          );
+          return;
+        }
+        if (c.stance === 'peace') {
+          const formNow = activeDruidFormId(player);
+          const hasGroveSeed = Array.isArray(player?.items) &&
+            player.items.some((it) => it && !it.questItem && it.templateIndex === DRUID_WILDCRAFT_TEMPLATES.sacredGroveSeed);
+          const usedGroveSeed = Boolean(c.druidPacifistCleanse && formNow !== 'spriggan' && hasGroveSeed);
+          const autoPassDruid = Boolean(
+            (c.bearAutoPass && formNow === 'bear') ||
+            (c.druidPacifistCleanse && (formNow === 'spriggan' || hasGroveSeed)),
+          );
+          const checkRes = autoPassDruid
+            ? {
+                hasSkillCheck: false,
+                degree: LIVING_ROLL_DEGREE.SUCCESS,
+                passed: true,
+                hostileToPlayer: false,
+              }
+            : resolveCrisisChoiceCheck(player, c, { regionIndex: site.region, rng: Math.random });
+
+          if (checkRes.hasSkillCheck && !checkRes.passed) {
+            const score = checkRes.rollResult?.totalScore ?? 50;
+            const dc = checkRes.rollResult?.targetScore ?? c.skillCheck?.target ?? 50;
+            if (checkRes.hostileToPlayer) {
+              applyNatureStance(site, 'both_hostile', c);
+              deps.say?.(LIVING_WORDS.rollCriticalFailure(score, dc), 5);
+            } else {
+              applyNatureStance(site, 'defenders', c);
+              deps.say?.(LIVING_WORDS.rollFailure(score, dc), 5);
+            }
+            return;
+          }
+          applyNatureStance(site, 'peace', c);
+          resolveSite(site.id, player, {
+            outcome: 'peace',
+            usedGroveSeed,
+            kynarethDelta: Number(c.kynarethRep ?? 6),
+            f1Name: names.f1,
+            f2Name: names.f2,
+            immediate: true,
+          });
+          return;
+        }
+        applyNatureStance(site, c.stance === 'attackers' ? 'attackers' : 'defenders', c);
+      },
+    }));
+
+    deps.playSound?.(SOUND.DrawWeapon ?? 0);
+    deps.openChoice({
+      lines: [eventName, `${names.f1} — ${names.f2}`],
+      options,
+    });
+    return true;
   }
 
   function pickDruidEventDef(eventId = null, seed = 0) {
@@ -405,8 +784,8 @@ export function createDruidNatureHost(deps = {}) {
     site._spawning = true;
     site.pos[1] = groundYAt(site.pos[0], site.pos[2], site.pos[1]);
 
-    const ringPos = (index, total, radius = 5.5) => {
-      const ang = (index / Math.max(1, total)) * Math.PI * 2 + 0.4;
+    const ringPos = (index, total, radius = 5.5, offsetAng = 0.4) => {
+      const ang = (index / Math.max(1, total)) * Math.PI * 2 + offsetAng;
       const wx = site.pos[0] + Math.cos(ang) * radius;
       const wz = site.pos[2] + Math.sin(ang) * radius;
       return [wx, groundYAt(wx, wz, site.pos[1]), wz];
@@ -418,7 +797,7 @@ export function createDruidNatureHost(deps = {}) {
     const atkPool = Array.isArray(def.attackersPool) && def.attackersPool.length ? def.attackersPool : [1];
     for (let i = 0; i < atkCount; i++) {
       const mobileType = atkPool[i % atkPool.length];
-      const pt = ringPos(i, atkCount, site.eventId === 'EVT_DRUID_CURSED_BEAST' ? 2.0 : 5.5);
+      const pt = ringPos(i, atkCount, site.eventId === 'EVT_DRUID_CURSED_BEAST' ? 2.5 : 6.0, 0.4);
       promises.push(
         Promise.resolve(deps.spawnFoe(mobileType, pt, { from: 'ways:druidNature', livingSiteKind: site.eventId }))
           .then((rec) => {
@@ -431,8 +810,35 @@ export function createDruidNatureHost(deps = {}) {
               rec.entity.health = rec.entity.maxHealth;
               rec._isCursedBeastAlpha = true;
             }
+            rec._natureInitialHp = Number(rec.entity.health) || 1;
             site.actors.push(rec);
-            site.hostiles.push(rec);
+            site.attackers.push(rec);
+          })
+          .catch(() => {}),
+      );
+    }
+
+    const defPool = Array.isArray(def.defendersPool) ? def.defendersPool : [];
+    if (defPool.length > 0) {
+      const defType = defPool[0];
+      const defPt = site.eventId === 'EVT_DRUID_POACHER_CAMP'
+        ? [site.pos[0], site.pos[1], site.pos[2]]
+        : ringPos(0, 1, 3.5, Math.PI);
+      promises.push(
+        Promise.resolve(deps.spawnFoe(defType, defPt, { from: 'ways:druidNature', livingSiteKind: site.eventId }))
+          .then((rec) => {
+            if (!rec || !rec.ai || !rec.entity || site.resolved) return;
+            if (site.eventId === 'EVT_DRUID_POACHER_CAMP') {
+              const baseHp = Math.max(1, Number(rec.entity.maxHealth) || Number(rec.entity.health) || 60);
+              rec.entity.maxHealth = Math.round(baseHp * 1.5);
+              rec.entity.health = rec.entity.maxHealth;
+              rec._poacherRescued = true;
+            }
+            rec.livingSiteKind = site.eventId;
+            rec._druidNatureSiteId = site.id;
+            rec._natureInitialHp = Number(rec.entity.health) || 1;
+            site.actors.push(rec);
+            site.defenders.push(rec);
           })
           .catch(() => {}),
       );
@@ -445,43 +851,20 @@ export function createDruidNatureHost(deps = {}) {
       );
       site.light = blightLight;
       deps.addLight?.(blightLight);
-    } else if (site.eventId === 'EVT_DRUID_POACHER_CAMP' && Array.isArray(def.defendersPool) && def.defendersPool.length > 0) {
-      const beastType = def.defendersPool[0];
-      const pt = [site.pos[0], site.pos[1], site.pos[2]];
-      promises.push(
-        Promise.resolve(deps.spawnFoe(beastType, pt, { from: 'ways:druidNature', livingSiteKind: site.eventId }))
-          .then((rec) => {
-            if (!rec || !rec.ai || !rec.entity || site.resolved) return;
-            rec.ai.isHostile = false;
-            rec.ai.target = null;
-            rec._poacherRescued = true;
-            rec.livingSiteKind = 'EVT_DRUID_POACHER_CAMP';
-            rec._druidNatureSiteId = site.id;
-            site.actors.push(rec);
-          })
-          .catch(() => {}),
-      );
-    } else if (site.eventId === 'EVT_DRUID_ENCROACHMENT' && Array.isArray(def.defendersPool) && def.defendersPool.length > 0) {
-      const allyType = def.defendersPool[0];
-      const pt = ringPos(0, 1, 3.0);
-      promises.push(
-        Promise.resolve(deps.spawnFoe(allyType, pt, { from: 'ways:druidNature', livingSiteKind: site.eventId }))
-          .then((rec) => {
-            if (!rec || !rec.ai || !rec.entity || site.resolved) return;
-            rec.ai.isHostile = false;
-            rec.allied = true;
-            rec.livingSiteKind = 'EVT_DRUID_ENCROACHMENT';
-            rec._druidNatureSiteId = site.id;
-            site.actors.push(rec);
-          })
-          .catch(() => {}),
-      );
     }
 
     return Promise.allSettled(promises).then(() => {
       site._spawning = false;
       site._spawned = true;
-      if (!site.resolved && site.actors.length > 0) {
+      if (site.resolved) return;
+      if (typeof deps.openChoice === 'function') {
+        applyNatureStance(site, 'standoff');
+      } else {
+        // Headless / non-interactive hosts default cleanly to defending the wilds
+        site.choiceOpened = true;
+        applyNatureStance(site, 'defenders');
+      }
+      if (site.actors.length > 0) {
         deps.say?.(t('ways.druid.nature.spawned', 'Wilds disturbed ahead: {site}.', { site: site.title }), 5);
       }
     });
@@ -558,7 +941,13 @@ export function createDruidNatureHost(deps = {}) {
       title: def.name,
       resolved: false,
       actors: [],
+      defenders: [],
+      attackers: [],
+      allies: [],
       hostiles: [],
+      stance: null,
+      choiceOpened: false,
+      selectedChoice: null,
       _spawned: false,
       _spawning: false,
       light: null,
@@ -570,42 +959,164 @@ export function createDruidNatureHost(deps = {}) {
     return site;
   }
 
-  /** Marks a Nature Defense site cleansed/resolved and awards milestone Druid deeds. */
+  /** Marks a Nature Defense site resolved/failed, awards or deducts progress, and shows an LT-style outcome card. */
   function resolveSite(sectorOrId, entity = deps.playerEntity?.(), opts = {}) {
     for (const [k, s] of _sectorSites.entries()) {
       if (k === sectorOrId || s.id === sectorOrId) {
         if (s.resolved) return false;
         s.resolved = true;
         cleanupSiteVisuals(s);
+        if (opts.silent) return true;
+
+        const def = CRISIS_EVENTS.find((e) => e.id === s.eventId);
+        const names = def && typeof def.getFactionNames === 'function' ? def.getFactionNames() : { f1: 'Defenders', f2: 'Attackers' };
+        const eventName = def ? (getEventDisplayName(def) || s.title) : s.title;
+        const consequences = [];
+        const extraLines = [];
+
         if (opts.alreadyAwarded) {
+          if (opts.herb?.name) consequences.push(opts.herb.name);
+          if (opts.beast?.name) consequences.push(opts.beast.name);
+          consequences.push(t('ways.druid.nature.deedsGain', '+{n} Druid Deeds', { n: 50 }));
+          const hDelta = opts.outcome === 'bonded' ? 8 : 10;
+          consequences.push(t('ways.druid.nature.harmonyChange', '{delta} Druid Harmony', { delta: fmtSigned(hDelta) }));
+          const kDelta = opts.outcome === 'bonded' ? 4 : 6;
+          consequences.push(t('ways.druid.nature.kynarethRep', '{delta} Kynareth Reputation', { delta: fmtSigned(kDelta) }));
+          deps.playSound?.(SOUND.LevelUp);
+          presentNatureNotice(
+            buildNatureOutcomeRows({
+              eventName,
+              failed: false,
+              summaryLine: t('ways.druid.nature.resolved', 'Balance returns to {site}; the wilds breathe easier.', { site: s.title }),
+              extraLines,
+              consequenceLines: consequences,
+            }),
+            { immediate: Boolean(opts.immediate) },
+          );
           return true;
         }
+
+        if (opts.outcome === 'abandoned') {
+          recordGroveProgress(s, entity, 0, -4, 0, consequences);
+          consequences.push(t('ways.druid.nature.noDeeds', 'No Druid milestone deeds earned'));
+          presentNatureNotice(
+            buildNatureOutcomeRows({
+              eventName,
+              failed: true,
+              summaryLine: t('ways.druid.nature.abandoned', 'You abandoned the clearing before balance could be restored.'),
+              consequenceLines: consequences,
+            }),
+            { immediate: true },
+          );
+          return true;
+        }
+
+        if (opts.outcome === 'poacher_beast_lost') {
+          calmSurvivors(s.allies, true);
+          recordGroveProgress(s, entity, 0, -6, 0, consequences);
+          consequences.push(t('ways.druid.nature.noDeeds', 'No Druid milestone deeds earned'));
+          presentNatureNotice(
+            buildNatureOutcomeRows({
+              eventName,
+              failed: true,
+              summaryLine: t('ways.druid.nature.poacherBeastLost', 'The captive beast perished before the poachers were driven off.'),
+              consequenceLines: consequences,
+            }),
+            { immediate: Boolean(opts.immediate) },
+          );
+          return true;
+        }
+
+        if (opts.outcome === 'betrayal') {
+          calmSurvivors(s.allies, true);
+          const gold = Number(s.selectedChoice?.goldReward) || 0;
+          if (gold > 0 && entity) {
+            entity.goldPieces = (Number(entity.goldPieces) || 0) + gold;
+            consequences.push(LIVING_WORDS.notifyGoldGained(gold));
+          }
+          recordGroveProgress(s, entity, 0, -8, -6, consequences);
+          consequences.push(t('ways.druid.nature.noDeeds', 'No Druid milestone deeds earned'));
+          presentNatureNotice(
+            buildNatureOutcomeRows({
+              eventName,
+              failed: true,
+              summaryLine: t('ways.druid.nature.sidedAgainst', 'You sided with [{foe}] against the wilds.', { foe: names.f2 }),
+              consequenceLines: consequences,
+            }),
+            { immediate: Boolean(opts.immediate) },
+          );
+          return true;
+        }
+
+        if (opts.outcome === 'hunt_alpha') {
+          const gold = Number(s.selectedChoice?.goldReward) || 130;
+          if (gold > 0 && entity) {
+            entity.goldPieces = (Number(entity.goldPieces) || 0) + gold;
+            consequences.push(LIVING_WORDS.notifyGoldGained(gold));
+          }
+          recordGroveProgress(s, entity, 0, -6, -5, consequences);
+          consequences.push(t('ways.druid.nature.blightUnpurged', 'Blight remained unpurged'));
+          presentNatureNotice(
+            buildNatureOutcomeRows({
+              eventName,
+              failed: true,
+              summaryLine: t('ways.druid.nature.cursedSlain', '{site} fell in battle; the wilds grow quiet, though the blight was not cleansed.', { site: s.title }),
+              consequenceLines: consequences,
+            }),
+            { immediate: Boolean(opts.immediate) },
+          );
+          return true;
+        }
+
         if (opts.slainWithoutCleanse) {
-          const wd = getWayData('druid');
-          if (wd) {
-            wd.natureDeeds = (Number(wd.natureDeeds) || 0) + 1;
-            if (Array.isArray(wd.tendedGroves) && !wd.tendedGroves.includes(s.id)) {
-              wd.tendedGroves.push(s.id);
-              if (wd.tendedGroves.length > 16) wd.tendedGroves.shift();
-            }
-          }
-          recordWayDeed('druid', { bucket: 'milestone', amount: 25, entity });
-          notifyWaysChanged();
-          deps.say?.(t('ways.druid.nature.cursedSlain', '{site} fell in battle; the wilds grow quiet, though the blight was not cleansed.', { site: s.title }), 5);
+          recordGroveProgress(s, entity, 25, -4, 0, consequences);
+          consequences.push(t('ways.druid.nature.blightUnpurged', 'Blight remained unpurged'));
+          const msg = t('ways.druid.nature.cursedSlain', '{site} fell in battle; the wilds grow quiet, though the blight was not cleansed.', { site: s.title });
+          deps.say?.(msg, 5);
+          presentNatureNotice(
+            buildNatureOutcomeRows({
+              eventName,
+              failed: true,
+              summaryLine: msg,
+              consequenceLines: consequences,
+            }),
+            { immediate: Boolean(opts.immediate) },
+          );
           return true;
         }
-        const wd = getWayData('druid');
-        if (wd) {
-          wd.natureDeeds = (Number(wd.natureDeeds) || 0) + 1;
-          if (Array.isArray(wd.tendedGroves) && !wd.tendedGroves.includes(s.id)) {
-            wd.tendedGroves.push(s.id);
-            if (wd.tendedGroves.length > 16) wd.tendedGroves.shift();
-          }
+
+        // Victory / Peace outcome
+        calmSurvivors(s.allies, true);
+        if (opts.usedGroveSeed && consumeSacredGroveSeed(entity)) {
+          consequences.push(t('ways.druid.nature.seedSpent', 'Planted 1× Sacred Grove Seed'));
         }
-        recordWayDeed('druid', { bucket: 'milestone', amount: 50, entity });
-        shiftWayHarmony('druid', 8, { entity });
-        notifyWaysChanged();
+        const gold = opts.outcome === 'peace' ? 0 : (Number(s.selectedChoice?.goldReward) || 0);
+        if (gold > 0 && entity) {
+          entity.goldPieces = (Number(entity.goldPieces) || 0) + gold;
+          consequences.push(LIVING_WORDS.notifyGoldGained(gold));
+        }
+        if (s.eventId === 'EVT_DRUID_POACHER_CAMP' && s.defenders.some((d) => d && !d.dead && !d._gone)) {
+          extraLines.push(t('ways.druid.nature.poacherBeastSaved', 'The rescued beast stands free — approach to form a Wild-Bond.'));
+        }
+        const kynRep = Number.isFinite(opts.kynarethDelta) ? Number(opts.kynarethDelta) : 6;
+        recordGroveProgress(s, entity, 50, 8, kynRep, consequences);
+        const summaryLine = opts.outcome === 'peace'
+          ? LIVING_WORDS.eventResolvedPeace(opts.f1Name ?? names.f1, opts.f2Name ?? names.f2)
+          : (s.allies.some((a) => a && !a.dead && !a._gone)
+              ? LIVING_WORDS.eventResolvedVictory(names.f1)
+              : t('ways.druid.nature.resolved', 'Balance returns to {site}; the wilds breathe easier.', { site: s.title }));
+        deps.playSound?.(SOUND.GoldCoins ?? SOUND.LevelUp);
         deps.say?.(t('ways.druid.nature.resolved', 'Balance returns to {site}; the wilds breathe easier.', { site: s.title }));
+        presentNatureNotice(
+          buildNatureOutcomeRows({
+            eventName,
+            failed: false,
+            summaryLine,
+            extraLines,
+            consequenceLines: consequences,
+          }),
+          { immediate: Boolean(opts.immediate) },
+        );
         return true;
       }
     }
@@ -660,14 +1171,26 @@ export function createDruidNatureHost(deps = {}) {
 
   let _lastLazyRetryMs = -Infinity;
   let _lastResolveCheckMs = -Infinity;
+  let _lastRetargetMs = -Infinity;
 
   function tick(dt, frameCtx = {}) {
     if (frameCtx.paused || !(dt > 0) || !druidNatureEventsOn() || deps.isOnline?.()) return;
+    if (_pendingNotice) {
+      _pendingNotice.delayLeftS -= dt;
+      if (_pendingNotice.delayLeftS <= 0) {
+        const n = _pendingNotice;
+        _pendingNotice = null;
+        dispatchNotice(n.rows, n.minDisplayMs);
+      }
+    }
+
     const nowMs = Number.isFinite(frameCtx.nowMs) ? Number(frameCtx.nowMs) : Date.now();
     const pPos = deps.playerPos?.() ?? null;
     const curMode = deps.mode?.() ?? 'exterior';
     const checkResolve = nowMs - _lastResolveCheckMs >= 500;
     if (checkResolve) _lastResolveCheckMs = nowMs;
+    const doRetarget = nowMs - _lastRetargetMs >= 350;
+    if (doRetarget) _lastRetargetMs = nowMs;
 
     for (const s of _sectorSites.values()) {
       if (s.resolved) continue;
@@ -685,20 +1208,58 @@ export function createDruidNatureHost(deps = {}) {
           if (Number.isFinite(gy)) s.pos = [cx, gy, cz];
         }
       }
+      const dist = (s.pos && pPos && pPos.length >= 3 && Number.isFinite(pPos[0]) && Number.isFinite(pPos[2]))
+        ? Math.hypot(s.pos[0] - pPos[0], s.pos[2] - pPos[2])
+        : Infinity;
+
       // Physical proximity spawn in exterior
-      if (!s._spawned && !s._spawning && s.pos && curMode === 'exterior' && pPos && pPos.length >= 3 && Number.isFinite(pPos[0]) && Number.isFinite(pPos[2])) {
-        if (Math.hypot(s.pos[0] - pPos[0], s.pos[2] - pPos[2]) <= 85) {
-          spawnSiteActors(s);
+      if (!s._spawned && !s._spawning && s.pos && curMode === 'exterior' && dist <= 85) {
+        spawnSiteActors(s);
+      }
+
+      // Standoff early-strike auto-lock OR 18m ChoiceWindow prompt
+      if (s._spawned && !s.choiceOpened && s.stance === 'standoff') {
+        const atkHit = s.attackers.some((a) => a && (a.dead || (Number(a.entity?.health) || 0) < (a._natureInitialHp ?? 1)));
+        const defHit = s.defenders.some((d) => d && (d.dead || (Number(d.entity?.health) || 0) < (d._natureInitialHp ?? 1)));
+        if (atkHit) {
+          s.choiceOpened = true;
+          applyNatureStance(s, 'defenders');
+        } else if (defHit) {
+          s.choiceOpened = true;
+          applyNatureStance(s, 'attackers');
+        } else if (dist <= 18 && typeof deps.openChoice === 'function') {
+          s.choiceOpened = true;
+          openNatureChoice(s);
         }
       }
-      // Auto-resolve check (throttled 500ms)
-      if (checkResolve && s._spawned && s.hostiles.length > 0 && s.hostiles.every((a) => !a || a.dead || a._gone || a._cursedBeastCleansed)) {
-        if (s.eventId === 'EVT_DRUID_CURSED_BEAST') {
-          const cleansed = s.hostiles.some((a) => a?._cursedBeastCleansed);
-          if (cleansed) resolveSite(s.id, deps.playerEntity?.(), { alreadyAwarded: true });
-          else resolveSite(s.id, deps.playerEntity?.(), { slainWithoutCleanse: true });
-        } else {
-          resolveSite(s.id, deps.playerEntity?.());
+
+      // Live team retargeting
+      if (doRetarget && s._spawned && s.stance && s.stance !== 'standoff' && s.stance !== 'peace' && s.stance !== 'neutral') {
+        retargetNatureActors(s);
+      }
+
+      // Active combat failure & victory checks (throttled 500ms)
+      if (checkResolve && s._spawned && s.stance && s.stance !== 'standoff' && s.stance !== 'peace' && s.stance !== 'neutral') {
+        const hostilesLeft = s.hostiles.some((a) => a && !a.dead && !a._gone && !a._cursedBeastCleansed);
+        if (hostilesLeft && dist > 160 && Number.isFinite(dist)) {
+          resolveSite(s.id, deps.playerEntity?.(), { outcome: 'abandoned' });
+          continue;
+        }
+        if (s.eventId === 'EVT_DRUID_POACHER_CAMP' && s.stance === 'defenders' && s.defenders.length > 0 && s.defenders.every((d) => !d || d.dead || d._gone)) {
+          resolveSite(s.id, deps.playerEntity?.(), { outcome: 'poacher_beast_lost' });
+          continue;
+        }
+        if (s.hostiles.length > 0 && !hostilesLeft) {
+          if (s.eventId === 'EVT_DRUID_CURSED_BEAST') {
+            const cleansed = s.hostiles.some((a) => a?._cursedBeastCleansed);
+            if (cleansed) resolveSite(s.id, deps.playerEntity?.(), { alreadyAwarded: true });
+            else if (s.stance === 'hunt_alpha') resolveSite(s.id, deps.playerEntity?.(), { outcome: 'hunt_alpha' });
+            else resolveSite(s.id, deps.playerEntity?.(), { slainWithoutCleanse: true });
+          } else if (s.stance === 'attackers') {
+            resolveSite(s.id, deps.playerEntity?.(), { outcome: 'betrayal' });
+          } else {
+            resolveSite(s.id, deps.playerEntity?.());
+          }
         }
       }
     }
@@ -732,6 +1293,7 @@ export function createDruidNatureHost(deps = {}) {
   }
 
   function clear() {
+    _pendingNotice = null;
     for (const s of _sectorSites.values()) cleanupSiteVisuals(s);
     _sectorSites.clear();
   }
@@ -749,6 +1311,9 @@ export function createDruidNatureHost(deps = {}) {
     ensureSectorSite,
     resolveSite,
     resolveSiteForFoe,
+    applyNatureStance,
+    retargetNatureActors,
+    openNatureChoice,
     overworldMarks,
     senseMarks,
     activeSites: () => [..._sectorSites.values()],
@@ -756,11 +1321,17 @@ export function createDruidNatureHost(deps = {}) {
     offsetAll,
     clear,
     onSceneReset: () => {
+      _pendingNotice = null;
       for (const s of _sectorSites.values()) {
         cleanupSiteVisuals(s);
         s._spawned = false;
         s._spawning = false;
+        s.choiceOpened = false;
+        s.stance = null;
         s.actors.length = 0;
+        s.defenders.length = 0;
+        s.attackers.length = 0;
+        s.allies.length = 0;
         s.hostiles.length = 0;
       }
     },

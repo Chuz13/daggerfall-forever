@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Reflecție activă — poți schimba jurămintele, sinerg
 ways.rest.sacredGrove,"Sanctuarul Crângului Sacru este activ: căldura taberei, -75% risc de ambuscadă și Reflecție asupra Căilor tale deblocată."
 ways.druid.nature.spawned,Sălbăticia este tulburată înainte: {site}.
 ways.druid.nature.cursedSlain,"{site} a căzut în luptă; sălbăticia s-a liniștit, dar molima nu a fost purificată."
+ways.druid.nature.failedHeader,EVENIMENT EȘUAT: {name}
+ways.druid.nature.consequencesHeading,Consecințe:
+ways.druid.nature.poacherBeastSaved,Fiara salvată este liberă — apropie-te pentru a forma o Legătură Sălbatică.
+ways.druid.nature.poacherBeastLost,Fiara captivă a pierit înainte ca braconierii să fie alungați.
+ways.druid.nature.sidedAgainst,Ai trecut de partea [{foe}] împotriva sălbăticiei.
+ways.druid.nature.abandoned,Ai părăsit poiana înainte ca echilibrul să fie restabilit.
+ways.druid.nature.leftAlone,Ai lăsat poiana netulburată.
+ways.druid.nature.deedsGain,+{n} fapte druidice
+ways.druid.nature.harmonyChange,{delta} armonie druidicǎ
+ways.druid.nature.kynarethRep,{delta} reputație la Kynareth
+ways.druid.nature.noDeeds,Nicio faptă importantă de druid câștigată
+ways.druid.nature.blightUnpurged,Molima a rămas nepurificată

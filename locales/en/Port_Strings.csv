@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Reflecting in stillness — you may swear or release Ways
 ways.rest.sacredGrove,"Sacred Grove sanctuary active: camp warmth, -75% ambush risk, and Reflect on Your Ways unlocked."
 ways.druid.nature.spawned,Wilds disturbed ahead: {site}.
 ways.druid.nature.cursedSlain,"{site} fell in battle; the wilds grow quiet, though the blight was not cleansed."
+ways.druid.nature.failedHeader,EVENT FAILED: {name}
+ways.druid.nature.consequencesHeading,Consequences:
+ways.druid.nature.poacherBeastSaved,The rescued beast stands free — approach to form a Wild-Bond.
+ways.druid.nature.poacherBeastLost,The captive beast perished before the poachers were driven off.
+ways.druid.nature.sidedAgainst,You sided with [{foe}] against the wilds.
+ways.druid.nature.abandoned,You abandoned the clearing before balance could be restored.
+ways.druid.nature.leftAlone,You left the clearing undisturbed.
+ways.druid.nature.deedsGain,+{n} Druid Deeds
+ways.druid.nature.harmonyChange,{delta} Druid Harmony
+ways.druid.nature.kynarethRep,{delta} Kynareth Reputation
+ways.druid.nature.noDeeds,No Druid milestone deeds earned
+ways.druid.nature.blightUnpurged,Blight remained unpurged

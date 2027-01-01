@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Elmélkedés — módosíthatod az esküidet, szinergiát
 ways.rest.sacredGrove,"A Szent Liget menedék aktív: tábori meleg, -75% rajtaütés-esély és az Utad feletti elmélkedés feloldva."
 ways.druid.nature.spawned,A vadon nyugtalan előtted: {site}.
 ways.druid.nature.cursedSlain,"{site} elesett a harcban; a vadon elcsendesedett, de a rontás nem tisztult meg."
+ways.druid.nature.failedHeader,ESEMÉNY SIKERTELEN: {name}
+ways.druid.nature.consequencesHeading,Következmények:
+ways.druid.nature.poacherBeastSaved,A megmentett fenevad szabad — lépj közelebb a Vad Kötelék megkötéséhez.
+ways.druid.nature.poacherBeastLost,"A foglyul ejtett fenevad elpusztult, mielőtt az orvvadászokat elűzték."
+ways.druid.nature.sidedAgainst,A(z) [{foe}] oldalára álltál a vadon ellen.
+ways.druid.nature.abandoned,"Elhagytad a tisztást, mielőtt az egyensúly helyreállt volna."
+ways.druid.nature.leftAlone,Háborítatlanul hagytad a tisztást.
+ways.druid.nature.deedsGain,+{n} druida tett
+ways.druid.nature.harmonyChange,{delta} druida harmónia
+ways.druid.nature.kynarethRep,{delta} Kynareth hírnév
+ways.druid.nature.noDeeds,Nem szereztél druida mérföldkő-tettet
+ways.druid.nature.blightUnpurged,A rontás megtisztítatlan maradt

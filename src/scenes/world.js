@@ -4810,9 +4810,9 @@ export async function bootWorld(canvas, renderer, params, status) {
           exteriorFoes?.removeFoe?.(f);
           waysHost?.tickWildBond?.();
         },
-        onResolved: ({ outcome, foe: f }) => {
+        onResolved: ({ outcome, foe: f, herb, beast }) => {
           livingSceneHostOf()?.resolveCursedBeastCeasefire?.(f, outcome);
-          waysHost?.druidNatureHost?.resolveSiteForFoe?.(f, { alreadyAwarded: true });
+          waysHost?.druidNatureHost?.resolveSiteForFoe?.(f, { alreadyAwarded: true, outcome, herb, beast });
           if (outcome !== 'bonded') exteriorFoes?.removeFoe?.(f);
           surfacePlayer();
         },
@@ -13964,6 +13964,16 @@ export async function bootWorld(canvas, renderer, params, status) {
     isShotMode: () => Boolean(shotMode),
     inTown: () => _mode() === 'exterior' && Boolean(_inAnyLocationRect(player.feetAt())),
     openRest: () => { townTalk.closeOverlay(); toggleRest(); },
+    openChoice: (spec) => {
+      resetTimeScale();
+      travelOptions?.messages?.pauseTravel?.();
+      townTalk.showOverlay(new ChoiceWindow({ lines: spec.lines, options: spec.options }));
+    },
+    showNotice: (rows, opts) => {
+      resetTimeScale();
+      travelOptions?.messages?.pauseTravel?.();
+      return messageBox(rows, opts);
+    },
     witnesses: () => cityGuards?.guards ?? [],
     dealDamage: (f, d, opts = null) => {
       if (!f || f.dead || !(d > 0)) return;

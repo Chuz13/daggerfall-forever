@@ -1207,7 +1207,7 @@ test('WAYS-FINAL-POLISH: Sacred Grove E-interact + Rest note, Nature Defense spa
   // 4d. Encroachment spawns allied defender
   const enc = nh.ensureSectorSite({ px: 200, py: 200, region: 17, pos: [0, 85, 0], forceEventId: 'EVT_DRUID_ENCROACHMENT', force: true });
   await new Promise((r) => setTimeout(r, 15));
-  assert.ok(enc.actors.some((a) => a.allied && a.ai.isHostile === false), 'Encroachment spawns allied defender');
+  assert.ok(enc.actors.some((a) => a.allied && a.entity?.team === 'PlayerAlly' && enc.attackers.includes(a.ai?.target)), 'Encroachment spawns allied defender targeting attackers');
   nh.dispose();
 
   // 5. Overworld way_druid mark uses grounded height (never flat y=4 when heightAt returns 85)
@@ -1239,4 +1239,133 @@ test('WAYS-FINAL-POLISH: Sacred Grove E-interact + Rest note, Nature Defense spa
   pPos = [-130, 0, 0];
   assert.equal(th.projectDirectionalApproachTrails(3000), 7, 're-projects after moving >110m');
   th.dispose();
+});
+
+test('WAYS-NATURE-LT-TEAMS: friend/foe PlayerAlly friendly-fire protection, ChoiceWindow stances, and clickable Success/Failure outcome cards', async () => {
+  const { createDruidNatureHost } = await import('../../src/scenes/ways/druidNatureHost.js');
+  const { sparedBySwing, sparedByPlayer } = await import('../../src/combat/friendlyFire.js');
+
+  const ent = makePlayer(16);
+  discoverWay('druid', { silent: true });
+  swearWay('druid', { entity: ent });
+
+  const choices = [];
+  const notices = [];
+  let pPos = [0, 0, 0];
+
+  const makeHost = (opts = {}) => createDruidNatureHost({
+    mode: () => 'exterior',
+    playerEntity: () => ent,
+    playerPixel: () => ({ px: opts.px ?? 210, py: opts.py ?? 210, region: 17 }),
+    playerPos: () => pPos,
+    playerYaw: () => 0,
+    heightAt: () => 0,
+    noticeDelayS: 0,
+    openChoice: (spec) => choices.push(spec),
+    showNotice: (rows) => notices.push(rows),
+    spawnFoe: async (mobileType, pos, sOpts) => ({
+      mobileType,
+      livingSiteKind: sOpts?.livingSiteKind,
+      dead: false,
+      ai: { feet: [...pos], isHostile: false, target: null, detected: false },
+      entity: { name: `Mob${mobileType}`, health: 100, maxHealth: 100 },
+    }),
+  });
+
+  // 1. Blighted Grove: spawns in standoff, opens 4-option ChoiceWindow at <=18m, Defenders sets PlayerAlly + shipmate (no FF!)
+  const h1 = makeHost({ px: 210, py: 210 });
+  const blight = h1.ensureSectorSite({ px: 210, py: 210, region: 17, pos: [0, 0, 0], forceEventId: 'EVT_DRUID_BLIGHTED_GROVE', force: true });
+  await new Promise((r) => setTimeout(r, 15));
+  assert.equal(blight.stance, 'standoff');
+  assert.ok(blight.defenders.length === 1 && blight.attackers.length >= 2);
+  pPos = [0, 0, 20]; // 4m from site pos [0,0,24]
+  h1.tick(0.1, { paused: false, nowMs: 1000 });
+  assert.equal(choices.length, 1, 'ChoiceWindow opened at <=18m');
+  assert.equal(choices[0].options.length, 4, '4 LT choices');
+
+  // Choose Option 1 (defenders)
+  choices[0].options[0].action();
+  assert.equal(blight.stance, 'defenders');
+  const ally = blight.defenders[0];
+  const enemy = blight.attackers[0];
+  assert.equal(ally.entity.team, 'PlayerAlly');
+  assert.equal(ally.allied, true);
+  assert.equal(ally.shipmate, true);
+  assert.equal(sparedBySwing(ally), true, 'ally protected from player melee swing');
+  assert.equal(sparedByPlayer(ally), true, 'ally protected from player arrows/spells');
+  assert.equal(enemy.entity.team, 'PlayerEnemy');
+  assert.equal(enemy.entity.skirmishForceInfighting, true);
+  assert.equal(blight.attackers.includes(ally.ai.target), true, 'ally targets attackers, never player');
+
+  // Defeating attackers -> clickable SUCCESS outcome card with deeds/harmony/kynareth
+  for (const a of blight.attackers) a.dead = true;
+  h1.tick(0.1, { paused: false, nowMs: 2000 });
+  assert.equal(blight.resolved, true);
+  assert.equal(notices.length, 1);
+  assert.match(notices[0][0], /^EVENT COMPLETED:/);
+  assert.ok(notices[0].some((l) => /\+50 Druid Deeds/.test(l)));
+  assert.ok(notices[0].some((l) => /\+8 Druid Harmony/.test(l)));
+  assert.ok(notices[0].some((l) => /\+6 Kynareth Reputation/.test(l)));
+  h1.dispose();
+
+  // 2. Poacher Camp: captive beast dies -> clickable FAILURE outcome card (-6 Harmony, no milestone deeds)
+  notices.length = 0; choices.length = 0; pPos = [0, 0, 20];
+  const h2 = makeHost({ px: 250, py: 210 });
+  const poacher = h2.ensureSectorSite({ px: 250, py: 210, region: 17, pos: [0, 0, 0], forceEventId: 'EVT_DRUID_POACHER_CAMP', force: true });
+  await new Promise((r) => setTimeout(r, 15));
+  h2.applyNatureStance(poacher, 'defenders');
+  assert.equal(sparedBySwing(poacher.defenders[0]), true, 'caged beast protected from friendly fire');
+  assert.equal(poacher.defenders[0]._naturePassiveAlly, true, 'caged beast passive during fight');
+  poacher.defenders[0].dead = true;
+  h2.tick(0.1, { paused: false, nowMs: 4000 });
+  assert.equal(poacher.resolved, true);
+  assert.match(notices[0][0], /^EVENT FAILED:/);
+  assert.ok(notices[0].some((l) => /-6 Druid Harmony/.test(l)));
+  h2.dispose();
+
+  // 3. Encroachment: side with attackers (Option 2) -> betrayal FAILURE card (-8 Harmony)
+  notices.length = 0; choices.length = 0; pPos = [0, 0, 20];
+  const h3 = makeHost({ px: 290, py: 210 });
+  const enc = h3.ensureSectorSite({ px: 290, py: 210, region: 17, pos: [0, 0, 0], forceEventId: 'EVT_DRUID_ENCROACHMENT', force: true });
+  await new Promise((r) => setTimeout(r, 15));
+  h3.openNatureChoice(enc);
+  choices[0].options[1].action(); // attackers
+  assert.equal(enc.stance, 'attackers');
+  assert.equal(sparedBySwing(enc.attackers[0]), true, 'sided attackers become PlayerAlly');
+  assert.equal(enc.defenders[0].entity.team, 'PlayerEnemy');
+  for (const d of enc.defenders) d.dead = true;
+  h3.tick(0.1, { paused: false, nowMs: 6000 });
+  assert.equal(enc.resolved, true);
+  assert.match(notices[0][0], /^EVENT FAILED:/);
+  assert.ok(notices[0].some((l) => /-8 Druid Harmony/.test(l)));
+  h3.dispose();
+
+  // 4. Abandonment (>160m away during active combat) -> FAILURE card (-4 Harmony)
+  notices.length = 0; choices.length = 0; pPos = [0, 0, 20];
+  const h4 = makeHost({ px: 330, py: 210 });
+  const ab = h4.ensureSectorSite({ px: 330, py: 210, region: 17, pos: [0, 0, 0], forceEventId: 'EVT_DRUID_BLIGHTED_GROVE', force: true });
+  await new Promise((r) => setTimeout(r, 15));
+  h4.applyNatureStance(ab, 'defenders');
+  pPos = [0, 0, 220]; // > 160m from [0,0,24]
+  h4.tick(0.1, { paused: false, nowMs: 8000 });
+  assert.equal(ab.resolved, true);
+  assert.match(notices[0][0], /^EVENT FAILED:/);
+  assert.ok(notices[0].some((l) => /-4 Druid Harmony/.test(l)));
+  h4.dispose();
+
+  // 5. Cursed Beast: Option 2 (hunt outright) stays hunt_alpha (never makes alpha PlayerAlly) -> FAILURE card on kill
+  notices.length = 0; choices.length = 0; pPos = [0, 0, 20];
+  const h5 = makeHost({ px: 370, py: 210 });
+  const cb = h5.ensureSectorSite({ px: 370, py: 210, region: 17, pos: [0, 0, 0], forceEventId: 'EVT_DRUID_CURSED_BEAST', force: true });
+  await new Promise((r) => setTimeout(r, 15));
+  h5.applyNatureStance(cb, 'attackers');
+  assert.equal(cb.stance, 'hunt_alpha');
+  assert.equal(cb.attackers[0].entity.team, 'PlayerEnemy', 'alpha stays hostile when hunted');
+  assert.equal(cb.defenders[0].entity.team, 'SkirmishPeace', 'grove-keeper stays peaceful during alpha hunt');
+  cb.attackers[0].dead = true;
+  h5.tick(0.1, { paused: false, nowMs: 10000 });
+  assert.equal(cb.resolved, true);
+  assert.match(notices[0][0], /^EVENT FAILED:/);
+  assert.ok(notices[0].some((l) => /-6 Druid Harmony/.test(l)));
+  h5.dispose();
 });

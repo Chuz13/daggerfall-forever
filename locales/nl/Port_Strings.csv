@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Bezinning actief — je kunt eden, synergieën en bijnaam
 ways.rest.sacredGrove,"Heilig Bos-toevluchtsoord actief: kampwarmte, -75% hinderlaagrisico en Reflecteer op je Wegen ontgrendeld."
 ways.druid.nature.spawned,De wildernis is verstoord verderop: {site}.
 ways.druid.nature.cursedSlain,"{site} viel in de strijd; de wildernis wordt stil, maar het verderf werd niet gezuiverd."
+ways.druid.nature.failedHeader,GEBEURTENIS MISLUKT: {name}
+ways.druid.nature.consequencesHeading,Gevolgen:
+ways.druid.nature.poacherBeastSaved,Het geredde beest is vrij — nader het om een Wildband te sluiten.
+ways.druid.nature.poacherBeastLost,Het gevangen beest stierf voordat de stropers werden verdreven.
+ways.druid.nature.sidedAgainst,Je koos de kant van [{foe}] tegen de wildernis.
+ways.druid.nature.abandoned,Je verliet de open plek voordat het evenwicht hersteld was.
+ways.druid.nature.leftAlone,Je liet de open plek ongemoeid.
+ways.druid.nature.deedsGain,+{n} druïdedaden
+ways.druid.nature.harmonyChange,{delta} druïdeharmonie
+ways.druid.nature.kynarethRep,{delta} Kynareth-reputatie
+ways.druid.nature.noDeeds,Geen druïde-mijlpaaldaden verdiend
+ways.druid.nature.blightUnpurged,Het verderf bleef ongezuiverd

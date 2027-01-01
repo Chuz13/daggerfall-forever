@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Rozjímání — můžete měnit přísahy, synergie i ep
 ways.rest.sacredGrove,"Svatyně Posvátného háje je aktivní: teplo tábora, -75 % riziko přepadení a odemčené Rozjímání o svých cestách."
 ways.druid.nature.spawned,Divočina před tebou je neklidná: {site}.
 ways.druid.nature.cursedSlain,"{site} padl v boji; divočina utichla, ale nákaza nebyla očištěna."
+ways.druid.nature.failedHeader,UDÁLOST SELHALA: {name}
+ways.druid.nature.consequencesHeading,Důsledky:
+ways.druid.nature.poacherBeastSaved,Zachráněná šelma je volná — přibliž se pro navázání Divokého pouta.
+ways.druid.nature.poacherBeastLost,"Zajatá šelma zahynula dříve, než byli pytláci vyhnáni."
+ways.druid.nature.sidedAgainst,Postavil ses na stranu [{foe}] proti divočině.
+ways.druid.nature.abandoned,"Opustil jsi mýtinu dříve, než byla obnovena rovnováha."
+ways.druid.nature.leftAlone,Ponechal jsi mýtinu bez zásahu.
+ways.druid.nature.deedsGain,+{n} druidských skutků
+ways.druid.nature.harmonyChange,{delta} harmonie druida
+ways.druid.nature.kynarethRep,{delta} reputace u Kynareth
+ways.druid.nature.noDeeds,Žádné druidské skutky za milník nebyly získány
+ways.druid.nature.blightUnpurged,Nákaza zůstala neočištěna

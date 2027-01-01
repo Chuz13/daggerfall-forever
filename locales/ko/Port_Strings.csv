@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"성찰 중 — 서약, 시너지, 칭호를 변경할 수
 ways.rest.sacredGrove,"신성한 숲 성역 활성화: 야영 온기, 매복 위험 -75%, 길 성찰하기 해금됨."
 ways.druid.nature.spawned,앞쪽 야생이 소란스럽습니다: {site}.
 ways.druid.nature.cursedSlain,{site}이(가) 전투에서 쓰러졌습니다. 야생은 조용해졌지만 역병은 정화되지 않았습니다.
+ways.druid.nature.failedHeader,이벤트 실패: {name}
+ways.druid.nature.consequencesHeading,결과:
+ways.druid.nature.poacherBeastSaved,구출된 야수가 자유로워졌습니다 — 다가가서 야생의 유대를 맺으세요.
+ways.druid.nature.poacherBeastLost,밀렵꾼을 몰아내기 전에 갇혀 있던 야수가 쓰러졌습니다.
+ways.druid.nature.sidedAgainst,당신은 야생이 아닌 [{foe}] 편에 섰습니다.
+ways.druid.nature.abandoned,균형을 되찾기 전에 공터를 떠났습니다.
+ways.druid.nature.leftAlone,공터를 건드리지 않고 떠났습니다.
+ways.druid.nature.deedsGain,드루이드 공적 +{n}
+ways.druid.nature.harmonyChange,드루이드 조화 {delta}
+ways.druid.nature.kynarethRep,키나레스 평판 {delta}
+ways.druid.nature.noDeeds,드루이드 이정표 공적을 얻지 못했습니다
+ways.druid.nature.blightUnpurged,역병이 정화되지 않은 채 남았습니다

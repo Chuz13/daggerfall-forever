@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Dalam perenungan — Anda dapat mengubah sumpah, sinergi,
 ways.rest.sacredGrove,"Suaka Hutan Keramat aktif: kehangatan perkemahan, risiko penyergapan -75%, dan Renungkan Jalanmu terbuka."
 ways.druid.nature.spawned,Alam liar terganggu di depan: {site}.
 ways.druid.nature.cursedSlain,"{site} gugur dalam pertempuran; alam liar menjadi sunyi, namun wabah belum dibersihkan."
+ways.druid.nature.failedHeader,PERISTIWA GAGAL: {name}
+ways.druid.nature.consequencesHeading,Konsekuensi:
+ways.druid.nature.poacherBeastSaved,Binatang yang diselamatkan kini bebas — mendekatlah untuk membentuk Ikatan Liar.
+ways.druid.nature.poacherBeastLost,Binatang tawanan tewas sebelum para pemburu liar diusir.
+ways.druid.nature.sidedAgainst,Kamu memihak [{foe}] melawan alam liar.
+ways.druid.nature.abandoned,Kamu meninggalkan padang terbuka sebelum keseimbangan pulih.
+ways.druid.nature.leftAlone,Kamu membiarkan padang terbuka tanpa gangguan.
+ways.druid.nature.deedsGain,+{n} Jasa Druid
+ways.druid.nature.harmonyChange,{delta} Harmoni Druid
+ways.druid.nature.kynarethRep,{delta} Reputasi Kynareth
+ways.druid.nature.noDeeds,Tidak ada jasa tonggak Druid yang diperoleh
+ways.druid.nature.blightUnpurged,Wabah tetap belum dibersihkan

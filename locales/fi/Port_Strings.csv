@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Pohdiskelu — voit vaihtaa valoja, synergioita ja lisän
 ways.rest.sacredGrove,"Pyhän lehdikon turvapaikka aktiivinen: leirin lämpö, -75 % väijytysriski ja Pohdi teitäsi avattu."
 ways.druid.nature.spawned,Erämaa on levoton edessäpäin: {site}.
 ways.druid.nature.cursedSlain,"{site} kaatui taistelussa; erämaa hiljenee, mutta ruttoa ei puhdistettu."
+ways.druid.nature.failedHeader,TAPAHTUMA EPÄONNISTUI: {name}
+ways.druid.nature.consequencesHeading,Seuraukset:
+ways.druid.nature.poacherBeastSaved,Pelastettu peto on vapaa — lähesty luodaksesi Villisiteen.
+ways.druid.nature.poacherBeastLost,Vangittu peto menehtyi ennen kuin salametsästäjät ajettiin pois.
+ways.druid.nature.sidedAgainst,Asetuit ryhmän [{foe}] puolelle erämaata vastaan.
+ways.druid.nature.abandoned,Hylkäsit aukion ennen kuin tasapaino ehdittiin palauttaa.
+ways.druid.nature.leftAlone,Jätit aukion rauhaan.
+ways.druid.nature.deedsGain,+{n} druiditekoa
+ways.druid.nature.harmonyChange,{delta} druidin harmonia
+ways.druid.nature.kynarethRep,{delta} Kynareth-maine
+ways.druid.nature.noDeeds,Ei druidien virstanpylvästekoja ansaittu
+ways.druid.nature.blightUnpurged,Rutto jäi puhdistamatta

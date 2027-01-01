@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Em reflexão — você pode alterar juramentos, sinergias
 ways.rest.sacredGrove,"Santuário do Bosque Sagrado ativo: calor de acampamento, -75% de risco de emboscada e Refletir sobre seus Caminhos desbloqueado."
 ways.druid.nature.spawned,A natureza está agitada à frente: {site}.
 ways.druid.nature.cursedSlain,"{site} caiu em batalha; a natureza silencia, embora a praga não tenha sido purificada."
+ways.druid.nature.failedHeader,EVENTO FALHOU: {name}
+ways.druid.nature.consequencesHeading,Consequências:
+ways.druid.nature.poacherBeastSaved,A fera resgatada está livre — aproxime-se para formar um Vínculo Selvagem.
+ways.druid.nature.poacherBeastLost,A fera cativa pereceu antes que os caçadores ilegais fossem expulsos.
+ways.druid.nature.sidedAgainst,Você ficou ao lado de [{foe}] contra a natureza.
+ways.druid.nature.abandoned,Você abandonou a clareira antes que o equilíbrio fosse restaurado.
+ways.druid.nature.leftAlone,Você deixou a clareira intocada.
+ways.druid.nature.deedsGain,+{n} feitos druídicos
+ways.druid.nature.harmonyChange,{delta} harmonia druídica
+ways.druid.nature.kynarethRep,{delta} reputação com Kynareth
+ways.druid.nature.noDeeds,Nenhum feito de marco druídico obtido
+ways.druid.nature.blightUnpurged,A praga permaneceu impura

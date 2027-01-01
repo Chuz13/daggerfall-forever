@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Méditation active — vous pouvez modifier serments, syn
 ways.rest.sacredGrove,"Sanctuaire du Bosquet sacré actif : chaleur de camp, -75 % de risque d'embuscade et Méditer sur vos Voies débloqué."
 ways.druid.nature.spawned,La nature est troublée devant vous : {site}.
 ways.druid.nature.cursedSlain,"{site} est tombé au combat ; la nature s'apaise, mais la souillure n'a pas été purifiée."
+ways.druid.nature.failedHeader,ÉVÉNEMENT ÉCHOUÉ : {name}
+ways.druid.nature.consequencesHeading,Conséquences :
+ways.druid.nature.poacherBeastSaved,La bête secourue est libre — approchez pour former un Lien sauvage.
+ways.druid.nature.poacherBeastLost,La bête captive a péri avant que les braconniers ne soient chassés.
+ways.druid.nature.sidedAgainst,Vous avez pris le parti de [{foe}] contre la nature.
+ways.druid.nature.abandoned,Vous avez abandonné la clairière avant que l'équilibre ne soit rétabli.
+ways.druid.nature.leftAlone,Vous avez laissé la clairière intacte.
+ways.druid.nature.deedsGain,+{n} actes druidiques
+ways.druid.nature.harmonyChange,{delta} harmonie druidique
+ways.druid.nature.kynarethRep,{delta} réputation auprès de Kynareth
+ways.druid.nature.noDeeds,Aucun acte majeur druidique obtenu
+ways.druid.nature.blightUnpurged,La souillure est restée impurifiée

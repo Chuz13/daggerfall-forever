@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,"Σε αναστοχασμό — μπορείτε να α�
 ways.rest.sacredGrove,"Το καταφύγιο του Ιερού Άλσους είναι ενεργό: ζεστασιά καταυλισμού, -75% κίνδυνος ενέδρας και ξεκλειδωμένος Αναλογισμός των Δρόμων σου."
 ways.druid.nature.spawned,Η άγρια φύση μπροστά είναι ανήσυχη: {site}.
 ways.druid.nature.cursedSlain,"Το {site} έπεσε στη μάχη· η άγρια φύση ησύχασε, μα η μόλυνση δεν καθαρίστηκε."
+ways.druid.nature.failedHeader,ΤΟ ΓΕΓΟΝΟΣ ΑΠΕΤΥΧΕ: {name}
+ways.druid.nature.consequencesHeading,Συνέπειες:
+ways.druid.nature.poacherBeastSaved,Το σωσμένο θηρίο είναι ελεύθερο — πλησιάστε για να συνάψετε Άγριο Δεσμό.
+ways.druid.nature.poacherBeastLost,Το αιχμάλωτο θηρίο χάθηκε πριν εκδιωχθούν οι λαθροκυνηγοί.
+ways.druid.nature.sidedAgainst,Πήρατε το μέρος των [{foe}] ενάντια στην άγρια φύση.
+ways.druid.nature.abandoned,Εγκαταλείψατε το ξέφωτο πριν αποκατασταθεί η ισορροπία.
+ways.druid.nature.leftAlone,Αφήσατε το ξέφωτο ανενόχλητο.
+ways.druid.nature.deedsGain,+{n} πράξεις δρυΐδη
+ways.druid.nature.harmonyChange,{delta} αρμονία δρυΐδη
+ways.druid.nature.kynarethRep,{delta} φήμη Κύναρεθ
+ways.druid.nature.noDeeds,Δεν κερδήθηκαν πράξεις-ορόσημα δρυΐδη
+ways.druid.nature.blightUnpurged,Η μόλυνση παρέμεινε ακάθαρτη

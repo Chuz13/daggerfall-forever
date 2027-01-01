@@ -14044,3 +14044,15 @@ ways.ui.reflectActive,省思中 — 可更改誓言、協同與稱號。
 ways.rest.sacredGrove,聖林庇護所已啟用：營地溫暖、伏擊風險 -75%，並已解鎖「省察己道」。
 ways.druid.nature.spawned,前方荒野出現異動：{site}。
 ways.druid.nature.cursedSlain,{site}在戰鬥中倒下；荒野恢復寂靜，但疫害未被淨化。
+ways.druid.nature.failedHeader,事件失敗：{name}
+ways.druid.nature.consequencesHeading,後果：
+ways.druid.nature.poacherBeastSaved,獲救的野獸已重獲自由——靠近即可結成荒野羈絆。
+ways.druid.nature.poacherBeastLost,在驅逐盜獵者之前，受困的野獸已經死去。
+ways.druid.nature.sidedAgainst,你站到了[{foe}]一邊，對抗荒野。
+ways.druid.nature.abandoned,在恢復平衡之前，你離開了空地。
+ways.druid.nature.leftAlone,你沒有打擾這片空地便離開了。
+ways.druid.nature.deedsGain,+{n} 德魯伊功績
+ways.druid.nature.harmonyChange,{delta} 德魯伊和諧度
+ways.druid.nature.kynarethRep,{delta} 凱娜瑞絲聲望
+ways.druid.nature.noDeeds,未獲得德魯伊里程碑功績
+ways.druid.nature.blightUnpurged,疫害未被淨化
