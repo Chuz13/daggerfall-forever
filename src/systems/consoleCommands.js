@@ -929,9 +929,10 @@ export function resolveMobileType(arg) {
   }
   const clean = String(arg).toLowerCase().replace(/[\s_'-]/g, '');
   if (clean === 'skeleton') return { id: 15, name: 'SkeletalWarrior' };
-  if (clean === 'bear') return { id: 4, name: 'GrizzlyBear' };
-  if (clean === 'bat') return { id: 3, name: 'GiantBat' };
-  if (clean === 'tiger') return { id: 5, name: 'SabertoothTiger' };
+  if (clean === 'bear' || clean === 'grizzly') return { id: 4, name: 'GrizzlyBear' };
+  if (clean === 'bat' || clean === 'giantbat') return { id: 3, name: 'GiantBat' };
+  if (clean === 'tiger' || clean === 'sabertooth' || clean === 'sabretooth') return { id: 5, name: 'SabertoothTiger' };
+  if (clean === 'spriggan') return { id: 6, name: 'Spriggan' };
   if (clean === 'scorpion') return { id: 20, name: 'GiantScorpion' };
   if (clean === 'guard') return { id: 146, name: 'Knight_CityWatch' };
   for (const [name, id] of Object.entries(MOBILE_TYPES)) {
@@ -8626,16 +8627,30 @@ registerCommand(
       const ctx = getDebugSceneContext?.();
       const rawFoes = sc?.foes ?? ctx?.getFoes?.() ?? ctx?.foes ?? [];
       const foes = Array.isArray(rawFoes) ? rawFoes : [];
-      const nearFoe = foes.find((f) => isEligibleWildBondBeast(f));
-      const syntheticMob =
+      const pPos = sc?.playerPos ?? ctx?.getPlayerPos?.() ?? ctx?.playerPos ?? null;
+      const distSqTo = (f) => {
+        const fp = f?.ai?.feet ?? f?.pos ?? null;
+        if (!pPos || !fp || pPos.length < 3 || fp.length < 3) return Infinity;
+        const dx = fp[0] - pPos[0];
+        const dy = fp[1] - pPos[1];
+        const dz = fp[2] - pPos[2];
+        return dx * dx + dy * dy + dz * dz;
+      };
+      const eligible = foes.filter((f) => isEligibleWildBondBeast(f)).sort((a, b) => distSqTo(a) - distSqTo(b));
+      const speciesWanted =
         arg === 'spriggan' ? MOBILE_TYPES.Spriggan
           : arg === 'wolf' ? 256
             : arg === 'tiger' ? MOBILE_TYPES.SabertoothTiger
-              : MOBILE_TYPES.GrizzlyBear;
+              : (arg === 'bear' || arg === 'grizzly') ? MOBILE_TYPES.GrizzlyBear
+                : null;
+      const nearFoe = speciesWanted != null
+        ? (eligible.find((f) => (f.mobileType ?? f.entity?.mobileType) === speciesWanted) ?? null)
+        : (eligible[0] ?? null);
+      const syntheticMob = speciesWanted ?? MOBILE_TYPES.GrizzlyBear;
       const target = nearFoe ?? {
         mobileType: syntheticMob,
         entity: {
-          name: arg === 'spriggan' ? 'Spriggan' : arg === 'wolf' ? 'Timber Wolf' : 'Grizzly Bear',
+          name: syntheticMob === MOBILE_TYPES.Spriggan ? 'Spriggan' : syntheticMob === 256 ? 'Timber Wolf' : syntheticMob === MOBILE_TYPES.SabertoothTiger ? 'Sabertooth Tiger' : 'Grizzly Bear',
           level: Math.max(1, Number(playerEntity?.level) || 1),
           health: 60,
           maxHealth: 60,
@@ -8643,9 +8658,13 @@ registerCommand(
         },
       };
       const res = bondWildBeast(target, playerEntity, { calmed: true, usedLure: true });
+      if (res.ok && nearFoe) {
+        _consoleWaysHost?.removeFoe?.(nearFoe);
+        _consoleWaysHost?.tickWildBond?.();
+      }
       surfacePlayer?.();
       return res.ok
-        ? `Bonded ${wildBondDisplayName(res.beast)} (${getWildBondBeasts().length}/${wildBondCap()}).`
+        ? `Bonded ${wildBondDisplayName(res.beast)}${nearFoe ? ' (from live beast)' : ''} (${getWildBondBeasts().length}/${wildBondCap()}).`
         : `Could not bond: ${res.message}`;
     }
 

@@ -47,6 +47,7 @@ import { blowMult, scaleBlowDamage, playerBody, tellTechniqueLanded } from './te
 import { takeOwed } from '../systems/playerDoor.js';   // AUDIT MARTIAL L2 F5: the follow-ups a shaft owes a body the relay runs
 import { monsterVolume } from '../systems/monsterVolume.js';   // MONSTER-VOL: a monster's pain cry rides the Audio tab's Monster Volume
 import { isWayActive, wayRank } from '../systems/ways/waysCore.js';
+import { t } from '../systems/textManager.js';
 import {
   STANDARD_ARROW_TEMPLATE,
   arrowRecoveryChance,
@@ -789,6 +790,10 @@ export function playerArrowHitFoe(m, foe, {
     }
     if (aMods.poison) {
       applyRangerArrowDot(foe, 'poison', aMods.poison.dps, aMods.poison.durationS);
+      if (typeof impactFx?.burst === 'function' && at) {
+        try { impactFx.burst(at, { color: [0.25, 0.9, 0.25], count: 8, radius: 0.4 }); } catch { /* fx optional */ }
+      }
+      say?.(t('ways.arrow.venomApplied', 'Venom-Barbed arrow poisons the target.'));
     }
     if (aMods.fireAoe) {
       if (!foe.dead) {

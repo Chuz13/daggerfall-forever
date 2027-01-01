@@ -127,6 +127,36 @@ export function collectEnemyEffects(foeOrEntity, { poise = null, nowMs = Date.no
     }
   }
 
+  // Ways Ranger special arrow DoTs (#770 bleed, #772 poison, #773 burn) — read off non-serialized entity field (BOOT2 safe)
+  if (Array.isArray(entity._waysArrowDots)) {
+    for (const d of entity._waysArrowDots) {
+      if (!d || !(d.remainingS > 0)) continue;
+      const secs = Math.max(1, Math.ceil(d.remainingS));
+      const kind = d.kind === 'bleed' ? 'bleed' : d.kind === 'burn' ? 'fire' : 'poison';
+      out.push({
+        key: `wayDot:${d.kind}`,
+        kind: 'debuff',
+        name: kind === 'bleed'
+          ? t('foeFx.bleed.name', 'Bleeding')
+          : kind === 'fire'
+            ? t('foeFx.burn.name', 'Burning')
+            : t('foeFx.poison.name', 'Poisoned'),
+        iconIndex: 0,
+        glyph: kind,
+        foot: `${secs}s`,
+        expiring: d.remainingS < 2,
+        permanent: false,
+        bundleId: null,
+        sourceKind: kind,
+        description: kind === 'bleed'
+          ? t('foeFx.bleed.desc', 'Losing health every tick from deep wounds.')
+          : kind === 'fire'
+            ? t('foeFx.burn.desc', 'Taking ongoing fire damage.')
+            : t('foeFx.poison.desc', 'Suffering ongoing poison damage and attribute drain.'),
+      });
+    }
+  }
+
   // Staggered state
   if (poise?.state === 'staggered') {
     out.push({

@@ -154,6 +154,7 @@ let _restoreHookRegistered = false;
  *   isCrouching?: () => boolean,
  *   isInfoMode?: () => boolean,
  *   foes?: () => Iterable<any>,
+ *   removeFoe?: (foe: any) => void,
  *   herbs?: () => Iterable<any>,
  *   profBook?: () => any,
  *   standingCamps?: () => any[],
@@ -679,9 +680,11 @@ export function createWaysHost(deps = {}) {
     const m = deps.mode?.() ?? 'exterior';
     const bp = deps.builtPixels?.();
     const pixel = bp?.get?.(`${px},${py}`) ?? null;
+    const origin = deps.pixelTranslation?.(px, py) ?? null;
     const isOcean = Boolean(deps.isOceanAt?.(px, py));
     return {
       pos: deps.playerPos?.() ?? null,
+      origin,
       px,
       py,
       region,
@@ -765,15 +768,33 @@ export function createWaysHost(deps = {}) {
       if (pPos && pPos.length >= 3) {
         let tx = pPos[0];
         let tz = pPos[2];
+        const col = deps.collider?.();
         if (fwd && fwd.length >= 3 && Number.isFinite(fwd[0]) && Number.isFinite(fwd[2])) {
           const hLen = Math.hypot(fwd[0], fwd[2]);
           if (hLen > 1e-4) {
-            tx += (fwd[0] / hLen) * throwDist;
-            tz += (fwd[2] / hLen) * throwDist;
+            const dx = fwd[0] / hLen;
+            const dz = fwd[2] / hLen;
+            let dist = throwDist;
+            const wallHit = col?.raycastHit?.([pPos[0], pPos[1] + 0.9, pPos[2]], [dx, 0, dz], throwDist);
+            if (wallHit && Number.isFinite(wallHit.dist) && wallHit.dist < dist) {
+              dist = Math.max(0.4, wallHit.dist - 0.35);
+            }
+            tx += dx * dist;
+            tz += dz * dist;
           }
         }
-        const gy = deps.mode?.() === 'exterior' && typeof deps.heightAt === 'function' ? deps.heightAt(tx, tz) : NaN;
-        targetPos = [tx, Number.isFinite(gy) ? gy : pPos[1], tz];
+        let ty = NaN;
+        if (typeof col?.surfaceHit === 'function') {
+          const probeY = pPos[1] + 1.8;
+          const hit = col.surfaceHit([tx, probeY, tz], [0, -1, 0], 5.0);
+          if (hit && Number.isFinite(hit.dist) && hit.dist >= 0 && hit.dist <= 5.0) {
+            ty = probeY - hit.dist;
+          }
+        }
+        if (!Number.isFinite(ty) && deps.mode?.() === 'exterior' && typeof deps.heightAt === 'function') {
+          ty = deps.heightAt(tx, tz);
+        }
+        targetPos = [tx, Number.isFinite(ty) ? ty : pPos[1], tz];
       }
       const res = beginTrapArming(item, ent, {
         inCombat: Boolean(deps.inCombat?.()),
@@ -1125,6 +1146,13 @@ export function createWaysHost(deps = {}) {
     offsetSacredGroveLight(offset);
   }
 
+  /** Clears transient traps/flares/arming on interior/dungeon door transitions while keeping Way progress & Wild Form. */
+  function onModeTransition() {
+    trapHost.clear();
+    clearAetherFlares();
+    cancelTrapArming();
+  }
+
   /** Clears transient Ways runtime state on scene change / QuickLoad / teleport (Frontier v2 safe). */
   function onSceneReset(opts = {}) {
     _sceneTrailCache.clear();
@@ -1289,6 +1317,8 @@ export function createWaysHost(deps = {}) {
     drawDecals,
     drawSenseGlow,
     offsetAll,
+    removeFoe: (foe) => deps.removeFoe?.(foe),
+    onModeTransition,
     onSceneReset,
     dispose,
   };

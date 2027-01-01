@@ -824,6 +824,11 @@ export function createDruidHost(deps = {}) {
       deps.say?.(message, 4);
       return { ok: false, reason: 'rank_locked', message };
     }
+    if (deps.isOutdoors && !deps.isOutdoors()) {
+      const message = t('ways.druid.weather.indoors', 'Weather Harmony can only be cast beneath the open sky.');
+      deps.say?.(message, 4);
+      return { ok: false, reason: 'indoors', message };
+    }
     const nowMin = Number.isFinite(opts.nowMinutes) ? Number(opts.nowMinutes) : (Number(deps.nowMinutes?.()) || 0);
     if (nowMin - _lastWeatherHarmonyMin < DRUID_WEATHER_HARMONY_COOLDOWN_MIN) {
       const message = t('ways.druid.weather.cooldown', 'The skies may only be entreated once each day.');

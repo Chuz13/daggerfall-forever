@@ -59,6 +59,7 @@ import { createAutomapWindow, preloadAutomapArt, automapDoorReady } from '../ui/
 import { applyTextureTable, isMainStoryDungeon } from '../world/dungeon/dungeonTextures.js';
 import { createUseMagicItemWindow, noItemToActivateText } from '../ui/useMagicItemWindow.js';   // UI1: the U key's window
 import { createRangerTrapHost } from './ways/rangerTrapHost.js';
+import { recordWayDeed, shiftWayHarmony } from '../systems/ways/waysCore.js';
 import { spawnAetherFlareLight, tickAetherFlares, clearAetherFlares, tryRelightPlayerCampfire } from '../systems/ways/rangerArrows.js';
 import { isTrapArming, stepTrapArming } from '../systems/ways/rangerTraps.js';
 import { isDruidCastingForm, druidSprigganCastMods, isDruidFeatherGrace, isDruidFlying } from '../systems/ways/druidForms.js';
@@ -4712,7 +4713,7 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     technique: {
       motor: () => opts.technique?.motor?.() ?? null,
       face: (p, from) => opts.technique?.face?.(p, from),   // AUDIT TECH1: from where the body lands
-      fireArrow: (from, dir, o) => fireArrow(from, dir, o?.weapon ?? playerWeapon.weapon, true, null, null, o?.sky ? { world: [...from] } : weaponRig.thunderlockMuzzle(fieldOfView()), { technique: o?.technique ?? null, ...(o?.speedScale ? { speedScale: o.speedScale } : {}), ...(o?.summoned ? { summoned: true } : {}) }),   // STUCK-ARROWS: a conjured round's shaft is never given back
+      fireArrow: (from, dir, o) => fireArrow(from, dir, o?.weapon ?? playerWeapon.weapon, true, null, null, o?.sky ? { world: [...from] } : weaponRig.thunderlockMuzzle(fieldOfView()), { technique: o?.technique ?? null, ...(o?.arrowTemplate != null ? { arrowTemplate: o.arrowTemplate } : {}), ...(o?.speedScale ? { speedScale: o.speedScale } : {}), ...(o?.summoned ? { summoned: true } : {}) }),   // STUCK-ARROWS: a conjured round's shaft is never given back
       drainFatigue,
       // AUDIT RPT1026 E1: A WINDOW HOLDS THE KEY UNDERGROUND TOO (AUDIT TECH1's law - the street's door is `blocked: () =>
       // gamePaused()`). This door had none because this rig never stepped under a window of this context's: drawFoes did not
@@ -11797,6 +11798,11 @@ export async function buildDungeonContext(deps, dfLocation, blocks, climateBaseT
     playerEntity: () => playerEntity,
     playerPos: () => lastPlayerFeet,
     isOnline: () => !!onlineRoom,
+    isShotMode: () => Boolean(typeof location !== 'undefined' && /(?:\?|&)shot(?:=|&|$)/.test(location.search)),
+    onDeed: ({ bucket, amount, kind }) => {
+      if (!onlineRoom) recordWayDeed('ranger', { bucket, amount, entity: playerEntity });
+      if (kind === 'triggered') shiftWayHarmony('ranger', 2, { entity: playerEntity });
+    },
     say: (l) => hudText.add(l),
     dealDamage: (f, d) => damageFoe?.(f, d),
   });

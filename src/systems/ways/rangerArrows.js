@@ -559,6 +559,7 @@ const UNHOLY_OR_LYCAN_TYPES = new Set([
 
 function isTargetUnarmoredOrBeast(target) {
   if (!target) return false;
+  if (isTargetUndeadDaedraOrLycan(target)) return false;
   const mt = target.mobileType ?? target.basics?.id ?? null;
   if (mt != null && BEAST_MOBILE_TYPES.has(mt)) return true;
   if (target.isClass === false) return true;
@@ -753,6 +754,20 @@ export function spawnAetherFlareLight(pos, opts = {}) {
 /** @type {Array<{ foe: any, kind: 'bleed'|'poison'|'burn', dps: number, remainingS: number, tickAccumS: number }>} */
 const _arrowDots = [];
 
+function syncEntityArrowDots(foe) {
+  const ent = foe?.entity;
+  if (!ent) return;
+  const active = [];
+  for (let i = 0; i < _arrowDots.length; i++) {
+    const d = _arrowDots[i];
+    if (d.foe === foe && d.remainingS > 0) {
+      active.push({ kind: d.kind, remainingS: d.remainingS, dps: d.dps });
+    }
+  }
+  if (active.length > 0) ent._waysArrowDots = active;
+  else if (ent._waysArrowDots) delete ent._waysArrowDots;
+}
+
 /**
  * Queues or refreshes a pause-safe Ranger special arrow DoT (`#770` bleed, `#772` poison, `#773` burn)
  * ticked inside `tickAetherFlares(dt, { paused, dealDamage })`.
@@ -767,9 +782,11 @@ export function applyRangerArrowDot(foe, kind, dps, durationS) {
   if (existing) {
     existing.dps = Math.max(existing.dps, dps);
     existing.remainingS = Math.max(existing.remainingS, durationS);
+    syncEntityArrowDots(foe);
     return true;
   }
   _arrowDots.push({ foe, kind, dps, remainingS: durationS, tickAccumS: 0 });
+  syncEntityArrowDots(foe);
   return true;
 }
 
@@ -780,7 +797,9 @@ export function tickAetherFlares(dt, ctx = {}) {
   for (let i = _arrowDots.length - 1; i >= 0; i--) {
     const dot = _arrowDots[i];
     if (!dot.foe || dot.foe.dead || (dot.foe.entity?.health ?? 1) <= 0) {
+      const deadFoe = dot.foe;
       _arrowDots.splice(i, 1);
+      syncEntityArrowDots(deadFoe);
       continue;
     }
     dot.remainingS -= dt;
@@ -796,7 +815,11 @@ export function tickAetherFlares(dt, ctx = {}) {
       }
     }
     if (dot.remainingS <= 0 || dot.foe.dead) {
+      const doneFoe = dot.foe;
       _arrowDots.splice(i, 1);
+      syncEntityArrowDots(doneFoe);
+    } else {
+      syncEntityArrowDots(dot.foe);
     }
   }
   if (_flares.length === 0) return _flares;
@@ -848,6 +871,9 @@ export function offsetAetherFlares(offset) {
 export function clearAetherFlares() {
   for (const fl of _flares) fl.removeLight?.(fl.light);
   _flares.length = 0;
+  for (const dot of _arrowDots) {
+    if (dot?.foe?.entity?._waysArrowDots) delete dot.foe.entity._waysArrowDots;
+  }
   _arrowDots.length = 0;
 }
 

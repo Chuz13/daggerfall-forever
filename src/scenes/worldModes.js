@@ -2068,7 +2068,7 @@ export function createWorldModes(host) {
     // body, every mode), this arm's own arrow lane, its fatigue door (its collapse law), the view turned on a foe
     technique: {
       motor: () => player,
-      fireArrow: (from, dir, o) => interiorArrows.fire(from, dir, { fromPlayer: true, weapon: o?.weapon ?? interiorWeapon.playerWeapon.weapon, muzzle: o?.sky ? { world: [...from] } : interiorWeapon.thunderlockMuzzle(fieldOfView()), technique: o?.technique ?? null, ...(o?.speedScale ? { speedScale: o.speedScale } : {}), ...(o?.summoned ? { summoned: true } : {}) }),   // STUCK-ARROWS: a conjured round's shaft is never given back
+      fireArrow: (from, dir, o) => interiorArrows.fire(from, dir, { fromPlayer: true, weapon: o?.weapon ?? interiorWeapon.playerWeapon.weapon, muzzle: o?.sky ? { world: [...from] } : interiorWeapon.thunderlockMuzzle(fieldOfView()), technique: o?.technique ?? null, ...(o?.arrowTemplate != null ? { arrowTemplate: o.arrowTemplate } : {}), ...(o?.speedScale ? { speedScale: o.speedScale } : {}), ...(o?.summoned ? { summoned: true } : {}) }),   // STUCK-ARROWS: a conjured round's shaft is never given back
       drainFatigue: (n) => drainInteriorFatigue(n),
       face: (p, from) => { if (!Array.isArray(p)) return; const o = Array.isArray(from) ? from : player.pos; cam.yaw = Math.atan2(p[0] - o[0], p[2] - o[2]); },   // AUDIT TECH1: from where the body lands
       fx: (recipe, at, o) => magic?.techniqueFx?.(recipe, at, o),   // TECH-FX: a technique's burst, in the world's cast engine's impact pass (an interior's is the world's)
@@ -8696,6 +8696,7 @@ let _lastInteriorNecroAlertMs = 0;
     exitTacticalPause({ relock: false });
     clearAllCorpses();
     resetTacticalConsume(); resetTacticalCast();
+    host.waysHost?.onModeTransition?.();
     const link = host.linkedBankCabin?.();
     if (!hit.sailingCabin && !restore && link && SHIP_INTERIOR_MAP_IDS[link.type] === questSceneCtx?.()?.mapId) return host.enterLinkedBankCabin?.() ?? false;
     // INSTANCES (bible/11-Multiplayer/Instances.md): THE ENTRY IS DECIDED, NEVER ASKED HERE - a player's door hands its
@@ -9594,6 +9595,7 @@ let _lastInteriorNecroAlertMs = 0;
     closeUnitInspect({ restorePause: false, relock: false });
     exitTacticalPause({ relock: false });
     clearAllCorpses();
+    host.waysHost?.onModeTransition?.();
     const leavingMiniDungeon = interiorMiniDungeon;
     const leavingMdDoor = exteriorDoor;
     const caravanOut = isCaravanRoom(interiorCabin);   // WAGONS1: out of the caravan's door, onto the ground behind it
@@ -10109,6 +10111,7 @@ let _lastInteriorNecroAlertMs = 0;
     closeUnitInspect({ restorePause: false, relock: false });
     exitTacticalPause({ relock: false });
     clearAllCorpses();
+    host.waysHost?.onModeTransition?.();
     // INSTANCES (bible/11-Multiplayer/Instances.md): THE ENTRY IS DECIDED, NEVER ASKED HERE (the audit: a popup asked from
     // here answered "not entered" to a quest's transfer, which then stood the player at dungeon coordinates outside) - a
     // player's door hands its popup's answer (enterDungeonDoor); every other way in takes the door's rule
@@ -10868,14 +10871,14 @@ let _lastInteriorNecroAlertMs = 0;
           ? [actObj.matrix[12], actObj.matrix[13], actObj.matrix[14]]
           : (actObj.pivot ?? actObj.pos ?? null);
         if (dPos && host.waysHost?.listenAtDoor) {
-          host.waysHost.listenAtDoor({
+          const listened = host.waysHost.listenAtDoor({
             playerPos: player.pos,
             doorPos: dPos,
             foes: dungeonCtx.foes,
             crouching: !!player.crouching,
             infoMode: getInteractionMode() === 'info',
           });
-          return true;
+          if (listened?.handled || (Array.isArray(listened) && listened.length > 0)) return true;
         }
       }
       dungeonCtx.actions.activate(key, { steal: getInteractionMode() === 'steal', doorSpell: doorSpellFor(playerEntity) });   // X1
@@ -10938,6 +10941,7 @@ let _lastInteriorNecroAlertMs = 0;
     closeUnitInspect({ restorePause: false, relock: false });
     exitTacticalPause({ relock: false });
     clearAllCorpses();
+    host.waysHost?.onModeTransition?.();
     const wasApotheosisOrrery = isApotheosisOrrery(dungeonLoc);
     unleveledLootPreTransition();   // UL1: OnPreTransition (TransitionDungeonExterior) - and NO OnTransitionExterior here, bug for bug
     // PositionPlayerToDungeonExit, but for its height (TALL-DOOR, player/enterExit.js dungeonExitFeet); the camera faces the normal.
@@ -11818,6 +11822,8 @@ let _lastInteriorNecroAlertMs = 0;
     } finally { renderer.flushCharacterSpriteBatch?.(); }   // MWNPC2: every body's picture in one bind of the sprite target
     if (interiorCtx.staticBatch) renderer.drawMesh(interiorCtx.staticBatch, BATCH_IDENTITY, null);   // PERF6: the room's static models, one call per texture
     for (const d of interiorCtx.drawList) if (!d._batched) renderer.drawMesh(d.mesh, d.matrix, interiorCtx.texRemap);
+    host.waysHost?.drawDecals?.();
+    host.waysHost?.drawSenseGlow?.();
     // WM4b: the mill's machinery turns at Kamer's rate, in here too.
     for (const r of interiorCtx.rotors) {
       // #33: the rotors are movers too - the DRAW below still paints them

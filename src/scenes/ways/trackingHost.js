@@ -31,6 +31,7 @@ import { wanderTrail } from '../../systems/travel/travelBands.js';
 import { t } from '../../systems/textManager.js';
 import {
   waysMasterOn,
+  wayFeatureOn,
   ways3dTracksMode,
   getWayData,
 } from '../../systems/ways/waysStore.js';
@@ -412,7 +413,12 @@ export function createTrackingHost(deps = {}) {
     const probeY = pos[1] + (Number.isFinite(opts.probeAbove) ? opts.probeAbove : 2.5);
     const maxDrop = Number.isFinite(opts.maxDrop) ? opts.maxDrop : 6.0;
     const hit = collider.surfaceHit([pos[0], probeY, pos[2]], DOWN, maxDrop);
-    if (!hit || !isFiniteVec3(hit.point) || !isFiniteVec3(hit.normal)) return null;
+    const pt = isFiniteVec3(hit?.point)
+      ? hit.point
+      : (hit && Number.isFinite(hit.dist) && hit.dist >= 0 && hit.dist <= maxDrop
+          ? [pos[0], probeY - hit.dist, pos[2]]
+          : null);
+    if (!pt || !isFiniteVec3(hit?.normal)) return null;
     if (hit.normal[1] < MIN_TRACK_SLOPE_NY) return null;
     if (hit.key != null && typeof collider.bucketPose === 'function' && collider.bucketPose(hit.key)) {
       return null; // Never stamp onto moving platforms/ships
@@ -423,7 +429,7 @@ export function createTrackingHost(deps = {}) {
     const subtleMult = mode3d === 'subtle' && opts.archetype !== 'blaze' ? 0.60 : 1.0;
     const renderer = deps.renderer?.();
     return layer.place(
-      hit.point,
+      pt,
       hit.normal,
       along,
       {
@@ -930,6 +936,9 @@ export function createTrackingHost(deps = {}) {
    * Dungeon **Listen at Doors** (`3m` crouch or `Info` mode → `8s` `_trackPool` pips).
    */
   function listenAtDoor(ctx = {}) {
+    if (!waysMasterOn() || !wayFeatureOn('ranger') || !isWayActive('ranger')) {
+      return { ok: false, handled: false, marks: [] };
+    }
     const marks = listenAtDoorFoes({
       playerPos: ctx.playerPos ?? deps.playerPos?.(),
       doorPos: ctx.doorPos,
@@ -947,7 +956,7 @@ export function createTrackingHost(deps = {}) {
         4,
       );
     }
-    return marks;
+    return { ok: marks.length > 0, handled: marks.length > 0, marks };
   }
 
   /**
@@ -1015,13 +1024,21 @@ export function createTrackingHost(deps = {}) {
       reuseSlot = _blazeSlots.shift();
     }
 
-    const decal = stampTrackAt(layer, playerPos, heading, {
+    const hLen = isFiniteVec3(fwd) ? Math.hypot(fwd[0], fwd[2]) : 0;
+    const aheadPos = hLen > 1e-4
+      ? [playerPos[0] + (fwd[0] / hLen) * 0.85, playerPos[1], playerPos[2] + (fwd[2] / hLen) * 0.85]
+      : playerPos;
+    const blazeOpts = {
       archetype: 'blaze',
       collider,
       reuseSlot,
+      size: 0.85,
+      tint: [1.0, 0.90, 0.58, 0.96],
       label: label || t('ways.ranger.blaze.name', 'Blaze Trail'),
       nowMs,
-    });
+    };
+    const decal = stampTrackAt(layer, aheadPos, heading, blazeOpts)
+      ?? (aheadPos !== playerPos ? stampTrackAt(layer, playerPos, heading, blazeOpts) : null);
     if (decal) {
       _blazeSlots.push(decal.slot);
     }
@@ -1030,10 +1047,28 @@ export function createTrackingHost(deps = {}) {
       ? recordBlazeAutomapNote(automapRec, decal?.basePos ?? playerPos, label)
       : { ok: false, id: null, note: '' };
 
-    if (decal || note.ok) {
+    if (decal && note.ok) {
       deps.say?.(
         t('ways.ranger.blaze.marked', 'You score a chalk blaze upon the floor and mark your map.'),
         4,
+      );
+    } else if (decal) {
+      deps.say?.(
+        t('ways.ranger.blaze.markedGround', 'You score a chalk blaze upon the ground ahead ({count}/{max}).', {
+          count: _blazeSlots.length,
+          max: BLAZE_TRAIL_MAX_PER_DUNGEON,
+        }),
+        4,
+      );
+    } else if (note.ok) {
+      deps.say?.(
+        t('ways.ranger.blaze.markedMapOnly', 'You mark this spot on your dungeon automap.'),
+        4,
+      );
+    } else {
+      deps.say?.(
+        t('ways.ranger.blaze.noSurface', 'No solid ground found here to score a chalk blaze.'),
+        3,
       );
     }
     return {

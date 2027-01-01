@@ -4891,6 +4891,7 @@ export async function bootWorld(canvas, renderer, params, status) {
         if (inDungeon) modes?.dungeonCtx?.removeParleyFoe?.(f);
         else if (_mode() === 'interior') modes?.interiorPool?.()?.removeFoe?.(f);
         else exteriorFoes?.removeFoe?.(f);
+        waysHost?.tickWildBond?.();
       },
     });
     showChoice(spec);
@@ -13870,11 +13871,21 @@ export async function bootWorld(canvas, renderer, params, status) {
     isOutdoors: () => _mode() === 'exterior',
     isSunlit: () => _mode() === 'exterior' && !bandNight(bandNowMs()) && shownWeather() !== 'rain' && shownWeather() !== 'thunder' && shownWeather() !== 'snow',
     weatherKind: () => shownWeather(),
-    setWeatherKind: (w) => { if (w && !weatherOverride) { setWeather(w); applyWeather(w); } },
+    setWeatherKind: (w) => {
+      if (!w || weatherOverride) return;
+      setDivineWeatherOverride(w, 360);
+      applyWeather(shownWeather());
+    },
     nowMinutes: () => Math.floor(playerTicker.ownMinutes),
     isCrouching: () => Boolean(player?.crouching),
     isInfoMode: () => getInteractionMode() === 'info',
-    foes: () => (_mode() === 'exterior' ? exteriorFoes.foes : (modes?.liveFoes?.() ?? [])),
+    foes: () => (_mode() === 'exterior' ? exteriorFoePool() : (modes?.liveFoes?.() ?? [])),
+    removeFoe: (foe) => {
+      if (!foe) return;
+      if (_mode() === 'dungeon') modes?.dungeonCtx?.removeParleyFoe?.(foe);
+      else if (_mode() === 'interior') modes?.interiorPool?.()?.removeFoe?.(foe);
+      else exteriorFoes?.removeFoe?.(foe);
+    },
     herbs: () => gatherHost?.stoodOf?.('herb', () => true, { pos: walkMode && playerSpawned ? player.pos : cam.pos, r: 45 }) ?? [],
     profBook: () => profBook,
     standingCamps: () => travelViewCamps(),
@@ -13936,19 +13947,20 @@ export async function bootWorld(canvas, renderer, params, status) {
     isShotMode: () => Boolean(shotMode),
     inTown: () => _mode() === 'exterior' && Boolean(_inAnyLocationRect(player.feetAt())),
     witnesses: () => cityGuards?.guards ?? [],
-    dealDamage: (f, d) => {
+    dealDamage: (f, d, opts = null) => {
       if (!f || f.dead || !(d > 0)) return;
+      const dmgKind = opts?.kind ?? 'trap';
       if (_mode() === 'dungeon') {
         modes?.dungeonCtx?.dealDamage?.(f, d);
         return;
       }
       if (_mode() === 'interior') {
-        if (modes?.interiorGuards?.guards?.includes?.(f)) modes.interiorGuards.hurtGuard(f, d, player.pos, null, { fromPlayer: true, kind: 'trap' });
-        else if (modes?.interiorFoes?.damageFoe) modes.interiorFoes.damageFoe(f, d, player.pos, null, { fromPlayer: true, kind: 'trap' });
+        if (modes?.interiorGuards?.guards?.includes?.(f)) modes.interiorGuards.hurtGuard(f, d, player.pos, null, { fromPlayer: true, kind: dmgKind });
+        else if (modes?.interiorFoes?.damageFoe) modes.interiorFoes.damageFoe(f, d, player.pos, null, { fromPlayer: true, kind: dmgKind });
         return;
       }
-      if (cityGuards.guards.includes(f)) cityGuards.hurtGuard(f, d, player.pos, null, { fromPlayer: true, kind: 'trap' });
-      else exteriorFoes.damageFoe(f, d, player.pos, null, { fromPlayer: true, kind: 'trap' });
+      if (cityGuards.guards.includes(f)) cityGuards.hurtGuard(f, d, player.pos, null, { fromPlayer: true, kind: dmgKind });
+      else exteriorFoes.damageFoe(f, d, player.pos, null, { fromPlayer: true, kind: dmgKind });
     },
     onTrapCrime: () => {
       if (!playerEntity.crimeCommitted) setCrimeCommitted(playerEntity, CRIMES.Assault);
@@ -14651,7 +14663,7 @@ export async function bootWorld(canvas, renderer, params, status) {
     // modes hand their own rigs their own doors (worldModes.js).
     technique: {
       motor: () => player,
-      fireArrow: (from, dir, o) => arrows.fire(from, dir, { fromPlayer: true, weapon: o?.weapon ?? weaponRig.playerWeapon.weapon, muzzle: o?.sky ? { world: [...from] } : weaponRig.thunderlockMuzzle(fieldOfView()), technique: o?.technique ?? null, ...(o?.speedScale ? { speedScale: o.speedScale } : {}), ...(o?.summoned ? { summoned: true } : {}) }),   // STUCK-ARROWS: a conjured round's shaft is never given back
+      fireArrow: (from, dir, o) => arrows.fire(from, dir, { fromPlayer: true, weapon: o?.weapon ?? weaponRig.playerWeapon.weapon, muzzle: o?.sky ? { world: [...from] } : weaponRig.thunderlockMuzzle(fieldOfView()), technique: o?.technique ?? null, ...(o?.arrowTemplate != null ? { arrowTemplate: o.arrowTemplate } : {}), ...(o?.speedScale ? { speedScale: o.speedScale } : {}), ...(o?.summoned ? { summoned: true } : {}) }),   // STUCK-ARROWS: a conjured round's shaft is never given back
       drainFatigue: (n) => drainExteriorFatigue(n),
       face: (p, from) => { if (!Array.isArray(p)) return; const o = Array.isArray(from) ? from : player.pos; cam.yaw = Math.atan2(p[0] - o[0], p[2] - o[2]); lookFilter.settle(); },   // AUDIT TECH1: from where the body lands
       blocked: () => gamePaused(),   // AUDIT TECH1: a window holds the world - and the technique's key (the mouse's side button reaches `keys` under any window)
@@ -38724,7 +38736,7 @@ const _grassEyeScratch = new Float32Array(3);
     meterFor(renderer.gl)?.markCpu('scene');   // PERF-SIM1: the spawners, the city gates, the sky and fog, the pools, the lights chosen, the boats
     tickWodSpawners();   // WOD3: LocationEnemySpawner.Update, every exterior frame
     if (frontierHost && !_wodInside) frontierHost.tick(walkMode && playerSpawned ? player.pos : cam.pos, _wodInside);
-    waysHost?.tick?.(dt, { paused: held });
+    waysHost?.tick?.(dt, { paused: gamePaused() });
     meterFor(renderer.gl)?.markCpu('gates');   // PERF-SIM2: the old 'scene' in parts (Dudey's second readout: scene 6-10 ms in the town at night) - the city gates, the interior lane's sync
     tickCityGates(minute);   // AUDIT 64 F14: DaggerfallCityGate.Update, every frame as DFU's is - and on the first frame after a pixel builds, which is what closes a gate streamed in at 20:00
     iilSyncLane(renderer, false);   // IIL2: outdoors the mod's shadow lane comes off - the streets are the classic set's, day or night

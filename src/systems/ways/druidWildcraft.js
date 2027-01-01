@@ -710,6 +710,17 @@ function isFinitePos3(p) {
  * - Town `locationRect` / WoD site / indoor / dungeon
  * - Ocean or Wave 3 carved water (`watersIn(px, py, px, py)` `{ rivers, lakes }`)
  */
+function isTileInRect(tx, tz, rect, pad = 3) {
+  if (!rect || typeof rect !== 'object') return false;
+  if (Number.isFinite(rect.xMin) && Number.isFinite(rect.xMax) && Number.isFinite(rect.yMin) && Number.isFinite(rect.yMax)) {
+    return tx >= rect.xMin - pad && tx <= rect.xMax + pad && tz >= rect.yMin - pad && tz <= rect.yMax + pad;
+  }
+  if (Number.isFinite(rect.x) && Number.isFinite(rect.y) && Number.isFinite(rect.width) && Number.isFinite(rect.height)) {
+    return tx >= rect.x - pad && tx <= rect.x + rect.width + pad && tz >= rect.y - pad && tz <= rect.y + rect.height + pad;
+  }
+  return false;
+}
+
 export function checkSacredGrovePlacement(ctx = {}) {
   if (ctx.inCombat) {
     return { ok: false, reason: 'combat', message: t('ways.wildcraft.grove.combat', 'You cannot plant a Sacred Grove while blades are drawn.') };
@@ -720,17 +731,33 @@ export function checkSacredGrovePlacement(ctx = {}) {
   if (ctx.onWater || ctx.isOcean) {
     return { ok: false, reason: 'water', message: t('ways.wildcraft.grove.water', 'The seed cannot take root upon water.') };
   }
-  // Frontier v2 footprint check (built pixel or explicit flags)
+  // Frontier v2 / location / WoD footprint check: exact tile-space rect when origin+pos are known, else coarse pixel fallback
   const pixel = ctx.pixel ?? null;
-  if (
-    ctx.inFrontierSite ||
-    pixel?.frontierStronghold ||
-    pixel?.frontierSite ||
-    pixel?.frontierPopulation ||
-    pixel?.frontierSpawners ||
-    pixel?.locationRect ||
-    pixel?.wodSite
-  ) {
+  const hasPosAndOrigin =
+    ctx.pos && ctx.pos.length >= 3 && Number.isFinite(ctx.pos[0]) && Number.isFinite(ctx.pos[2]) &&
+    ctx.origin && ctx.origin.length >= 3 && Number.isFinite(ctx.origin[0]) && Number.isFinite(ctx.origin[2]);
+  let occupied = Boolean(ctx.inFrontierSite);
+  if (!occupied && pixel) {
+    if (hasPosAndOrigin) {
+      const tx = (ctx.pos[0] - ctx.origin[0]) / 6.4;
+      const tz = (ctx.pos[2] - ctx.origin[2]) / 6.4;
+      if (isTileInRect(tx, tz, pixel.locationRect, 3)) occupied = true;
+      else if (isTileInRect(tx, tz, pixel.wodSite, 3)) occupied = true;
+      else if (isTileInRect(tx, tz, pixel.frontierSite?.rect, 3)) occupied = true;
+      else if (isTileInRect(tx, tz, pixel.frontierStronghold?.rect, 3)) occupied = true;
+      else if (pixel.frontierStronghold === true) occupied = true;
+    } else if (
+      pixel.frontierStronghold ||
+      pixel.frontierSite ||
+      pixel.frontierPopulation ||
+      pixel.frontierSpawners ||
+      pixel.locationRect ||
+      pixel.wodSite
+    ) {
+      occupied = true;
+    }
+  }
+  if (occupied) {
     return {
       ok: false,
       reason: 'frontierFootprint',
